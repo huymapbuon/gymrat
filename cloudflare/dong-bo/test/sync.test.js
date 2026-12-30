@@ -68,8 +68,8 @@ test('the code in the account signs in where the passkey cannot, and a new one e
   const next = await call('POST', '/api/account/code', { token: phone.token, body: {} })
   assert.notEqual(next.code, code)
   assert.equal((await call('POST', '/api/login/code', { body: { code } })).status, 400)
-  assert.equal((await call('GET', '/api/me', { token: old.token })).status, 401)
-  assert.equal((await call('GET', '/api/me', { token: phone.token })).status, 200)
+  assert.equal((await call('GET', '/api/data/rev', { token: old.token })).status, 401)
+  assert.equal((await call('GET', '/api/data/rev', { token: phone.token })).status, 200)
 })
 
 test('strangers, spent challenges and wrong passkeys stay out', async () => {
@@ -120,5 +120,5 @@ test('the app may read the answers, other sites may not', async () => {
   assert.equal(pre.headers.get('Access-Control-Allow-Origin'), APP)
   assert.match(pre.headers.get('Access-Control-Allow-Headers'), /Authorization.*Content-Encoding/)
   assert.equal((await call('OPTIONS', '/api/data', { origin: 'https://evil.example' })).status, 403)
-  assert.equal((await call('GET', '/api/config')).headers.get('Access-Control-Allow-Origin'), APP)
+  assert.equal((await call('GET', '/api/health')).headers.get('Access-Control-Allow-Origin'), APP)
 })

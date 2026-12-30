@@ -224,8 +224,6 @@ export class Store extends DurableObject {
 const open = run => ({ open: true, run })
 const signedIn = run => ({ run })
 const ROUTES = {
-  'GET /api/config': open(function ({ user }) { return { allow_guest: true, signed_in: !!user, gzip_body: true, coach: null } }),
-
   'POST /api/register/options': open(function ({ body, rp }) {
     const name = String(body.name ?? '').trim().slice(0, 40)
     if (!name) refuse(400, 'name required')
@@ -267,7 +265,6 @@ const ROUTES = {
     return user ? this.signIn(user) : refuse(400, 'invalid code', 'code-invalid')
   }),
 
-  'GET /api/me': signedIn(function ({ user }) { return { user: publicUser(user) } }),
   'POST /api/logout': open(function ({ request }) {
     this.sql.exec('DELETE FROM sessions WHERE hash = ?', hash(this.tokenOf(request)))
     return { ok: true }
