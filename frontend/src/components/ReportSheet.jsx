@@ -9,7 +9,8 @@ import { reportRange, inRange } from '../lib/report.js'
 import { printReport } from '../lib/report-print.js'
 import { useNutritionLink } from './SisterApps.jsx'
 import { daysIn } from '../lib/sister-nutrition.js'
-import { Button, Segmented, Row } from './ui.jsx'
+import { LOCAL, tl } from '../lib/local-build.js'
+import { Button, Segmented, Row, Switch } from './ui.jsx'
 import DateField from './DateField.jsx'
 
 export function ReportSheet({ close }) {
@@ -18,6 +19,7 @@ export function ReportSheet({ close }) {
   const [range, setRange] = useState('4w')
   const [from, setFrom] = useState(() => reportRange('4w', { today }).from)
   const [to, setTo] = useState(today)
+  const [log, setLog] = useState(false)
   const r = reportRange(range, { from, to, today })
   const count = inRange(S, r).length
   // openNutrition, when this device is linked and the report is allowed to show it: the days are
@@ -27,12 +29,12 @@ export function ReportSheet({ close }) {
   const make = () => {
     const owner = useStore.getState().user?.name || ''
     close()
-    printReport(S, { range, from: r.from, to: r.to, owner, nutrition: withFood ? daysIn(food, r.from, r.to) : null })
+    printReport(S, { range, from: r.from, to: r.to, owner, log, nutrition: withFood ? daysIn(food, r.from, r.to) : null })
   }
   return <>
     <h3>{t('Performance report')}</h3>
     <div className="muted small" style={{ marginBottom: 12 }}>
-      {t('Your training on paper: totals, charts, new bests and every set. Frame it, print it or send it to your coach.')}
+      {LOCAL ? tl('One page: weight, waist, strength and sets per muscle group.') : t('Your training on paper: totals, charts, new bests and every set. Frame it, print it or send it to your coach.')}
     </div>
     <Segmented value={range} onChange={setRange} options={[
       { value: '7d', label: t('7 days') },
@@ -46,6 +48,8 @@ export function ReportSheet({ close }) {
       <Row icon="calendar" title={t('To')}>
         <DateField compact value={to} min={from} max={today} onChange={setTo} label={t('To')} /></Row>
     </div>}
+    {LOCAL && <div style={{ marginTop: 10 }}><Row icon="list" title={tl('Add the log of every workout')}>
+      <Switch checked={log} onChange={setLog} aria-label={tl('Add the log of every workout')} /></Row></div>}
     <div className="small dim" style={{ margin: '10px 2px 14px' }} data-report-summary>
       {(r.from === r.to ? fmtDate(r.from, true, true) : fmtDate(r.from, false, true) + ' – ' + fmtDate(r.to, false, true)) + ' · ' + tn('{0} workout', '{0} workouts', count)}
       {withFood && <><br />{t('With your nutrition from openNutrition.')}</>}

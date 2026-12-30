@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { tierStarts, scoreOf, rankFor, rankName, rankTable, rankOfLift, gymRanks, TIERS } from './gym-rank.js'
+import { tierStarts, scoreOf, rankFor, rankName, rankTable, rankOfLift, gymRanks, rankUps, nextRank, GROUPS, TIERS } from './gym-rank.ts'
 import { STANDARDS } from './strength-level.js'
 
 const bench = STANDARDS.bench.m   // 0.5, 0.75, 1, 1.5, 2
@@ -45,5 +45,18 @@ describe('gym ranks', () => {
     expect(r.lifts.map(l => [l.lift, rankName(l.rank)])).toEqual([['bench', 'Platinum IV'], ['squat', 'Silver IV']])
     expect(r.overall.tier).toBe('gold')
     expect(gymRanks({ ...S, bodyweight: [] })).toBe(null)
+    // a muscle group is its best lift
+    expect(r.groups.find(g => g.group === 'chest').best.lift).toBe('bench')
+    expect(r.groups.find(g => g.group === 'back').best).toBe(null)
+    // what the next step asks for, and what counts as moving up
+    const n = nextRank(r.lifts[0])
+    expect([rankName(n.rank), n.weight]).toEqual(['Platinum III', 106.5])
+    expect(rankUps(null, r).map(l => l.lift)).toEqual(['bench', 'squat'])
+    expect(rankUps(r, r)).toEqual([])
+    const more = gymRanks({ ...S, workouts: [...S.workouts, { id: 'b', d: '2026-12-21', start: t + 9e7, end: t + 9e7 + 1, entries: [w('0025', 107.5)] }] })
+    expect(rankUps(r, more).map(l => l.lift)).toEqual(['bench'])
+  })
+  it('every graded lift belongs to exactly one muscle group', () => {
+    expect(Object.values(GROUPS).flatMap(g => g.lifts).sort()).toEqual(Object.keys(STANDARDS).sort())
   })
 })

@@ -1,5 +1,6 @@
-// The gym rank (lib/gym-rank.js): the Stats card with the overall medal and one row per lift, and
-// the sheet behind it: "this much for that many reps, which rank?", then what each tier asks for.
+// The gym rank (lib/gym-rank.ts): the Stats card with the overall medal, one medal per muscle group
+// and one per lift; a sheet that shows one medal off; and the calculator, "this much for that many
+// reps, which rank?", with what each tier asks for.
 import { useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
@@ -8,14 +9,24 @@ import { EXIDX } from '../lib/exercises.ts'
 import { estimate1RM, formulaOf } from '../lib/onerm.ts'
 import { bodyweightAt } from '../lib/bodyweight.js'
 import { STANDARDS, sexOf, ageOf } from '../lib/strength-level.js'
-import { gymRanks, rankName, rankOfLift, rankTable, TIER_NAME } from '../lib/gym-rank.js'
+import { gymRanks, nextRank, rankName, rankOfLift, rankTable, GROUPS, TIER_NAME } from '../lib/gym-rank.ts'
 import { tl } from '../lib/local-build.js'
-import RankIcon, { TIER_COLOR } from './RankIcon.jsx'
+import RankMedal, { LOOK } from './RankMedal.jsx'
 import { Button, SelectRow, Stepper } from './ui.jsx'
 
 const nameOf = id => (EXIDX[id] ? exerciseNameText(EXIDX[id]) : id)
+/** Without the English name in brackets, for a caption under a medal. */
+export const shortName = l => nameOf(l.id).replace(/ \([^()]*\)$/, '')
 
-const LpBar = ({ rank }) => <div className="rank-lp" aria-hidden="true"><span style={{ width: rank.lp + '%', background: TIER_COLOR[rank.tier][0] }} /></div>
+const LpBar = ({ rank }) => <div className="rank-lp" aria-hidden="true"><span style={{ width: rank.lp + '%', background: LOOK[rank.tier].metal[1] }} /></div>
+
+function MedalButton({ name, best, lift, group, onClick }) {
+  return <button type="button" className="medal-cell" onClick={onClick}>
+    <RankMedal tier={best ? best.rank.tier : 'iron'} division={best?.rank.division} lift={lift} group={group} locked={!best} size={96} />
+    <span className="medal-name">{name}</span>
+    <span className="small muted">{best ? rankName(best.rank) : tl('Not ranked')}</span>
+  </button>
+}
 
 export function GymRankCard({ S }) {
   const r = gymRanks(S)
@@ -25,22 +36,39 @@ export function GymRankCard({ S }) {
       <Button size="sm" icon="medal" onClick={() => rankSheet()}>{tl('Rank table')}</Button>
     </div>
     {!r ? <div className="muted small">{tl('Log a weigh-in and one main lift (bench, squat, deadlift…) to get your rank.')}</div> : <>
-      <div className="rank-top">
-        <RankIcon tier={r.overall.tier} size={92} />
-        <div className="grow">
-          <div className="rank-name">{rankName(r.overall)}</div>
-          <LpBar rank={r.overall} />
-          <div className="small muted">{r.overall.lp} LP · {tl('Average of your best {0} lifts', r.counted)}</div>
-        </div>
+      <div className="medal-hero">
+        <RankMedal tier={r.overall.tier} division={r.overall.division} size={210} show />
+        <div className="rank-name">{rankName(r.overall)}</div>
+        <LpBar rank={r.overall} />
+        <div className="small muted">{r.overall.lp} LP · {tl('Average of your best {0} lifts', r.counted)}</div>
       </div>
-      {r.lifts.map(l => <button type="button" key={l.lift} className="rank-row" onClick={() => rankSheet(l)}>
-        <RankIcon tier={l.rank.tier} size={34} />
-        <span className="grow">{nameOf(l.id)}</span>
-        <span className="small"><b>{rankName(l.rank)}</b> · {l.rank.lp} LP</span>
-      </button>)}
+      <h3 className="medal-h">{tl('By muscle')}</h3>
+      <div className="medal-grid">{r.groups.map(g => <MedalButton key={g.group} group={g.group} name={tl(g.name)} best={g.best}
+        onClick={() => (g.best ? medalSheet({ l: g.best, group: g.group }) : rankSheet({ lift: GROUPS[g.group].lifts[0] }))} />)}</div>
+      <h3 className="medal-h">{tl('By lift')}</h3>
+      <div className="medal-grid">{r.lifts.map(l => <MedalButton key={l.lift} lift={l.lift} name={shortName(l)} best={l} onClick={() => medalSheet({ l })} />)}</div>
     </>}
   </div>
 }
+
+function MedalSheet({ l, group, close }) {
+  const unit = useStore(s => s.S.unit) || 'kg'
+  const next = nextRank(l)
+  const each = l.perBell ? ' ' + tl('each') : ''
+  return <div className="medal-hero">
+    <RankMedal tier={l.rank.tier} division={l.rank.division} lift={group ? undefined : l.lift} group={group} size={280} show />
+    <div className="muted">{group ? tl(GROUPS[group].name) : nameOf(l.id)}</div>
+    <div className="rank-name">{rankName(l.rank)}</div>
+    <LpBar rank={l.rank} />
+    <div className="small muted">{l.rank.lp} LP · {tl('Estimated 1RM: {0}', fmtNum(l.e1rm) + ' ' + unit + each)}</div>
+    {group && <div className="small muted">{tl('From your best lift: {0}', nameOf(l.id))}</div>}
+    {next && <div style={{ marginTop: 8 }}>{tl('{0} from {1}', rankName(next.rank), `${fmtNum(next.weight)} ${unit}${each}`)}</div>}
+    <div style={{ height: 16 }} />
+    <Button variant="primary" onClick={() => { close(); rankSheet(l) }}>{tl('Rank table')}</Button>
+    <Button variant="ghost" className="dim" onClick={close}>{tl('Close')}</Button>
+  </div>
+}
+const medalSheet = props => useUI.getState().openSheet(close => <MedalSheet {...props} close={close} />)
 
 function RankSheet({ from, close }) {
   const S = useStore(s => s.S)
@@ -62,7 +90,7 @@ function RankSheet({ from, close }) {
     {field(tl('Weight lifted') + ` (${unit}${each})`, w, setW, { step: plate, min: 0, max: 1500 })}
     {field(tl('Reps'), reps, setReps, { step: 1, min: 1, max: 12, decimal: false })}
     <div className="rank-top" style={{ margin: '14px 0' }} role="status">
-      <RankIcon tier={rank.tier} size={92} />
+      <RankMedal tier={rank.tier} division={rank.division} lift={lift} size={128} />
       <div className="grow">
         <div className="small muted">{tl('You would be')}</div>
         <div className="rank-name">{rankName(rank)}</div>
@@ -72,7 +100,7 @@ function RankSheet({ from, close }) {
     </div>
     <div className="small muted" style={{ textAlign: 'end' }}>{tl('From (1RM)')}</div>
     {rankTable(lift, bw || 1, who).reverse().map(row => <div key={row.tier} className={'rank-row' + (row.tier === rank.tier ? ' on' : '')}>
-      <RankIcon tier={row.tier} size={34} />
+      <RankMedal tier={row.tier} size={44} plain />
       <span className="grow">{TIER_NAME[row.tier]}</span>
       <span className="small">{row.index ? `${fmtNum(row.weight)} ${unit}${each}` : `< ${fmtNum(rankTable(lift, bw || 1, who)[1].weight)} ${unit}${each}`}</span>
     </div>)}

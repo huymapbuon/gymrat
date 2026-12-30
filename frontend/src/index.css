@@ -4974,14 +4974,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* The e1RM range stays on one line (QA 12-13: "(87–" / "92.6)" split at 390). */
 .e1-range { white-space: nowrap; }
 
-/* ---------- gym rank (components/GymRank.jsx, RankIcon.jsx) ---------- */
-.rank-icon{flex:none;display:block}
-.rank-motif{fill:var(--rl)}
-.rank-motif .hole{fill:var(--rd)}
-.rank-motif .cut{fill:none;stroke:var(--rd);stroke-width:1.8;stroke-linecap:round}
-.rank-motif .line{fill:none;stroke:var(--rl);stroke-width:2.6;stroke-linecap:round}
-.rank-motif .thin{stroke-width:1.8}
-.rank-motif .fat{stroke-width:7;stroke-linejoin:round}
+/* ---------- gym rank (components/GymRank.jsx, RankMedal.jsx, RankUp.jsx) ---------- */
 .rank-top{display:flex;align-items:center;gap:14px;margin-bottom:8px}
 .rank-name{font-size:var(--fs-title3);font-weight:700;line-height:var(--lh-title)}
 .rank-lp{height:7px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin:7px 0}
@@ -4991,3 +4984,42 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .rank-row .grow,.rank-top .grow{flex:1;min-width:0}
 .rank-field{gap:12px;padding:6px 0}
 .rank-field .stp{flex:none;width:190px}
+.medal{display:block;flex:none;overflow:visible}
+.medal .fig-body{stroke:var(--fl)}
+.medal .fig-body circle{fill:var(--fl)}
+.medal .fig-iron{stroke:var(--fm)}
+.medal .fig-bench{stroke:var(--fm);opacity:.55}
+.medal .fig-lit{fill:var(--fl)}
+.medal .fig-dim{fill:var(--fm);opacity:.3}
+.medal.locked{filter:grayscale(1) brightness(.55);opacity:.55}
+.medal-shine{transform:rotate(18deg);animation:medal-shine 4.5s ease-in-out infinite}
+@keyframes medal-shine{0%,55%{transform:translateX(0) rotate(18deg)}85%,100%{transform:translateX(330px) rotate(18deg)}}
+.medal-rays{transform-origin:100px 98px;animation:medal-turn 26s linear infinite}
+@keyframes medal-turn{to{transform:rotate(360deg)}}
+.show .medal-glow{transform-origin:100px 98px;animation:medal-breathe 2.8s ease-in-out infinite}
+@keyframes medal-breathe{50%{transform:scale(1.12);opacity:.7}}
+.show .medal-wing{transform-origin:100px 104px;animation:medal-wing 2.8s ease-in-out infinite}
+@keyframes medal-wing{50%{transform:rotate(-5deg) scale(1.03)}}
+.medal-spark{transform-box:fill-box;transform-origin:center;animation:medal-spark 2.4s ease-in-out infinite both}
+@keyframes medal-spark{0%,100%{transform:scale(0) rotate(0)}45%{transform:scale(1.15) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.medal *{animation:none!important}.medal-shine{display:none}}
+.medal-hero{display:flex;flex-direction:column;align-items:center;text-align:center}
+.medal-hero .rank-lp{width:min(260px,80%)}
+.medal-hero .btn{align-self:stretch}
+.medal-h{margin:20px 0 8px;font-size:var(--fs-body)}
+.medal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px}
+.medal-cell{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-align:center}
+.medal-name{font-size:var(--fs-footnote,13px);font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.rank-up{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:calc(var(--sat) + 16px) 20px calc(var(--sab) + 16px);background:radial-gradient(circle at 50% 42%,#1d2030,#050508 72%);color:#fff;text-align:center;overflow:hidden}
+.rank-up-title{font-size:26px;font-weight:800;animation:rank-up-in .5s .9s both}
+.rank-up-medal{animation:rank-up-medal .9s cubic-bezier(.2,1.5,.4,1) both}
+.rank-up-text{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:360px;animation:rank-up-in .5s 1.1s both}
+.rank-up-name{font-size:32px;font-weight:800;line-height:1.1}
+.rank-up-rest{display:flex;justify-content:center;gap:8px;margin:8px 0}
+.rank-up-rest>div{display:flex;flex-direction:column;align-items:center;width:80px}
+.rank-up .btn{margin-top:14px;align-self:stretch}
+.rank-up-flash{position:absolute;inset:0;background:#fff;pointer-events:none;animation:rank-up-flash .7s .45s both}
+@keyframes rank-up-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes rank-up-medal{from{opacity:0;transform:scale(3.2) rotate(-14deg)}60%{opacity:1}}
+@keyframes rank-up-flash{0%{opacity:0}18%{opacity:.85}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.rank-up *{animation:none!important}.rank-up-flash{display:none}}

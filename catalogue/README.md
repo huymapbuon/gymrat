@@ -90,7 +90,8 @@ partial work is welcome. Translate the name and as much of the steps as you like
 }
 ```
 
-Languages: `ar bn ca cs da de es fa fi fr hi hu it ja ko pl pt pt-BR ru sv th tr uk zh zh-TW` (the app's languages).
+Languages: `ar bn ca cs da de es fa fi fr hi hu it ja ko pl pt pt-BR ru sv th tr uk vi zh zh-TW` (the app's languages).
+`vi.json` is written by `scripts/catalogue/vi-names.mjs`: change the wording there.
 Names follow the language's own conventions. German capitalises nouns; the others are stored
 lowercase like English.
 

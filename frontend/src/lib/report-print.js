@@ -15,6 +15,8 @@ import { reportData, workSetsOf } from './report.js'
 import { viewEntry, exUnitOf } from './ex-unit.js'
 import { SPORT_LABEL } from './activities.js'
 import { isoRun } from './bidi.js'
+import { LOCAL } from './local-build.js'
+import { trainingSheetHTML } from './training-sheet-print.jsx'
 
 /* ----------------------------------- pieces ----------------------------------- */
 
@@ -530,8 +532,16 @@ export function reportPrintHTML(S, { range = '4w', from, to, owner = '', probe =
   return printShell({ title: rangeTitle(r), kicker: t('Performance report'), facts, owner, date: today || todayISO(), body: parts.join(''), css: REPORT_CSS })
 }
 
+// The gymrat report's appendix: every workout in the range with its sets.
+function workoutLogHTML(S, opts) {
+  const { workouts } = reportData(S, opts)
+  const lead = `<tr><th colspan="2" class="t-h">${esc(t('All workouts'))}</th></tr>`
+  return `<style>${REPORT_CSS}</style>` + workouts.map((w, i) => workoutListItem(S, w, S.unit || 'kg', speedUnitOf(S), probeMarks(false), 'wk' + i, i === 0 ? lead : '')).join('')
+}
+
 /** Print the report (see printDocument): the dialog on the web, the print sheet in the app. */
 export function printReport(S, opts) {
+  if (LOCAL) return printDocument(trainingSheetHTML(S, { ...opts, log: opts.log ? workoutLogHTML(S, opts) : '' }), t('Performance report'))
   return printDocument(reportPrintHTML(S, opts), t('Performance report'))
 }
 

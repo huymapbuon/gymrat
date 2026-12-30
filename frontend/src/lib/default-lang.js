@@ -14,6 +14,7 @@
 // languages — and the state is synced: a derived language stored in it would be pushed by one
 // device, pulled by the other, re-derived there and pushed back, round after round. `lang` is
 // only written when someone picks one in Settings, which also clears the mark.
+import { LOCAL, LOCAL_CONFIG } from './local-build.js'
 import { LANGS } from './i18n-core.ts'
 
 const KEYS = Object.keys(LANGS)
@@ -76,7 +77,7 @@ export function effectiveLang(S, config, navLangs = browserLangs()) {
   if (pick) return pick
   let cfg = config
   if (!cfg) {
-    const seen = cachedDefaultLang()
+    const seen = cachedDefaultLang() ?? (LOCAL ? LOCAL_CONFIG.default_lang : null)
     if (seen === null) return own
     cfg = { default_lang: seen }
   }

@@ -1,0 +1,5912 @@
+{
+  "1000": {
+    "name": "nhón bắp chân dây kháng lực 1 chân ngược"
+  },
+  "1001": {
+    "name": "split squat dây kháng lực 1 chân"
+  },
+  "1004": {
+    "name": "squat dây kháng lực"
+  },
+  "1005": {
+    "name": "gập bụng dây kháng lực đứng"
+  },
+  "1006": {
+    "name": "chèo vai sau dây kháng lực"
+  },
+  "1007": {
+    "name": "gập bụng xoay người dây kháng lực đứng"
+  },
+  "1008": {
+    "name": "bước lên bục dây kháng lực"
+  },
+  "1009": {
+    "name": "deadlift thẳng chân dây kháng lực"
+  },
+  "1010": {
+    "name": "deadlift thẳng chân dây kháng lực"
+  },
+  "1012": {
+    "name": "đẩy vai dây kháng lực xoay người"
+  },
+  "1013": {
+    "name": "kéo xô dây kháng lực nắm ngửa"
+  },
+  "1016": {
+    "name": "cuốn cổ tay dây kháng lực"
+  },
+  "1017": {
+    "name": "nâng vai chữ Y dây kháng lực"
+  },
+  "1018": {
+    "name": "nhún cầu vai dây kháng lực"
+  },
+  "1020": {
+    "name": "gập bụng dây kháng lực sang bên"
+  },
+  "1022": {
+    "name": "chèo vai sau dây kháng lực đứng"
+  },
+  "1023": {
+    "name": "deadlift thẳng chân dây kháng lực thẳng lưng"
+  },
+  "1028": {
+    "name": "dips tay sau có trợ lực đứng"
+  },
+  "1030": {
+    "name": "ép ngực máy"
+  },
+  "1032": {
+    "name": "cuốn tay trước máy luân phiên"
+  },
+  "1033": {
+    "name": "duỗi tay sau máy kiểu 2"
+  },
+  "1034": {
+    "name": "dạng đùi sang bên"
+  },
+  "1035": {
+    "name": "khép đùi sang bên"
+  },
+  "1039": {
+    "name": "squat máy"
+  },
+  "1040": {
+    "name": "pistol squat máy"
+  },
+  "1041": {
+    "name": "đẩy ngực máy bánh tạ nằm"
+  },
+  "1048": {
+    "name": "bay vai sau tạ đơn nằm 1 tay kiểu 2"
+  },
+  "1049": {
+    "name": "đá mông có điểm tựa 1 chân trên ghế"
+  },
+  "1060": {
+    "name": "hip thrust tạ đòn"
+  },
+  "1061": {
+    "name": "hip thrust tạ đòn 1 chân"
+  },
+  "1062": {
+    "name": "hip thrust thêm tạ 1 chân"
+  },
+  "1063": {
+    "name": "squat sumo tạ đòn"
+  },
+  "1064": {
+    "name": "squat sumo"
+  },
+  "1067": {
+    "name": "kéo xô thẳng tay kiểu 3"
+  },
+  "1068": {
+    "name": "đá tay sau cáp kiểu 3"
+  },
+  "1071": {
+    "name": "kéo người dưới xà dây TRX co gối"
+  },
+  "1072": {
+    "name": "dips ngực dây TRX"
+  },
+  "1073": {
+    "name": "đẩy ngực dây TRX"
+  },
+  "1074": {
+    "name": "bay ngực dây TRX"
+  },
+  "1075": {
+    "name": "nâng vai trước dây TRX"
+  },
+  "1077": {
+    "name": "dạng đùi dây TRX"
+  },
+  "1079": {
+    "name": "ưỡn lưng dây TRX"
+  },
+  "1080": {
+    "name": "kéo người dưới xà dây TRX"
+  },
+  "1082": {
+    "name": "gập bụng chữ V dây TRX"
+  },
+  "1083": {
+    "name": "móc đùi dây TRX"
+  },
+  "1084": {
+    "name": "leo núi dây TRX"
+  },
+  "1087": {
+    "name": "kéo cáp qua háng dây TRX"
+  },
+  "1088": {
+    "name": "hít xà dây TRX"
+  },
+  "1090": {
+    "name": "bay vai sau dây TRX"
+  },
+  "1091": {
+    "name": "lăn bánh xe tập bụng dây TRX"
+  },
+  "1097": {
+    "name": "nghiêng lườn dây TRX"
+  },
+  "1100": {
+    "name": "split squat dây TRX 1 chân"
+  },
+  "1101": {
+    "name": "squat dây TRX 1 chân"
+  },
+  "1103": {
+    "name": "dips tay sau dây TRX"
+  },
+  "1104": {
+    "name": "duỗi tay sau dây TRX kiểu 2"
+  },
+  "1106": {
+    "name": "gập bụng chữ V dây TRX xoay người"
+  },
+  "1111": {
+    "name": "đẩy ngực dây TRX tay hẹp"
+  },
+  "1112": {
+    "name": "gập bụng dây TRX"
+  },
+  "1113": {
+    "name": "face pull dây TRX"
+  },
+  "1116": {
+    "name": "hít đất dây TRX kê tay cao"
+  },
+  "1117": {
+    "name": "squat bật nhảy dây TRX"
+  },
+  "1123": {
+    "name": "cuốn tay trước dây TRX 1 tay"
+  },
+  "1124": {
+    "name": "đẩy ngực dây TRX 1 tay"
+  },
+  "1126": {
+    "name": "đẩy ngực dây TRX 1 chân"
+  },
+  "1127": {
+    "name": "hít xà dây TRX kiểu 2"
+  },
+  "1128": {
+    "name": "hít đất dây TRX"
+  },
+  "1129": {
+    "name": "lunge lùi dây TRX"
+  },
+  "1132": {
+    "name": "lunge dây TRX sang bên"
+  },
+  "1133": {
+    "name": "chèo vai sau dây TRX 1 tay"
+  },
+  "1134": {
+    "name": "plank dây TRX thẳng tay 1 chân"
+  },
+  "1135": {
+    "name": "plank dây TRX 1 chân"
+  },
+  "1137": {
+    "name": "gập bụng sit-up dây TRX"
+  },
+  "1143": {
+    "name": "squat dây TRX"
+  },
+  "1147": {
+    "name": "gập bụng dây TRX nằm"
+  },
+  "1148": {
+    "name": "plank dây TRX nằm"
+  },
+  "1150": {
+    "name": "đá tay sau dây TRX"
+  },
+  "1154": {
+    "name": "nhón bắp chân dây TRX"
+  },
+  "1155": {
+    "name": "deadlift dây TRX 1 chân"
+  },
+  "1162": {
+    "name": "đẩy vai tạ đòn đứng"
+  },
+  "1163": {
+    "name": "nằm nâng chân"
+  },
+  "1164": {
+    "name": "nhón bắp chân máy Smith kiểu 2"
+  },
+  "1171": {
+    "name": "ưỡn lưng xoay người 45°"
+  },
+  "1172": {
+    "name": "hít đất thêm tạ có trợ lực"
+  },
+  "1173": {
+    "name": "đẩy ngực trên tạ đòn nắm ngửa tay rộng"
+  },
+  "1174": {
+    "name": "hít đất tay kim cương quỳ"
+  },
+  "1176": {
+    "name": "nâng vai trước tạ đơn ghế dốc lên"
+  },
+  "1177": {
+    "name": "đẩy ngực nắm song song tạ đơn nằm kiểu 2"
+  },
+  "1178": {
+    "name": "nhón bắp chân tạ đơn đứng 1 chân"
+  },
+  "1182": {
+    "name": "hít đất quỳ"
+  },
+  "1184": {
+    "name": "kéo người dưới xà thêm tạ"
+  },
+  "1187": {
+    "name": "gập bụng sit-up tạ ấm"
+  },
+  "1188": {
+    "name": "gập bụng xoay người thêm tạ trên ghế"
+  },
+  "1190": {
+    "name": "gập bụng sit-up xoay người ghế dốc lên kiểu 2"
+  },
+  "1194": {
+    "name": "chèo T-bar nằm"
+  },
+  "1196": {
+    "name": "cuốn tay trước tạ đơn luân phiên kiểu 2"
+  },
+  "1198": {
+    "name": "hít xà bật nhảy"
+  },
+  "1201": {
+    "name": "burpee tạ đơn"
+  },
+  "1204": {
+    "name": "kéo xô 1 tay"
+  },
+  "1205": {
+    "name": "chèo cáp xoay người ngồi 1 tay"
+  },
+  "1206": {
+    "name": "kéo cáp qua háng"
+  },
+  "1209": {
+    "name": "đẩy vai cáp xoay người"
+  },
+  "1210": {
+    "name": "chèo cao cáp xoay người đứng"
+  },
+  "1211": {
+    "name": "đẩy ngực cáp xoay người đứng 1 tay"
+  },
+  "1212": {
+    "name": "chèo cáp xoay người đứng"
+  },
+  "1215": {
+    "name": "lunge tạ đơn sang bên"
+  },
+  "1216": {
+    "name": "nhón bắp chân máy ngồi 1 chân"
+  },
+  "1222": {
+    "name": "hít xà nắm ngửa có trợ lực tay hẹp nắm ngửa"
+  },
+  "1224": {
+    "name": "đẩy vai máy Smith đứng"
+  },
+  "1225": {
+    "name": "đẩy vai bánh tạ đứng"
+  },
+  "1226": {
+    "name": "đẩy vai thanh EZ đứng"
+  },
+  "1227": {
+    "name": "kéo cáp tay sau nắm úp đứng 1 tay"
+  },
+  "1231": {
+    "name": "đẩy vai tạ đơn ngồi 1 tay"
+  },
+  "1232": {
+    "name": "squat máy ngồi"
+  },
+  "1233": {
+    "name": "cuốn búa tạ đơn ghế dốc lên luân phiên"
+  },
+  "1234": {
+    "name": "ưỡn lưng bánh tạ"
+  },
+  "1237": {
+    "name": "chèo máy bánh tạ"
+  },
+  "1238": {
+    "name": "chèo cáp ngồi thanh cong"
+  },
+  "1247": {
+    "name": "Russian twist bóng tạ"
+  },
+  "1250": {
+    "name": "gập bụng thêm tạ sau gáy"
+  },
+  "1253": {
+    "name": "nhón bắp chân donkey máy"
+  },
+  "1254": {
+    "name": "đẩy ngực dây kháng lực"
+  },
+  "1255": {
+    "name": "pullover tạ đòn ghế dốc xuống"
+  },
+  "1256": {
+    "name": "đẩy ngực dưới tạ đòn nắm ngửa"
+  },
+  "1257": {
+    "name": "đẩy ngực trên tạ đòn nắm ngửa"
+  },
+  "1258": {
+    "name": "đẩy ngực tạ đòn nắm ngửa tay rộng"
+  },
+  "1260": {
+    "name": "đẩy ngực dưới cáp 1 tay"
+  },
+  "1261": {
+    "name": "đẩy ngực dưới cáp"
+  },
+  "1262": {
+    "name": "bay ngực dưới cáp 1 tay"
+  },
+  "1263": {
+    "name": "bay ngực cáp 1 tay trên bóng"
+  },
+  "1264": {
+    "name": "bay ngực trên cáp 1 tay trên bóng"
+  },
+  "1265": {
+    "name": "đẩy ngực trên cáp 1 tay"
+  },
+  "1266": {
+    "name": "đẩy ngực trên cáp 1 tay trên bóng"
+  },
+  "1267": {
+    "name": "đẩy ngực cáp 1 tay trên bóng"
+  },
+  "1268": {
+    "name": "đẩy ngực cáp trên bóng"
+  },
+  "1276": {
+    "name": "bay ngực dưới tạ đơn 1 tay"
+  },
+  "1277": {
+    "name": "bay ngực tạ đơn trên bóng"
+  },
+  "1278": {
+    "name": "bay ngực trên tạ đơn trên bóng"
+  },
+  "1279": {
+    "name": "bay ngực trên tạ đơn 1 tay"
+  },
+  "1280": {
+    "name": "bay ngực trên tạ đơn 1 tay trên bóng"
+  },
+  "1281": {
+    "name": "đẩy ngực trên tạ đơn 1 tay"
+  },
+  "1282": {
+    "name": "đẩy ngực trên tạ đơn 1 tay trên bóng"
+  },
+  "1283": {
+    "name": "đẩy ngực trên tạ đơn trên bóng"
+  },
+  "1284": {
+    "name": "pullover tạ đơn nằm trên bóng"
+  },
+  "1285": {
+    "name": "bay ngực tạ đơn 1 tay trên ghế"
+  },
+  "1286": {
+    "name": "bay ngực tạ đơn 1 tay trên bóng"
+  },
+  "1287": {
+    "name": "đẩy ngực dưới tạ đơn 1 tay"
+  },
+  "1288": {
+    "name": "bay ngực tạ đơn 1 tay trên bóng"
+  },
+  "1289": {
+    "name": "đẩy ngực trên tạ đơn 1 tay"
+  },
+  "1290": {
+    "name": "đẩy ngực tạ đơn 1 tay trên bóng"
+  },
+  "1291": {
+    "name": "pullover tạ đơn 1 tay trên bóng"
+  },
+  "1292": {
+    "name": "bay ngực tạ đơn 1 chân trên bóng"
+  },
+  "1293": {
+    "name": "đẩy ngực tạ đơn trên bóng"
+  },
+  "1295": {
+    "name": "pullover tạ đơn trên bóng"
+  },
+  "1296": {
+    "name": "hít đất pike trên bóng"
+  },
+  "1298": {
+    "name": "đẩy ngực nằm sàn tạ ấm 1 tay"
+  },
+  "1299": {
+    "name": "đẩy ngực trên máy"
+  },
+  "1300": {
+    "name": "đẩy ngực dưới máy"
+  },
+  "1308": {
+    "name": "đẩy ngực máy Smith tay rộng"
+  },
+  "1309": {
+    "name": "đẩy ngực dưới máy Smith tay rộng"
+  },
+  "1313": {
+    "name": "chèo máy 1 tay"
+  },
+  "1314": {
+    "name": "ưỡn lưng trên bóng"
+  },
+  "1317": {
+    "name": "chèo tạ đòn nắm ngửa ghế dốc lên"
+  },
+  "1318": {
+    "name": "chèo cáp ghế dốc lên"
+  },
+  "1323": {
+    "name": "chèo cáp dây thừng ngồi"
+  },
+  "1326": {
+    "name": "hít xà nắm ngửa"
+  },
+  "1327": {
+    "name": "hít xà nắm ngửa tay hẹp"
+  },
+  "1328": {
+    "name": "chèo vai sau tạ đơn nằm"
+  },
+  "1330": {
+    "name": "chèo tạ đơn nắm ngửa ghế dốc lên 1 tay"
+  },
+  "1331": {
+    "name": "chèo tạ đơn nắm ngửa ghế dốc lên 2 tay"
+  },
+  "1344": {
+    "name": "chèo thanh EZ nắm ngửa"
+  },
+  "1345": {
+    "name": "chèo tạ ấm 2 tay"
+  },
+  "1347": {
+    "name": "kéo xô máy tay rộng 1 tay sang bên"
+  },
+  "1349": {
+    "name": "chèo T-bar ngược"
+  },
+  "1350": {
+    "name": "chèo máy ngồi"
+  },
+  "1356": {
+    "name": "chèo cao máy 1 tay sang bên"
+  },
+  "1359": {
+    "name": "chèo máy Smith"
+  },
+  "1360": {
+    "name": "chèo máy Smith 1 tay"
+  },
+  "1361": {
+    "name": "chèo máy Smith nắm ngửa"
+  },
+  "1370": {
+    "name": "nhón bắp chân tạ đòn trên sàn"
+  },
+  "1371": {
+    "name": "nhón bắp chân tạ đòn ngồi"
+  },
+  "1372": {
+    "name": "nhón bắp chân tạ đòn đứng"
+  },
+  "1373": {
+    "name": "nhón bắp chân đứng"
+  },
+  "1375": {
+    "name": "nhón bắp chân cáp đứng"
+  },
+  "1376": {
+    "name": "nhón bắp chân cáp đứng 1 chân"
+  },
+  "1379": {
+    "name": "nhón bắp chân tạ đơn ngồi"
+  },
+  "1380": {
+    "name": "nhón bắp chân tạ đơn nắm song song ngồi 1 chân"
+  },
+  "1381": {
+    "name": "nhón bắp chân tạ đơn lòng tay ngửa ngồi 1 chân"
+  },
+  "1386": {
+    "name": "nhón bắp chân donkey 1 chân"
+  },
+  "1387": {
+    "name": "nhón bắp chân trên sàn 1 chân"
+  },
+  "1393": {
+    "name": "nhón bắp chân máy Smith trên sàn 1 chân"
+  },
+  "1394": {
+    "name": "nhón bắp chân máy Smith ngược"
+  },
+  "1395": {
+    "name": "nhón bắp chân máy Smith ngồi 1 chân"
+  },
+  "1399": {
+    "name": "dips trên sàn trên ghế"
+  },
+  "1409": {
+    "name": "cầu mông tạ đòn"
+  },
+  "1410": {
+    "name": "lunge tạ đòn sang bên"
+  },
+  "1413": {
+    "name": "cuốn tay trước cáp 1 tay nắm úp"
+  },
+  "1414": {
+    "name": "cuốn tay trước tạ đơn ghế preacher 1 tay nắm úp"
+  },
+  "1420": {
+    "name": "squat bật nhảy quỳ"
+  },
+  "1426": {
+    "name": "cuốn cổ tay máy Smith ngồi"
+  },
+  "1429": {
+    "name": "hít xà tay rộng"
+  },
+  "1431": {
+    "name": "hít xà nắm ngửa có trợ lực đứng"
+  },
+  "1432": {
+    "name": "hít xà có trợ lực đứng"
+  },
+  "1438": {
+    "name": "đẩy vai tạ ấm ngồi 2 tay"
+  },
+  "1451": {
+    "name": "dips máy ngồi"
+  },
+  "1452": {
+    "name": "gập bụng máy ngồi"
+  },
+  "1454": {
+    "name": "đẩy vai máy ngồi"
+  },
+  "1455": {
+    "name": "đẩy ngực máy kiểu 2"
+  },
+  "1456": {
+    "name": "đẩy vai tạ đòn tay hẹp đứng"
+  },
+  "1457": {
+    "name": "đẩy vai tạ đòn tay rộng đứng"
+  },
+  "1458": {
+    "name": "cuốn tay trước thanh EZ ngồi"
+  },
+  "1459": {
+    "name": "Romanian deadlift tạ đơn"
+  },
+  "1460": {
+    "name": "lunge bước"
+  },
+  "1463": {
+    "name": "đạp đùi 45° (quay ngang)"
+  },
+  "1464": {
+    "name": "đạp đùi 45° (quay lưng)"
+  },
+  "1470": {
+    "name": "plank nghiêng sang bên"
+  },
+  "1476": {
+    "name": "squat 1 chân"
+  },
+  "1479": {
+    "name": "đẩy ngực trên máy kiểu 2"
+  },
+  "1495": {
+    "name": "gập bụng xoay người kiểu 2"
+  },
+  "1497": {
+    "name": "đẩy ngực tạ đòn dây kháng lực ngược"
+  },
+  "1498": {
+    "name": "gập bụng sit-up dây kháng lực ghế dốc xuống"
+  },
+  "1499": {
+    "name": "đẩy vai dây kháng lực sau gáy"
+  },
+  "1502": {
+    "name": "kéo tay sau dây kháng lực"
+  },
+  "1504": {
+    "name": "skull crusher dây kháng lực"
+  },
+  "1505": {
+    "name": "nhón bắp chân dây kháng lực kiểu 3"
+  },
+  "1506": {
+    "name": "cuốn tay trước thanh EZ dây kháng lực tay hẹp"
+  },
+  "1508": {
+    "name": "bay vai dây kháng lực kiểu 2"
+  },
+  "1509": {
+    "name": "squat tạ đòn treo xích trên ghế"
+  },
+  "1513": {
+    "name": "good morning dây kháng lực"
+  },
+  "1518": {
+    "name": "lunge tạ đòn ghế dốc xuống"
+  },
+  "1520": {
+    "name": "hang clean tạ đòn"
+  },
+  "1532": {
+    "name": "Romanian deadlift tạ đòn đứng bục"
+  },
+  "1533": {
+    "name": "snatch tạ đòn"
+  },
+  "1542": {
+    "name": "deadlift thẳng chân tạ đòn trên ghế"
+  },
+  "1543": {
+    "name": "deadlift thẳng chân tạ đòn"
+  },
+  "1546": {
+    "name": "squat tựa tường"
+  },
+  "1547": {
+    "name": "móc đùi cáp đứng"
+  },
+  "1550": {
+    "name": "squat tạ đơn 1 chân trên ghế"
+  },
+  "1551": {
+    "name": "lunge tạ đơn ghế dốc xuống"
+  },
+  "1552": {
+    "name": "squat tạ đơn bật nhảy"
+  },
+  "1555": {
+    "name": "squat tạ đơn kiểu 2"
+  },
+  "1556": {
+    "name": "deadlift thẳng chân tạ đơn trên ghế"
+  },
+  "1557": {
+    "name": "lunge bước tạ đơn"
+  },
+  "1558": {
+    "name": "squat tựa tường tạ đơn"
+  },
+  "1562": {
+    "name": "squat tựa tường trên bóng"
+  },
+  "1568": {
+    "name": "swing tạ ấm 1 tay"
+  },
+  "1569": {
+    "name": "deadlift tạ ấm 1 chân"
+  },
+  "1572": {
+    "name": "squat máy tay rộng ngồi 1 chân"
+  },
+  "1573": {
+    "name": "squat máy ngồi 1 chân"
+  },
+  "1574": {
+    "name": "squat máy tay rộng ngồi"
+  },
+  "1575": {
+    "name": "đạp đùi chân hẹp 45°"
+  },
+  "1579": {
+    "name": "hack squat máy 1 chân"
+  },
+  "1581": {
+    "name": "lunge lùi"
+  },
+  "1583": {
+    "name": "hack squat máy ngược"
+  },
+  "1595": {
+    "name": "squat trước máy Smith"
+  },
+  "1597": {
+    "name": "deadlift thẳng chân máy Smith"
+  },
+  "1598": {
+    "name": "squat Zercher máy Smith"
+  },
+  "1603": {
+    "name": "squat tựa tường thêm tạ trên bóng"
+  },
+  "1605": {
+    "name": "kéo cáp tay sau thanh EZ"
+  },
+  "1606": {
+    "name": "kéo cáp tay sau thanh EZ nắm ngửa"
+  },
+  "1607": {
+    "name": "cuốn tay trước thanh EZ cáp"
+  },
+  "1608": {
+    "name": "cuốn tay trước thanh EZ cáp đứng nắm úp"
+  },
+  "1609": {
+    "name": "kéo cáp tay sau 1 tay sang bên"
+  },
+  "1614": {
+    "name": "cuốn tay trước máy ghế preacher kiểu 2"
+  },
+  "1615": {
+    "name": "cuốn tay trước máy nắm song song ghế preacher"
+  },
+  "1616": {
+    "name": "cuốn tay trước máy nắm úp ghế preacher"
+  },
+  "1622": {
+    "name": "đẩy ngực tạ đơn nắm ngửa 1 tay"
+  },
+  "1623": {
+    "name": "đẩy ngực trên tạ đơn nắm song song"
+  },
+  "1624": {
+    "name": "đẩy ngực tạ đơn ngược"
+  },
+  "1625": {
+    "name": "đẩy ngực tay hẹp máy Smith ghế dốc xuống"
+  },
+  "1626": {
+    "name": "đẩy ngực tay hẹp máy Smith ghế dốc xuống ngược"
+  },
+  "1627": {
+    "name": "cuốn tay trước thanh EZ tay hẹp ghế preacher"
+  },
+  "1628": {
+    "name": "cuốn tay trước thanh EZ spider"
+  },
+  "1629": {
+    "name": "cuốn tay trước tạ đòn tay rộng đứng"
+  },
+  "1630": {
+    "name": "cuốn tay trước cáp tay hẹp"
+  },
+  "1631": {
+    "name": "cuốn tay trước cáp tập trung"
+  },
+  "1632": {
+    "name": "cuốn tay trước cáp drag"
+  },
+  "1633": {
+    "name": "cuốn tay trước cáp ghế preacher 1 tay"
+  },
+  "1634": {
+    "name": "cuốn tay trước cáp nằm"
+  },
+  "1635": {
+    "name": "cuốn tay trước cáp ghế preacher 1 tay nắm úp"
+  },
+  "1636": {
+    "name": "cuốn tay trước cáp qua đầu"
+  },
+  "1637": {
+    "name": "cuốn tay trước cáp qua đầu trên bóng"
+  },
+  "1641": {
+    "name": "cuốn tay trước cáp ngồi"
+  },
+  "1642": {
+    "name": "cuốn tay trước cáp tập trung ngồi 1 tay"
+  },
+  "1643": {
+    "name": "cuốn tay trước cáp ngồi qua đầu"
+  },
+  "1645": {
+    "name": "cuốn tay trước cáp ghế dốc lên 2 tay"
+  },
+  "1647": {
+    "name": "cuốn tay trước tạ đơn ghế preacher luân phiên"
+  },
+  "1648": {
+    "name": "cuốn búa tạ đơn ngồi luân phiên"
+  },
+  "1650": {
+    "name": "cuốn tay trước tạ đơn ngồi luân phiên trên bóng"
+  },
+  "1654": {
+    "name": "cuốn tay trước tạ đơn nắm úp"
+  },
+  "1657": {
+    "name": "cuốn búa tạ đơn chéo người kiểu 2"
+  },
+  "1659": {
+    "name": "cuốn búa tạ đơn trên bóng"
+  },
+  "1660": {
+    "name": "cuốn tay trước tạ đơn quỳ trên bóng"
+  },
+  "1662": {
+    "name": "cuốn tay trước tạ đơn tay rộng nằm"
+  },
+  "1664": {
+    "name": "cuốn tay trước tạ đơn cáp cao"
+  },
+  "1665": {
+    "name": "cuốn tay trước tạ đơn nằm sấp 1 tay"
+  },
+  "1666": {
+    "name": "cuốn búa tạ đơn nằm sấp 1 tay"
+  },
+  "1667": {
+    "name": "cuốn tay trước tạ đơn spider 1 tay nắm úp"
+  },
+  "1668": {
+    "name": "cuốn tay trước tạ đơn ngồi 1 tay trên bóng"
+  },
+  "1669": {
+    "name": "cuốn búa tạ đơn ngồi 1 tay"
+  },
+  "1670": {
+    "name": "cuốn tay trước tạ đơn đứng 1 tay"
+  },
+  "1671": {
+    "name": "cuốn búa tạ đơn đứng 1 tay"
+  },
+  "1674": {
+    "name": "cuốn búa tạ đơn ghế dốc lên nằm sấp"
+  },
+  "1675": {
+    "name": "cuốn tay trước tạ đơn spider nắm úp"
+  },
+  "1676": {
+    "name": "cuốn búa tạ đơn ngồi luân phiên trên bóng"
+  },
+  "1677": {
+    "name": "cuốn tay trước tạ đơn ngồi"
+  },
+  "1678": {
+    "name": "cuốn búa tạ đơn ngồi"
+  },
+  "1681": {
+    "name": "cuốn búa tạ đơn ngồi 2 tay trên bóng"
+  },
+  "1682": {
+    "name": "cuốn tay trước thanh EZ tay hẹp tập trung ngồi"
+  },
+  "1683": {
+    "name": "cuốn tay trước máy Smith"
+  },
+  "1688": {
+    "name": "lunge xoay người"
+  },
+  "1693": {
+    "name": "deadlift bóng tạ 1 chân"
+  },
+  "1694": {
+    "name": "lunge tạ đơn qua đầu sang bên"
+  },
+  "1695": {
+    "name": "squat 1 chân trên bóng"
+  },
+  "1700": {
+    "name": "push press tạ đơn"
+  },
+  "1701": {
+    "name": "hít đất bóng tạ tay hẹp"
+  },
+  "1704": {
+    "name": "bổ củi bóng tạ 1 chân"
+  },
+  "1706": {
+    "name": "plank trên bóng"
+  },
+  "1718": {
+    "name": "duỗi tay sau tạ đòn tay hẹp ngồi sau gáy"
+  },
+  "1719": {
+    "name": "đẩy ngực tay hẹp tạ đòn ghế dốc lên"
+  },
+  "1721": {
+    "name": "skull crusher tạ đòn nắm ngửa"
+  },
+  "1723": {
+    "name": "kéo cáp tay sau 1 tay"
+  },
+  "1725": {
+    "name": "duỗi tay sau cáp dây thừng ghế dốc lên"
+  },
+  "1726": {
+    "name": "duỗi tay sau cáp dây thừng nằm trên sàn"
+  },
+  "1727": {
+    "name": "duỗi tay sau cáp nắm ngửa đứng qua đầu 1 tay"
+  },
+  "1728": {
+    "name": "đá tay sau cáp 2 tay"
+  },
+  "1729": {
+    "name": "duỗi tay sau tạ đơn nằm luân phiên"
+  },
+  "1730": {
+    "name": "đá tay sau tạ đơn ngồi cúi người luân phiên"
+  },
+  "1733": {
+    "name": "duỗi tay sau tạ đơn ghế dốc lên 2 tay"
+  },
+  "1734": {
+    "name": "đá tay sau tạ đơn trên bóng"
+  },
+  "1736": {
+    "name": "duỗi tay sau tạ đơn 1 tay trên bóng"
+  },
+  "1737": {
+    "name": "duỗi tay sau tạ đơn ngồi cúi người"
+  },
+  "1738": {
+    "name": "duỗi tay sau tạ đơn nắm ngửa ngồi qua đầu 1 tay"
+  },
+  "1739": {
+    "name": "đá tay sau tạ đơn đứng luân phiên"
+  },
+  "1740": {
+    "name": "duỗi tay sau tạ đơn đứng cúi người 1 tay"
+  },
+  "1741": {
+    "name": "duỗi tay sau tạ đơn đứng cúi người 2 tay"
+  },
+  "1743": {
+    "name": "đẩy ngực tạ đơn xoay người"
+  },
+  "1744": {
+    "name": "dips trên bóng"
+  },
+  "1746": {
+    "name": "duỗi tay sau nằm trên bóng"
+  },
+  "1747": {
+    "name": "duỗi tay sau thanh EZ trên bóng"
+  },
+  "1748": {
+    "name": "duỗi tay sau thanh EZ tay hẹp nằm sau gáy"
+  },
+  "1749": {
+    "name": "duỗi tay sau thanh EZ đứng"
+  },
+  "1752": {
+    "name": "duỗi tay sau máy Smith ghế dốc lên"
+  },
+  "1755": {
+    "name": "dips tay sau thêm tạ"
+  },
+  "1756": {
+    "name": "deadlift tạ đòn 1 chân"
+  },
+  "1757": {
+    "name": "deadlift tạ đơn 1 chân"
+  },
+  "1758": {
+    "name": "gập bụng sit-up có trợ lực"
+  },
+  "1760": {
+    "name": "goblet squat tạ đơn"
+  },
+  "1767": {
+    "name": "dips tay sau thêm tạ xà kép cáp cao"
+  },
+  "1769": {
+    "name": "cuốn tay trước nằm sang bên"
+  },
+  "1771": {
+    "name": "duỗi tay sau quỳ"
+  },
+  "1851": {
+    "name": "push press ghế dốc lên"
+  },
+  "1856": {
+    "name": "nằm nâng chân máy co gối"
+  },
+  "1858": {
+    "name": "gập bụng sit-up máy ghế dốc xuống"
+  },
+  "1859": {
+    "name": "duỗi tay sau cáp quỳ kiểu 2"
+  },
+  "1860": {
+    "name": "ưỡn lưng kiểu 2"
+  },
+  "1862": {
+    "name": "đẩy vai cáp máy"
+  },
+  "1867": {
+    "name": "khép đùi ngồi kiểu 2"
+  },
+  "1869": {
+    "name": "dạng đùi ngồi kiểu 2"
+  },
+  "1870": {
+    "name": "kéo xô máy bánh tạ"
+  },
+  "1871": {
+    "name": "dips tay sau máy bánh tạ"
+  },
+  "1872": {
+    "name": "cuốn tay trước máy bánh tạ ghế preacher"
+  },
+  "1873": {
+    "name": "đá đùi máy bánh tạ"
+  },
+  "1874": {
+    "name": "đá đùi máy bánh tạ luân phiên"
+  },
+  "1875": {
+    "name": "squat máy bánh tạ"
+  },
+  "1876": {
+    "name": "bay vai máy bánh tạ"
+  },
+  "2071": {
+    "name": "hip thrust 1 chân"
+  },
+  "2072": {
+    "name": "hip thrust"
+  },
+  "2130": {
+    "name": "gập bụng thêm tạ ghế dốc xuống"
+  },
+  "2133": {
+    "name": "xách tạ đi bộ"
+  },
+  "2135": {
+    "name": "plank thêm tạ"
+  },
+  "2137": {
+    "name": "đẩy vai Arnold tạ đơn"
+  },
+  "2144": {
+    "name": "đẩy ngực cáp ngồi"
+  },
+  "2146": {
+    "name": "hip thrust máy"
+  },
+  "2147": {
+    "name": "hip thrust máy dây kháng lực"
+  },
+  "2148": {
+    "name": "hip thrust máy 1 chân"
+  },
+  "2153": {
+    "name": "squat dây kháng lực"
+  },
+  "2154": {
+    "name": "cầu mông dây kháng lực"
+  },
+  "2155": {
+    "name": "plank nghiêng dây kháng lực quỳ"
+  },
+  "2158": {
+    "name": "cầu mông dây kháng lực thẳng chân 1 chân"
+  },
+  "2159": {
+    "name": "cầu mông dây kháng lực 1 chân"
+  },
+  "2161": {
+    "name": "đá mông dây kháng lực 1 chân"
+  },
+  "2163": {
+    "name": "ưỡn lưng dây kháng lực ngược"
+  },
+  "2164": {
+    "name": "plank nghiêng dây kháng lực"
+  },
+  "2186": {
+    "name": "duỗi tay sau thanh EZ ghế dốc xuống"
+  },
+  "2187": {
+    "name": "đẩy ngực tay hẹp tạ đòn ngược"
+  },
+  "2188": {
+    "name": "duỗi tay sau tạ đơn ngồi"
+  },
+  "2189": {
+    "name": "duỗi tay sau tạ đơn ngồi"
+  },
+  "2198": {
+    "name": "duỗi tay sau máy kiểu 3"
+  },
+  "2224": {
+    "name": "đạp đùi 45°"
+  },
+  "2234": {
+    "name": "bay vai tạ đơn đứng"
+  },
+  "2249": {
+    "name": "kéo cáp tay sau thanh chữ V"
+  },
+  "2265": {
+    "name": "chèo máy ngồi kiểu 2"
+  },
+  "2266": {
+    "name": "ưỡn lưng máy kiểu 2"
+  },
+  "2267": {
+    "name": "đạp đùi ngồi"
+  },
+  "2276": {
+    "name": "gập bụng máy nằm"
+  },
+  "2277": {
+    "name": "đẩy ngực máy kiểu 4"
+  },
+  "2278": {
+    "name": "đẩy ngực dưới máy kiểu 2"
+  },
+  "2285": {
+    "name": "pullover máy"
+  },
+  "2287": {
+    "name": "đạp đùi luân phiên"
+  },
+  "2289": {
+    "name": "đạp bắp chân máy"
+  },
+  "2290": {
+    "name": "squat Bulgarian tạ đơn"
+  },
+  "2291": {
+    "name": "kéo xô tay rộng"
+  },
+  "2292": {
+    "name": "bay vai sau tạ đơn"
+  },
+  "2296": {
+    "name": "lăn bánh xe tập bụng trên bóng"
+  },
+  "2298": {
+    "name": "kéo người dưới xà trên ghế"
+  },
+  "2300": {
+    "name": "kéo người dưới xà co gối"
+  },
+  "2314": {
+    "name": "gập bụng máy nằm kiểu 2"
+  },
+  "2318": {
+    "name": "đẩy vai máy kiểu 3"
+  },
+  "2323": {
+    "name": "squat sumo tạ đơn"
+  },
+  "2324": {
+    "name": "kéo cáp qua háng dây thừng thẳng chân"
+  },
+  "2326": {
+    "name": "chèo tạ đơn nắm úp"
+  },
+  "2327": {
+    "name": "chèo tạ đơn nắm ngửa"
+  },
+  "2330": {
+    "name": "kéo xô hết biên độ"
+  },
+  "2334": {
+    "name": "đạp bắp chân máy nằm"
+  },
+  "2335": {
+    "name": "đạp bắp chân máy ngồi"
+  },
+  "2363": {
+    "name": "dips ngực tay rộng xà kép cáp cao"
+  },
+  "2364": {
+    "name": "dips ngực có trợ lực tay rộng quỳ"
+  },
+  "2365": {
+    "name": "pullover tạ đơn thẳng tay kiểu 2"
+  },
+  "2368": {
+    "name": "split squat"
+  },
+  "2371": {
+    "name": "Russian twist thêm tạ kiểu 2"
+  },
+  "2375": {
+    "name": "squat có điểm tựa 1 chân"
+  },
+  "2381": {
+    "name": "đẩy vai tạ đơn 1 tay kiểu 3"
+  },
+  "2393": {
+    "name": "chèo tạ đơn 1 tay"
+  },
+  "2394": {
+    "name": "ưỡn lưng trên sàn"
+  },
+  "2395": {
+    "name": "gập bụng đạp xe kiểu 2"
+  },
+  "2396": {
+    "name": "cuốn tay trước cáp nằm kiểu 2"
+  },
+  "2398": {
+    "name": "hít đất tay hẹp quỳ"
+  },
+  "2413": {
+    "name": "cuốn tay trước tạ đòn tay rộng drag"
+  },
+  "2414": {
+    "name": "cuốn tay trước tạ đòn tập trung đứng"
+  },
+  "2420": {
+    "name": "gập bụng đạp xe dây kháng lực"
+  },
+  "2423": {
+    "name": "ưỡn lưng dây kháng lực trên sàn"
+  },
+  "2424": {
+    "name": "lunge dây kháng lực"
+  },
+  "2425": {
+    "name": "nhón bắp chân dây kháng lực"
+  },
+  "2432": {
+    "name": "đẩy ngực tay hẹp thanh EZ"
+  },
+  "2462": {
+    "name": "dips ngực thanh thẳng"
+  },
+  "2468": {
+    "name": "bước lên bục tạ đơn sang bên"
+  },
+  "2470": {
+    "name": "bay vai sau tạ đơn nằm trên sàn"
+  },
+  "2473": {
+    "name": "cầu mông 1 chân trên ghế"
+  },
+  "2474": {
+    "name": "cầu mông thẳng chân trên sàn 1 chân"
+  },
+  "2475": {
+    "name": "cầu mông co gối trên sàn 1 chân"
+  },
+  "2485": {
+    "name": "cuốn búa tạ đơn kiểu 3"
+  },
+  "2487": {
+    "name": "bay vai sau tạ đơn"
+  },
+  "2500": {
+    "name": "bay vai sau tạ đơn ghế dốc lên"
+  },
+  "2509": {
+    "name": "chèo tạ đòn nắm ngửa ghế dốc lên"
+  },
+  "2511": {
+    "name": "chèo tạ đơn nắm ngửa ghế dốc lên"
+  },
+  "2515": {
+    "name": "nâng vai trước cáp kiểu 2"
+  },
+  "2523": {
+    "name": "gập bụng sit-up xoay người ghế dốc xuống"
+  },
+  "2555": {
+    "name": "cầu mông dây kháng lực kiểu 2"
+  },
+  "2560": {
+    "name": "squat trên ghế"
+  },
+  "2562": {
+    "name": "bước lên bục bật nhảy sang bên"
+  },
+  "2589": {
+    "name": "skull crusher tạ đơn kiểu 2"
+  },
+  "2616": {
+    "name": "kéo xô thanh chữ V"
+  },
+  "2656": {
+    "name": "cuốn tay trước cáp 1 tay kiểu 2"
+  },
+  "2659": {
+    "name": "đẩy ngực trên máy bánh tạ"
+  },
+  "2660": {
+    "name": "cuốn tay trước máy bánh tạ ghế preacher kiểu 2"
+  },
+  "2661": {
+    "name": "chèo cáp thanh chữ V ngồi"
+  },
+  "2662": {
+    "name": "chèo cao máy bánh tạ kiểu 2"
+  },
+  "2663": {
+    "name": "chèo cao máy bánh tạ kiểu 3"
+  },
+  "2664": {
+    "name": "chèo máy bánh tạ ngồi"
+  },
+  "2665": {
+    "name": "kéo xô máy tay rộng sang bên"
+  },
+  "2666": {
+    "name": "nhón bắp chân máy bánh tạ ngồi kiểu 2"
+  },
+  "2683": {
+    "name": "cuốn cổ tay úp tạ đòn kiểu 2"
+  },
+  "2689": {
+    "name": "nâng vai trước cáp 1 tay"
+  },
+  "2690": {
+    "name": "bay vai tạ đơn 1 tay kiểu 2"
+  },
+  "2736": {
+    "name": "kéo xô máy nắm ngửa"
+  },
+  "2738": {
+    "name": "skull crusher tạ đơn trên sàn"
+  },
+  "2741": {
+    "name": "cuốn tay trước thanh EZ tay rộng đứng"
+  },
+  "2743": {
+    "name": "hip thrust máy kiểu 2"
+  },
+  "2744": {
+    "name": "hip thrust cáp đứng"
+  },
+  "2745": {
+    "name": "ưỡn lưng máy Smith ngược"
+  },
+  "2748": {
+    "name": "ưỡn lưng máy quỳ ngược"
+  },
+  "2749": {
+    "name": "đạp đùi có trợ lực"
+  },
+  "2750": {
+    "name": "deadlift tạ đơn có điểm tựa 1 chân"
+  },
+  "2752": {
+    "name": "split squat kiểu 2"
+  },
+  "2753": {
+    "name": "squat tạ ấm dây kháng lực đứng bục"
+  },
+  "2754": {
+    "name": "hip thrust thêm tạ"
+  },
+  "2760": {
+    "name": "hip thrust dây kháng lực"
+  },
+  "2767": {
+    "name": "dạng đùi"
+  },
+  "2768": {
+    "name": "khép đùi"
+  },
+  "2792": {
+    "name": "plank bật nhảy"
+  },
+  "2799": {
+    "name": "nằm nâng chân tạ đòn ngồi luân phiên"
+  },
+  "2800": {
+    "name": "nằm nâng chân tạ đòn ngồi luân phiên"
+  },
+  "2803": {
+    "name": "squat tạ đơn có điểm tựa"
+  },
+  "2804": {
+    "name": "squat tạ đơn có điểm tựa kiểu 2"
+  },
+  "2809": {
+    "name": "split squat tạ đòn kiểu 3"
+  },
+  "2810": {
+    "name": "split squat tạ đòn kiểu 2"
+  },
+  "2831": {
+    "name": "hít đất pike trên ghế"
+  },
+  "2834": {
+    "name": "kéo người dưới xà dây TRX thêm tạ"
+  },
+  "2844": {
+    "name": "ưỡn lưng trên sàn kiểu 2"
+  },
+  "2850": {
+    "name": "nằm nâng chân co gối"
+  },
+  "2864": {
+    "name": "nghiêng lườn"
+  },
+  "2887": {
+    "name": "treo xà nâng chân cáp"
+  },
+  "2900": {
+    "name": "cuốn tay trước thanh EZ ghế preacher đứng"
+  },
+  "2912": {
+    "name": "xách tạ đi bộ trap bar"
+  },
+  "2917": {
+    "name": "xách tạ đi bộ tạ đơn"
+  },
+  "2921": {
+    "name": "hít đất pike"
+  },
+  "2922": {
+    "name": "cuốn tay trước đứng"
+  },
+  "2924": {
+    "name": "bay vai cáp nằm sang bên"
+  },
+  "2925": {
+    "name": "bước lên bục tạ đơn 1 chân"
+  },
+  "2928": {
+    "name": "nhún cầu vai tạ đòn qua đầu"
+  },
+  "2932": {
+    "name": "đẩy vai tạ ấm quỳ 1 tay"
+  },
+  "2934": {
+    "name": "đẩy vai tạ ấm quỳ 1 gối"
+  },
+  "2946": {
+    "name": "hít đất xương vai 1 tay"
+  },
+  "2954": {
+    "name": "cuốn cẳng tay cáp nắm úp thanh thẳng đứng"
+  },
+  "2960": {
+    "name": "split squat tạ đơn"
+  },
+  "2962": {
+    "name": "đẩy vai máy nắm song song ngồi"
+  },
+  "2966": {
+    "name": "squat trước tạ đơn"
+  },
+  "2968": {
+    "name": "thruster tạ đơn"
+  },
+  "2969": {
+    "name": "thruster tạ đơn kiểu 2"
+  },
+  "2970": {
+    "name": "thruster dây kháng lực"
+  },
+  "2972": {
+    "name": "lunge sang bên"
+  },
+  "2974": {
+    "name": "đẩy ngực máy bánh tạ 1 tay"
+  },
+  "2980": {
+    "name": "renegade row tạ đơn"
+  },
+  "2982": {
+    "name": "đẩy ngực nằm sàn tạ đơn luân phiên"
+  },
+  "2996": {
+    "name": "đẩy vai dây kháng lực 1 tay"
+  },
+  "2997": {
+    "name": "hít xà dây kháng lực có trợ lực kiểu 3"
+  },
+  "3002": {
+    "name": "hít đất quỳ 1 tay"
+  },
+  "3006": {
+    "name": "dạng đùi dây kháng lực ngồi"
+  },
+  "3007": {
+    "name": "đá đùi dây kháng lực"
+  },
+  "3011": {
+    "name": "hít đất xương vai kê tay cao"
+  },
+  "3013": {
+    "name": "cầu mông cáp thấp trên sàn"
+  },
+  "3017": {
+    "name": "chèo Pendlay tạ đòn"
+  },
+  "3018": {
+    "name": "nhón bắp chân đứng"
+  },
+  "3019": {
+    "name": "hít xà trên ghế"
+  },
+  "3021": {
+    "name": "hít đất xương vai"
+  },
+  "3030": {
+    "name": "split squat tạ đòn"
+  },
+  "3048": {
+    "name": "dạng đùi cáp kiểu 2"
+  },
+  "3068": {
+    "name": "cuốn tay trước cáp dây thừng đứng"
+  },
+  "3075": {
+    "name": "đẩy ngực tạ đơn tay hẹp kiểu 2"
+  },
+  "3083": {
+    "name": "cuốn tay trước tạ đơn ngồi kiểu 2"
+  },
+  "3084": {
+    "name": "cuốn tay trước tạ đơn ghế preacher 1 tay"
+  },
+  "3096": {
+    "name": "chèo máy bánh tạ tay hẹp ngồi luân phiên"
+  },
+  "3102": {
+    "name": "chèo máy bánh tạ tay hẹp ngồi"
+  },
+  "3110": {
+    "name": "hip thrust máy Smith"
+  },
+  "3114": {
+    "name": "đá mông thẳng chân quỳ"
+  },
+  "3120": {
+    "name": "nhón bắp chân có điểm tựa đứng"
+  },
+  "3121": {
+    "name": "chèo dây kháng lực thẳng lưng ngồi"
+  },
+  "3122": {
+    "name": "đẩy vai dây kháng lực ngồi"
+  },
+  "3123": {
+    "name": "cuốn tay trước dây kháng lực ngồi"
+  },
+  "3124": {
+    "name": "đẩy ngực dây kháng lực ngồi"
+  },
+  "3142": {
+    "name": "squat sumo máy Smith"
+  },
+  "3144": {
+    "name": "chèo dây kháng lực thẳng lưng ngồi"
+  },
+  "3156": {
+    "name": "chèo tay hẹp đứng 1 tay"
+  },
+  "3158": {
+    "name": "chèo tay hẹp đứng"
+  },
+  "3162": {
+    "name": "chèo đứng 1 tay"
+  },
+  "3166": {
+    "name": "chèo đứng"
+  },
+  "3180": {
+    "name": "ưỡn lưng ghế dốc lên ngược"
+  },
+  "3187": {
+    "name": "goblet squat tạ ấm bật nhảy"
+  },
+  "3200": {
+    "name": "chèo máy thanh chữ V"
+  },
+  "3211": {
+    "name": "hít đất quỳ"
+  },
+  "3228": {
+    "name": "ưỡn lưng nằm"
+  },
+  "3236": {
+    "name": "hip thrust dây kháng lực quỳ"
+  },
+  "3237": {
+    "name": "bay vai landmine"
+  },
+  "3238": {
+    "name": "plank quỳ"
+  },
+  "3253": {
+    "name": "nghiêng lườn đứng"
+  },
+  "3281": {
+    "name": "squat máy Smith"
+  },
+  "3286": {
+    "name": "muscle-up thêm tạ"
+  },
+  "3305": {
+    "name": "thruster tạ đòn"
+  },
+  "3308": {
+    "name": "deadlift tạ đòn thêm tạ"
+  },
+  "3310": {
+    "name": "đẩy ngực tạ đòn thêm tạ"
+  },
+  "3313": {
+    "name": "dips thêm tạ thanh thẳng"
+  },
+  "3319": {
+    "name": "đẩy ngực nắm song song tạ đơn nằm trên sàn"
+  },
+  "3320": {
+    "name": "chèo tạ đơn nắm song song ghế dốc lên 2 tay"
+  },
+  "3321": {
+    "name": "bay vai sau dây kháng lực"
+  },
+  "3322": {
+    "name": "deadlift tạ ấm"
+  },
+  "3324": {
+    "name": "đẩy ngực trên dây kháng lực xoay người luân phiên"
+  },
+  "3325": {
+    "name": "chèo dây kháng lực xoay người cáp thấp luân phiên"
+  },
+  "3326": {
+    "name": "kéo xô dây kháng lực xoay người luân phiên"
+  },
+  "3333": {
+    "name": "đẩy ngực tạ đơn tay rộng 1 tay"
+  },
+  "3334": {
+    "name": "bay ngực tạ đơn trên sàn 1 tay"
+  },
+  "3335": {
+    "name": "cầu mông tạ đơn"
+  },
+  "3339": {
+    "name": "lunge tạ đơn 1 tay"
+  },
+  "3340": {
+    "name": "deadlift thẳng chân tạ đơn kiểu 2"
+  },
+  "3341": {
+    "name": "lunge tạ đơn kiểu 2"
+  },
+  "3342": {
+    "name": "nâng vai chữ Y cáp"
+  },
+  "3343": {
+    "name": "bay vai máy kiểu 2"
+  },
+  "3349": {
+    "name": "squat trước cáp"
+  },
+  "3350": {
+    "name": "lunge cáp sang bên"
+  },
+  "3351": {
+    "name": "lunge cáp"
+  },
+  "3352": {
+    "name": "kéo cáp qua háng quỳ"
+  },
+  "3354": {
+    "name": "squat trước cáp kiểu 2"
+  },
+  "3355": {
+    "name": "lunge cáp sang bên kiểu 2"
+  },
+  "3356": {
+    "name": "lunge trước cáp"
+  },
+  "3357": {
+    "name": "chèo cáp dây thừng ngồi trên sàn"
+  },
+  "3358": {
+    "name": "kéo xô nắm song song trên sàn"
+  },
+  "3359": {
+    "name": "đẩy ngực cáp đứng"
+  },
+  "3383": {
+    "name": "hít đất pike trên ghế kiểu 2"
+  },
+  "3385": {
+    "name": "đạp đùi ngồi kiểu 2"
+  },
+  "3386": {
+    "name": "đá đùi ngồi kiểu 2"
+  },
+  "3389": {
+    "name": "gập bụng sit-up có trợ lực dùng ghế"
+  },
+  "3390": {
+    "name": "nhón bắp chân có điểm tựa dùng ghế đứng bục"
+  },
+  "3400": {
+    "name": "clean and press tạ đơn"
+  },
+  "3403": {
+    "name": "nâng vai chữ Y đứng"
+  },
+  "3422": {
+    "name": "gập bụng bóng tạ"
+  },
+  "3428": {
+    "name": "nâng vai trước tạ đơn kiểu 3"
+  },
+  "3443": {
+    "name": "dips dùng ghế trên sàn"
+  },
+  "3444": {
+    "name": "bước lên bục dùng ghế"
+  },
+  "3448": {
+    "name": "lunge tạ đơn sang bên kiểu 3"
+  },
+  "3449": {
+    "name": "Russian twist tạ đơn"
+  },
+  "3452": {
+    "name": "ép đĩa trước ngực tạ đơn"
+  },
+  "3470": {
+    "name": "lunge trước"
+  },
+  "3493": {
+    "name": "box squat cáp thấp 1 chân"
+  },
+  "3495": {
+    "name": "chèo co gối nằm trên sàn"
+  },
+  "3518": {
+    "name": "đá đùi dây kháng lực ngồi"
+  },
+  "3525": {
+    "name": "đẩy vai landmine quỳ 1 tay"
+  },
+  "3530": {
+    "name": "squat tạ đòn dây kháng lực"
+  },
+  "3544": {
+    "name": "plank nghiêng ghế dốc lên"
+  },
+  "3545": {
+    "name": "đẩy ngực trên tạ đơn luân phiên"
+  },
+  "3563": {
+    "name": "kéo xô 1 tay"
+  },
+  "3574": {
+    "name": "lunge trước tạ ấm"
+  },
+  "3575": {
+    "name": "lunge lùi tạ ấm"
+  },
+  "3576": {
+    "name": "xách tạ đi bộ tạ ấm"
+  },
+  "3582": {
+    "name": "lunge bật nhảy"
+  },
+  "3590": {
+    "name": "nằm nâng chân nằm trên sàn luân phiên"
+  },
+  "3593": {
+    "name": "squat tạ đòn"
+  },
+  "3616": {
+    "name": "đạp đùi chân hẹp 45°"
+  },
+  "3617": {
+    "name": "đạp đùi 45° chân rộng"
+  },
+  "3621": {
+    "name": "gập bụng xoay người thẳng tay"
+  },
+  "3667": {
+    "name": "khép đùi nằm sang bên"
+  },
+  "3668": {
+    "name": "đẩy ngực tạ đơn nằm trên sàn"
+  },
+  "3670": {
+    "name": "gập bụng sit-up thêm tạ ghế dốc xuống"
+  },
+  "3680": {
+    "name": "swing tạ ấm nắm úp"
+  },
+  "3682": {
+    "name": "cuốn tay trước tạ đơn ghế dốc lên luân phiên"
+  },
+  "3685": {
+    "name": "bay vai tạ đơn tì ngực"
+  },
+  "3687": {
+    "name": "cuốn tay trước tạ đơn drag"
+  },
+  "3688": {
+    "name": "cuốn cẳng tay tạ đơn nắm úp ngồi"
+  },
+  "3689": {
+    "name": "nâng vai trước tạ đơn ngồi 1 tay"
+  },
+  "3690": {
+    "name": "đẩy vai tạ đơn ngồi trên bóng"
+  },
+  "3694": {
+    "name": "bay vai sau tạ đơn ghế dốc lên luân phiên"
+  },
+  "3696": {
+    "name": "bay vai sau tạ đơn cúi người luân phiên"
+  },
+  "3697": {
+    "name": "chèo vai sau cáp dây thừng quỳ"
+  },
+  "3709": {
+    "name": "squat tạ đơn qua đầu"
+  },
+  "3711": {
+    "name": "bước lên bục 1 chân kiểu 2"
+  },
+  "3712": {
+    "name": "nhón bắp chân có điểm tựa đứng 1 chân"
+  },
+  "3713": {
+    "name": "nhón bắp chân tạ đơn đứng 1 chân kiểu 2"
+  },
+  "3721": {
+    "name": "chèo tạ đòn tay rộng cúi người"
+  },
+  "3722": {
+    "name": "bay vai sau tạ đòn ghế dốc lên nằm"
+  },
+  "3723": {
+    "name": "lunge chéo chân tạ đòn"
+  },
+  "3724": {
+    "name": "đẩy ngực tạ đòn trên sàn"
+  },
+  "3725": {
+    "name": "lunge tạ đòn qua đầu"
+  },
+  "3726": {
+    "name": "nâng vai trước tạ đòn ngồi"
+  },
+  "3729": {
+    "name": "đẩy ngực tạ đòn trên bóng"
+  },
+  "3730": {
+    "name": "nhún cầu vai tạ đòn sau lưng"
+  },
+  "3733": {
+    "name": "deadlift thẳng chân tạ ấm"
+  },
+  "3737": {
+    "name": "đẩy vai tạ ấm ngồi 1 tay"
+  },
+  "3738": {
+    "name": "đẩy ngực tạ ấm 1 tay"
+  },
+  "3740": {
+    "name": "bay vai tạ ấm"
+  },
+  "3743": {
+    "name": "squat Bulgarian dùng ghế"
+  },
+  "3751": {
+    "name": "hít đất ngược"
+  },
+  "3757": {
+    "name": "bay ngực dây kháng lực cáp cao"
+  },
+  "3758": {
+    "name": "đẩy ngực máy đứng"
+  },
+  "3759": {
+    "name": "good morning máy ngồi"
+  },
+  "3760": {
+    "name": "gập bụng máy ngồi kiểu 2"
+  },
+  "3761": {
+    "name": "cuốn tay trước tạ đơn ngồi luân phiên"
+  },
+  "3764": {
+    "name": "cuốn tay trước tạ đơn ghế dốc lên kiểu 2"
+  },
+  "3765": {
+    "name": "bước lên bục bật nhảy"
+  },
+  "3767": {
+    "name": "squat tạ đơn 1 chân kiểu 2"
+  },
+  "3769": {
+    "name": "squat chéo chân"
+  },
+  "3780": {
+    "name": "đẩy ngực dây kháng lực đứng"
+  },
+  "3799": {
+    "name": "chèo tạ đơn cúi người ngược"
+  },
+  "3827": {
+    "name": "ưỡn lưng nằm trên sàn"
+  },
+  "3838": {
+    "name": "gập bụng trên ghế"
+  },
+  "3841": {
+    "name": "nghiêng lườn dây kháng lực"
+  },
+  "3845": {
+    "name": "chèo dây kháng lực thẳng lưng ngồi"
+  },
+  "3853": {
+    "name": "dạng đùi dây kháng lực đứng"
+  },
+  "3856": {
+    "name": "squat máy Smith dây kháng lực"
+  },
+  "3857": {
+    "name": "squat cáp dây kháng lực"
+  },
+  "3858": {
+    "name": "chèo dây kháng lực"
+  },
+  "3859": {
+    "name": "chèo cáp"
+  },
+  "3860": {
+    "name": "chèo bánh tạ"
+  },
+  "3864": {
+    "name": "burpee tạ ấm"
+  },
+  "3868": {
+    "name": "bay ngực cáp tì ngực"
+  },
+  "3869": {
+    "name": "bay ngực cáp ngồi"
+  },
+  "3873": {
+    "name": "hip thrust tạ đòn dây kháng lực"
+  },
+  "3874": {
+    "name": "hip thrust máy Smith quỳ"
+  },
+  "3875": {
+    "name": "ưỡn lưng dây kháng lực 45°"
+  },
+  "3876": {
+    "name": "squat bật nhảy bánh tạ thêm tạ"
+  },
+  "3877": {
+    "name": "squat bật nhảy bóng tạ"
+  },
+  "3878": {
+    "name": "squat bật nhảy dây kháng lực"
+  },
+  "3888": {
+    "name": "snatch tạ đơn 1 tay"
+  },
+  "3894": {
+    "name": "deadlift thẳng chân tạ đơn kiểu 3"
+  },
+  "3896": {
+    "name": "chèo dây kháng lực ngồi"
+  },
+  "3899": {
+    "name": "chèo dây kháng lực"
+  },
+  "3911": {
+    "name": "bay ngực tạ đơn cáp thấp"
+  },
+  "3912": {
+    "name": "bay vai cáp cúi người 1 tay"
+  },
+  "3913": {
+    "name": "nâng vai trước tạ đơn 1 tay"
+  },
+  "3914": {
+    "name": "chèo vai sau cáp"
+  },
+  "3917": {
+    "name": "đẩy ngực nằm sàn tạ đòn nắm ngửa"
+  },
+  "3919": {
+    "name": "lunge lùi landmine"
+  },
+  "3920": {
+    "name": "kéo cáp tay sau trên sàn"
+  },
+  "3921": {
+    "name": "đẩy ngực ép tạ landmine quỳ"
+  },
+  "3923": {
+    "name": "bay ngực landmine trên sàn 1 tay"
+  },
+  "3925": {
+    "name": "cuốn tay trước cáp tập trung ngồi trên sàn 1 tay"
+  },
+  "3928": {
+    "name": "deadlift 1 chân"
+  },
+  "3935": {
+    "name": "hít đất kê chân cao quỳ"
+  },
+  "3939": {
+    "name": "duỗi tay sau dây kháng lực qua đầu"
+  },
+  "3943": {
+    "name": "bay vai sau cáp tì ngực ngồi"
+  },
+  "3944": {
+    "name": "gập bụng ngồi luân phiên"
+  },
+  "3945": {
+    "name": "chèo máy Smith 1 tay"
+  },
+  "3948": {
+    "name": "squat"
+  },
+  "3964": {
+    "name": "hít đất xoay người"
+  },
+  "3971": {
+    "name": "bay vai sau dây kháng lực cúi người"
+  },
+  "3972": {
+    "name": "đẩy vai tạ đơn luân phiên"
+  },
+  "3973": {
+    "name": "nhón bắp chân tạ đơn 1 chân kiểu 2"
+  },
+  "3979": {
+    "name": "hít đất chéo người"
+  },
+  "3980": {
+    "name": "nâng vai trước tạ đơn tì ngực ghế dốc lên"
+  },
+  "3983": {
+    "name": "plank 1 tay"
+  },
+  "3987": {
+    "name": "cuốn cổ tay tạ đòn tì ngực ghế dốc lên"
+  },
+  "3988": {
+    "name": "cuốn cẳng tay tạ đòn nắm úp tì ngực spider ghế dốc lên"
+  },
+  "3989": {
+    "name": "nâng vai trước thanh EZ ghế dốc lên"
+  },
+  "3990": {
+    "name": "đẩy vai thanh EZ tay hẹp ngồi"
+  },
+  "3999": {
+    "name": "gập bụng đạp xe đứng"
+  },
+  "4008": {
+    "name": "gập bụng sit-up thẳng chân"
+  },
+  "4010": {
+    "name": "đẩy vai cáp quỳ"
+  },
+  "4014": {
+    "name": "nâng vai trước cáp đứng"
+  },
+  "4016": {
+    "name": "nhún cầu vai tạ đòn ngồi"
+  },
+  "4019": {
+    "name": "gập bụng ngược kiểu 2"
+  },
+  "4029": {
+    "name": "khép đùi dây kháng lực"
+  },
+  "4031": {
+    "name": "dạng đùi dây kháng lực"
+  },
+  "4033": {
+    "name": "móc đùi dây kháng lực đứng"
+  },
+  "4036": {
+    "name": "móc đùi dây kháng lực"
+  },
+  "4038": {
+    "name": "chèo landmine 1 tay"
+  },
+  "4039": {
+    "name": "chèo landmine cúi người 1 tay trên ghế"
+  },
+  "4040": {
+    "name": "lunge lùi landmine kiểu 2"
+  },
+  "4041": {
+    "name": "Russian twist tạ đơn trên bóng"
+  },
+  "4045": {
+    "name": "lunge tạ ấm sang bên"
+  },
+  "4046": {
+    "name": "deadlift sumo tạ ấm"
+  },
+  "4050": {
+    "name": "hip thrust dây kháng lực"
+  },
+  "4054": {
+    "name": "duỗi tay sau tạ đơn 1 tay trên bóng"
+  },
+  "4055": {
+    "name": "bay vai tạ đơn ngồi trên bóng"
+  },
+  "4059": {
+    "name": "split squat tạ ấm"
+  },
+  "4061": {
+    "name": "squat tạ đòn dây kháng lực trên ghế"
+  },
+  "4062": {
+    "name": "chèo T-bar dây kháng lực nằm"
+  },
+  "4063": {
+    "name": "cuốn tay trước dây kháng lực"
+  },
+  "4064": {
+    "name": "squat tạ đòn treo xích"
+  },
+  "4065": {
+    "name": "đẩy vai Arnold tạ đơn đứng luân phiên"
+  },
+  "4066": {
+    "name": "bay vai sau tạ đơn ngồi cúi người luân phiên"
+  },
+  "4067": {
+    "name": "đẩy vai Arnold tạ đơn luân phiên"
+  },
+  "4071": {
+    "name": "nâng vai trước tạ đơn tì ngực ghế dốc lên 1 tay"
+  },
+  "4072": {
+    "name": "squat tựa tường 1 chân"
+  },
+  "4073": {
+    "name": "bay ngực dây kháng lực cáp thấp"
+  },
+  "4074": {
+    "name": "đẩy ngực dây kháng lực cáp thấp"
+  },
+  "4075": {
+    "name": "bay ngực dây kháng lực"
+  },
+  "4076": {
+    "name": "đẩy ngực dây kháng lực chéo người 1 tay"
+  },
+  "4077": {
+    "name": "đẩy ngực dây kháng lực cáp thấp luân phiên"
+  },
+  "4078": {
+    "name": "bay ngực dây kháng lực cáp thấp luân phiên"
+  },
+  "4079": {
+    "name": "đẩy ngực dây kháng lực đứng luân phiên"
+  },
+  "4080": {
+    "name": "gập bụng dây kháng lực quỳ"
+  },
+  "4081": {
+    "name": "gập bụng ngược dây kháng lực"
+  },
+  "4082": {
+    "name": "nghiêng lườn dây kháng lực qua đầu"
+  },
+  "4085": {
+    "name": "cuốn tay trước dây kháng lực ghế preacher quỳ"
+  },
+  "4087": {
+    "name": "cuốn tay trước dây kháng lực 45°"
+  },
+  "4089": {
+    "name": "squat sumo tạ ấm"
+  },
+  "4090": {
+    "name": "squat sumo landmine"
+  },
+  "4092": {
+    "name": "duỗi tay sau thêm tạ ngồi"
+  },
+  "4093": {
+    "name": "lăn bánh xe tập bụng có điểm tựa"
+  },
+  "4098": {
+    "name": "lunge tạ ấm sang bên"
+  },
+  "4100": {
+    "name": "hack squat máy tay rộng"
+  },
+  "4102": {
+    "name": "hít xà nắm ngửa thêm tạ"
+  },
+  "4103": {
+    "name": "nhún cầu vai trap bar đứng"
+  },
+  "4104": {
+    "name": "chèo trap bar"
+  },
+  "4105": {
+    "name": "deadlift trap bar đứng bục"
+  },
+  "4108": {
+    "name": "đẩy vai Arnold tạ đơn đứng"
+  },
+  "4110": {
+    "name": "cuốn tay Zottman tạ đơn ngồi"
+  },
+  "4113": {
+    "name": "Romanian deadlift landmine"
+  },
+  "4114": {
+    "name": "bay vai sau dây kháng lực cúi người"
+  },
+  "4115": {
+    "name": "duỗi tay sau cáp thanh thẳng qua đầu"
+  },
+  "4117": {
+    "name": "hít đất xương vai quỳ"
+  },
+  "4120": {
+    "name": "đẩy vai Arnold tạ đơn ngồi 1 tay"
+  },
+  "4121": {
+    "name": "hít đất bóng tạ 1 tay"
+  },
+  "4122": {
+    "name": "bay vai sau cáp 1 tay"
+  },
+  "4134": {
+    "name": "bước lên bục tạ ấm 1 chân"
+  },
+  "4135": {
+    "name": "split squat dây kháng lực"
+  },
+  "4137": {
+    "name": "squat dây kháng lực xoay người"
+  },
+  "4138": {
+    "name": "cuốn tay trước dây kháng lực tay hẹp"
+  },
+  "4139": {
+    "name": "duỗi tay sau dây kháng lực qua đầu kiểu 2"
+  },
+  "4140": {
+    "name": "duỗi tay sau dây kháng lực qua đầu 1 tay"
+  },
+  "4141": {
+    "name": "duỗi tay sau dây kháng lực qua đầu 1 tay kiểu 2"
+  },
+  "4142": {
+    "name": "kéo tay sau dây kháng lực nắm ngửa nằm"
+  },
+  "4143": {
+    "name": "đá tay sau dây kháng lực"
+  },
+  "4144": {
+    "name": "kéo xô dây kháng lực cúi người"
+  },
+  "4145": {
+    "name": "chèo dây kháng lực tay hẹp"
+  },
+  "4146": {
+    "name": "chèo dây kháng lực xoay người đứng 1 tay"
+  },
+  "4147": {
+    "name": "chèo cao dây kháng lực tay hẹp"
+  },
+  "4148": {
+    "name": "chèo cao dây kháng lực tay hẹp kiểu 2"
+  },
+  "4149": {
+    "name": "bay ngực tạ đơn trên sàn"
+  },
+  "4150": {
+    "name": "bay ngực tạ đơn cáp thấp 1 tay"
+  },
+  "4151": {
+    "name": "skull crusher tạ đơn nằm trên sàn"
+  },
+  "4152": {
+    "name": "cuốn tay trước tạ đơn tay hẹp"
+  },
+  "4155": {
+    "name": "nhón bắp chân thêm tạ ngồi"
+  },
+  "4158": {
+    "name": "gập bụng thêm tạ sang bên"
+  },
+  "4163": {
+    "name": "cuốn cổ tay cáp 1 tay"
+  },
+  "4166": {
+    "name": "squat bật nhảy trap bar"
+  },
+  "4167": {
+    "name": "swing tạ ấm dây kháng lực"
+  },
+  "4169": {
+    "name": "pistol squat bật nhảy"
+  },
+  "4171": {
+    "name": "rack pull máy Smith"
+  },
+  "4172": {
+    "name": "bay vai sau cúi người"
+  },
+  "4173": {
+    "name": "Romanian deadlift tạ đòn dây kháng lực"
+  },
+  "4174": {
+    "name": "đẩy vai máy bánh tạ ngược"
+  },
+  "4175": {
+    "name": "đẩy vai thêm tạ đứng"
+  },
+  "4176": {
+    "name": "nhún cầu vai xà kép"
+  },
+  "4179": {
+    "name": "squat máy Smith dây kháng lực"
+  },
+  "4180": {
+    "name": "pullover cáp ngồi"
+  },
+  "4182": {
+    "name": "chèo vai sau dây kháng lực"
+  },
+  "4184": {
+    "name": "đẩy ngực tạ đơn dây kháng lực"
+  },
+  "4186": {
+    "name": "squat dây kháng lực qua đầu"
+  },
+  "4188": {
+    "name": "gập bụng ngược thanh EZ"
+  },
+  "4189": {
+    "name": "lăn bánh xe tập bụng thanh EZ quỳ"
+  },
+  "4193": {
+    "name": "Pallof press cáp quỳ 1 gối"
+  },
+  "4195": {
+    "name": "face pull dây kháng lực quỳ 1 gối"
+  },
+  "4199": {
+    "name": "deadlift tạ đòn treo xích"
+  },
+  "4200": {
+    "name": "bay ngực treo xích"
+  },
+  "4201": {
+    "name": "đẩy ngực tạ đòn treo xích"
+  },
+  "4202": {
+    "name": "đẩy vai dây kháng lực landmine 1 tay"
+  },
+  "4203": {
+    "name": "deadlift sumo tạ đòn dây kháng lực"
+  },
+  "4205": {
+    "name": "dips dây kháng lực có trợ lực"
+  },
+  "4213": {
+    "name": "đẩy ngực máy dây kháng lực"
+  },
+  "4214": {
+    "name": "chèo máy bánh tạ cáp thấp"
+  },
+  "4215": {
+    "name": "chèo máy bánh tạ cáp thấp 1 tay"
+  },
+  "4217": {
+    "name": "kéo xô nắm song song tay rộng"
+  },
+  "4218": {
+    "name": "squat trước thanh safety"
+  },
+  "4224": {
+    "name": "Pallof press cáp nằm"
+  },
+  "4225": {
+    "name": "upright row cáp nằm"
+  },
+  "4226": {
+    "name": "nhún cầu vai cáp nằm"
+  },
+  "4227": {
+    "name": "nâng vai trước cáp nằm"
+  },
+  "4232": {
+    "name": "cuốn cổ tay úp thêm tạ ngồi"
+  },
+  "4233": {
+    "name": "cuốn cổ tay thêm tạ ngồi 1 tay"
+  },
+  "4234": {
+    "name": "cuốn cổ tay úp thêm tạ ngồi 1 tay"
+  },
+  "4235": {
+    "name": "chèo vai sau tạ đơn ngồi cúi người"
+  },
+  "4237": {
+    "name": "đẩy vai tạ đơn tay hẹp ngồi"
+  },
+  "4239": {
+    "name": "bay vai sau tạ đơn có điểm tựa 1 tay kiểu 2"
+  },
+  "4246": {
+    "name": "squat trước landmine"
+  },
+  "4247": {
+    "name": "Romanian deadlift landmine kiểu 2"
+  },
+  "4248": {
+    "name": "gập bụng tạ đơn thẳng tay"
+  },
+  "4249": {
+    "name": "Russian twist tạ đơn thẳng chân"
+  },
+  "4251": {
+    "name": "gập bụng sit-up tạ đơn xoay người thẳng tay"
+  },
+  "4252": {
+    "name": "gập bụng thêm tạ kiểu 2"
+  },
+  "4253": {
+    "name": "gập bụng bóng tạ kiểu 2"
+  },
+  "4291": {
+    "name": "cầu mông tạ đơn 1 chân"
+  },
+  "4293": {
+    "name": "deadlift thẳng chân tạ đơn"
+  },
+  "4294": {
+    "name": "squat qua đầu"
+  },
+  "4295": {
+    "name": "lunge bước tạ đơn"
+  },
+  "4318": {
+    "name": "pullover tạ đơn trên sàn"
+  },
+  "4335": {
+    "name": "nghiêng lườn tạ đơn kiểu 2"
+  },
+  "4336": {
+    "name": "cuốn tay trước máy"
+  },
+  "4338": {
+    "name": "cuốn tay trước tạ đòn spider"
+  },
+  "4339": {
+    "name": "pullover tạ đòn kiểu 2"
+  },
+  "4340": {
+    "name": "pullover tạ đòn tay rộng"
+  },
+  "4341": {
+    "name": "nâng vai trước tạ đơn luân phiên"
+  },
+  "4343": {
+    "name": "duỗi tay sau tạ đơn 1 tay"
+  },
+  "4345": {
+    "name": "cuốn tay trước cáp tay hẹp ghế dốc lên"
+  },
+  "4346": {
+    "name": "đẩy vai đứng"
+  },
+  "4347": {
+    "name": "móc đùi đứng"
+  },
+  "4349": {
+    "name": "squat tạ đòn 1 chân"
+  },
+  "4351": {
+    "name": "skull crusher cáp ghế dốc lên"
+  },
+  "4352": {
+    "name": "dips trên sàn trên ghế kiểu 2"
+  },
+  "4353": {
+    "name": "skull crusher cáp dây thừng"
+  },
+  "4354": {
+    "name": "gập bụng xoay người luân phiên"
+  },
+  "4355": {
+    "name": "kéo cáp tay sau thanh chữ V kiểu 2"
+  },
+  "4357": {
+    "name": "cuốn tay trước dây kháng lực kiểu 2"
+  },
+  "4358": {
+    "name": "kéo xô dây kháng lực quỳ"
+  },
+  "4359": {
+    "name": "duỗi tay sau dây kháng lực qua đầu kiểu 3"
+  },
+  "4361": {
+    "name": "nhún cầu vai"
+  },
+  "4364": {
+    "name": "dips trên sàn 1 chân"
+  },
+  "4366": {
+    "name": "gập bụng đứng sang bên"
+  },
+  "4367": {
+    "name": "chèo cáp nắm ngửa cúi người"
+  },
+  "4368": {
+    "name": "chèo cáp dây thừng"
+  },
+  "4369": {
+    "name": "cuốn tay trước đứng kiểu 2"
+  },
+  "4370": {
+    "name": "nhón bắp chân máy Smith ngồi"
+  },
+  "4371": {
+    "name": "đẩy ngực trên máy bánh tạ 1 tay"
+  },
+  "4374": {
+    "name": "bay ngực cáp cáp thấp đứng luân phiên"
+  },
+  "4378": {
+    "name": "chèo cao máy bánh tạ nắm ngửa"
+  },
+  "4379": {
+    "name": "kéo người dưới xà dây kháng lực"
+  },
+  "4391": {
+    "name": "chèo cáp dây thừng cáp thấp"
+  },
+  "4393": {
+    "name": "Russian twist tạ ấm"
+  },
+  "4396": {
+    "name": "nghiêng lườn tạ ấm kiểu 2"
+  },
+  "4398": {
+    "name": "squat dây kháng lực"
+  },
+  "4400": {
+    "name": "bước lên bục tạ ấm"
+  },
+  "4403": {
+    "name": "deadlift sumo tạ ấm"
+  },
+  "4408": {
+    "name": "upright row tạ ấm"
+  },
+  "4411": {
+    "name": "nâng vai trước tạ đòn cáp cao ngồi"
+  },
+  "4422": {
+    "name": "cuốn tay trước thanh EZ drag"
+  },
+  "4440": {
+    "name": "bước lên bục tạ ấm kiểu 2"
+  },
+  "4442": {
+    "name": "squat Bulgarian có trợ lực"
+  },
+  "4443": {
+    "name": "squat Bulgarian tạ đơn có trợ lực"
+  },
+  "4444": {
+    "name": "squat Bulgarian tạ ấm có trợ lực"
+  },
+  "4445": {
+    "name": "face pull dây kháng lực ngồi"
+  },
+  "4448": {
+    "name": "hip thrust tạ đòn dây kháng lực"
+  },
+  "4449": {
+    "name": "hang clean tạ đơn"
+  },
+  "4450": {
+    "name": "kéo người dưới xà dây TRX tay rộng"
+  },
+  "4451": {
+    "name": "kéo người dưới xà dây TRX tay rộng trên sàn"
+  },
+  "4452": {
+    "name": "chèo dây kháng lực tay rộng cúi người"
+  },
+  "4453": {
+    "name": "chèo dây kháng lực tay rộng cáp thấp đứng 1 tay"
+  },
+  "4454": {
+    "name": "chèo dây kháng lực tay rộng ngồi"
+  },
+  "4455": {
+    "name": "ưỡn lưng 45°"
+  },
+  "4518": {
+    "name": "thruster tạ ấm 1 tay"
+  },
+  "4523": {
+    "name": "deadlift tạ ấm 1 chân"
+  },
+  "4527": {
+    "name": "swing tạ ấm 1 tay"
+  },
+  "4528": {
+    "name": "xách tạ đi bộ tạ ấm"
+  },
+  "4530": {
+    "name": "clean tạ ấm 1 tay"
+  },
+  "4531": {
+    "name": "clean and press tạ ấm 1 tay"
+  },
+  "4532": {
+    "name": "snatch tạ ấm"
+  },
+  "4535": {
+    "name": "gập bụng sit-up tạ ấm 1 tay"
+  },
+  "4536": {
+    "name": "chèo vai sau tạ ấm"
+  },
+  "4540": {
+    "name": "thruster tạ đơn 1 tay"
+  },
+  "4541": {
+    "name": "thruster tạ ấm 1 tay"
+  },
+  "4542": {
+    "name": "clean and jerk tạ ấm"
+  },
+  "4543": {
+    "name": "clean tạ ấm 1 tay"
+  },
+  "4544": {
+    "name": "đẩy ngực trên dây kháng lực"
+  },
+  "4545": {
+    "name": "đá tay sau cáp cúi người 1 tay"
+  },
+  "4546": {
+    "name": "cuốn tay trước máy Smith drag"
+  },
+  "4566": {
+    "name": "đá tay sau cáp nắm song song"
+  },
+  "4567": {
+    "name": "đá tay sau cáp nắm song song dây thừng cúi người 1 tay"
+  },
+  "4569": {
+    "name": "chèo dây kháng lực 1 tay"
+  },
+  "4570": {
+    "name": "chèo dây kháng lực nắm song song cúi người"
+  },
+  "4571": {
+    "name": "hít đất dây kháng lực"
+  },
+  "4575": {
+    "name": "chèo dây kháng lực đứng 1 tay"
+  },
+  "4576": {
+    "name": "kéo xô thẳng tay dây kháng lực đứng"
+  },
+  "4577": {
+    "name": "đẩy vai tạ đơn quỳ 1 gối"
+  },
+  "4578": {
+    "name": "đá tay sau cáp nắm song song dây thừng cúi người"
+  },
+  "4613": {
+    "name": "đẩy vai có điểm tựa đứng"
+  },
+  "4617": {
+    "name": "hít đất có điểm tựa 1 tay"
+  },
+  "4618": {
+    "name": "deadlift dây kháng lực"
+  },
+  "4619": {
+    "name": "cuốn búa dây kháng lực đứng"
+  },
+  "4620": {
+    "name": "gập bụng xoay người"
+  },
+  "4667": {
+    "name": "duỗi tay sau qua đầu"
+  },
+  "4669": {
+    "name": "hip thrust quỳ"
+  },
+  "4679": {
+    "name": "split squat dây kháng lực kiểu 2"
+  },
+  "4680": {
+    "name": "duỗi tay sau dây kháng lực đứng"
+  },
+  "4681": {
+    "name": "đạp đùi dây kháng lực nằm luân phiên"
+  },
+  "4682": {
+    "name": "bay vai sau dây kháng lực cúi người"
+  },
+  "4683": {
+    "name": "squat dây kháng lực kiểu 2"
+  },
+  "4684": {
+    "name": "đẩy ngực trên dây kháng lực quỳ"
+  },
+  "4685": {
+    "name": "nghiêng lườn dây kháng lực đứng"
+  },
+  "4686": {
+    "name": "đẩy vai dây kháng lực đứng sau gáy"
+  },
+  "4687": {
+    "name": "cuốn búa dây kháng lực"
+  },
+  "4688": {
+    "name": "kéo tay sau dây kháng lực"
+  },
+  "4689": {
+    "name": "split squat dây kháng lực"
+  },
+  "4695": {
+    "name": "upright row dây kháng lực đứng 1 tay"
+  },
+  "4698": {
+    "name": "chèo dây kháng lực kiểu 3"
+  },
+  "4699": {
+    "name": "gập bụng đạp xe dây kháng lực"
+  },
+  "4701": {
+    "name": "ưỡn lưng dây kháng lực 1 chân ngược"
+  },
+  "4714": {
+    "name": "squat kiểu 2"
+  },
+  "4718": {
+    "name": "hít xà nắm ngửa dây kháng lực có trợ lực"
+  },
+  "4719": {
+    "name": "dips dây kháng lực có trợ lực kiểu 2"
+  },
+  "4720": {
+    "name": "gập bụng dây kháng lực quỳ kiểu 2"
+  },
+  "4728": {
+    "name": "dips tạ đơn trên ghế"
+  },
+  "4730": {
+    "name": "chèo tạ đơn cúi người 1 tay kiểu 2"
+  },
+  "4733": {
+    "name": "móc đùi tạ đơn ghế dốc xuống nằm"
+  },
+  "4734": {
+    "name": "gập bụng sit-up tạ đơn ghế dốc xuống qua đầu"
+  },
+  "4735": {
+    "name": "gập bụng sit-up tạ đơn ghế dốc xuống"
+  },
+  "4742": {
+    "name": "hip thrust tạ đơn"
+  },
+  "4743": {
+    "name": "cuốn tay trước tạ đơn ghế dốc lên kiểu 3"
+  },
+  "4745": {
+    "name": "đẩy vai Arnold tạ đơn quỳ"
+  },
+  "4747": {
+    "name": "bổ củi tạ đơn nằm"
+  },
+  "4748": {
+    "name": "gập bụng sit-up tạ đơn qua đầu"
+  },
+  "4751": {
+    "name": "cầu mông tạ đơn kiểu 2"
+  },
+  "4752": {
+    "name": "squat tạ đơn sang bên trên ghế"
+  },
+  "4754": {
+    "name": "squat tạ đơn sang bên"
+  },
+  "4755": {
+    "name": "hip thrust tạ đơn 1 chân"
+  },
+  "4756": {
+    "name": "gập bụng sit-up tạ đơn"
+  },
+  "4772": {
+    "name": "đá mông thẳng chân quỳ kiểu 2"
+  },
+  "4776": {
+    "name": "bổ củi dây kháng lực quỳ"
+  },
+  "4777": {
+    "name": "ưỡn lưng trên sàn ngược"
+  },
+  "4778": {
+    "name": "gập bụng ngược kiểu 3"
+  },
+  "4781": {
+    "name": "hít xà nắm ngửa ngồi"
+  },
+  "4785": {
+    "name": "hít xà ngồi"
+  },
+  "4786": {
+    "name": "squat sang bên trên ghế"
+  },
+  "4788": {
+    "name": "split squat sang bên"
+  },
+  "4789": {
+    "name": "squat sang bên"
+  },
+  "4790": {
+    "name": "squat 1 chân trên ghế"
+  },
+  "4792": {
+    "name": "hip thrust 1 chân kiểu 2"
+  },
+  "4793": {
+    "name": "hip thrust bật nhảy 1 chân"
+  },
+  "4794": {
+    "name": "cầu mông bật nhảy 1 chân"
+  },
+  "4795": {
+    "name": "bước lên bục 1 chân trên ghế"
+  },
+  "4797": {
+    "name": "squat có điểm tựa"
+  },
+  "4799": {
+    "name": "lăn bánh xe tập bụng dây TRX kiểu 2"
+  },
+  "4805": {
+    "name": "squat tay rộng"
+  },
+  "4806": {
+    "name": "hít xà tay rộng ngồi"
+  },
+  "4808": {
+    "name": "nằm nâng chân kiểu 2"
+  },
+  "4810": {
+    "name": "nghiêng lườn đứng kiểu 2"
+  },
+  "4811": {
+    "name": "plank nghiêng kiểu 3"
+  },
+  "4812": {
+    "name": "gập bụng sang bên kiểu 3"
+  },
+  "4817": {
+    "name": "good morning tạ ấm"
+  },
+  "4821": {
+    "name": "bước lên bục tạ đơn 1 chân trên ghế"
+  },
+  "4826": {
+    "name": "nằm nâng chân luân phiên"
+  },
+  "4832": {
+    "name": "bay vai sau nằm"
+  },
+  "4833": {
+    "name": "đẩy vai Arnold tạ đơn đứng 1 tay"
+  },
+  "4834": {
+    "name": "đẩy ngực tạ đơn luân phiên trên bóng"
+  },
+  "4837": {
+    "name": "chèo tạ đơn 1 tay"
+  },
+  "4838": {
+    "name": "cuốn tay trước cáp 1 tay"
+  },
+  "4841": {
+    "name": "deadlift tạ đòn dây kháng lực có trợ lực"
+  },
+  "4842": {
+    "name": "deadlift trap bar dây kháng lực"
+  },
+  "4845": {
+    "name": "đẩy ngực tạ ấm nằm trên sàn"
+  },
+  "4847": {
+    "name": "nâng vai trước bánh tạ cáp cao đứng"
+  },
+  "4850": {
+    "name": "good morning tạ đòn 1 chân"
+  },
+  "4852": {
+    "name": "bay vai tạ đơn luân phiên"
+  },
+  "4853": {
+    "name": "lunge tạ đơn sang bên"
+  },
+  "4857": {
+    "name": "push press tạ đòn sau lưng"
+  },
+  "4861": {
+    "name": "Romanian deadlift tạ ấm"
+  },
+  "4864": {
+    "name": "deadlift sumo tạ đòn đứng bục"
+  },
+  "4865": {
+    "name": "lunge bước tạ đơn qua đầu"
+  },
+  "4887": {
+    "name": "cầu mông tạ đơn kiểu 2"
+  },
+  "4889": {
+    "name": "power clean tạ đơn"
+  },
+  "4899": {
+    "name": "chèo máy bánh tạ tay rộng cúi người"
+  },
+  "4903": {
+    "name": "móc đùi dây kháng lực ngồi"
+  },
+  "4914": {
+    "name": "deadlift tạ đơn nắm song song"
+  },
+  "4916": {
+    "name": "đá đùi ngược"
+  },
+  "4934": {
+    "name": "plank ngược kiểu 2"
+  },
+  "4948": {
+    "name": "kéo xô quỳ 1 tay"
+  },
+  "4957": {
+    "name": "kéo xô nằm"
+  },
+  "4958": {
+    "name": "duỗi tay sau cáp dây thừng qua đầu 1 tay"
+  },
+  "4960": {
+    "name": "duỗi tay sau cáp cáp cao"
+  },
+  "4961": {
+    "name": "đá tay sau tạ đơn nằm sấp"
+  },
+  "4962": {
+    "name": "box squat tạ đòn"
+  },
+  "4963": {
+    "name": "box squat tạ ấm"
+  },
+  "4964": {
+    "name": "nhún cầu vai bật nhảy"
+  },
+  "4971": {
+    "name": "Romanian deadlift 1 chân"
+  },
+  "4975": {
+    "name": "nằm nâng chân kiểu 3"
+  },
+  "4976": {
+    "name": "leo núi bật nhảy"
+  },
+  "4981": {
+    "name": "cuốn tay trước tạ đòn tay hẹp"
+  },
+  "4986": {
+    "name": "bước lên bục tạ đơn kiểu 2"
+  },
+  "5004": {
+    "name": "squat sumo dây TRX"
+  },
+  "5005": {
+    "name": "chèo dây kháng lực nắm ngửa ngồi"
+  },
+  "5006": {
+    "name": "kéo người dưới xà dây TRX nắm ngửa"
+  },
+  "5007": {
+    "name": "cuốn búa dây TRX"
+  },
+  "5008": {
+    "name": "hít xà nắm ngửa dây TRX"
+  },
+  "5010": {
+    "name": "đẩy ngực dưới tạ đòn có dừng"
+  },
+  "5011": {
+    "name": "đẩy ngực trên tạ đòn có dừng"
+  },
+  "5013": {
+    "name": "đẩy ngực tạ đòn có dừng"
+  },
+  "5014": {
+    "name": "deadlift tạ đòn có dừng"
+  },
+  "5017": {
+    "name": "squat có dừng"
+  },
+  "5023": {
+    "name": "nằm nâng chân thêm tạ ngồi trên sàn"
+  },
+  "5031": {
+    "name": "nằm nâng chân bóng tạ"
+  },
+  "5033": {
+    "name": "kéo cáp tay sau dây thừng 1 tay"
+  },
+  "5034": {
+    "name": "chèo landmine 1 tay kiểu 2"
+  },
+  "5035": {
+    "name": "ưỡn lưng thêm tạ"
+  },
+  "5036": {
+    "name": "móc đùi trên bóng"
+  },
+  "5067": {
+    "name": "đẩy ngực ép tạ tạ đơn ghế dốc lên"
+  },
+  "5068": {
+    "name": "ép đĩa trước ngực thêm tạ ghế dốc lên"
+  },
+  "5069": {
+    "name": "lunge tạ ấm xoay người"
+  },
+  "5070": {
+    "name": "lunge lùi tạ ấm"
+  },
+  "5071": {
+    "name": "lunge tạ ấm qua đầu 1 tay"
+  },
+  "5073": {
+    "name": "squat sumo tạ ấm kiểu 2"
+  },
+  "5074": {
+    "name": "đẩy vai landmine"
+  },
+  "5076": {
+    "name": "lunge tạ đơn qua đầu"
+  },
+  "5077": {
+    "name": "ép đĩa trước ngực"
+  },
+  "5079": {
+    "name": "bay ngực nằm trên sàn"
+  },
+  "5090": {
+    "name": "chèo cáp đứng"
+  },
+  "5091": {
+    "name": "đẩy ngực tạ đòn nắm ngửa"
+  },
+  "5092": {
+    "name": "nâng vai trước tạ đơn nắm ngửa 1 tay"
+  },
+  "5093": {
+    "name": "đẩy ngực nằm sàn tạ đơn 1 tay"
+  },
+  "5094": {
+    "name": "đẩy vai landmine 1 tay"
+  },
+  "5095": {
+    "name": "lunge tạ đơn qua đầu 1 tay"
+  },
+  "5096": {
+    "name": "squat tạ đơn qua đầu 1 tay"
+  },
+  "5097": {
+    "name": "đẩy ngực dưới tạ đơn 1 tay luân phiên"
+  },
+  "5098": {
+    "name": "bay ngực tạ đơn 1 tay luân phiên"
+  },
+  "5099": {
+    "name": "xách tạ đi bộ tạ ấm 1 tay"
+  },
+  "5110": {
+    "name": "dips tay sau trên sàn"
+  },
+  "5119": {
+    "name": "deadlift tạ đơn kiểu 2"
+  },
+  "5120": {
+    "name": "đá mông cáp kiểu 2"
+  },
+  "5121": {
+    "name": "squat sumo tạ đơn"
+  },
+  "5122": {
+    "name": "clean and jerk tạ đòn"
+  },
+  "5123": {
+    "name": "kéo xô nắm ngửa"
+  },
+  "5130": {
+    "name": "dips tay sau trên sàn kiểu 2"
+  },
+  "5142": {
+    "name": "hang clean máy Smith"
+  },
+  "5148": {
+    "name": "lunge bật nhảy 1 chân"
+  },
+  "5154": {
+    "name": "bước lên bục sang bên"
+  },
+  "5160": {
+    "name": "hít đất tay hẹp kê tay cao"
+  },
+  "5169": {
+    "name": "khép đùi đứng kiểu 2"
+  },
+  "5173": {
+    "name": "bay ngực đứng"
+  },
+  "5179": {
+    "name": "chèo cáp tay hẹp đứng"
+  },
+  "5190": {
+    "name": "clean and jerk tạ đòn kiểu 2"
+  },
+  "5194": {
+    "name": "muscle-up kiểu 2"
+  },
+  "5204": {
+    "name": "đẩy vai dây kháng lực qua đầu 1 tay"
+  },
+  "5205": {
+    "name": "đẩy vai dây kháng lực qua đầu"
+  },
+  "5213": {
+    "name": "leo núi kiểu 2"
+  },
+  "5223": {
+    "name": "nhún cầu vai máy Smith tay rộng"
+  },
+  "5224": {
+    "name": "nhún cầu vai tạ đòn tay rộng"
+  },
+  "5243": {
+    "name": "skull crusher cáp cáp thấp"
+  },
+  "5250": {
+    "name": "gập bụng đạp xe nằm"
+  },
+  "5297": {
+    "name": "cuốn tay trước cáp ghế preacher quỳ"
+  },
+  "5301": {
+    "name": "squat tạ ấm đứng bục"
+  },
+  "5303": {
+    "name": "bay vai sau tạ đơn 45°"
+  },
+  "5304": {
+    "name": "squat trap bar"
+  },
+  "5307": {
+    "name": "deadlift thẳng chân landmine 1 chân"
+  },
+  "5312": {
+    "name": "lunge lùi đứng bục"
+  },
+  "5330": {
+    "name": "pullover tạ đơn kiểu 2"
+  },
+  "5336": {
+    "name": "lunge trước tạ ấm kiểu 2"
+  },
+  "5369": {
+    "name": "chèo cáp quỳ 1 tay"
+  },
+  "5370": {
+    "name": "cuốn búa cáp dây thừng đứng 1 tay"
+  },
+  "5447": {
+    "name": "chèo máy bánh tạ nắm úp ngồi"
+  },
+  "5449": {
+    "name": "cuốn tay trước tạ đơn drag đứng kiểu 2"
+  },
+  "5474": {
+    "name": "hít xà tay hẹp nắm ngửa"
+  },
+  "5479": {
+    "name": "hít xà tay hẹp"
+  },
+  "5483": {
+    "name": "nhón bắp chân thêm tạ ngồi kiểu 2"
+  },
+  "5513": {
+    "name": "dips trên bóng trên ghế"
+  },
+  "5515": {
+    "name": "gập bụng sit-up ghế dốc xuống kiểu 3"
+  },
+  "5516": {
+    "name": "hack squat máy"
+  },
+  "5517": {
+    "name": "kéo người dưới xà nắm ngửa"
+  },
+  "5524": {
+    "name": "face pull cáp đứng 1 tay"
+  },
+  "5527": {
+    "name": "bay vai sau máy ngồi cúi người"
+  },
+  "5555": {
+    "name": "good morning"
+  },
+  "5556": {
+    "name": "hít đất hạ chậm"
+  },
+  "5576": {
+    "name": "đẩy ngực trên máy bánh tạ 1 tay"
+  },
+  "5577": {
+    "name": "deadlift sumo tạ đòn có dừng"
+  },
+  "5579": {
+    "name": "cuốn cổ tay thanh EZ ngồi"
+  },
+  "5607": {
+    "name": "face pull dây kháng lực"
+  },
+  "5608": {
+    "name": "đẩy ngực dây kháng lực đứng kiểu 2"
+  },
+  "5609": {
+    "name": "face pull cáp đứng"
+  },
+  "5628": {
+    "name": "hack squat landmine"
+  },
+  "5630": {
+    "name": "squat chân hẹp"
+  },
+  "5633": {
+    "name": "squat tạ đòn chân hẹp kiểu 2"
+  },
+  "5634": {
+    "name": "squat tạ đơn chân hẹp"
+  },
+  "5636": {
+    "name": "đẩy vai landmine quỳ 1 tay kiểu 2"
+  },
+  "5637": {
+    "name": "hít đất kê tay cao trên ghế"
+  },
+  "5656": {
+    "name": "face pull cáp dây thừng đứng"
+  },
+  "5657": {
+    "name": "nghiêng lườn cáp kiểu 2"
+  },
+  "5658": {
+    "name": "face pull cáp dây thừng ngồi"
+  },
+  "5661": {
+    "name": "chèo tạ đơn tì ngực"
+  },
+  "5663": {
+    "name": "deadlift tạ đòn sau lưng"
+  },
+  "5664": {
+    "name": "đá đùi cáp ngồi"
+  },
+  "5665": {
+    "name": "face pull tạ đơn cúi người"
+  },
+  "5680": {
+    "name": "leo núi sang bên"
+  },
+  "5699": {
+    "name": "nghiêng lườn 45°"
+  },
+  "5702": {
+    "name": "deadlift tạ đòn đứng bục"
+  },
+  "5703": {
+    "name": "cuốn tay trước cáp ghế dốc lên"
+  },
+  "5737": {
+    "name": "bay ngực dây TRX"
+  },
+  "5738": {
+    "name": "đẩy ngực dây TRX"
+  },
+  "5741": {
+    "name": "gập bụng cáp quỳ kiểu 2"
+  },
+  "5754": {
+    "name": "hip thrust tạ đơn kiểu 2"
+  },
+  "5801": {
+    "name": "muscle-up dây kháng lực có trợ lực"
+  },
+  "5803": {
+    "name": "ưỡn lưng ngược trên ghế"
+  },
+  "5814": {
+    "name": "đẩy ngực cáp cáp thấp"
+  },
+  "5815": {
+    "name": "đẩy ngực máy 1 tay sang bên"
+  },
+  "5816": {
+    "name": "đẩy ngực tạ đơn nằm 1 tay sang bên"
+  },
+  "5823": {
+    "name": "lunge bước tạ đòn"
+  },
+  "5825": {
+    "name": "lunge lùi máy Smith kiểu 2"
+  },
+  "5837": {
+    "name": "kéo cáp qua háng dây kháng lực"
+  },
+  "5843": {
+    "name": "bay ngực trên máy"
+  },
+  "5844": {
+    "name": "kéo xô thẳng tay 1 tay sang bên"
+  },
+  "5853": {
+    "name": "chèo vai sau tạ đòn ghế dốc lên"
+  },
+  "5854": {
+    "name": "nhón bắp chân tạ ấm đứng"
+  },
+  "5855": {
+    "name": "clean and press tạ ấm"
+  },
+  "5856": {
+    "name": "cuốn tay trước tạ ấm tập trung"
+  },
+  "5857": {
+    "name": "cuốn tay trước tạ ấm"
+  },
+  "5858": {
+    "name": "bay ngực tạ ấm trên sàn"
+  },
+  "5859": {
+    "name": "nâng vai trước tạ ấm"
+  },
+  "5860": {
+    "name": "duỗi tay sau tạ ấm qua đầu"
+  },
+  "5862": {
+    "name": "cuốn cổ tay tạ ấm"
+  },
+  "5863": {
+    "name": "duỗi tay sau tạ ấm đứng 1 tay"
+  },
+  "5866": {
+    "name": "hít đất tay kim cương kê chân cao"
+  },
+  "5867": {
+    "name": "chèo tạ ấm xoay người cúi người luân phiên"
+  },
+  "5873": {
+    "name": "skull crusher thanh EZ"
+  },
+  "5876": {
+    "name": "duỗi tay sau dây TRX"
+  },
+  "5879": {
+    "name": "plank nghiêng tạ ấm"
+  },
+  "5891": {
+    "name": "lunge cáp cao"
+  },
+  "5911": {
+    "name": "good morning thanh safety"
+  },
+  "5943": {
+    "name": "nâng vai trước cáp nắm song song 1 tay"
+  },
+  "5944": {
+    "name": "nâng vai trước tạ đơn nắm song song 1 tay"
+  },
+  "5968": {
+    "name": "burpee xoay người"
+  },
+  "5988": {
+    "name": "deadlift chai nước"
+  },
+  "6005": {
+    "name": "gập bụng thẳng chân nằm"
+  },
+  "6007": {
+    "name": "lunge cáp thấp"
+  },
+  "6016": {
+    "name": "gập bụng xoay người kiểu 2"
+  },
+  "6032": {
+    "name": "chèo cáp thanh chữ V cáp thấp ngồi"
+  },
+  "6035": {
+    "name": "chèo vai sau cáp xà kép"
+  },
+  "6036": {
+    "name": "kéo xô thẳng tay kiểu 2"
+  },
+  "6041": {
+    "name": "Romanian deadlift chai nước"
+  },
+  "6042": {
+    "name": "Romanian deadlift chai nước 1 chân"
+  },
+  "6044": {
+    "name": "squat trước chai nước"
+  },
+  "6045": {
+    "name": "squat sumo chai nước"
+  },
+  "6046": {
+    "name": "split squat chai nước"
+  },
+  "6047": {
+    "name": "lunge trước chai nước"
+  },
+  "6048": {
+    "name": "lunge lùi chai nước"
+  },
+  "6049": {
+    "name": "deadlift thẳng chân chai nước"
+  },
+  "6050": {
+    "name": "cầu mông chai nước"
+  },
+  "6051": {
+    "name": "squat chai nước quỳ"
+  },
+  "6052": {
+    "name": "gập bụng chai nước qua đầu"
+  },
+  "6054": {
+    "name": "nghiêng lườn chai nước"
+  },
+  "6055": {
+    "name": "Russian twist chai nước"
+  },
+  "6057": {
+    "name": "đẩy ngực chai nước nằm"
+  },
+  "6058": {
+    "name": "ép đĩa trước ngực chai nước"
+  },
+  "6059": {
+    "name": "chèo chai nước"
+  },
+  "6060": {
+    "name": "pullover chai nước"
+  },
+  "6061": {
+    "name": "bay vai sau chai nước cúi người"
+  },
+  "6063": {
+    "name": "cuốn tay trước chai nước tập trung"
+  },
+  "6064": {
+    "name": "cuốn cẳng tay chai nước nắm úp tập trung"
+  },
+  "6065": {
+    "name": "đá tay sau chai nước"
+  },
+  "6066": {
+    "name": "đá tay sau chai nước 2 tay"
+  },
+  "6067": {
+    "name": "duỗi tay sau chai nước qua đầu"
+  },
+  "6068": {
+    "name": "cuốn tay trước chai nước luân phiên"
+  },
+  "6069": {
+    "name": "cuốn búa chai nước luân phiên"
+  },
+  "6070": {
+    "name": "cuốn cẳng tay chai nước nắm úp"
+  },
+  "6071": {
+    "name": "upright row chai nước"
+  },
+  "6073": {
+    "name": "nâng vai trước chai nước"
+  },
+  "6074": {
+    "name": "bay vai chai nước"
+  },
+  "6075": {
+    "name": "nâng vai trước chai nước luân phiên"
+  },
+  "6076": {
+    "name": "đẩy vai chai nước"
+  },
+  "6092": {
+    "name": "plank spider"
+  },
+  "6103": {
+    "name": "gập bụng chữ V"
+  },
+  "6108": {
+    "name": "móc đùi nằm"
+  },
+  "6142": {
+    "name": "đẩy vai Arnold tạ đơn ngồi ngược"
+  },
+  "6143": {
+    "name": "nâng vai trước tạ đơn ngồi 1 tay"
+  },
+  "6144": {
+    "name": "gập bụng tạ đơn thẳng tay kiểu 2"
+  },
+  "6145": {
+    "name": "ưỡn lưng tạ đơn ngược trên ghế"
+  },
+  "6148": {
+    "name": "duỗi tay sau tạ đơn ngồi qua đầu luân phiên"
+  },
+  "6149": {
+    "name": "cuốn tay trước tạ đơn drag ngồi"
+  },
+  "6151": {
+    "name": "hít đất tạ đơn ngược"
+  },
+  "6156": {
+    "name": "chèo tạ ấm"
+  },
+  "6158": {
+    "name": "duỗi tay sau tạ đơn ngồi qua đầu 1 tay"
+  },
+  "6161": {
+    "name": "móc đùi tạ đơn nằm"
+  },
+  "6162": {
+    "name": "bay ngực trên tạ đơn cáp thấp"
+  },
+  "6194": {
+    "name": "nhún cầu vai tạ ấm"
+  },
+  "6195": {
+    "name": "cuốn cẳng tay dây kháng lực đứng nắm úp"
+  },
+  "6211": {
+    "name": "gập bụng đạp xe"
+  },
+  "6215": {
+    "name": "lăn bánh xe tập bụng tạ đơn"
+  },
+  "6218": {
+    "name": "đẩy ngực trên tạ đơn xoay người"
+  },
+  "6219": {
+    "name": "bay ngực cáp đứng 1 tay"
+  },
+  "6220": {
+    "name": "chèo dây TRX"
+  },
+  "6221": {
+    "name": "duỗi tay sau tạ đơn đứng"
+  },
+  "6222": {
+    "name": "squat bật nhảy dây TRX"
+  },
+  "6232": {
+    "name": "cuốn tay trước dây TRX"
+  },
+  "6262": {
+    "name": "cuốn cổ tay tạ đòn đứng"
+  },
+  "6264": {
+    "name": "cuốn búa tạ đơn nằm sấp luân phiên"
+  },
+  "6265": {
+    "name": "cuốn cẳng tay tạ đơn đứng luân phiên nắm úp"
+  },
+  "6266": {
+    "name": "cuốn tay trước thanh EZ cáp ngồi qua đầu"
+  },
+  "6327": {
+    "name": "split squat cáp thấp"
+  },
+  "6328": {
+    "name": "split squat tạ đơn cáp thấp"
+  },
+  "6329": {
+    "name": "split squat tạ đòn cáp thấp"
+  },
+  "6358": {
+    "name": "cuốn cổ tay thanh EZ đứng"
+  },
+  "6359": {
+    "name": "cuốn cổ tay tạ đơn đứng"
+  },
+  "6360": {
+    "name": "cuốn cổ tay cáp đứng"
+  },
+  "6406": {
+    "name": "cuốn tay trước thanh EZ ghế preacher"
+  },
+  "6418": {
+    "name": "gập bụng ngược dây kháng lực"
+  },
+  "6419": {
+    "name": "gập bụng ngược dây kháng lực kiểu 2"
+  },
+  "6424": {
+    "name": "good morning tạ đơn"
+  },
+  "6425": {
+    "name": "good morning tạ ấm kiểu 2"
+  },
+  "6485": {
+    "name": "bay vai bánh tạ đứng"
+  },
+  "6486": {
+    "name": "bay vai sau dây kháng lực cúi người kiểu 2"
+  },
+  "6510": {
+    "name": "chèo cao cáp 1 tay"
+  },
+  "6513": {
+    "name": "chèo máy tì ngực"
+  },
+  "6514": {
+    "name": "chèo máy nắm song song tì ngực cúi người"
+  },
+  "6515": {
+    "name": "chèo máy nắm song song tì ngực cúi người 1 tay"
+  },
+  "6516": {
+    "name": "chèo máy tay rộng tì ngực cúi người"
+  },
+  "6517": {
+    "name": "chèo máy tay rộng tì ngực cúi người 1 tay"
+  },
+  "6541": {
+    "name": "squat trên ghế"
+  },
+  "6543": {
+    "name": "nâng vai trước cáp dây thừng"
+  },
+  "6544": {
+    "name": "goblet squat cáp"
+  },
+  "6546": {
+    "name": "hip thrust landmine 1 chân"
+  },
+  "6548": {
+    "name": "nâng gối ghế dốc xuống"
+  },
+  "6552": {
+    "name": "Romanian deadlift cáp"
+  },
+  "6553": {
+    "name": "Romanian deadlift landmine 1 chân"
+  },
+  "6600": {
+    "name": "squat có điểm tựa"
+  },
+  "6606": {
+    "name": "lunge chéo chân máy Smith"
+  },
+  "6693": {
+    "name": "gập bụng cáp quỳ sang bên"
+  },
+  "6698": {
+    "name": "cuốn tay trước bánh tạ đứng"
+  },
+  "6735": {
+    "name": "hip thrust tạ đơn dây kháng lực"
+  },
+  "6739": {
+    "name": "dạng đùi cáp quỳ"
+  },
+  "6757": {
+    "name": "cuốn tay trước tạ đơn đứng 1 tay"
+  },
+  "6785": {
+    "name": "dạng đùi dây kháng lực ngồi kiểu 2"
+  },
+  "6797": {
+    "name": "bước lên bục tạ đòn sang bên trên ghế"
+  },
+  "6820": {
+    "name": "bay ngực trên tạ ấm"
+  },
+  "6833": {
+    "name": "bay vai tạ ấm ngồi"
+  },
+  "6959": {
+    "name": "hít đất dây kháng lực có trợ lực"
+  },
+  "7019": {
+    "name": "lăn bánh xe tập bụng quỳ trên bóng"
+  },
+  "7108": {
+    "name": "đá đùi ngồi kiểu 3"
+  },
+  "7113": {
+    "name": "pullover tạ đơn thẳng tay kiểu 2"
+  },
+  "7114": {
+    "name": "upright row thanh EZ đứng"
+  },
+  "7129": {
+    "name": "móc đùi nằm luân phiên"
+  },
+  "7155": {
+    "name": "nhún cầu vai cáp ngồi ngược"
+  },
+  "7176": {
+    "name": "đạp bắp chân máy ngồi kiểu 2"
+  },
+  "7199": {
+    "name": "dạng đùi dây kháng lực co gối nằm"
+  },
+  "7201": {
+    "name": "nằm nâng chân dây kháng lực kiểu 2"
+  },
+  "7202": {
+    "name": "lunge dây kháng lực sang bên"
+  },
+  "7205": {
+    "name": "squat bật nhảy dây kháng lực"
+  },
+  "7207": {
+    "name": "squat Bulgarian dây kháng lực"
+  },
+  "7212": {
+    "name": "gập bụng đạp xe dây kháng lực kiểu 2"
+  },
+  "7231": {
+    "name": "nâng vai chữ Y tạ đơn ghế dốc lên 1 tay"
+  },
+  "7277": {
+    "name": "hip thrust dây kháng lực quỳ"
+  },
+  "7287": {
+    "name": "đẩy vai trap bar"
+  },
+  "7326": {
+    "name": "lunge lùi tạ đơn đứng bục"
+  },
+  "7328": {
+    "name": "ưỡn lưng tạ đơn"
+  },
+  "7374": {
+    "name": "deadlift sumo máy Smith"
+  },
+  "7384": {
+    "name": "hip thrust máy bánh tạ"
+  },
+  "7385": {
+    "name": "hít xà hạ chậm"
+  },
+  "7411": {
+    "name": "squat thêm tạ đứng bục"
+  },
+  "7416": {
+    "name": "bay ngực cáp nắm song song đứng"
+  },
+  "7419": {
+    "name": "cầu mông thẳng chân"
+  },
+  "7463": {
+    "name": "leo núi spider"
+  },
+  "7550": {
+    "name": "squat Bulgarian tạ đơn đứng bục"
+  },
+  "7554": {
+    "name": "kéo người dưới xà xà kép co gối"
+  },
+  "7560": {
+    "name": "squat 1 chân"
+  },
+  "7561": {
+    "name": "squat có điểm tựa 1 chân"
+  },
+  "7566": {
+    "name": "hack squat tạ đơn"
+  },
+  "7578": {
+    "name": "squat trước cáp thanh chữ V"
+  },
+  "7583": {
+    "name": "kéo xô nắm song song"
+  },
+  "7587": {
+    "name": "chèo cao cáp tì ngực 1 tay"
+  },
+  "7591": {
+    "name": "face pull cáp nằm"
+  },
+  "7592": {
+    "name": "bay vai sau cáp có điểm tựa ghế dốc lên"
+  },
+  "7597": {
+    "name": "chèo cao cáp tì ngực"
+  },
+  "7620": {
+    "name": "đẩy ngực tạ đòn dây kháng lực"
+  },
+  "7625": {
+    "name": "cuốn tay trước tạ đơn cúi người"
+  },
+  "7626": {
+    "name": "squat landmine"
+  },
+  "7627": {
+    "name": "lunge lùi landmine qua đầu"
+  },
+  "7743": {
+    "name": "face pull cáp quỳ 1 gối"
+  },
+  "7744": {
+    "name": "face pull cáp nắm ngửa dây thừng đứng"
+  },
+  "7864": {
+    "name": "duỗi tay sau máy qua đầu"
+  },
+  "7879": {
+    "name": "đá tay sau tạ đơn ghế dốc lên"
+  },
+  "7880": {
+    "name": "đá tay sau tạ đơn quỳ"
+  },
+  "7883": {
+    "name": "deadlift landmine"
+  },
+  "7892": {
+    "name": "duỗi tay sau tạ đơn ngồi kiểu 2"
+  },
+  "7921": {
+    "name": "cuốn tay trước cáp ngồi 1 tay"
+  },
+  "7995": {
+    "name": "nâng vai chữ Y tạ đơn cúi người"
+  },
+  "8025": {
+    "name": "bổ củi tạ ấm"
+  },
+  "8075": {
+    "name": "hip thrust tạ đơn 1 chân kiểu 2"
+  },
+  "8076": {
+    "name": "hít đất bánh tạ"
+  },
+  "8141": {
+    "name": "ép ngực cáp chéo đứng"
+  },
+  "8142": {
+    "name": "đạp đùi dây kháng lực nằm"
+  },
+  "8143": {
+    "name": "dips tay sau xà kép cáp cao"
+  },
+  "8189": {
+    "name": "hít xà nắm ngửa tay rộng"
+  },
+  "8192": {
+    "name": "deadlift sumo tạ đơn"
+  },
+  "8193": {
+    "name": "bổ củi cáp ngược"
+  },
+  "8194": {
+    "name": "nâng gối"
+  },
+  "8195": {
+    "name": "nghiêng lườn dùng ghế ngồi"
+  },
+  "8203": {
+    "name": "Russian twist dùng ghế ngồi"
+  },
+  "8222": {
+    "name": "renegade row tạ đơn nắm ngửa"
+  },
+  "8223": {
+    "name": "renegade row tạ đơn trên bóng"
+  },
+  "8224": {
+    "name": "renegade row dây kháng lực"
+  },
+  "8297": {
+    "name": "kéo xô thẳng tay dây thừng"
+  },
+  "8299": {
+    "name": "chèo cáp quỳ 1 gối 1 tay kiểu 2"
+  },
+  "8311": {
+    "name": "nghiêng lườn dùng ghế ngồi"
+  },
+  "8327": {
+    "name": "cuốn tay trước dây kháng lực drag"
+  },
+  "8362": {
+    "name": "bay vai dây kháng lực đứng 1 tay"
+  },
+  "8364": {
+    "name": "đẩy vai dây kháng lực qua đầu kiểu 2"
+  },
+  "8366": {
+    "name": "swing tạ ấm sang bên kiểu 2"
+  },
+  "8371": {
+    "name": "Russian twist tạ ấm thêm tạ"
+  },
+  "8604": {
+    "name": "móc đùi máy bánh tạ ngồi"
+  },
+  "8608": {
+    "name": "squat sumo dây kháng lực"
+  },
+  "8618": {
+    "name": "đẩy ngực dùng ghế ngồi"
+  },
+  "8620": {
+    "name": "đẩy ngực dưới dùng ghế ngồi"
+  },
+  "8622": {
+    "name": "đẩy ngực trên dùng ghế ngồi"
+  },
+  "8633": {
+    "name": "đẩy vai dùng ghế ngồi"
+  },
+  "8654": {
+    "name": "duỗi tay sau dùng ghế ngồi qua đầu"
+  },
+  "8660": {
+    "name": "đạp đùi sang bên"
+  },
+  "8661": {
+    "name": "nâng vai chữ Y cáp có điểm tựa ghế dốc lên"
+  },
+  "8662": {
+    "name": "đẩy vai cáp tay hẹp thanh chữ V ghế dốc lên"
+  },
+  "8664": {
+    "name": "lunge chéo chân tạ đơn kiểu 2"
+  },
+  "8712": {
+    "name": "Romanian deadlift máy bánh tạ"
+  },
+  "8847": {
+    "name": "bay vai máy đứng"
+  },
+  "8873": {
+    "name": "nâng gối tạ đơn thêm tạ"
+  },
+  "8878": {
+    "name": "bay vai sau cáp 45°"
+  },
+  "8899": {
+    "name": "nâng vai chữ Y cáp đứng kiểu 2"
+  },
+  "8901": {
+    "name": "bay vai cáp 1 tay kiểu 2"
+  },
+  "8987": {
+    "name": "lunge quỳ 1 gối sang bên"
+  },
+  "8990": {
+    "name": "bay vai sau máy ngồi 1 tay sang bên"
+  },
+  "9009": {
+    "name": "ưỡn lưng ngược trên bóng"
+  },
+  "9010": {
+    "name": "gập bụng bóng tạ trên bóng"
+  },
+  "9213": {
+    "name": "đẩy ngực tạ đơn thẳng tay nằm trên sàn"
+  },
+  "9304": {
+    "name": "kéo xô nắm song song tay rộng kiểu 3"
+  },
+  "9323": {
+    "name": "squat tay rộng trên ghế"
+  },
+  "9385": {
+    "name": "đẩy ngực máy Smith JM"
+  },
+  "9409": {
+    "name": "nhón bắp chân có điểm tựa dùng ghế co gối đứng"
+  },
+  "9410": {
+    "name": "nhón bắp chân tạ đòn co gối đứng đứng bục"
+  },
+  "9411": {
+    "name": "nhón bắp chân có điểm tựa dùng ghế co gối đứng luân phiên"
+  },
+  "9487": {
+    "name": "nằm nâng chân ngồi trên sàn"
+  },
+  "9491": {
+    "name": "bay vai cáp nằm 1 tay sang bên"
+  },
+  "9492": {
+    "name": "upright row thanh EZ cáp nằm"
+  },
+  "9503": {
+    "name": "chèo vai sau dây TRX"
+  },
+  "9515": {
+    "name": "good morning tạ đơn ngồi"
+  },
+  "9609": {
+    "name": "deadlift tạ ấm kiểu 2"
+  },
+  "9610": {
+    "name": "lunge trước bánh tạ qua đầu"
+  },
+  "9611": {
+    "name": "lunge trước qua đầu"
+  },
+  "9677": {
+    "name": "plank bật nhảy sang bên"
+  },
+  "9698": {
+    "name": "chèo tạ đơn tì ngực"
+  },
+  "9699": {
+    "name": "chèo tạ đơn tì ngực 1 tay"
+  },
+  "9705": {
+    "name": "nâng vai trước cáp nằm trên sàn"
+  },
+  "9819": {
+    "name": "treo xà nâng gối"
+  },
+  "9862": {
+    "name": "cuốn tay trước máy bánh tạ ghế preacher 1 tay"
+  },
+  "9863": {
+    "name": "đá mông cáp nằm trên sàn 1 chân sang bên"
+  },
+  "9867": {
+    "name": "bay vai sau cáp nắm ngửa 45°"
+  },
+  "9868": {
+    "name": "bay vai sau cáp 1 tay 45°"
+  },
+  "9869": {
+    "name": "bay vai sau cáp nắm ngửa 1 tay 45°"
+  },
+  "9870": {
+    "name": "nâng vai chữ Y cáp có điểm tựa ghế dốc lên 1 tay"
+  },
+  "9875": {
+    "name": "chèo cáp xoay người ngồi 1 tay trên ghế"
+  },
+  "9878": {
+    "name": "squat Zercher cáp"
+  },
+  "9928": {
+    "name": "đá mông cáp ghế dốc lên nằm 1 chân"
+  },
+  "9931": {
+    "name": "cuốn tay trước tạ đơn spider"
+  },
+  "9932": {
+    "name": "đẩy ngực tạ đòn dây kháng lực bánh tạ"
+  },
+  "9933": {
+    "name": "bay vai tạ đơn ngồi luân phiên"
+  },
+  "9940": {
+    "name": "lunge trước bao cát thêm tạ"
+  },
+  "10041": {
+    "name": "plank nghiêng tạ đơn kiểu 2"
+  },
+  "10042": {
+    "name": "đẩy ngực ép tạ tạ đơn nằm trên sàn"
+  },
+  "10048": {
+    "name": "bước lên bục cáp"
+  },
+  "10056": {
+    "name": "đẩy vai dây kháng lực landmine"
+  },
+  "10114": {
+    "name": "nâng vai chữ Y bánh tạ"
+  },
+  "10115": {
+    "name": "đẩy ngực dưới tạ đòn tay hẹp"
+  },
+  "10116": {
+    "name": "đẩy ngực tay hẹp máy Smith ghế dốc lên"
+  },
+  "10119": {
+    "name": "bước lên bục cáp sang bên"
+  },
+  "10120": {
+    "name": "bước lên bục cáp 1 tay"
+  },
+  "10168": {
+    "name": "box squat"
+  },
+  "10183": {
+    "name": "nâng vai trước tạ đơn xoay người đứng"
+  },
+  "10190": {
+    "name": "push press landmine 1 tay"
+  },
+  "10192": {
+    "name": "swing tạ ấm sang bên"
+  },
+  "10383": {
+    "name": "deadlift bao cát thêm tạ"
+  },
+  "10384": {
+    "name": "squat bao cát thêm tạ"
+  },
+  "10388": {
+    "name": "đẩy vai bao cát thêm tạ"
+  },
+  "10389": {
+    "name": "chèo bao cát thêm tạ"
+  },
+  "10437": {
+    "name": "chèo cáp dây thừng cáp thấp 1 tay"
+  },
+  "10503": {
+    "name": "kéo xô tay hẹp ngược"
+  },
+  "10548": {
+    "name": "nhón bắp chân tập trung đứng 1 chân"
+  },
+  "10550": {
+    "name": "ép đĩa trước ngực nằm trên sàn"
+  },
+  "10588": {
+    "name": "nâng vai trước tạ đòn nằm"
+  },
+  "10646": {
+    "name": "chèo máy ghế dốc lên nằm sấp"
+  },
+  "10660": {
+    "name": "hít xà dây kháng lực có trợ lực 1 tay"
+  },
+  "10673": {
+    "name": "squat tạ ấm"
+  },
+  "10674": {
+    "name": "squat tạ ấm"
+  },
+  "10675": {
+    "name": "squat bật nhảy landmine"
+  },
+  "10710": {
+    "name": "gập bụng bánh tạ nằm"
+  },
+  "10730": {
+    "name": "Romanian deadlift bao cát thêm tạ"
+  },
+  "10764": {
+    "name": "squat máy nằm 1 chân"
+  },
+  "10858": {
+    "name": "nâng vai chữ Y tạ đơn"
+  },
+  "10865": {
+    "name": "Romanian deadlift tạ đơn 1 chân trên ghế"
+  },
+  "10867": {
+    "name": "chèo máy nắm song song ghế dốc lên nằm sấp"
+  },
+  "10875": {
+    "name": "nghiêng lườn bánh tạ 45°"
+  },
+  "10901": {
+    "name": "nhún cầu vai tạ đơn 1 tay"
+  },
+  "10903": {
+    "name": "hít xà dây kháng lực có trợ lực 1 tay kiểu 2"
+  },
+  "10977": {
+    "name": "ưỡn lưng tạ đơn kiểu 2"
+  },
+  "11014": {
+    "name": "nâng vai trước tạ đơn nắm ngửa"
+  },
+  "11016": {
+    "name": "đẩy vai tạ đơn quỳ 1 gối 1 tay"
+  },
+  "11017": {
+    "name": "đẩy vai tạ đơn quỳ 1 tay"
+  },
+  "11250": {
+    "name": "bay ngực cáp đứng kiểu 3"
+  },
+  "11251": {
+    "name": "bổ củi cáp quỳ kiểu 3"
+  },
+  "11252": {
+    "name": "squat cáp qua đầu kiểu 3"
+  },
+  "11253": {
+    "name": "kéo xô quỳ kiểu 3"
+  },
+  "11254": {
+    "name": "bay vai sau cáp đứng kiểu 3"
+  },
+  "11255": {
+    "name": "lunge cáp sang bên kiểu 3"
+  },
+  "11256": {
+    "name": "đẩy ngực cáp kiểu 3"
+  },
+  "11257": {
+    "name": "chèo cao cáp ngồi kiểu 3"
+  },
+  "11260": {
+    "name": "đẩy vai cáp quỳ kiểu 3"
+  },
+  "11261": {
+    "name": "cuốn tay trước cáp dây thừng đứng kiểu 3"
+  },
+  "11264": {
+    "name": "đẩy ngực trên cáp kiểu 3"
+  },
+  "11266": {
+    "name": "dạng đùi cáp đứng kiểu 3"
+  },
+  "11267": {
+    "name": "khép đùi cáp đứng kiểu 3"
+  },
+  "11268": {
+    "name": "squat cáp kiểu 3"
+  },
+  "11269": {
+    "name": "chèo cáp cúi người 1 tay kiểu 3"
+  },
+  "11270": {
+    "name": "gập bụng cáp quỳ kiểu 3"
+  },
+  "11273": {
+    "name": "bay ngực cáp nằm kiểu 3"
+  },
+  "11277": {
+    "name": "nâng vai trước cáp đứng kiểu 3"
+  },
+  "11278": {
+    "name": "nghiêng lườn cáp đứng kiểu 3"
+  },
+  "11279": {
+    "name": "duỗi tay sau cáp đứng qua đầu 1 tay kiểu 3"
+  },
+  "11284": {
+    "name": "bay ngực tạ ấm 1 tay luân phiên"
+  },
+  "11285": {
+    "name": "đẩy ngực dây kháng lực nằm trên sàn"
+  },
+  "11286": {
+    "name": "lunge tạ ấm quỳ 1 gối sang bên"
+  },
+  "11287": {
+    "name": "Romanian deadlift tạ ấm đứng sau lưng"
+  },
+  "11288": {
+    "name": "nhún cầu vai đứng qua đầu"
+  },
+  "11303": {
+    "name": "squat máy Smith trên ghế"
+  },
+  "11309": {
+    "name": "kéo xô máy bánh tạ nắm ngửa 1 tay"
+  },
+  "11317": {
+    "name": "ưỡn lưng bánh tạ kiểu 2"
+  },
+  "11436": {
+    "name": "duỗi tay sau cáp nắm song song đứng qua đầu"
+  },
+  "11568": {
+    "name": "squat Bulgarian máy Smith đứng bục 1 tay"
+  },
+  "11644": {
+    "name": "dạng đùi dây kháng lực nằm sang bên"
+  },
+  "11650": {
+    "name": "nhón bắp chân dùng ghế ngồi 1 chân"
+  },
+  "11657": {
+    "name": "lunge lùi bánh tạ qua đầu"
+  },
+  "11714": {
+    "name": "hít xà dây thừng"
+  },
+  "11715": {
+    "name": "kéo người dưới xà dây thừng"
+  },
+  "11762": {
+    "name": "chèo máy Smith tì ngực"
+  },
+  "11763": {
+    "name": "cuốn tay trước cáp ghế dốc lên ngồi"
+  },
+  "11764": {
+    "name": "đẩy ngực cáp nắm ngửa đứng 1 tay"
+  },
+  "11879": {
+    "name": "bước lên bục máy Smith"
+  },
+  "0002": {
+    "name": "nghiêng lườn 45°"
+  },
+  "0003": {
+    "name": "gập bụng đạp xe"
+  },
+  "0005": {
+    "name": "cuốn tay trước dây kháng lực luân phiên"
+  },
+  "0007": {
+    "name": "kéo xô luân phiên"
+  },
+  "0009": {
+    "name": "dips ngực có trợ lực quỳ"
+  },
+  "0011": {
+    "name": "treo xà nâng gối có trợ lực"
+  },
+  "0017": {
+    "name": "hít xà có trợ lực"
+  },
+  "0019": {
+    "name": "dips tay sau có trợ lực quỳ"
+  },
+  "0023": {
+    "name": "cuốn tay trước tạ đòn luân phiên"
+  },
+  "0024": {
+    "name": "squat trước tạ đòn trên ghế"
+  },
+  "0025": {
+    "name": "đẩy ngực tạ đòn"
+  },
+  "0026": {
+    "name": "squat tạ đòn trên ghế"
+  },
+  "0027": {
+    "name": "chèo tạ đòn"
+  },
+  "0028": {
+    "name": "clean and press tạ đòn"
+  },
+  "0030": {
+    "name": "đẩy ngực tay hẹp tạ đòn"
+  },
+  "0031": {
+    "name": "cuốn tay trước tạ đòn"
+  },
+  "0032": {
+    "name": "deadlift tạ đòn"
+  },
+  "0033": {
+    "name": "đẩy ngực dưới tạ đòn"
+  },
+  "0036": {
+    "name": "đẩy ngực dưới tạ đòn tay rộng"
+  },
+  "0037": {
+    "name": "pullover tạ đòn tay rộng ghế dốc xuống"
+  },
+  "0038": {
+    "name": "cuốn tay trước tạ đòn drag"
+  },
+  "0041": {
+    "name": "nâng vai trước tạ đòn"
+  },
+  "0042": {
+    "name": "squat trước tạ đòn"
+  },
+  "0043": {
+    "name": "squat tạ đòn"
+  },
+  "0044": {
+    "name": "good morning tạ đòn"
+  },
+  "0046": {
+    "name": "hack squat tạ đòn"
+  },
+  "0047": {
+    "name": "đẩy ngực trên tạ đòn"
+  },
+  "0049": {
+    "name": "chèo tạ đòn ghế dốc lên"
+  },
+  "0052": {
+    "name": "đẩy ngực tạ đòn JM"
+  },
+  "0053": {
+    "name": "squat bật nhảy tạ đòn"
+  },
+  "0054": {
+    "name": "lunge tạ đòn"
+  },
+  "0056": {
+    "name": "duỗi tay sau tạ đòn tay hẹp nằm"
+  },
+  "0057": {
+    "name": "duỗi tay sau tạ đòn nằm"
+  },
+  "0059": {
+    "name": "cuốn tay trước tạ đòn ghế preacher nằm"
+  },
+  "0060": {
+    "name": "skull crusher tạ đòn"
+  },
+  "0061": {
+    "name": "skull crusher tạ đòn"
+  },
+  "0063": {
+    "name": "squat tạ đòn chân hẹp"
+  },
+  "0064": {
+    "name": "chèo tạ đòn 1 tay"
+  },
+  "0065": {
+    "name": "đẩy ngực nằm sàn tạ đòn 1 tay"
+  },
+  "0066": {
+    "name": "deadlift tạ đòn 1 tay sang bên"
+  },
+  "0067": {
+    "name": "snatch tạ đòn 1 tay"
+  },
+  "0068": {
+    "name": "squat tạ đòn 1 chân"
+  },
+  "0069": {
+    "name": "squat tạ đòn qua đầu"
+  },
+  "0070": {
+    "name": "cuốn tay trước tạ đòn ghế preacher"
+  },
+  "0072": {
+    "name": "cuốn tay trước tạ đòn ghế dốc lên nằm sấp"
+  },
+  "0073": {
+    "name": "pullover tạ đòn"
+  },
+  "0074": {
+    "name": "rack pull tạ đòn"
+  },
+  "0075": {
+    "name": "bay vai sau tạ đòn"
+  },
+  "0076": {
+    "name": "chèo vai sau tạ đòn"
+  },
+  "0077": {
+    "name": "lunge lùi tạ đòn kiểu 2"
+  },
+  "0078": {
+    "name": "lunge lùi tạ đòn"
+  },
+  "0080": {
+    "name": "cuốn tay trước tạ đòn nắm úp"
+  },
+  "0081": {
+    "name": "cuốn tay trước tạ đòn ghế preacher nắm úp"
+  },
+  "0082": {
+    "name": "cuốn cổ tay úp tạ đòn"
+  },
+  "0085": {
+    "name": "Romanian deadlift tạ đòn"
+  },
+  "0086": {
+    "name": "đẩy vai tạ đòn ngồi sau gáy"
+  },
+  "0088": {
+    "name": "nhón bắp chân tạ đòn ngồi"
+  },
+  "0089": {
+    "name": "cuốn tay trước tạ đòn tay hẹp tập trung ngồi"
+  },
+  "0090": {
+    "name": "good morning tạ đòn ngồi"
+  },
+  "0091": {
+    "name": "đẩy vai tạ đòn ngồi"
+  },
+  "0092": {
+    "name": "duỗi tay sau tạ đòn ngồi qua đầu"
+  },
+  "0095": {
+    "name": "nhún cầu vai tạ đòn"
+  },
+  "0097": {
+    "name": "split squat tạ đòn sang bên kiểu 2"
+  },
+  "0098": {
+    "name": "split squat tạ đòn sang bên"
+  },
+  "0099": {
+    "name": "split squat tạ đòn 1 chân"
+  },
+  "0102": {
+    "name": "squat tạ đòn quỳ"
+  },
+  "0106": {
+    "name": "cuốn tay trước tạ đòn tay hẹp đứng"
+  },
+  "0109": {
+    "name": "duỗi tay sau tạ đòn đứng qua đầu"
+  },
+  "0110": {
+    "name": "cuốn tay trước tạ đòn nắm úp đứng"
+  },
+  "0113": {
+    "name": "cuốn tay trước tạ đòn tay rộng đứng"
+  },
+  "0114": {
+    "name": "bước lên bục tạ đòn"
+  },
+  "0116": {
+    "name": "deadlift thẳng chân tạ đòn"
+  },
+  "0117": {
+    "name": "deadlift sumo tạ đòn"
+  },
+  "0118": {
+    "name": "chèo tạ đòn nắm ngửa"
+  },
+  "0119": {
+    "name": "upright row tạ đòn kiểu 2"
+  },
+  "0120": {
+    "name": "upright row tạ đòn"
+  },
+  "0121": {
+    "name": "upright row tạ đòn kiểu 3"
+  },
+  "0122": {
+    "name": "đẩy ngực tạ đòn tay rộng"
+  },
+  "0123": {
+    "name": "upright row tạ đòn tay rộng"
+  },
+  "0124": {
+    "name": "squat tạ đòn tay rộng"
+  },
+  "0125": {
+    "name": "cuốn cổ tay tạ đòn kiểu 2"
+  },
+  "0126": {
+    "name": "cuốn cổ tay tạ đòn"
+  },
+  "0127": {
+    "name": "squat Zercher tạ đòn"
+  },
+  "0133": {
+    "name": "plank nghiêng co gối"
+  },
+  "0148": {
+    "name": "đẩy vai cáp luân phiên"
+  },
+  "0149": {
+    "name": "duỗi tay sau cáp luân phiên"
+  },
+  "0150": {
+    "name": "kéo xô"
+  },
+  "0151": {
+    "name": "đẩy ngực cáp"
+  },
+  "0155": {
+    "name": "ép ngực cáp chéo"
+  },
+  "0157": {
+    "name": "deadlift cáp"
+  },
+  "0158": {
+    "name": "bay ngực dưới cáp"
+  },
+  "0159": {
+    "name": "chèo cáp tay rộng ghế dốc xuống ngồi"
+  },
+  "0160": {
+    "name": "chèo cáp tay rộng ngồi trên sàn"
+  },
+  "0161": {
+    "name": "nâng vai trước cáp"
+  },
+  "0162": {
+    "name": "nâng vai trước cáp"
+  },
+  "0165": {
+    "name": "cuốn búa cáp dây thừng"
+  },
+  "0166": {
+    "name": "cuốn búa cáp"
+  },
+  "0167": {
+    "name": "chèo cao cáp quỳ"
+  },
+  "0168": {
+    "name": "khép đùi cáp"
+  },
+  "0169": {
+    "name": "đẩy ngực trên cáp"
+  },
+  "0170": {
+    "name": "bay ngực trên cáp trên bóng"
+  },
+  "0171": {
+    "name": "bay ngực trên cáp"
+  },
+  "0173": {
+    "name": "duỗi tay sau cáp ghế dốc lên"
+  },
+  "0175": {
+    "name": "gập bụng cáp quỳ"
+  },
+  "0176": {
+    "name": "duỗi tay sau cáp quỳ"
+  },
+  "0177": {
+    "name": "kéo xô dây thừng"
+  },
+  "0178": {
+    "name": "bay vai cáp"
+  },
+  "0179": {
+    "name": "bay ngực cáp cáp thấp"
+  },
+  "0180": {
+    "name": "chèo cáp cáp thấp ngồi"
+  },
+  "0181": {
+    "name": "cuốn tay trước cáp tay hẹp nằm"
+  },
+  "0182": {
+    "name": "cuốn tay trước cáp tay hẹp nằm"
+  },
+  "0183": {
+    "name": "cuốn tay trước cáp nằm"
+  },
+  "0185": {
+    "name": "bay ngực cáp nằm"
+  },
+  "0186": {
+    "name": "skull crusher cáp kiểu 2"
+  },
+  "0187": {
+    "name": "skull crusher cáp"
+  },
+  "0189": {
+    "name": "chèo cáp 1 tay"
+  },
+  "0190": {
+    "name": "cuốn tay trước cáp 1 tay"
+  },
+  "0192": {
+    "name": "bay vai cáp 1 tay"
+  },
+  "0193": {
+    "name": "chèo cao cáp thẳng lưng quỳ 1 tay"
+  },
+  "0194": {
+    "name": "duỗi tay sau cáp dây thừng qua đầu"
+  },
+  "0195": {
+    "name": "cuốn tay trước cáp ghế preacher"
+  },
+  "0196": {
+    "name": "kéo cáp qua háng dây thừng"
+  },
+  "0197": {
+    "name": "kéo xô thanh pro lat"
+  },
+  "0198": {
+    "name": "kéo xô"
+  },
+  "0200": {
+    "name": "kéo cáp tay sau dây thừng"
+  },
+  "0201": {
+    "name": "kéo cáp tay sau"
+  },
+  "0203": {
+    "name": "chèo vai sau cáp dây thừng"
+  },
+  "0206": {
+    "name": "cuốn tay trước cáp nắm úp"
+  },
+  "0207": {
+    "name": "kéo cáp tay sau nắm ngửa"
+  },
+  "0208": {
+    "name": "chèo cao cáp nắm ngửa thẳng lưng ngồi"
+  },
+  "0209": {
+    "name": "cuốn tay trước cáp ghế preacher nắm úp"
+  },
+  "0210": {
+    "name": "cuốn cổ tay úp cáp"
+  },
+  "0212": {
+    "name": "gập bụng cáp ngồi"
+  },
+  "0213": {
+    "name": "chèo cao cáp thanh chữ V ngồi"
+  },
+  "0214": {
+    "name": "chèo cáp ngồi 1 tay luân phiên"
+  },
+  "0215": {
+    "name": "bay vai sau cáp ngồi"
+  },
+  "0218": {
+    "name": "chèo cáp tay rộng ngồi"
+  },
+  "0219": {
+    "name": "đẩy vai cáp"
+  },
+  "0220": {
+    "name": "nhún cầu vai cáp"
+  },
+  "0222": {
+    "name": "nghiêng lườn cáp"
+  },
+  "0223": {
+    "name": "gập bụng cáp sang bên"
+  },
+  "0226": {
+    "name": "gập bụng cáp đứng"
+  },
+  "0227": {
+    "name": "bay ngực cáp đứng"
+  },
+  "0231": {
+    "name": "duỗi tay sau cáp đứng 1 tay"
+  },
+  "0233": {
+    "name": "chèo vai sau cáp dây thừng đứng"
+  },
+  "0234": {
+    "name": "chèo cáp thanh chữ V đứng"
+  },
+  "0236": {
+    "name": "chèo cáp thanh chữ V xoay người đứng"
+  },
+  "0237": {
+    "name": "kéo xô thẳng tay dây thừng"
+  },
+  "0238": {
+    "name": "kéo xô thẳng tay"
+  },
+  "0239": {
+    "name": "chèo cáp thẳng lưng ngồi"
+  },
+  "0240": {
+    "name": "bay vai sau cáp nằm"
+  },
+  "0241": {
+    "name": "kéo cáp tay sau thanh chữ V"
+  },
+  "0245": {
+    "name": "kéo xô nắm ngửa"
+  },
+  "0246": {
+    "name": "upright row cáp"
+  },
+  "0247": {
+    "name": "cuốn cổ tay cáp"
+  },
+  "0251": {
+    "name": "dips ngực"
+  },
+  "0259": {
+    "name": "hít đất tay hẹp"
+  },
+  "0262": {
+    "name": "gập bụng chéo người"
+  },
+  "0263": {
+    "name": "gập bụng xoay người chéo người"
+  },
+  "0271": {
+    "name": "gập bụng trên bóng"
+  },
+  "0274": {
+    "name": "gập bụng"
+  },
+  "0275": {
+    "name": "gập bụng trên sàn kiểu 2"
+  },
+  "0277": {
+    "name": "gập bụng ghế dốc xuống"
+  },
+  "0278": {
+    "name": "hít đất kê chân cao trên bóng"
+  },
+  "0279": {
+    "name": "hít đất kê chân cao"
+  },
+  "0282": {
+    "name": "gập bụng sit-up ghế dốc xuống"
+  },
+  "0283": {
+    "name": "hít đất tay kim cương"
+  },
+  "0284": {
+    "name": "nhón bắp chân donkey"
+  },
+  "0285": {
+    "name": "cuốn tay trước tạ đơn luân phiên"
+  },
+  "0286": {
+    "name": "đẩy vai tạ đơn luân phiên sang bên"
+  },
+  "0287": {
+    "name": "đẩy vai Arnold tạ đơn kiểu 2"
+  },
+  "0289": {
+    "name": "đẩy ngực tạ đơn"
+  },
+  "0290": {
+    "name": "đẩy vai tạ đơn ngồi trên ghế"
+  },
+  "0291": {
+    "name": "squat tạ đơn trên ghế"
+  },
+  "0292": {
+    "name": "chèo tạ đơn 1 tay"
+  },
+  "0293": {
+    "name": "chèo tạ đơn"
+  },
+  "0294": {
+    "name": "cuốn tay trước tạ đơn"
+  },
+  "0295": {
+    "name": "clean tạ đơn"
+  },
+  "0297": {
+    "name": "cuốn tay trước tạ đơn tập trung"
+  },
+  "0298": {
+    "name": "cuốn búa tạ đơn chéo người"
+  },
+  "0300": {
+    "name": "deadlift tạ đơn"
+  },
+  "0301": {
+    "name": "đẩy ngực dưới tạ đơn"
+  },
+  "0302": {
+    "name": "bay ngực dưới tạ đơn"
+  },
+  "0303": {
+    "name": "đẩy ngực nắm song song tạ đơn ghế dốc xuống"
+  },
+  "0304": {
+    "name": "nhún cầu vai tạ đơn ghế dốc xuống kiểu 2"
+  },
+  "0305": {
+    "name": "nhún cầu vai tạ đơn ghế dốc xuống"
+  },
+  "0306": {
+    "name": "duỗi tay sau tạ đơn ghế dốc xuống"
+  },
+  "0307": {
+    "name": "bay ngực dưới tạ đơn xoay người"
+  },
+  "0308": {
+    "name": "bay ngực tạ đơn"
+  },
+  "0309": {
+    "name": "nâng vai trước tạ đơn kiểu 2"
+  },
+  "0310": {
+    "name": "nâng vai trước tạ đơn"
+  },
+  "0312": {
+    "name": "cuốn búa tạ đơn kiểu 2"
+  },
+  "0313": {
+    "name": "cuốn búa tạ đơn"
+  },
+  "0314": {
+    "name": "đẩy ngực trên tạ đơn"
+  },
+  "0315": {
+    "name": "cuốn tay trước tạ đơn ghế dốc lên"
+  },
+  "0317": {
+    "name": "cuốn tay trước tạ đơn ghế dốc lên kiểu 2"
+  },
+  "0318": {
+    "name": "cuốn tay trước tạ đơn ghế dốc lên"
+  },
+  "0319": {
+    "name": "bay ngực trên tạ đơn"
+  },
+  "0320": {
+    "name": "cuốn búa tạ đơn ghế dốc lên"
+  },
+  "0321": {
+    "name": "đẩy ngực nắm song song tạ đơn ghế dốc lên"
+  },
+  "0323": {
+    "name": "bay vai tạ đơn ghế dốc lên 1 tay"
+  },
+  "0324": {
+    "name": "đẩy ngực trên tạ đơn nắm song song"
+  },
+  "0326": {
+    "name": "bay vai sau tạ đơn ghế dốc lên"
+  },
+  "0327": {
+    "name": "chèo tạ đơn ghế dốc lên"
+  },
+  "0329": {
+    "name": "nhún cầu vai tạ đơn ghế dốc lên"
+  },
+  "0330": {
+    "name": "duỗi tay sau tạ đơn ghế dốc lên"
+  },
+  "0333": {
+    "name": "đá tay sau tạ đơn"
+  },
+  "0334": {
+    "name": "bay vai tạ đơn"
+  },
+  "0336": {
+    "name": "lunge tạ đơn"
+  },
+  "0340": {
+    "name": "đẩy ngực nắm song song tạ đơn nằm"
+  },
+  "0342": {
+    "name": "đẩy ngực tạ đơn nằm 1 tay kiểu 2"
+  },
+  "0343": {
+    "name": "đẩy ngực tạ đơn nằm 1 tay"
+  },
+  "0344": {
+    "name": "duỗi tay sau tạ đơn nắm úp nằm 1 tay"
+  },
+  "0345": {
+    "name": "bay vai sau tạ đơn nằm 1 tay"
+  },
+  "0346": {
+    "name": "duỗi tay sau tạ đơn nắm ngửa nằm 1 tay"
+  },
+  "0348": {
+    "name": "bay vai sau tạ đơn nằm"
+  },
+  "0351": {
+    "name": "skull crusher tạ đơn"
+  },
+  "0352": {
+    "name": "đẩy ngực tạ đơn nắm song song"
+  },
+  "0353": {
+    "name": "cuốn tay trước tạ đơn tập trung 1 tay trên bóng"
+  },
+  "0354": {
+    "name": "đá tay sau tạ đơn 1 tay"
+  },
+  "0355": {
+    "name": "bay vai tạ đơn 1 tay"
+  },
+  "0356": {
+    "name": "bay vai tạ đơn có điểm tựa 1 tay"
+  },
+  "0357": {
+    "name": "đẩy ngực tạ đơn 1 tay trên bóng"
+  },
+  "0358": {
+    "name": "cuốn cổ tay úp tạ đơn 1 tay"
+  },
+  "0359": {
+    "name": "bay vai sau tạ đơn có điểm tựa 1 tay"
+  },
+  "0360": {
+    "name": "đẩy vai tạ đơn 1 tay kiểu 2"
+  },
+  "0361": {
+    "name": "đẩy vai tạ đơn 1 tay"
+  },
+  "0362": {
+    "name": "duỗi tay sau tạ đơn 1 tay trên ghế"
+  },
+  "0363": {
+    "name": "upright row tạ đơn 1 tay"
+  },
+  "0364": {
+    "name": "cuốn cổ tay tạ đơn 1 tay"
+  },
+  "0370": {
+    "name": "cuốn búa tạ đơn ghế preacher"
+  },
+  "0372": {
+    "name": "cuốn tay trước tạ đơn ghế preacher"
+  },
+  "0374": {
+    "name": "cuốn tay trước tạ đơn ghế dốc lên nằm sấp"
+  },
+  "0375": {
+    "name": "pullover tạ đơn"
+  },
+  "0378": {
+    "name": "bay vai sau tạ đơn"
+  },
+  "0380": {
+    "name": "bay vai sau tạ đơn"
+  },
+  "0381": {
+    "name": "lunge lùi tạ đơn"
+  },
+  "0382": {
+    "name": "cuốn tay trước tạ đơn nắm úp"
+  },
+  "0383": {
+    "name": "bay vai sau tạ đơn"
+  },
+  "0384": {
+    "name": "cuốn tay trước tạ đơn ghế preacher nắm úp"
+  },
+  "0385": {
+    "name": "cuốn cổ tay úp tạ đơn"
+  },
+  "0387": {
+    "name": "nâng vai trước tạ đơn ngồi luân phiên"
+  },
+  "0388": {
+    "name": "đẩy vai tạ đơn ngồi luân phiên"
+  },
+  "0389": {
+    "name": "duỗi tay sau tạ đơn ngồi trên ghế"
+  },
+  "0390": {
+    "name": "cuốn tay trước tạ đơn ngồi trên bóng"
+  },
+  "0391": {
+    "name": "cuốn tay trước tạ đơn ngồi"
+  },
+  "0392": {
+    "name": "nâng vai trước tạ đơn ngồi"
+  },
+  "0394": {
+    "name": "đá tay sau tạ đơn ngồi"
+  },
+  "0395": {
+    "name": "bay vai tạ đơn ngồi kiểu 2"
+  },
+  "0396": {
+    "name": "bay vai tạ đơn ngồi"
+  },
+  "0398": {
+    "name": "đá tay sau tạ đơn ngồi 1 tay"
+  },
+  "0400": {
+    "name": "nhón bắp chân tạ đơn ngồi 1 chân"
+  },
+  "0401": {
+    "name": "cuốn cổ tay tạ đơn lòng tay ngửa ngồi"
+  },
+  "0402": {
+    "name": "cuốn tay trước tạ đơn ghế preacher ngồi"
+  },
+  "0403": {
+    "name": "cuốn tay trước tạ đơn nắm úp tập trung ngồi"
+  },
+  "0404": {
+    "name": "đẩy vai tạ đơn nắm song song ngồi"
+  },
+  "0405": {
+    "name": "đẩy vai tạ đơn ngồi"
+  },
+  "0406": {
+    "name": "nhún cầu vai tạ đơn"
+  },
+  "0407": {
+    "name": "nghiêng lườn tạ đơn"
+  },
+  "0409": {
+    "name": "nhón bắp chân tạ đơn 1 chân"
+  },
+  "0410": {
+    "name": "split squat tạ đơn 1 chân"
+  },
+  "0411": {
+    "name": "squat tạ đơn 1 chân"
+  },
+  "0413": {
+    "name": "squat tạ đơn"
+  },
+  "0414": {
+    "name": "đẩy vai tạ đơn đứng luân phiên"
+  },
+  "0416": {
+    "name": "cuốn tay trước tạ đơn đứng"
+  },
+  "0417": {
+    "name": "nhón bắp chân tạ đơn đứng"
+  },
+  "0418": {
+    "name": "cuốn tay trước tạ đơn tập trung đứng"
+  },
+  "0420": {
+    "name": "đá tay sau tạ đơn đứng"
+  },
+  "0421": {
+    "name": "cuốn tay trước tạ đơn tập trung đứng 1 tay"
+  },
+  "0423": {
+    "name": "duỗi tay sau tạ đơn đứng 1 tay"
+  },
+  "0424": {
+    "name": "đẩy vai tạ đơn nắm song song đứng 1 tay"
+  },
+  "0425": {
+    "name": "cuốn tay trước tạ đơn đứng 1 tay nắm úp"
+  },
+  "0426": {
+    "name": "đẩy vai tạ đơn đứng"
+  },
+  "0427": {
+    "name": "đẩy vai tạ đơn nắm song song đứng"
+  },
+  "0428": {
+    "name": "cuốn tay trước tạ đơn ghế preacher đứng"
+  },
+  "0429": {
+    "name": "cuốn tay trước tạ đơn đứng nắm úp"
+  },
+  "0430": {
+    "name": "duỗi tay sau tạ đơn đứng"
+  },
+  "0431": {
+    "name": "bước lên bục tạ đơn"
+  },
+  "0432": {
+    "name": "deadlift thẳng chân tạ đơn"
+  },
+  "0433": {
+    "name": "pullover tạ đơn thẳng tay"
+  },
+  "0434": {
+    "name": "deadlift thẳng chân tạ đơn"
+  },
+  "0437": {
+    "name": "upright row tạ đơn"
+  },
+  "0439": {
+    "name": "cuốn tay Zottman tạ đơn"
+  },
+  "0446": {
+    "name": "cuốn tay trước thanh EZ tay hẹp"
+  },
+  "0447": {
+    "name": "cuốn tay trước thanh EZ"
+  },
+  "0449": {
+    "name": "duỗi tay sau thanh EZ ghế dốc lên"
+  },
+  "0450": {
+    "name": "đẩy ngực thanh EZ JM"
+  },
+  "0451": {
+    "name": "cuốn tay trước thanh EZ nắm úp"
+  },
+  "0452": {
+    "name": "cuốn tay trước thanh EZ nắm úp ghế preacher"
+  },
+  "0453": {
+    "name": "duỗi tay sau thanh EZ ngồi"
+  },
+  "0454": {
+    "name": "cuốn tay trước thanh EZ spider"
+  },
+  "0458": {
+    "name": "bay ngực tạ đòn trên sàn"
+  },
+  "0463": {
+    "name": "plank"
+  },
+  "0464": {
+    "name": "plank xoay người"
+  },
+  "0472": {
+    "name": "treo xà nâng chân"
+  },
+  "0475": {
+    "name": "treo xà nâng chân"
+  },
+  "0488": {
+    "name": "ưỡn lưng trên ghế"
+  },
+  "0489": {
+    "name": "ưỡn lưng"
+  },
+  "0490": {
+    "name": "hít đất tay hẹp kê tay cao"
+  },
+  "0493": {
+    "name": "hít đất kê tay cao"
+  },
+  "0494": {
+    "name": "hít đất nắm ngửa kê tay cao"
+  },
+  "0495": {
+    "name": "gập bụng sit-up xoay người ghế dốc lên"
+  },
+  "0497": {
+    "name": "kéo người dưới xà kiểu 2"
+  },
+  "0499": {
+    "name": "kéo người dưới xà"
+  },
+  "0507": {
+    "name": "gập bụng chữ V"
+  },
+  "0513": {
+    "name": "squat bật nhảy kiểu 2"
+  },
+  "0514": {
+    "name": "squat bật nhảy"
+  },
+  "0518": {
+    "name": "hang clean tạ ấm luân phiên"
+  },
+  "0519": {
+    "name": "đẩy ngực tạ ấm trên sàn luân phiên"
+  },
+  "0520": {
+    "name": "đẩy vai tạ ấm luân phiên"
+  },
+  "0521": {
+    "name": "renegade row tạ ấm luân phiên"
+  },
+  "0522": {
+    "name": "chèo tạ ấm luân phiên"
+  },
+  "0523": {
+    "name": "đẩy vai Arnold tạ ấm"
+  },
+  "0533": {
+    "name": "squat trước tạ ấm"
+  },
+  "0534": {
+    "name": "goblet squat tạ ấm"
+  },
+  "0535": {
+    "name": "hang clean tạ ấm"
+  },
+  "0537": {
+    "name": "clean and jerk tạ ấm 1 tay"
+  },
+  "0540": {
+    "name": "push press tạ ấm 1 tay"
+  },
+  "0541": {
+    "name": "chèo tạ ấm 1 tay"
+  },
+  "0542": {
+    "name": "snatch tạ ấm 1 tay"
+  },
+  "0544": {
+    "name": "pistol squat tạ ấm"
+  },
+  "0546": {
+    "name": "đẩy vai tạ ấm ngồi"
+  },
+  "0549": {
+    "name": "swing"
+  },
+  "0550": {
+    "name": "thruster tạ ấm"
+  },
+  "0552": {
+    "name": "clean tạ ấm 2 tay"
+  },
+  "0553": {
+    "name": "đẩy vai tạ ấm 2 tay"
+  },
+  "0569": {
+    "name": "móc đùi trên bóng"
+  },
+  "0571": {
+    "name": "chèo máy tay hẹp ngồi luân phiên"
+  },
+  "0572": {
+    "name": "hít xà nắm ngửa máy có trợ lực"
+  },
+  "0573": {
+    "name": "ưỡn lưng máy"
+  },
+  "0574": {
+    "name": "chèo máy"
+  },
+  "0575": {
+    "name": "cuốn tay trước máy"
+  },
+  "0576": {
+    "name": "đẩy ngực máy bánh tạ"
+  },
+  "0577": {
+    "name": "đẩy ngực máy"
+  },
+  "0578": {
+    "name": "deadlift máy"
+  },
+  "0579": {
+    "name": "kéo xô máy"
+  },
+  "0581": {
+    "name": "chèo cao máy"
+  },
+  "0582": {
+    "name": "móc đùi quỳ"
+  },
+  "0584": {
+    "name": "bay vai máy"
+  },
+  "0585": {
+    "name": "đá đùi"
+  },
+  "0586": {
+    "name": "móc đùi nằm"
+  },
+  "0587": {
+    "name": "đẩy vai máy"
+  },
+  "0588": {
+    "name": "chèo máy tay hẹp ngồi"
+  },
+  "0589": {
+    "name": "chèo máy 1 tay"
+  },
+  "0590": {
+    "name": "đẩy vai máy 1 tay"
+  },
+  "0591": {
+    "name": "dips tay sau máy nắm úp"
+  },
+  "0592": {
+    "name": "cuốn tay trước máy ghế preacher"
+  },
+  "0593": {
+    "name": "ưỡn lưng máy ngược"
+  },
+  "0594": {
+    "name": "nhón bắp chân máy ngồi"
+  },
+  "0596": {
+    "name": "bay ngực máy ngồi"
+  },
+  "0597": {
+    "name": "dạng đùi ngồi"
+  },
+  "0598": {
+    "name": "khép đùi ngồi"
+  },
+  "0599": {
+    "name": "móc đùi ngồi"
+  },
+  "0601": {
+    "name": "bay vai sau máy nắm song song ngồi"
+  },
+  "0602": {
+    "name": "bay vai sau máy ngồi"
+  },
+  "0603": {
+    "name": "đẩy vai máy"
+  },
+  "0604": {
+    "name": "nhún cầu vai máy"
+  },
+  "0605": {
+    "name": "nhón bắp chân máy đứng"
+  },
+  "0606": {
+    "name": "chèo T-bar"
+  },
+  "0607": {
+    "name": "duỗi tay sau máy"
+  },
+  "0630": {
+    "name": "leo núi"
+  },
+  "0631": {
+    "name": "muscle-up"
+  },
+  "0634": {
+    "name": "gập bụng hạ chậm"
+  },
+  "0635": {
+    "name": "gập bụng xoay người trên sàn"
+  },
+  "0636": {
+    "name": "cuốn búa tạ đòn"
+  },
+  "0637": {
+    "name": "duỗi tay sau tạ đòn"
+  },
+  "0638": {
+    "name": "hít xà nắm ngửa 1 tay"
+  },
+  "0639": {
+    "name": "dips 1 tay"
+  },
+  "0651": {
+    "name": "hít xà nắm song song"
+  },
+  "0652": {
+    "name": "hít xà"
+  },
+  "0655": {
+    "name": "hít đất trên bóng"
+  },
+  "0656": {
+    "name": "hít đất trên bóng"
+  },
+  "0657": {
+    "name": "hít đất 1 tay trên bóng"
+  },
+  "0662": {
+    "name": "hít đất"
+  },
+  "0663": {
+    "name": "hít đất bóng tạ"
+  },
+  "0672": {
+    "name": "dips ngược"
+  },
+  "0673": {
+    "name": "kéo xô máy nắm ngửa"
+  },
+  "0674": {
+    "name": "hít xà nắm ngửa"
+  },
+  "0687": {
+    "name": "Russian twist"
+  },
+  "0689": {
+    "name": "nằm nâng chân ngồi"
+  },
+  "0698": {
+    "name": "đẩy vai dây kháng lực"
+  },
+  "0700": {
+    "name": "nghiêng lườn trên bóng"
+  },
+  "0707": {
+    "name": "gập bụng sang bên kiểu 2"
+  },
+  "0708": {
+    "name": "gập bụng sang bên"
+  },
+  "0710": {
+    "name": "dạng đùi sang bên"
+  },
+  "0714": {
+    "name": "plank nghiêng kiểu 2"
+  },
+  "0715": {
+    "name": "plank nghiêng"
+  },
+  "0717": {
+    "name": "hít đất sang bên"
+  },
+  "0718": {
+    "name": "gập bụng sit-up sang bên"
+  },
+  "0725": {
+    "name": "hít đất 1 tay"
+  },
+  "0727": {
+    "name": "nhón bắp chân tạ đơn 1 chân"
+  },
+  "0733": {
+    "name": "bước lên bục 1 chân"
+  },
+  "0735": {
+    "name": "gập bụng sit-up kiểu 2"
+  },
+  "0736": {
+    "name": "gập bụng sit-up"
+  },
+  "0738": {
+    "name": "đạp bắp chân máy 45°"
+  },
+  "0739": {
+    "name": "đạp đùi 45°"
+  },
+  "0743": {
+    "name": "hack squat máy"
+  },
+  "0744": {
+    "name": "squat máy nằm"
+  },
+  "0747": {
+    "name": "đẩy vai máy Smith sau gáy"
+  },
+  "0748": {
+    "name": "đẩy ngực máy Smith"
+  },
+  "0749": {
+    "name": "good morning máy Smith co gối"
+  },
+  "0751": {
+    "name": "đẩy ngực tay hẹp máy Smith"
+  },
+  "0752": {
+    "name": "deadlift máy Smith"
+  },
+  "0753": {
+    "name": "đẩy ngực dưới máy Smith"
+  },
+  "0754": {
+    "name": "đẩy ngực dưới máy Smith nắm ngửa"
+  },
+  "0755": {
+    "name": "hack squat máy Smith"
+  },
+  "0757": {
+    "name": "đẩy ngực trên máy Smith"
+  },
+  "0758": {
+    "name": "đẩy ngực trên máy Smith nắm ngửa"
+  },
+  "0760": {
+    "name": "đạp đùi máy Smith"
+  },
+  "0762": {
+    "name": "chèo vai sau máy Smith"
+  },
+  "0763": {
+    "name": "nhón bắp chân máy Smith ngược"
+  },
+  "0764": {
+    "name": "đẩy ngực máy Smith nắm ngửa"
+  },
+  "0765": {
+    "name": "đẩy vai máy Smith ngồi"
+  },
+  "0766": {
+    "name": "đẩy vai máy Smith"
+  },
+  "0767": {
+    "name": "nhún cầu vai máy Smith"
+  },
+  "0768": {
+    "name": "split squat máy Smith 1 chân"
+  },
+  "0770": {
+    "name": "squat máy Smith"
+  },
+  "0772": {
+    "name": "đẩy vai máy Smith đứng sau gáy"
+  },
+  "0774": {
+    "name": "đẩy vai máy Smith đứng"
+  },
+  "0775": {
+    "name": "upright row máy Smith"
+  },
+  "0784": {
+    "name": "squat dây kháng lực"
+  },
+  "0788": {
+    "name": "đẩy vai đứng sau gáy"
+  },
+  "0790": {
+    "name": "dạng đùi co gối đứng"
+  },
+  "0791": {
+    "name": "dạng đùi đứng"
+  },
+  "0793": {
+    "name": "bay vai dây kháng lực đứng"
+  },
+  "0801": {
+    "name": "bước lên bục"
+  },
+  "0811": {
+    "name": "deadlift trap bar"
+  },
+  "0814": {
+    "name": "dips tay sau"
+  },
+  "0815": {
+    "name": "dips tay sau trên sàn"
+  },
+  "0816": {
+    "name": "đẩy tay sau"
+  },
+  "0821": {
+    "name": "gập bụng sit-up xoay người"
+  },
+  "0822": {
+    "name": "squat xoay người"
+  },
+  "0830": {
+    "name": "dips thêm tạ trên ghế"
+  },
+  "0831": {
+    "name": "gập bụng thêm tạ co gối"
+  },
+  "0832": {
+    "name": "gập bụng thêm tạ"
+  },
+  "0833": {
+    "name": "nhón bắp chân donkey thêm tạ"
+  },
+  "0834": {
+    "name": "nâng vai trước thêm tạ"
+  },
+  "0835": {
+    "name": "ưỡn lưng thêm tạ trên bóng"
+  },
+  "0837": {
+    "name": "dạng đùi thêm tạ nằm"
+  },
+  "0840": {
+    "name": "gập bụng thêm tạ qua đầu trên bóng"
+  },
+  "0841": {
+    "name": "hít xà thêm tạ"
+  },
+  "0842": {
+    "name": "pullover thêm tạ trên bóng"
+  },
+  "0846": {
+    "name": "Russian twist thêm tạ"
+  },
+  "0847": {
+    "name": "cuốn tay trước thêm tạ ngồi trên bóng"
+  },
+  "0850": {
+    "name": "nghiêng lườn thêm tạ trên bóng"
+  },
+  "0852": {
+    "name": "squat thêm tạ"
+  },
+  "0853": {
+    "name": "cuốn tay trước thêm tạ đứng"
+  },
+  "0856": {
+    "name": "ép đĩa trước ngực thêm tạ"
+  },
+  "0860": {
+    "name": "đá tay sau cáp"
+  },
+  "0861": {
+    "name": "chèo cáp ngồi"
+  },
+  "0867": {
+    "name": "plank ngược"
+  },
+  "0868": {
+    "name": "cuốn tay trước cáp"
+  },
+  "0869": {
+    "name": "đẩy vai máy kiểu 2"
+  },
+  "0872": {
+    "name": "gập bụng ngược"
+  },
+  "0873": {
+    "name": "gập bụng ngược cáp"
+  },
+  "0874": {
+    "name": "gập bụng cáp dây thừng đứng"
+  },
+  "0881": {
+    "name": "lunge chéo chân tạ đơn"
+  },
+  "0882": {
+    "name": "squat tạ đơn 1 chân"
+  },
+  "0884": {
+    "name": "bước lên bục máy Smith sang bên"
+  },
+  "0886": {
+    "name": "deadlift máy Smith 1 chân"
+  },
+  "0891": {
+    "name": "ưỡn lưng dây kháng lực"
+  },
+  "0892": {
+    "name": "chèo dây kháng lực kiểu 2"
+  },
+  "0893": {
+    "name": "bay vai sau dây kháng lực cúi người kiểu 3"
+  },
+  "0894": {
+    "name": "nhón bắp chân dây kháng lực"
+  },
+  "0897": {
+    "name": "cuốn búa dây kháng lực"
+  },
+  "0902": {
+    "name": "ưỡn lưng dây kháng lực"
+  },
+  "0903": {
+    "name": "đá tay sau dây kháng lực"
+  },
+  "0905": {
+    "name": "kéo xô dây kháng lực quỳ"
+  },
+  "0907": {
+    "name": "bay vai dây kháng lực"
+  },
+  "0908": {
+    "name": "bay ngực dây kháng lực cáp thấp"
+  },
+  "0909": {
+    "name": "lunge dây kháng lực"
+  },
+  "0911": {
+    "name": "móc đùi dây kháng lực nằm"
+  },
+  "0915": {
+    "name": "hít đất dây kháng lực"
+  },
+  "0917": {
+    "name": "cuốn cẳng tay dây kháng lực nắm úp"
+  },
+  "0923": {
+    "name": "đẩy ngực trên dây kháng lực đứng"
+  },
+  "0926": {
+    "name": "đá đùi dây kháng lực đứng"
+  },
+  "0928": {
+    "name": "kéo xô thẳng tay dây kháng lực"
+  },
+  "0930": {
+    "name": "chèo dây kháng lực đứng"
+  },
+  "0934": {
+    "name": "upright row dây kháng lực"
+  },
+  "0968": {
+    "name": "cuốn tay trước dây kháng lực luân phiên"
+  },
+  "0970": {
+    "name": "hít xà dây kháng lực có trợ lực"
+  },
+  "0972": {
+    "name": "gập bụng đạp xe dây kháng lực"
+  },
+  "0973": {
+    "name": "nhón bắp chân dây kháng lực kiểu 2"
+  },
+  "0974": {
+    "name": "kéo xô dây kháng lực tay hẹp"
+  },
+  "0975": {
+    "name": "hít đất dây kháng lực tay hẹp"
+  },
+  "0976": {
+    "name": "cuốn tay trước dây kháng lực tập trung"
+  },
+  "0978": {
+    "name": "nâng vai trước dây kháng lực"
+  },
+  "0983": {
+    "name": "kéo xô dây kháng lực quỳ 1 tay"
+  },
+  "0985": {
+    "name": "gập bụng xoay người dây kháng lực quỳ"
+  },
+  "0986": {
+    "name": "cuốn tay trước dây kháng lực qua đầu 1 tay"
+  },
+  "0987": {
+    "name": "split squat dây kháng lực 1 tay 1 chân"
+  },
+  "0988": {
+    "name": "chèo dây kháng lực cáp thấp đứng 1 tay"
+  },
+  "0989": {
+    "name": "đẩy ngực dây kháng lực xoay người 1 tay"
+  },
+  "0990": {
+    "name": "chèo dây kháng lực xoay người ngồi 1 tay"
+  },
+  "0991": {
+    "name": "kéo cáp qua háng dây kháng lực"
+  },
+  "0993": {
+    "name": "bay vai sau dây kháng lực"
+  },
+  "0994": {
+    "name": "cuốn cổ tay úp dây kháng lực"
+  },
+  "0997": {
+    "name": "đẩy vai dây kháng lực"
+  },
+  "0998": {
+    "name": "duỗi tay sau dây kháng lực sang bên"
+  },
+  "0999": {
+    "name": "nhón bắp chân dây kháng lực 1 chân"
+  }
+}

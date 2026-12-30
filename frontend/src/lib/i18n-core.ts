@@ -268,7 +268,7 @@ export const CASED_NAME_LANGS: string[] = ['de', 'cs', 'fi']
 // Гирей" reads like a bumpy road to a Russian speaker. Their names get a capital first letter
 // only, here in the text rather than with CSS, so the watch, widgets and Apple Health get it too,
 // and no capitalize class goes on top.
-export const SENTENCE_CASE_LANGS: string[] = ['ru', 'uk']
+export const SENTENCE_CASE_LANGS: string[] = ['ru', 'uk', 'vi']
 const sentenceCase = (n: string) => (SENTENCE_CASE_LANGS.includes(baseLang(lang)) && n
   ? n[0]!.toLocaleUpperCase(baseLang(lang)) + n.slice(1) : n)
 /** True where a translated catalogue name is shown in its own casing, without capitalize. */
