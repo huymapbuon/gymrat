@@ -4,12 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useUI } from '../store/useUI.js'
 import { PARTS, TRAPS } from '../lib/meals-data.ts'
-import { PHOTOS } from '../lib/meal-photos.ts'
 import { asOrdered, dishTier, dishesIn, isUnsure, kcalText, pickDish, spread } from '../lib/meals.ts'
 import { t } from '../lib/i18n.js'
 import { tl } from '../lib/local-build.js'
 import Icon from '../components/Icon.jsx'
-import DishPhoto from '../components/DishPhoto.jsx'
+import DishArt from '../components/DishArt.jsx'
 import { Button } from '../components/ui.jsx'
 import './Meals.css'
 
@@ -34,13 +33,11 @@ const Disclaimer = () => <p className="small muted">{tl('Estimates from publishe
 
 function DishSheet({ dish, close }) {
   const after = asOrdered(dish)
-  const photo = PHOTOS[dish.id]
   const changed = dish.tweaks.some(w => w.part)
   const about = (m, i) => '~' + (i ? Math.round(m[i]) + ' g' : m[0] < 100 ? m[0] : Math.round(m[0] / 10) * 10)
   const row = (label, i) => <tr><th scope="row">{label}</th><td>{about(dish.base, i)}</td>{changed && <td><b>{about(after, i)}</b></td>}</tr>
   return <>
-    <figure className="meal-pic"><DishPhoto id={dish.id} />
-      <figcaption>{photo.near && tl('Photo of a similar dish.') + ' '}<a href={photo.page} target="_blank" rel="noopener noreferrer">{tl('Photo: {0}', photo.by + ', ' + photo.licence)}</a></figcaption></figure>
+    <div className="meal-pic"><DishArt art={dish.art} tint={dish.tint} size={132} /></div>
     <h3>{dish.name}</h3>
     <Facts dish={dish} />
     <Say dish={dish} />
@@ -63,7 +60,7 @@ const openDish = dish => useUI.getState().openSheet(close => <DishSheet dish={di
 function Reel({ strip, run }) {
   return <div className="reel" aria-hidden="true">
     <div key={run} className={'reel-strip' + (run ? ' run' : '')} style={{ '--land': LAND }}>
-      {strip.map((d, i) => <div key={i} className="reel-tile"><DishPhoto id={d.id} size={112} /><span>{d.name}</span></div>)}
+      {strip.map((d, i) => <div key={i} className="reel-tile"><DishArt art={d.art} tint={d.tint} /><span>{d.name}</span></div>)}
     </div>
   </div>
 }
@@ -126,7 +123,7 @@ export default function Meals() {
     <section className="card meal-list" aria-labelledby="meal-list">
       <h2 id="meal-list">{tl('{0} to choose from', list.length)}</h2>
       {list.map(d => <button key={d.id} type="button" className="meal-row" onClick={() => openDish(d)}>
-        <DishPhoto id={d.id} size={56} />
+        <DishArt art={d.art} tint={d.tint} size={48} />
         <span className="meal-row-t"><b>{d.name}</b><span className="small muted">{tierName(d)} · {kcalText(asOrdered(d)[0])}{!isDrink(d) && ' · ' + proteinText(asOrdered(d)[1])}</span></span>
         <Icon name="chevronRight" className="chev" />
       </button>)}

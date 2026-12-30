@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { DISHES, TRAPS } from './meals-data.ts'
-import { PHOTOS } from './meal-photos.ts'
-import { photoOf } from '../components/DishPhoto.jsx'
+import { hasPicture } from '../components/DishArt.jsx'
 import { asOrdered, dishTier, dishesIn, kcalText, pickDish, spread, tierOf } from './meals.ts'
 
 const by = id => DISHES.find(d => d.id === id)
 
 describe('dish data', () => {
   it('has about a hundred dishes, each once, drinks among them', () => {
-    expect(DISHES.length).toBeGreaterThanOrEqual(90)
+    expect(DISHES.length).toBeGreaterThanOrEqual(100)
     expect(new Set(DISHES.map(d => d.id)).size).toBe(DISHES.length)
     expect(new Set(DISHES.map(d => d.name)).size).toBe(DISHES.length)
     expect(dishesIn('drink').length).toBeGreaterThanOrEqual(20)
@@ -21,15 +20,9 @@ describe('dish data', () => {
     expect(dishTier(d)).not.toBe('heavy')
     expect(d.tweaks.length).toBeGreaterThan(0)
   })
-  it('has a credited photo for every dish, and none left over', () => {
-    expect(Object.keys(PHOTOS).sort()).toEqual(DISHES.map(d => d.id).sort())
-    expect(new Set(Object.values(PHOTOS).map(p => p.page)).size).toBe(DISHES.length)
-    for (const [id, p] of Object.entries(PHOTOS)) {
-      expect(photoOf(id), id).toBeTruthy()
-      expect(p.by, id).toBeTruthy()
-      expect(p.licence, id).toMatch(/^(CC0|Public domain|CC BY(-SA)? \d)/)
-      expect(p.page, id).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
-    }
+  it('has a picture for every dish, none like another in the same group', () => {
+    for (const d of DISHES) for (const name of d.art.split(' ').slice(1)) expect(hasPicture(name), `${d.id}: ${name}`).toBe(true)
+    expect(new Set(DISHES.map(d => d.group + d.art + d.tint)).size).toBe(DISHES.length)
   })
   it.each(TRAPS.map(d => [d.name, d]))('%s is a trap', (_, d) => expect(tierOf(d.base, d.group)).toBe('heavy'))
 })
