@@ -61,16 +61,6 @@ by Google, under the [Apache License 2.0](frontend/src/assets/food/LICENSE.txt).
 to WebP with a dark outline added. The bowls, plates, glasses and the other ingredients
 (`frontend/src/components/DishArt.jsx`) are our own.
 
-## Flat 2D exercise drawings (this fork)
-
-`frontend/public/img/2d/` comes from [Flow Exercise Dataset](https://github.com/ozansozuozgit/flow-exercise-dataset)
-(commit 961bb273), whose authors dedicate the artwork under
-[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). They report that the drawings were made
-with OpenAI Image Gen, that most prompts were not kept, and that neither the rights of third parties
-nor the form shown was professionally checked. `scripts/catalogue/flat-art.mjs` mends, crops and joins
-the poses, and marks the main muscles in red (`flat-art-muscles.json`); `flat-art-skip.txt` lists the
-drawings left out because they show another movement, `flat-art-same.txt` the exercises that share one.
-
 ## Exercise media (stills and animations)
 
 The exercise stills and animations in `catalogue/media/` (and inside the published container

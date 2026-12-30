@@ -13,7 +13,7 @@ import { normalizeTempo } from './tempo.js'
 import { cleanRepHold } from './rep-hold.ts'
 import { warmupModeOf, ownRowsOf } from './warmup-ramp.js'
 import { routineNoteOf } from './routine-note.ts'
-import { EXIDX, canonicalExId, isBodyweightEq, isCustomEx, isFlat } from './exercises.ts'
+import { EXIDX, canonicalExId, isBodyweightEq, isCustomEx } from './exercises.ts'
 import { cleanBackups } from './routine-backups.js'
 import { cleanUrl } from './media-refs.js'
 import { modeOf, exLine, MAX_PLANNED_WARMUPS } from './history.ts'
@@ -825,7 +825,7 @@ export function planPrintHTML(S, owner, { routineId, probe = false, pictures = n
     for (const r of routines) for (const e of r.ex || []) if (isPrintPicture(pictures[e.id])) pics[e.id] = pictures[e.id]
   }
   const grid = Object.keys(pics).length > 0
-  const credit = grid && Object.keys(pics).some(id => EXIDX[id] && !isCustomEx(EXIDX[id]) && !isFlat(EXIDX[id])) ? MEDIA_CREDIT : ''
+  const credit = grid && Object.keys(pics).some(id => EXIDX[id] && !isCustomEx(EXIDX[id])) ? MEDIA_CREDIT : ''
   const lead = routineId ? '' : `<h3 class="sec-h">${esc(t('Routines'))}</h3>`
   const one = (r, i) => {
     const o = { bare: !!single, speedUnit, ticks: !!single, lead: i === 0 ? lead : '', m, key: 'r' + i, state: S }

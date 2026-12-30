@@ -3,8 +3,6 @@ import MUSCLE_MAP from './exercise-muscle-map.json' with { type: 'json' }
 import V13_IDS from './catalogue-v13-ids.json' with { type: 'json' }
 import { t, getVersion, exerciseNameSearchText, bindOwnExercise } from './i18n-core.ts'
 import { exerciseAliases, aliasSnapshot } from './exercise-aliases.js'
-import { LOCAL } from './local-build.js'
-import { FLAT_ART, FLAT_VERSION } from './flat-art.ts'
 import type { State, WeightUnit } from '../types/model.ts'
 import type { CatalogueExercise, ExOrId, Exercise } from '../types/library.ts'
 
@@ -253,14 +251,10 @@ const CLIP_EXT = ENV.VITE_CLIP_EXT === 'webp' ? '.webp' : '.mp4'
 export const figureOf = (S: Partial<State> | null | undefined): 'female' | 'male' => (S?.exFigure === 'female' || S?.exFigure === 'male')
   ? S.exFigure
   : (S?.body === 'female' ? 'female' : 'male')
-// The gymrat build has flat 2D drawings for most of the everyday exercises (scripts/catalogue/flat-art.mjs);
-// the others keep the catalogue's clip. One figure only, so the setting above does not touch these.
-export const isFlat = (ex: Exercise | null | undefined): boolean => LOCAL && !!ex && FLAT_ART.has(ex.id)
-const FLAT_BASE = 'img/2d/'
 const drawing = (ex: Exercise, figure: string | null | undefined): string | null => (figure === 'female' ? ex.fv : figure === 'male' ? ex.mv : null) || null
-export const imgSrc = (ex: Exercise, figure?: string | null): string => isFlat(ex) ? `${FLAT_BASE}${FLAT_ART.get(ex.id)}.svg?v=${FLAT_VERSION}` : IMG_BASE + (drawing(ex, figure) ? drawing(ex, figure) + '.webp' : ex.img)
+export const imgSrc = (ex: Exercise, figure?: string | null): string => IMG_BASE + (drawing(ex, figure) ? drawing(ex, figure) + '.webp' : ex.img)
 const clipFile = (f: string) => (CLIP_EXT !== '.mp4' && f.endsWith('.mp4') ? f.slice(0, -4) + CLIP_EXT : f)
-export const gifSrc = (ex: Exercise, figure?: string | null): string => isFlat(ex) ? `${FLAT_BASE}${FLAT_ART.get(ex.id)}-move.svg?v=${FLAT_VERSION}` : GIF_BASE + clipFile(drawing(ex, figure) ? drawing(ex, figure) + '.mp4' : ex.gif!)
+export const gifSrc = (ex: Exercise, figure?: string | null): string => GIF_BASE + clipFile(drawing(ex, figure) ? drawing(ex, figure) + '.mp4' : ex.gif!)
 // The catalogue's animations are short MP4 loops; a fork's or an older build's may still be GIFs.
 export const isVideoSrc = (src: string | null | undefined): boolean => /\.(mp4|webm)(\?|$)/i.test(src || '')
 
