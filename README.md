@@ -1,3 +1,11 @@
+> **gymrat** là bản chỉnh sửa phi thương mại của [openGym](https://github.com/DuarteSantos8/openGym) 1.4.7, dùng nội bộ cho anh em trong phòng gym.
+>
+> Khác bản gốc: không đăng nhập, không máy chủ (dữ liệu nằm trên từng máy), chuyển máy bằng file sao lưu, xuất PDF thành file thật, có hạng gym kiểu Iron → Challenger. Các thay đổi nằm sau cờ `VITE_LOCAL=1` (`frontend/.env.production`).
+>
+> Mã nguồn theo AGPL-3.0 như bản gốc. Ảnh và video bài tập **không** thuộc AGPL, xem [NOTICE.md](NOTICE.md).
+>
+> Build: `cd frontend && npm ci && npm run build && node ../scripts/catalogue/stage-media.mjs dist`
+
 <div align="center">
 
 <p>

@@ -6,6 +6,7 @@ import { t } from '../lib/i18n.js'
 import { registerCustom, healCustomEx } from '../lib/exercises.ts'
 import { syncGymInventory } from '../lib/gym-inventory.ts'
 import { DEMO, DEMO_SEEDED } from '../lib/demo.js'
+import { LOCAL, LOCAL_CONFIG } from '../lib/local-build.js'
 import { rememberDefaultLang } from '../lib/default-lang.js'
 import { guestAllowed } from '../lib/guest.js'
 import { stateJson } from '../lib/state-json.js'
@@ -1830,6 +1831,7 @@ export const useStore = create((set, get) => {
     // Two callers that ask at once get one request: signing in re-asks (setUser) and the pairing
     // flow awaits a refresh of its own immediately after, and there is one answer to have.
     async refreshConfig() {
+      if (LOCAL) return get().config
       if (configFetch) return configFetch
       configFetch = (async () => {
         try { const c = await api('/api/config'); rememberDefaultLang(c); set({ config: c }); return c }
@@ -2319,6 +2321,16 @@ export const useStore = create((set, get) => {
           localStorage.setItem(DEMO_SEEDED, '1')
           await get().resetDemo()
         }
+        get().setGuest(true)
+        finishBoot()
+        return
+      }
+      // This fork's static build: no server to ask, straight in. An account signed in by an earlier
+      // version of the app is dropped, its data on this device stays.
+      if (LOCAL) {
+        rememberDefaultLang(LOCAL_CONFIG)
+        set({ config: LOCAL_CONFIG })
+        if (get().user) get().setUser(null)
         get().setGuest(true)
         finishBoot()
         return

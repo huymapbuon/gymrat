@@ -4973,3 +4973,21 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 
 /* The e1RM range stays on one line (QA 12-13: "(87–" / "92.6)" split at 390). */
 .e1-range { white-space: nowrap; }
+
+/* ---------- gym rank (components/GymRank.jsx, RankIcon.jsx) ---------- */
+.rank-icon{flex:none;display:block}
+.rank-motif{fill:var(--rl)}
+.rank-motif .hole{fill:var(--rd)}
+.rank-motif .cut{fill:none;stroke:var(--rd);stroke-width:1.8;stroke-linecap:round}
+.rank-motif .line{fill:none;stroke:var(--rl);stroke-width:2.6;stroke-linecap:round}
+.rank-motif .thin{stroke-width:1.8}
+.rank-motif .fat{stroke-width:7;stroke-linejoin:round}
+.rank-top{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.rank-name{font-size:var(--fs-title3);font-weight:700;line-height:var(--lh-title)}
+.rank-lp{height:7px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin:7px 0}
+.rank-lp span{display:block;height:100%}
+.rank-row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px;border:0;border-top:var(--hair) solid var(--sep);background:none;color:inherit;font:inherit;text-align:start}
+.rank-row.on{background:var(--surface-2);border-radius:10px}
+.rank-row .grow,.rank-top .grow{flex:1;min-width:0}
+.rank-field{gap:12px;padding:6px 0}
+.rank-field .stp{flex:none;width:190px}

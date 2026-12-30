@@ -14,6 +14,8 @@ import './index.css'
 import { hideBoot, handOverFromLaunchScreen } from './lib/boot.js'
 import { guardFocusZoom } from './lib/viewport-zoom.js'
 import { initBuildCaps } from './lib/channel.js'
+import { LOCAL } from './lib/local-build.js'
+import { setUnavailableModules } from './lib/modules.js'
 import { startNetLog } from './lib/net-log.js'
 import { applyDisplay } from './lib/display-prefs.js'
 
@@ -39,6 +41,8 @@ const render = () => createRoot(document.getElementById('root')).render(
 // The phone app first asks which build it is (lib/build-caps.js): openGym Offline must never show
 // a sync button, not even for a frame. The answer is a few milliseconds; a shell that never
 // answers still gets its app after a moment.
+// Coach and Community live on an openGym server, which this build has none of.
+if (LOCAL) setUnavailableModules(['coach', 'community'])
 if (MOBILE) Promise.race([initBuildCaps().catch(() => {}), new Promise(r => setTimeout(r, 700))]).then(render)
 else render()
 

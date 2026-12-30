@@ -35,6 +35,8 @@ import { muscleTargetsSheet } from '../components/WeeklySets.jsx'
 import { TARGET_MUSCLES, targetOf, statusOf } from '../lib/muscle-targets.js'
 import { BarRow, StackBar, ChartLegend } from '../components/StatBars.jsx'
 import { StrengthLevelsCard } from '../components/StrengthLevel.jsx'
+import { GymRankCard } from '../components/GymRank.jsx'
+import { LOCAL } from '../lib/local-build.js'
 import { strengthLevels } from '../lib/strength-level.js'
 import BodyMap, { BodyMapLegend } from '../components/BodyMap.jsx'
 import { loadOfWeeklyPlan, loadOfWorkouts, muscleBalanceWindow, rankOf, MUSCLES, MUSCLE_NAME, musclesOf } from '../lib/muscles.ts'
@@ -1052,7 +1054,7 @@ export default function Stats() {
     </div> },
       { id: 'muscles', node: (workouts.length > 0 || Object.keys(loadOfWeeklyPlan(S)).length > 0) && <MusclesCard S={S} planFocus={planFocus} /> },
       // Beginner to Elite for the main lifts (lib/strength-level.js); hidden without a weigh-in.
-      { id: 'strength', node: workouts.length > 0 && on('strength') && strengthLevels(S).length > 0 && <StrengthLevelsCard S={S} /> },
+      { id: 'strength', node: on('strength') && (LOCAL ? <><GymRankCard S={S} /><StrengthLevelsCard S={S} /></> : workouts.length > 0 && strengthLevels(S).length > 0 && <StrengthLevelsCard S={S} />) },
       { id: 'time', node: !effortOn && timeCard && <ExerciseTimeCard S={S} /> },
       { id: 'links', node: !bodyOn && statsLinks },
     ]

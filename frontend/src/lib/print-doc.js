@@ -25,6 +25,7 @@
 // renders the PDF.
 import { t, getLang, RTL_LANGS, dateLocale } from './i18n-core.ts'
 import { MOBILE, printHtml } from './mobile.js'
+import { LOCAL } from './local-build.js'
 
 export const esc = str => String(str == null ? '' : str)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -220,6 +221,7 @@ export function printDocument(html, name) {
     if (err?.code !== 'no-service') return
     import('../store/useUI.js').then(({ useUI }) => useUI.getState().toast(t('This phone has no print service. Turn one on in its settings and try again.'))).catch(() => {})
   })
+  if (LOCAL) return import('../components/PdfSheet.jsx').then(m => { m.pdfSheet(html, name || 'openGym') })
   printInFrame(html)
   return Promise.resolve()
 }

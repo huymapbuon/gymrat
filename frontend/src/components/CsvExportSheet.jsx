@@ -9,6 +9,8 @@ import { todayISO, fmtDate } from '../lib/format.ts'
 import { reportRange } from '../lib/report.js'
 import { workoutsCSV, bodyCSV, csvCounts } from '../lib/export-csv.js'
 import { MOBILE, shareExport } from '../lib/mobile.js'
+import { LOCAL } from '../lib/local-build.js'
+import { shareFile } from '../lib/share-file.js'
 import { Button, Segmented, Row } from './ui.jsx'
 import DateField from './DateField.jsx'
 
@@ -16,6 +18,7 @@ import DateField from './DateField.jsx'
 export async function saveCSV(text, name) {
   if (MOBILE) { await shareExport(text, name); return }
   const blob = new Blob([text], { type: 'text/csv;charset=utf-8' })
+  if (LOCAL) { await shareFile(blob, name); return }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 60000)
 }
