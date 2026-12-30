@@ -29,7 +29,7 @@ function Facts({ dish }) {
 
 const Say = ({ dish }) => <div className="meal-say"><div className="small muted">{tl(isDrink(dish) ? 'How to order' : 'Tell the cook')}</div>“{dish.order}”</div>
 
-const Disclaimer = () => <p className="small muted">{tl('Estimates from published figures, not lab tests. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.')}</p>
+const Disclaimer = () => <p className="small muted">{tl('Mostly from the dish table of Vietnam’s National Institute of Nutrition, the rest estimated. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.')}</p>
 
 function DishSheet({ dish, close }) {
   const after = asOrdered(dish)

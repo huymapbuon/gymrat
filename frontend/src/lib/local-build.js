@@ -169,7 +169,7 @@ const VI = {
   'Fat': 'Béo',
   'Carbs': 'Tinh bột',
   'Sources disagree a lot on this one, or the serving size is unclear.': 'Các nguồn ghi món này rất khác nhau, hoặc không rõ khẩu phần.',
-  'Estimates from published figures, not lab tests. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.': 'Số ước tính từ các nguồn công khai, không phải đo trong phòng thí nghiệm, và mỗi quán nấu một kiểu. Nếu có bệnh thận, tiểu đường hoặc gout thì hỏi bác sĩ trước.',
+  'Mostly from the dish table of Vietnam’s National Institute of Nutrition, the rest estimated. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.': 'Phần lớn số liệu lấy từ bảng món ăn của Viện Dinh dưỡng Quốc gia, còn lại là ước tính. Mỗi quán nấu một kiểu. Nếu có bệnh thận, tiểu đường hoặc gout thì hỏi bác sĩ trước.',
   'For fun: tiers are cut from published strength standards, by body weight, sex and age.': 'Cho vui thôi: các hạng chia theo bảng chuẩn sức mạnh công khai, tính theo cân nặng, giới tính và tuổi.',
 }
 
