@@ -1,6 +1,6 @@
 // Vietnamese food and drinks to eat out, and how to order each one leaner (lib/meals.ts does the sums).
 // `base` is one ordinary serving: [kcal, protein g, fat g, carbs g]; for a drink often only the kcal are
-// known, and the rest is 0. None of these is a lab analysis of a street serving, only published
+// known, and what is not known is 0. None of these is a lab analysis of a street serving, only published
 // estimates, so the screen shows ranges. `range` is the lowest and highest kcal found for the dish.
 // Where the figures come from:
 //   calsnap.asia/vietnamese-food-calories and dulieuphapluat.vn (gia-tri-dinh-duong-mon-an) for whole
@@ -229,7 +229,7 @@ export const DISHES: Dish[] = [
   { id: 'ca-hap', name: 'Cá chép hấp gừng (200 g thịt)', group: 'protein', shape: 'fish', base: [192, 32, 7, 0], range: [192, 192],
     order: 'Cho cá hấp gừng hành, không rưới mỡ hành.',
     tweaks: [{ say: 'Không rưới mỡ hành' }, { say: 'Cuốn rau, ít bún' }] },
-  { id: 'ca-ro-phi-hap', name: 'Cá rô phi hấp (200 g thịt)', group: 'protein', shape: 'fish', base: [200, 39, 5, 0], range: [200, 200],
+  { id: 'ca-ro-phi-hap', name: 'Cá rô phi hấp (200 g thịt)', group: 'protein', shape: 'fish', base: [170, 36, 3, 0], range: [170, 170],
     order: 'Cho cá rô phi hấp, đừng chiên xù.',
     tweaks: [{ say: 'Hấp thay chiên xù' }, { say: 'Cuốn rau, ít bánh tráng' }] },
   { id: 'ca-loc-nuong', name: 'Cá lóc nướng trui (200 g thịt)', group: 'protein', shape: 'fish', base: [194, 36, 5, 0], range: [194, 194],
@@ -384,11 +384,10 @@ export const TRAPS: { name: string; group: Group; base: Macros; why: string; ins
   { name: 'Bún đậu mắm tôm', group: 'rice', base: [700, 48, 27, 66], why: 'Đậu rán, chả cốm và dồi đều nhiều mỡ.', instead: 'Đậu luộc, chân giò nạc, bỏ dồi' },
   { name: 'Xôi xéo', group: 'rice', base: [520, 14, 15, 82], why: 'Gần như chỉ có tinh bột và mỡ hành.', instead: 'Cháo gà hoặc bánh mì trứng' },
   { name: 'Gỏi ngó sen', group: 'protein', base: [615, 36, 34, 42], why: 'Gỏi trộn đường, đậu phộng và thịt ba chỉ, khoảng 34 g béo.', instead: 'Bò tái chanh, tôm hấp' },
-  { name: 'Nộm hoa chuối thịt gà', group: 'protein', base: [604, 34, 29, 50], why: 'Nhiều đậu phộng và nước trộn ngọt.', instead: 'Gà xé phay ít đậu phộng' },
   { name: 'Sinh tố bơ', group: 'drink', base: [350, 0, 0, 0], why: 'Bơ, sữa đặc và đường, khoảng 300–400 kcal một ly.', instead: 'Sinh tố dâu không sữa đặc' },
-  { name: 'Nước ép ổi (ly lớn)', group: 'drink', base: [346, 4, 0, 83], why: 'Nước ép vẫn nhiều đường, lại mất chất xơ.', instead: 'Ăn ổi nguyên trái' },
+  { name: 'Nước ép ổi (ly lớn)', group: 'drink', base: [346, 0, 0, 0], why: 'Nước ép vẫn nhiều đường, lại mất chất xơ.', instead: 'Ăn ổi nguyên trái' },
   { name: 'Trà sữa trân châu (cỡ M)', group: 'drink', base: [440, 5, 13, 76], why: 'Calo bằng một tô phở mà chỉ có 5 g đạm.', instead: 'Trà ô long không đường' },
-  { name: 'Sữa tươi trân châu', group: 'drink', base: [425, 9, 10, 75], why: 'Trân châu và đường đen là phần lớn calo.', instead: 'Sữa tươi không đường' },
-  { name: 'Nước mía', group: 'drink', base: [269, 0, 0, 67], why: 'Gần như toàn đường.', instead: 'Nước dừa hoặc trà đá' },
-  { name: 'Cà phê trứng', group: 'drink', base: [229, 9, 18, 9], why: 'Kem trứng khoảng 18 g béo.', instead: 'Cà phê đen đá' },
+  { name: 'Sữa tươi trân châu', group: 'drink', base: [425, 9, 0, 0], why: 'Trân châu nấu đường đen thêm nhiều đường, đủ topping còn cao hơn.', instead: 'Sữa tươi không đường' },
+  { name: 'Nước mía', group: 'drink', base: [269, 0, 0, 0], why: 'Gần như toàn đường.', instead: 'Nước dừa hoặc trà đá' },
+  { name: 'Cà phê trứng', group: 'drink', base: [229, 0, 0, 0], why: 'Lớp kem đánh từ lòng đỏ trứng và sữa đặc.', instead: 'Cà phê đen đá' },
 ]
