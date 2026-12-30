@@ -32,7 +32,7 @@ it('suggests another dish, and the strip stops on it', async () => {
   expect(box.querySelector('.meal').className).not.toContain('spin')
 })
 it('keeps to drinks once they are chosen', async () => {
-  await click([...box.querySelectorAll('.chip')].at(-1))
+  await click([...box.querySelectorAll('.chip')][1])
   for (let i = 0; i < 5; i++) { expect(shown().group).toBe('drink'); await click(box.querySelector('.btn.primary')) }
   expect(box.querySelectorAll('.meal-row').length).toBe(dishesIn('drink').length)
 })

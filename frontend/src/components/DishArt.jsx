@@ -49,7 +49,7 @@ const ART = {
   </>,
   glass: <>
     <path d="M52 30 62 5l9-1" fill="none" strokeWidth="4" stroke="#e5533f" />
-    <path d="M20 20h48l-6 56H26Z" fill="#e8f5ff" /><path d="M22 35h44l-4 41H26Z" fill="#f7b32b" stroke="none" />
+    <path d="M20 20h48l-6 56H26Z" fill="#e8f5ff" /><path d="M22 35h44l-4 41H26Z" fill="var(--drink, #f7b32b)" stroke="none" />
     <path d="m29 40 11-3 3 11-11 3ZM46 47l10-3 3 10-10 3Z" fill="#fff" strokeWidth="2.500" /><path d="M20 20h48l-6 56H26Z" fill="none" />
     <circle cx="67" cy="22" r="10" fill="#a4d65e" /><path d="M67 15v14M60 22h14" strokeWidth="2" />
   </>,
@@ -59,6 +59,6 @@ const ART = {
     <path d="M14 34h52q0 34-18 36H32Q14 68 14 34Z" fill="#4fae52" /><ellipse cx="40" cy="35" rx="26" ry="6" fill="#d9e59a" />
   </>,
 }
-export default function DishArt({ shape, size = 76 }) {
-  return <svg className="dish-art" viewBox="0 0 88 84" width={size} height={Math.round(size * 84 / 88)} aria-hidden="true" stroke={INK} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{ART[shape]}</svg>
+export default function DishArt({ shape, tint, size = 76 }) {
+  return <svg style={tint && { '--drink': tint }} className="dish-art" viewBox="0 0 88 84" width={size} height={Math.round(size * 84 / 88)} aria-hidden="true" stroke={INK} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{ART[shape]}</svg>
 }

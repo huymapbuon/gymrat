@@ -54,5 +54,5 @@ it('keeps to the filter and does not come back to a dish just shown', () => {
 })
 it('shows a range, or a bound for next to nothing', () => {
   expect(spread(389, 50)).toEqual([300, 450])
-  expect([5, 80, 389].map(kcalText)).toEqual(['< 10 kcal', '60–100 kcal', '300–450 kcal'])
+  expect([5, 20, 80, 389].map(kcalText)).toEqual(['< 10 kcal', '~20 kcal', '60–100 kcal', '300–450 kcal'])
 })

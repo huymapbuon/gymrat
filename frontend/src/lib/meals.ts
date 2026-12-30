@@ -32,9 +32,10 @@ export const dishTier = (d: Dish) => tierOf(asOrdered(d), d.group, isUnsure(d))
 /** An estimate as a range, 20% either way, rounded to `step`. */
 export const spread = (v: number, step: number): [number, number] =>
   [Math.round(v * .8 / step) * step, Math.round(v * 1.2 / step) * step]
-/** The kcal to show: steps of 50 for a meal, of 10 for a bite, and one bound when next to nothing. */
+/** The kcal to show: steps of 50 for a meal, of 10 for a bite, one number for a small drink. */
 export function kcalText(kcal: number): string {
   if (kcal <= 10) return '< 10 kcal'
+  if (kcal <= 40) return `~${kcal} kcal`
   return spread(kcal, kcal < 200 ? 10 : 50).join('–') + ' kcal'
 }
 
