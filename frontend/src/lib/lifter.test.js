@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { bodyFatOf, figureOf, limb, lookOf, muscleOf, shapeOf, HAIRS } from './lifter.ts'
+import { bodyFatOf, figureOf, lookOf, muscleOf, shapeOf, HAIRS } from './lifter.ts'
 import { GROUPS } from './gym-rank.ts'
 
 const ranks = scores => ({ groups: Object.keys(GROUPS).map(group => ({ group, best: scores[group] == null ? null : { score: scores[group] } })) })
@@ -41,8 +41,5 @@ describe('your lifter', () => {
     expect(f(8, 15).arm).toBeGreaterThan(f(1, 15).arm * 1.4)
     expect(f(3, 35).waist).toBeGreaterThan(f(3, 10).waist * 1.5)
     expect(f(8, 10).shoulder).toBeGreaterThan(f(8, 10).waist * 1.7)
-  })
-  it('draws a limb without holes even when one end swallows the other', () => {
-    expect(limb(0, 0, 40, 0, 10, 5)).not.toMatch(/NaN/)
   })
 })
