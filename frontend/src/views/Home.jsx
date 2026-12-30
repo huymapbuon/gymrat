@@ -41,8 +41,8 @@ import { FastingLine } from '../components/SisterApps.jsx'
 import { ChallengesCard } from '../components/Challenges.jsx'
 import { MeasurementsCard } from '../components/MeasurementsCard.jsx'
 import { isOn } from '../lib/modules.js'
+import { LOCAL, tl } from '../lib/local-build.js'
 import { Arranged, CustomizeLink } from '../components/PageLayout.jsx'
-import { LOCAL } from '../lib/local-build.js'
 
 // Home = what to do now + a quick glance. Deep charts & history live in Stats.
 export default function Home() {
@@ -260,6 +260,12 @@ export default function Home() {
       </div>}
       <SeasonDeco spot="home-hero" />
     </div>
+
+    {/* Lean food and drinks out (views/Meals.jsx), this fork only. */}
+    {LOCAL && <div className="card tap-host">
+      <CardHead icon="flame" tint="var(--orange)" title={tl('What to eat out?')} sub={tl('Lean Vietnamese food and drinks, and how to order them')}
+        open={{ onClick: () => nav('/meals') }} action={<Icon name="chevronRight" className="chev" />} />
+    </div>}
 
     {/* Christmas (lib/seasonal.js): the advent calendar's card, 1 to 24 December, from the theme's chunk. */}
     <SeasonDeco spot="home-advent" />

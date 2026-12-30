@@ -1,0 +1,31 @@
+/* Something lean to eat or drink out (views/Meals.jsx). */
+.meal-chips{margin-bottom:14px}
+.reel{--tile:128px;position:relative;overflow:hidden;margin:0 -16px 12px;padding:4px 0}
+.reel::after{content:'';position:absolute;inset:0;left:calc(50% - var(--tile) / 2);width:var(--tile);border:3px solid var(--acc);border-radius:16px;pointer-events:none}
+.reel-strip{display:flex;margin-left:calc(50% - var(--tile) / 2);transform:translateX(calc(var(--land) * var(--tile) * -1))}
+.reel-strip.run{animation:reel 1.3s cubic-bezier(.12,.75,.2,1) both}
+@keyframes reel{from{transform:translateX(0)}}
+.reel-tile{flex:none;width:var(--tile);height:154px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:var(--fs-footnote);line-height:1.25}
+.reel-tile span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.dish-art{flex:none}
+.meal-result{transition:opacity .2s}
+.meal.spin .meal-result{opacity:0;visibility:hidden}
+.meal-result>.btn{margin:2px 0 8px -10px}
+.card .meal-name{margin:0 0 4px;font-size:var(--fs-title3);font-weight:700;line-height:1.3;color:var(--label)}
+.meal-facts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:var(--fs-subhead)}
+.meal-say{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:var(--fs-body);line-height:1.4}
+.meal-more summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:600;cursor:pointer;list-style:none}
+.meal-more summary::-webkit-details-marker{display:none}
+.meal-more[open] summary .chev{transform:rotate(180deg)}
+.meal-more ul,.meal-tweaks{list-style:none;margin:0;padding:0}
+.meal-more li{padding:10px 0;border-top:var(--hair) solid var(--sep)}
+.meal-more .row{gap:10px}
+.meal-row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 0;border:0;border-top:var(--hair) solid var(--sep);background:none;color:inherit;font:inherit;text-align:start}
+.meal-row-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.meal-table{width:100%;border-collapse:collapse;margin:12px 0}
+.meal-table :is(th,td){padding:7px 4px;border-bottom:var(--hair) solid var(--sep);text-align:end;font-weight:400;white-space:nowrap}
+.meal-table th:first-child{text-align:start}
+.meal-tweaks{margin-top:8px}
+.meal-tweaks li{display:flex;justify-content:space-between;gap:12px;padding:7px 4px}
+.meal-tweaks li .small{flex:none}
+.meal-pic{text-align:center}
