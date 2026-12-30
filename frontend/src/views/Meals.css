@@ -1,0 +1,26 @@
+/* Three meals out (views/Meals.jsx). */
+.meal>.row .btn{margin-inline-end:-10px}
+.meal>.btn{margin:2px 0 -6px -10px}
+.meal-main{display:flex;align-items:center;gap:12px}
+.dish-art{flex:none}
+.meal-text{min-width:0;flex:1}
+.card .meal-name{margin:0 0 4px;font-size:var(--fs-title3);font-weight:700;line-height:1.3;color:var(--label)}
+.meal-facts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:var(--fs-subhead)}
+.meal-say{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:var(--fs-body);line-height:1.4}
+.meal.spin .dish-art{animation:meal-bob .14s linear infinite alternate}
+.meal.spin .meal-name{filter:blur(1px)}
+.meal.spin :is(.meal-facts,.meal-say){visibility:hidden}
+@keyframes meal-bob{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+.meal-total{margin-top:16px}
+.meal-sum{font-size:var(--fs-callout);font-weight:600;margin-bottom:4px}
+.meal-traps summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:600;cursor:pointer;list-style:none}
+.meal-traps summary::-webkit-details-marker{display:none}
+.meal-traps[open] .chev{transform:rotate(180deg)}
+.meal-traps ul,.meal-tweaks{list-style:none;margin:0;padding:0}
+.meal-traps li{padding:10px 0;border-top:var(--hair) solid var(--sep)}
+.meal-traps .row{gap:10px}
+.meal-table{width:100%;border-collapse:collapse;margin:8px 0 12px}
+.meal-table :is(th,td){padding:7px 4px;border-bottom:var(--hair) solid var(--sep);text-align:end;font-weight:400}
+.meal-table th:first-child{text-align:start}
+.meal-tweaks li{display:flex;justify-content:space-between;gap:12px;padding:7px 4px}
+.meal-tweaks li .small{flex:none}
