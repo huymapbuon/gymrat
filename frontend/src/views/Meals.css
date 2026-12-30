@@ -24,3 +24,4 @@
 .meal-table th:first-child{text-align:start}
 .meal-tweaks li{display:flex;justify-content:space-between;gap:12px;padding:7px 4px}
 .meal-tweaks li .small{flex:none}
+.meal-table th{white-space:nowrap}

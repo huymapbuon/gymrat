@@ -94,7 +94,7 @@ const VI = {
   'Look lean, but are not': 'Tưởng lean mà không phải',
   'Instead: {0}': 'Thay bằng: {0}',
   'Usual serving': 'Suất bình thường',
-  'Ordered this way': 'Gọi theo câu trên',
+  'Ordered this way': 'Gọi như gợi ý',
   'Protein': 'Đạm',
   'Fat': 'Béo',
   'Carbs': 'Tinh bột',

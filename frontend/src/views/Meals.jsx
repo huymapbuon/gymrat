@@ -22,17 +22,18 @@ const still = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matc
 
 function DishSheet({ dish, close }) {
   const after = asOrdered(dish)
-  const row = (label, i, unit) => <tr><th scope="row">{label}</th><td>{dish.base[i]}{unit}</td><td><b>{after[i]}{unit}</b></td></tr>
+  const about = (m, i) => '~' + (i ? m[i] + ' g' : Math.round(m[0] / 10) * 10)
+  const row = (label, i) => <tr><th scope="row">{label}</th><td>{about(dish.base, i)}</td><td><b>{about(after, i)}</b></td></tr>
   return <>
     <h3>{dish.name}</h3>
     <table className="meal-table">
       <thead><tr><th /><th scope="col">{tl('Usual serving')}</th><th scope="col">{tl('Ordered this way')}</th></tr></thead>
-      <tbody>{row('kcal', 0, '')}{row(tl('Protein'), 1, ' g')}{row(tl('Fat'), 2, ' g')}{row(tl('Carbs'), 3, ' g')}</tbody>
+      <tbody>{row('kcal', 0)}{row(tl('Protein'), 1)}{row(tl('Fat'), 2)}{row(tl('Carbs'), 3)}</tbody>
     </table>
     <ul className="meal-tweaks">{dish.tweaks.map(w => {
       const kcal = w.part && PARTS[w.part][0]
       return <li key={w.say}><span>{w.say}</span>
-        <span className="small muted">{kcal ? `${kcal > 0 ? '+' : '−'}${Math.abs(kcal)} kcal` : tl('not measured')}</span></li>
+        <span className="small muted">{kcal ? `${kcal > 0 ? '+' : '−'}${Math.round(Math.abs(kcal) / 10) * 10} kcal` : tl('not measured')}</span></li>
     })}</ul>
     {isUnsure(dish) && <p className="small muted">{tl('Sources disagree a lot on this dish.')}</p>}
     <p className="small dim">{tl('Estimates from published figures, not lab tests. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.')}</p>
