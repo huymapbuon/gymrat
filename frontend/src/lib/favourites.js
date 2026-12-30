@@ -5,6 +5,9 @@
 // personal, so it stays out of shared plan bundles (lib/plan-share.js) on purpose. Profiles
 // written before the field existed simply have no list, hence every reader tolerates undefined.
 
+import { instrTranslated, exerciseOwnName } from './i18n-core.ts'
+import { isCustomEx } from './exercises.ts'
+
 export const favIds = S => (Array.isArray(S?.favEx) ? S.favEx : [])
 
 export const isFav = (S, id) => favIds(S).includes(id)
@@ -26,6 +29,19 @@ export function sortFavouritesFirst(list, S) {
   if (!fav.length) return list
   const set = new Set(fav)
   return [...list.filter(e => set.has(e.id)), ...list.filter(e => !set.has(e.id))]
+}
+
+/**
+ * The browsing order in a language whose exercise pack covers only part of the catalogue
+ * (Vietnamese: the common gym exercises first): what is written out in it, then what has a name
+ * in it, then the rest in English. Your own exercises stay in front. A complete pack, or none,
+ * leaves the list as it was.
+ */
+export function sortTranslatedFirst(list) {
+  const group = e => (isCustomEx(e) || instrTranslated(e) ? 0 : exerciseOwnName(e) !== e.n ? 1 : 2)
+  const groups = [[], [], []]
+  for (const e of list) groups[group(e)].push(e)
+  return groups[0].some(e => !isCustomEx(e)) ? groups.flat() : list
 }
 
 /**

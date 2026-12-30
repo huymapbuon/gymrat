@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Vietnamese exercise names the way people in Vietnamese gyms say them ("kéo xô", "đá đùi", "móc
 // đùi", "bay vai"), with squat, deadlift, lunge, plank and the like left in English because that is
-// what they are called there too. Writes catalogue/i18n/vi.json; run build.mjs after it.
+// what they are called there too. Writes catalogue/i18n/vi.json; run build.mjs after it. Only the names
+// come from here: descriptions and instructions are written in vi.json by hand and are kept.
 //
 // A name is put together from a movement, the equipment and the variations below. One word it does
 // not know and the exercise keeps its English name: half a translation reads worse than none.
@@ -12,7 +13,7 @@ import { fileURLToPath } from 'node:url'
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../catalogue')
 
-const OWN = { '0150': 'kéo xô', '0197': 'kéo xô thanh pro lat', '2330': 'kéo xô hết biên độ', '0579': 'kéo xô máy', '1238': 'chèo cáp ngồi thanh cong', '1463': 'đạp đùi 45° (quay ngang)', '1464': 'đạp đùi 45° (quay lưng)', '3617': 'đạp đùi 45° chân rộng', '2277': 'đẩy ngực máy kiểu 4', '0463': 'plank', '0274': 'gập bụng', '0060': 'skull crusher tạ đòn', '0739': 'đạp đùi 45°', '0155': 'ép ngực cáp chéo' }
+const OWN = { '0150': 'kéo xô', '0197': 'kéo xô thanh pro lat', '2330': 'kéo xô hết biên độ', '0579': 'kéo xô máy', '1238': 'chèo cáp ngồi thanh cong', '1463': 'đạp đùi 45° (quay ngang)', '1464': 'đạp đùi 45° (quay lưng)', '3617': 'đạp đùi 45° chân rộng', '2277': 'đẩy ngực máy kiểu 4', '0463': 'plank', '0274': 'gập bụng', '0060': 'skull crusher tạ đòn', '0739': 'đạp đùi 45°', '0155': 'ép ngực cáp chéo', '2665': 'kéo xô máy tay rộng', '0180': 'chèo cáp thấp ngồi', '2471': 'cầu mông 2 chân trên sàn', '1197': 'squat không tạ', '0781': 'split squat không tạ', '0612': 'lunge không tạ', '0276': 'dead bug', '4553': 'bắc cầu xoay lưng trên', '4057': 'Turkish get up tạ ấm (đến tư thế chống tay)', '3732': 'curtsy lunge ôm tạ ấm', '3419': 'L-sit trên sàn', '3387': 'dips giữa 2 ghế', '3381': 'kéo người dưới gầm bàn', '3094': 'nhảy dang tay chân (jumping jack)', '1762': 'pistol squat có bám tay', '1246': 'hollow hold', '1241': 'bird dog', '1160': 'burpee', '1053': 'giãn cơ gập hông quỳ 1 gối', '0703': 'plank nghiêng nâng chân (star)', '0554': 'windmill tạ ấm', '0549': 'swing tạ ấm', '0001': 'gập bụng 3/4', '1002': 'nằm nâng chân thẳng dây kháng lực', '3666': 'đi bộ dốc trên máy chạy', '0685': 'chạy bộ', '2138': 'đạp xe tại chỗ kiểu 3', '1003': 'squat kết hợp chèo dây kháng lực', '2141': 'đi bộ trên máy elliptical', '0648': 'power clean tạ đòn', '9999': 'plank chạm gối', '6392': 'kéo xô tay cầm MAG', '2259': 'đi bộ trên máy chạy', '1759': 'pistol squat', '1269': 'ép ngực cáp chéo tay thẳng đứng', '3691': 'split squat ôm tạ đơn', '3193': 'glute-ham raise', '4465': 'lăn bóng bắp chân', '2311': 'đi máy leo cầu thang', '0316': 'bay ngực trên tạ đơn (lòng bàn tay ra trước)', '2612': 'nhảy dây', '2258': 'đi bộ', '0979': 'Pallof press dây kháng lực', '0857': 'lăn bánh xe tập bụng', '3235': 'móc đùi cáp nằm sấp', '2331': 'đạp xe kết hợp tay', '1436': 'squat tạ đòn high bar', '1161': 'chèo máy (rowing)', '0970': 'hít xà trợ lực bằng dây kháng lực', '0786': 'jerk tạ đòn', '0129': 'dips tay sau trên ghế co gối', '0100': 'vung tạ đòn kiểu trượt tuyết', '0029': 'squat trước tạ đòn (nắm kiểu clean)', '5965': 'chạy bước nhanh 1-2', '3220': 'nhảy squat dang chân', '2197': 'chạy trên máy', '2192': 'đi bộ nhẹ trên máy elliptical', '1391': 'nhón bắp chân trên máy đạp đùi', '0776': 'snatch pull tạ đòn', '0225': 'bay vai sau cáp chéo đứng', '0050': 'nâng vai tạ đòn ghế dốc lên', '0048': 'đẩy ngực trên tạ đòn nắm ngửa kiểu 2', '9002': 'bird dog plank', '8614': 'duỗi tay sau cáp 1 tay ngang ngực', '7746': 'Nordic curl', '6607': 'đi ngang dây kháng lực', '6100': 'nhảy chân sáo', '4256': 'squat 1 chân bước xuống bục', '4133': 'deadlift tạ ấm xách 1 bên', '3948': 'air squat', '3893': 'đạp xe air bike cường độ cao', '3885': 'nhảy dây double under', '3681': 'đẩy ngực ép tạ đơn', '3294': 'hít đất archer', '3182': 'frog pump thêm tạ', '2987': 'hít xà nắm ngửa tay hẹp thêm tạ', '2461': 'nằm nghiêng mở gối (clam)', '1909': 'đứng giãn đùi sau kéo mũi chân', '1801': 'giãn xô 1 tay', '1059': 'đứng giãn đùi trước', '0945': 'tư thế em bé', '0826': 'nâng chân trên xà kép', '0798': 'đứng đạp xe tại chỗ', '0667': 'hít đất nâng 1 chân', '0654': 'hít đất kéo gối lên ngực', '0517': 'windmill tạ ấm nâng cao', '0188': 'ép ngực cáp ngang ngực', '0137': 'đẩy người từ plank cẳng tay', '0128': 'quật dây thừng (battle rope)', '0104': 'cuốn cổ tay tạ đòn sau lưng', '0015': 'hít xà tay hẹp có trợ lực' }
 
 // [English, Vietnamese or a function of the exercise]. First match wins, so the longer ones lead.
 const chest = e => e.bodyPart === 'chest'
@@ -216,15 +217,19 @@ export function vietnameseName(e) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const dir = path.join(DIR, 'exercises'), out = {}
-  let all = 0
+  const dir = path.join(DIR, 'exercises'), file = path.join(DIR, 'i18n/vi.json'), out = {}
+  const before = JSON.parse(fs.readFileSync(file, 'utf8'))
+  let all = 0, named = 0
   for (const f of fs.readdirSync(dir).sort()) {
     const e = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
     if (e.variantOf) continue
     all++
     const name = vietnameseName(e)
-    if (name && name !== e.name) out[e.id] = { name }
+    const { name: _, ...text } = before[e.id] || {}
+    const row = { ...(name && name !== e.name && { name }), ...text }
+    if (row.name) named++
+    if (Object.keys(row).length) out[e.id] = row
   }
-  fs.writeFileSync(path.join(DIR, 'i18n/vi.json'), JSON.stringify(out, null, 2) + '\n')
-  console.log(`${Object.keys(out).length} of ${all} exercises have a Vietnamese name`)
+  fs.writeFileSync(file, JSON.stringify(out, null, 2) + '\n')
+  console.log(`${named} of ${all} exercises have a Vietnamese name`)
 }

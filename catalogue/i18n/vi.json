@@ -1,12 +1,60 @@
 {
   "1000": {
-    "name": "nhón bắp chân dây kháng lực 1 chân ngược"
+    "name": "nhón bắp chân dây kháng lực 1 chân ngược",
+    "description": "Nhón gót một chân với dây kháng lực. Tập bắp chân.",
+    "instructions": [
+      "Đứng hai chân rộng bằng hông, vòng dây qua nửa bàn chân trước.",
+      "Vịn vào vật chắc để giữ thăng bằng.",
+      "Nhón gót chậm lên, dồn trọng lượng vào nửa bàn chân trước.",
+      "Dừng một nhịp ở trên rồi hạ gót chậm xuống.",
+      "Lặp lại đủ số rep rồi đổi chân."
+    ]
   },
   "1001": {
-    "name": "split squat dây kháng lực 1 chân"
+    "name": "split squat dây kháng lực 1 chân",
+    "description": "Split squat một chân với dây kháng lực. Tập đùi trước và mông.",
+    "instructions": [
+      "Đứng hai chân rộng bằng hông, quấn dây kháng lực quanh cổ chân.",
+      "Bước chân phải lên trước một bước dài, chân trái lùi ra sau một bước ngắn.",
+      "Gập gối hạ người đến khi đùi phải song song với sàn, gối trái gần chạm sàn.",
+      "Đạp gót chân phải để về vị trí ban đầu.",
+      "Làm tương tự với bên kia."
+    ]
+  },
+  "1002": {
+    "name": "nằm nâng chân thẳng dây kháng lực",
+    "description": "Nằm nâng hai chân thẳng, tay giữ dây kháng lực. Tập bụng và cơ gập hông.",
+    "instructions": [
+      "Nằm ngửa, hai chân thẳng và khép.",
+      "Vòng dây qua lòng bàn chân, hai tay giữ hai đầu dây.",
+      "Siết bụng, nâng hai chân đến khi vuông góc với sàn.",
+      "Dừng một nhịp ở trên rồi hạ chân chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
+  },
+  "1003": {
+    "name": "squat kết hợp chèo dây kháng lực",
+    "description": "Squat kết hợp chèo dây kháng lực. Tập chân và lưng cùng lúc.",
+    "instructions": [
+      "Gắn dây vào điểm neo chắc, ngang hông.",
+      "Đứng quay mặt vào điểm neo, chân rộng bằng vai.",
+      "Nắm hai đầu dây, lòng bàn tay hướng vào nhau, tay duỗi ra trước.",
+      "Gập gối hạ xuống tư thế squat, lưng thẳng, ưỡn ngực.",
+      "Đứng lên và kéo dây về phía thân, ép hai bả vai lại.",
+      "Dừng một nhịp rồi thả dây chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1004": {
-    "name": "squat dây kháng lực"
+    "name": "squat dây kháng lực",
+    "description": "Squat với dây kháng lực đeo trên gối. Tập mông và đùi.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, dây đeo ngay trên gối.",
+      "Ưỡn ngực, gồng bụng, đẩy hông ra sau và gập gối hạ xuống.",
+      "Giữ gối theo hướng mũi chân, trọng lượng dồn vào gót.",
+      "Dừng một nhịp ở dưới rồi đạp gót đứng lên.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1005": {
     "name": "gập bụng dây kháng lực đứng"
@@ -83,11 +131,51 @@
   "1049": {
     "name": "đá mông có điểm tựa 1 chân trên ghế"
   },
+  "1053": {
+    "name": "giãn cơ gập hông quỳ 1 gối",
+    "description": "Quỳ một gối kiểu lunge để giãn mặt trước hông. Hợp với người ngồi nhiều.",
+    "instructions": [
+      "Quỳ một gối, chân kia đặt ra trước.",
+      "Cuộn xương chậu xuống, siết mông bên chân sau.",
+      "Đẩy nhẹ hông ra trước.",
+      "Giữ 20 đến 30 giây, thân người thẳng.",
+      "Đổi bên rồi lặp lại."
+    ]
+  },
+  "1059": {
+    "name": "đứng giãn đùi trước",
+    "description": "Đứng kéo gót về mông để giãn mặt trước đùi.",
+    "instructions": [
+      "Đứng thẳng, vịn vào vật gì đó nếu cần.",
+      "Gập một gối, nắm cổ chân.",
+      "Kéo gót về phía mông, hai gối sát nhau.",
+      "Giữ 20 đến 30 giây.",
+      "Đổi chân rồi lặp lại."
+    ]
+  },
   "1060": {
-    "name": "hip thrust tạ đòn"
+    "name": "hip thrust tạ đòn",
+    "description": "Tựa lưng trên lên ghế, gác đòn ngang hông rồi đẩy hông lên. Bài chủ lực để tập mông.",
+    "instructions": [
+      "Ngồi trên sàn, tựa lưng trên vào ghế, đặt đòn có lót đệm ngang hông.",
+      "Đặt hai bàn chân rộng bằng hông, đạp gót xuống.",
+      "Đẩy hông lên đến khi thân người song song với sàn.",
+      "Siết mông ở trên, cằm hơi thu.",
+      "Hạ hông xuống có kiểm soát.",
+      "Lặp lại, đừng ưỡn lưng dưới."
+    ]
   },
   "1061": {
-    "name": "hip thrust tạ đòn 1 chân"
+    "name": "hip thrust tạ đòn 1 chân",
+    "description": "Hip thrust tạ đòn một chân. Đòi hỏi thăng bằng và sức mông từng bên nhiều hơn.",
+    "instructions": [
+      "Tựa lưng trên lên ghế, đặt đòn có lót đệm ngang hông.",
+      "Duỗi thẳng một chân hoặc co chân đó giữ trên không.",
+      "Đạp gót chân trụ, nâng hông lên cho cân.",
+      "Siết mông ở trên, đừng xoay hông.",
+      "Hạ xuống có kiểm soát.",
+      "Làm hết số rep rồi đổi chân."
+    ]
   },
   "1062": {
     "name": "hip thrust thêm tạ 1 chân"
@@ -153,7 +241,16 @@
     "name": "nghiêng lườn dây TRX"
   },
   "1100": {
-    "name": "split squat dây TRX 1 chân"
+    "name": "split squat dây TRX 1 chân",
+    "description": "Split squat với chân sau móc trong dây TRX. Tập chân trước và thăng bằng.",
+    "instructions": [
+      "Móc chân sau vào dây, bước chân trước lên.",
+      "Đứng thẳng.",
+      "Hạ hông xuống, gối sau hướng xuống sàn.",
+      "Giữ gối trước nằm trên bàn chân.",
+      "Đạp chân đứng lên.",
+      "Đổi chân."
+    ]
   },
   "1101": {
     "name": "squat dây TRX 1 chân"
@@ -233,8 +330,39 @@
   "1155": {
     "name": "deadlift dây TRX 1 chân"
   },
+  "1160": {
+    "description": "Bài toàn thân: squat, bật chân ra plank, hít đất rồi nhảy lên. Tập sức bền và sức mạnh.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai.",
+      "Ngồi xổm xuống, chống tay lên sàn trước mặt.",
+      "Bật hai chân ra sau vào tư thế hít đất.",
+      "Hít đất một cái, giữ người thẳng.",
+      "Bật chân về lại tư thế ngồi xổm.",
+      "Nhảy mạnh lên, vươn tay qua đầu.",
+      "Tiếp đất nhẹ rồi hạ xuống làm rep tiếp theo."
+    ]
+  },
+  "1161": {
+    "name": "chèo máy (rowing)",
+    "description": "Chèo đều trên máy rowing, tập cardio và thể lực toàn thân.",
+    "instructions": [
+      "Ngồi vào máy, cài dây chân, nắm tay cầm với tay thẳng.",
+      "Đạp chân trước, sau đó hơi ngả người ra sau.",
+      "Kéo tay cầm về xương sườn dưới, khuỷu tay sát thân.",
+      "Làm ngược lại: duỗi tay, gập hông, rồi gập gối trượt lên.",
+      "Giữ nhịp đều 10 đến 30 phút ở tốc độ thoải mái."
+    ]
+  },
   "1162": {
-    "name": "đẩy vai tạ đòn đứng"
+    "name": "đẩy vai tạ đòn đứng",
+    "description": "Đứng đẩy tạ đòn qua đầu, không nhún chân. Tập vai và tay sau.",
+    "instructions": [
+      "Lấy đòn khỏi giá ở ngang vai, hai tay đặt ngay ngoài vai.",
+      "Đứng thẳng, chân rộng bằng hông, siết mông.",
+      "Đẩy đòn thẳng lên, hơi ngả đầu ra sau để tránh đòn rồi đưa đầu về.",
+      "Duỗi thẳng tay trên đầu, đòn nằm thẳng trên giữa bàn chân.",
+      "Hạ đòn có kiểm soát về ngang xương đòn."
+    ]
   },
   "1163": {
     "name": "nằm nâng chân"
@@ -264,7 +392,15 @@
     "name": "nhón bắp chân tạ đơn đứng 1 chân"
   },
   "1182": {
-    "name": "hít đất quỳ"
+    "name": "hít đất quỳ",
+    "description": "Hít đất chống gối, dễ hơn hít đất thường. Tập ngực, vai và tay sau.",
+    "instructions": [
+      "Quỳ trên sàn, hai tay chống rộng hơn vai một chút.",
+      "Giữ người thẳng từ đầu đến gối.",
+      "Gập khuỷu tay hạ ngực xuống sàn.",
+      "Đẩy lên đến khi tay thẳng.",
+      "Gồng bụng, đừng để hông võng."
+    ]
   },
   "1184": {
     "name": "kéo người dưới xà thêm tạ"
@@ -284,6 +420,17 @@
   "1196": {
     "name": "cuốn tay trước tạ đơn luân phiên kiểu 2"
   },
+  "1197": {
+    "name": "squat không tạ",
+    "description": "Squat bằng trọng lượng cơ thể. Tập đùi, mông và giúp bạn quen kỹ thuật thân dưới.",
+    "instructions": [
+      "Đứng hai chân rộng khoảng bằng vai, mũi chân hơi xoay ra ngoài.",
+      "Đẩy hông ra sau, gập gối hạ người xuống.",
+      "Xuống sâu hết mức mà gót vẫn chạm sàn và ngực vẫn ưỡn.",
+      "Đạp cả bàn chân để đứng lên.",
+      "Giữ gối theo hướng mũi chân."
+    ]
+  },
   "1198": {
     "name": "hít xà bật nhảy"
   },
@@ -291,7 +438,15 @@
     "name": "burpee tạ đơn"
   },
   "1204": {
-    "name": "kéo xô 1 tay"
+    "name": "kéo xô 1 tay",
+    "description": "Kéo xô từng tay trên cáp cao, mỗi bên xô làm việc riêng.",
+    "instructions": [
+      "Gắn tay cầm vào ròng rọc cao, ngồi quay mặt vào máy.",
+      "Một tay nắm tay cầm, ngồi thẳng.",
+      "Kéo tay cầm xuống cạnh ngực, đưa khuỷu tay về phía hông.",
+      "Dừng một nhịp rồi thả lên chậm.",
+      "Làm hết số rep rồi đổi bên."
+    ]
   },
   "1205": {
     "name": "chèo cáp xoay người ngồi 1 tay"
@@ -342,13 +497,49 @@
     "name": "cuốn búa tạ đơn ghế dốc lên luân phiên"
   },
   "1234": {
-    "name": "ưỡn lưng bánh tạ"
+    "name": "ưỡn lưng bánh tạ",
+    "description": "Ưỡn lưng trên ghế, ôm bánh tạ trước ngực. Tập lưng dưới, mông và đùi sau.",
+    "instructions": [
+      "Chỉnh ghế để hông nằm ngay qua mép đệm.",
+      "Ôm bánh tạ trước ngực, khoanh tay giữ.",
+      "Hạ thân xuống sàn, lưng phẳng.",
+      "Nâng thân lên đến khi người thẳng một đường.",
+      "Siết mông ở trên, đừng ưỡn quá mức."
+    ]
   },
   "1237": {
     "name": "chèo máy bánh tạ"
   },
   "1238": {
-    "name": "chèo cáp ngồi thanh cong"
+    "name": "chèo cáp ngồi thanh cong",
+    "description": "Ngồi chèo cáp với thanh cong. Góc cong dễ chịu cho cổ tay mà vẫn tập đủ lưng.",
+    "instructions": [
+      "Ngồi vào máy cáp thấp, đặt chân lên bệ, hơi chùng gối.",
+      "Hai tay nắm thanh cong.",
+      "Kéo thanh về xương sườn dưới, giữ lưng thẳng.",
+      "Ép hai bả vai lại.",
+      "Duỗi tay chậm, đừng gù lưng ra trước."
+    ]
+  },
+  "1241": {
+    "description": "Chống tay và gối, duỗi tay và chân đối nhau. Tập khả năng kiểm soát bụng và giữ vững lưng.",
+    "instructions": [
+      "Chống hai tay dưới vai, hai gối dưới hông.",
+      "Duỗi tay phải ra trước, chân trái ra sau.",
+      "Giữ hông cân, lưng phẳng.",
+      "Giữ một nhịp rồi thu về.",
+      "Làm bên kia, luân phiên hai bên."
+    ]
+  },
+  "1246": {
+    "description": "Nằm giữ vai và chân nhấc khỏi sàn, động tác của thể dục dụng cụ. Tập bụng sâu.",
+    "instructions": [
+      "Nằm ngửa, tay duỗi qua đầu, chân thẳng.",
+      "Ép lưng dưới xuống sàn.",
+      "Nhấc vai và chân lên khỏi sàn khoảng một gang tay.",
+      "Giữ nguyên tư thế, thở đều.",
+      "Giữ 20 đến 30 giây rồi nghỉ."
+    ]
   },
   "1247": {
     "name": "Russian twist bóng tạ"
@@ -360,7 +551,15 @@
     "name": "nhón bắp chân donkey máy"
   },
   "1254": {
-    "name": "đẩy ngực dây kháng lực"
+    "name": "đẩy ngực dây kháng lực",
+    "description": "Đẩy ngực với dây kháng lực. Tập ngực, vai và tay sau.",
+    "instructions": [
+      "Nằm ngửa trên ghế, lưng áp vào ghế, hai bàn chân đặt vững trên sàn.",
+      "Nắm úp hai đầu dây, hai tay rộng hơn vai một chút.",
+      "Đẩy dây lên khỏi ngực đến khi tay duỗi thẳng.",
+      "Hạ chậm về ngực, khuỷu tay gập khoảng 90 độ.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1255": {
     "name": "pullover tạ đòn ghế dốc xuống"
@@ -400,6 +599,17 @@
   },
   "1268": {
     "name": "đẩy ngực cáp trên bóng"
+  },
+  "1269": {
+    "name": "ép ngực cáp chéo tay thẳng đứng",
+    "description": "Đứng ép ngực với cáp, hai tay bắt chéo trước người. Tập ngực.",
+    "instructions": [
+      "Đứng giữa máy cáp, chân rộng bằng vai.",
+      "Nắm hai tay cầm, lòng bàn tay hướng xuống, dang tay sang hai bên.",
+      "Giữ tay gần thẳng, ép hai tay lại trước người và bắt chéo qua nhau.",
+      "Dừng một nhịp rồi mở tay chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1276": {
     "name": "bay ngực dưới tạ đơn 1 tay"
@@ -489,10 +699,27 @@
     "name": "chèo cáp ghế dốc lên"
   },
   "1323": {
-    "name": "chèo cáp dây thừng ngồi"
+    "name": "chèo cáp dây thừng ngồi",
+    "description": "Ngồi chèo cáp với dây thừng. Hai lòng bàn tay hướng vào nhau, tập lưng trên, xô và tay trước.",
+    "instructions": [
+      "Ngồi vào máy, đặt hai bàn chân lên bệ, hơi chùng gối.",
+      "Nắm hai đầu dây, lòng bàn tay hướng vào nhau.",
+      "Giữ lưng thẳng, hơi đổ người ra trước, khuỷu tay hơi gập.",
+      "Kéo dây về phía thân, ép hai bả vai lại.",
+      "Dừng một nhịp khi siết hết mức rồi thả chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1326": {
-    "name": "hít xà nắm ngửa"
+    "name": "hít xà nắm ngửa",
+    "description": "Treo người trên xà, nắm ngửa bàn tay và kéo đến khi cằm qua xà. Tập xô và tay trước.",
+    "instructions": [
+      "Treo người trên xà, lòng bàn tay hướng về phía mình, hai tay rộng bằng vai.",
+      "Gồng bụng, kéo người lên, dẫn bằng ngực.",
+      "Kéo tiếp đến khi cằm qua xà.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1327": {
     "name": "hít xà nắm ngửa tay hẹp"
@@ -519,7 +746,18 @@
     "name": "chèo T-bar ngược"
   },
   "1350": {
-    "name": "chèo máy ngồi"
+    "name": "chèo máy ngồi",
+    "description": "Ngồi chèo trên máy, ngực tì vào đệm. Tập lưng trên và xô, lưng dưới gần như không bị mỏi.",
+    "instructions": [
+      "Chỉnh ghế và bệ chân cho vừa.",
+      "Ngồi tì ngực vào đệm, đặt chân lên bệ.",
+      "Nắm úp tay cầm, hai tay rộng bằng vai.",
+      "Giữ lưng thẳng, gồng bụng.",
+      "Kéo tay cầm về phía thân, ép hai bả vai lại.",
+      "Dừng một nhịp khi siết hết mức.",
+      "Thả tay cầm chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1356": {
     "name": "chèo cao máy 1 tay sang bên"
@@ -540,7 +778,14 @@
     "name": "nhón bắp chân tạ đòn ngồi"
   },
   "1372": {
-    "name": "nhón bắp chân tạ đòn đứng"
+    "name": "nhón bắp chân tạ đòn đứng",
+    "description": "Gác tạ đòn lên lưng trên rồi nhón gót. Tập bắp chân và cổ chân.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, gác đòn ngang lưng trên.",
+      "Nhón gót lên cao nhất có thể, chỉ dùng mũi chân.",
+      "Dừng một nhịp ở trên rồi hạ gót chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1373": {
     "name": "nhón bắp chân đứng"
@@ -566,6 +811,17 @@
   "1387": {
     "name": "nhón bắp chân trên sàn 1 chân"
   },
+  "1391": {
+    "name": "nhón bắp chân trên máy đạp đùi",
+    "description": "Nhón bắp chân trên máy đạp đùi, chỉ dùng mũi chân. Bắp chân chịu tải trong khi lưng được đỡ.",
+    "instructions": [
+      "Ngồi vào máy đạp đùi, chỉnh ghế để gối hơi chùng khi chân đặt trên bàn đạp.",
+      "Đặt nửa bàn chân trước lên mép dưới bàn đạp, hai chân rộng bằng vai, mũi chân hướng thẳng.",
+      "Mở chốt an toàn, dùng mũi chân đẩy bàn đạp ra, gối giữ nguyên.",
+      "Dừng một nhịp rồi hạ gót chậm về đến khi bắp chân căng.",
+      "Lặp lại đủ số rep."
+    ]
+  },
   "1393": {
     "name": "nhón bắp chân máy Smith trên sàn 1 chân"
   },
@@ -579,7 +835,16 @@
     "name": "dips trên sàn trên ghế"
   },
   "1409": {
-    "name": "cầu mông tạ đòn"
+    "name": "cầu mông tạ đòn",
+    "description": "Nằm ngửa, gác tạ đòn ngang hông rồi nâng hông lên. Tập mông và đùi sau.",
+    "instructions": [
+      "Nằm ngửa, co gối, hai bàn chân đặt trên sàn.",
+      "Đặt đòn ngang hông, hai tay giữ chắc.",
+      "Siết mông và bụng, nâng hông đến khi người thẳng một đường từ gối đến vai.",
+      "Dừng một nhịp ở trên, siết mông.",
+      "Hạ hông chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1410": {
     "name": "lunge tạ đòn sang bên"
@@ -600,10 +865,40 @@
     "name": "hít xà tay rộng"
   },
   "1431": {
-    "name": "hít xà nắm ngửa có trợ lực đứng"
+    "name": "hít xà nắm ngửa có trợ lực đứng",
+    "description": "Hít xà nắm ngửa trên máy trợ lực. Tập xô và tay trước, bước đệm để hít xà nắm ngửa thật.",
+    "instructions": [
+      "Chỉnh mức trợ lực, đứng lên bệ.",
+      "Nắm tay cầm hẹp, lòng bàn tay hướng về mình, tay thẳng.",
+      "Kéo người lên, đưa khuỷu tay xuống hai bên thân.",
+      "Đưa cằm qua tay cầm.",
+      "Hạ chậm đến khi tay thẳng."
+    ]
   },
   "1432": {
-    "name": "hít xà có trợ lực đứng"
+    "name": "hít xà có trợ lực đứng",
+    "description": "Hít xà trên máy trợ lực kiểu đứng, máy đỡ bớt trọng lượng. Tập xô và lưng trên, bước đệm để hít xà thật.",
+    "instructions": [
+      "Chỉnh mức trợ lực và độ cao của máy.",
+      "Đứng quay mặt vào máy, chân rộng bằng vai.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Dùng xô và tay trước kéo người lên phía tay cầm.",
+      "Dừng một nhịp ở trên, siết lưng.",
+      "Hạ người chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
+  },
+  "1436": {
+    "name": "squat tạ đòn high bar",
+    "description": "Squat với đòn gác cao trên cầu vai, thân người thẳng hơn. Bài chủ lực cho đùi trước và mông.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mũi chân hơi xoay ra ngoài.",
+      "Gác đòn lên lưng trên, tựa trên cầu vai.",
+      "Gồng bụng, ưỡn ngực, đẩy hông ra sau và gập gối để hạ người.",
+      "Hạ đến khi đùi song song với sàn, hoặc thấp nhất mà bạn còn thấy thoải mái.",
+      "Đạp gót đứng lên, duỗi thẳng hông và gối.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1438": {
     "name": "đẩy vai tạ ấm ngồi 2 tay"
@@ -615,10 +910,26 @@
     "name": "gập bụng máy ngồi"
   },
   "1454": {
-    "name": "đẩy vai máy ngồi"
+    "name": "đẩy vai máy ngồi",
+    "description": "Đẩy vai trên máy với đường đẩy cố định. Tập vai và tay sau.",
+    "instructions": [
+      "Chỉnh ghế để tay cầm ngang vai, ngồi tựa lưng vào đệm.",
+      "Nắm tay cầm, gồng bụng.",
+      "Đẩy tay cầm qua đầu đến khi tay gần thẳng.",
+      "Dừng một nhịp ở trên, đừng nhún vai.",
+      "Hạ chậm về ngang vai rồi lặp lại."
+    ]
   },
   "1455": {
-    "name": "đẩy ngực máy kiểu 2"
+    "name": "đẩy ngực máy kiểu 2",
+    "description": "Đẩy ngực trên máy, tay đòn dẫn đường đẩy. Tập ngực và tay sau.",
+    "instructions": [
+      "Chỉnh ghế để tay cầm ngang giữa ngực.",
+      "Ngồi tựa lưng, bả vai áp vào đệm, hai bàn chân đặt vững.",
+      "Đẩy tay cầm ra trước đến khi tay gần thẳng.",
+      "Dừng một nhịp rồi đưa về chậm đến khi thấy ngực căng.",
+      "Giữ cổ tay thẳng, lưng luôn áp vào đệm."
+    ]
   },
   "1456": {
     "name": "đẩy vai tạ đòn tay hẹp đứng"
@@ -630,16 +941,42 @@
     "name": "cuốn tay trước thanh EZ ngồi"
   },
   "1459": {
-    "name": "Romanian deadlift tạ đơn"
+    "name": "Romanian deadlift tạ đơn",
+    "description": "Gập hông hạ tạ đơn dọc theo chân, lưng luôn thẳng. Tập đùi sau và mông.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mỗi tay cầm một quả tạ đơn, nắm úp.",
+      "Giữ lưng thẳng, gồng bụng, gập hông hạ tạ xuống, gối hơi chùng.",
+      "Hạ đến khi đùi sau căng rồi đạp gót, siết mông đứng lên.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1460": {
     "name": "lunge bước"
   },
   "1463": {
-    "name": "đạp đùi 45° (quay ngang)"
+    "name": "đạp đùi 45° (quay ngang)",
+    "description": "Đạp đùi trên máy 45 độ, hình quay từ bên hông. Tập đùi trước và mông, lưng có điểm tựa.",
+    "instructions": [
+      "Chỉnh ghế để gối gập khoảng 90 độ khi chân đặt trên bàn đạp.",
+      "Ngồi tựa sát lưng, hai chân đặt lên bàn đạp rộng bằng vai.",
+      "Nắm tay cầm hai bên ghế cho vững.",
+      "Đạp bàn đạp ra đến khi chân gần thẳng, đừng khóa khớp gối.",
+      "Dừng một nhịp rồi gập gối, hạ bàn đạp về chậm.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1464": {
-    "name": "đạp đùi 45° (quay lưng)"
+    "name": "đạp đùi 45° (quay lưng)",
+    "description": "Đạp đùi trên máy 45 độ, hình quay từ sau lưng. Tập đùi trước và mông, lưng có điểm tựa.",
+    "instructions": [
+      "Chỉnh ghế cho vừa, gối gập thoải mái ở vị trí thấp nhất.",
+      "Ngồi tựa lưng, hai chân đặt lên bàn đạp rộng bằng vai.",
+      "Nắm tay cầm hai bên ghế cho vững.",
+      "Duỗi chân đẩy bàn đạp ra, gót luôn áp vào bàn đạp.",
+      "Dừng một nhịp khi chân gần thẳng.",
+      "Gập gối, hạ bàn đạp về chậm và có kiểm soát.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1470": {
     "name": "plank nghiêng sang bên"
@@ -732,7 +1069,15 @@
     "name": "squat tựa tường trên bóng"
   },
   "1568": {
-    "name": "swing tạ ấm 1 tay"
+    "name": "swing tạ ấm 1 tay",
+    "description": "Vung tạ ấm bằng một tay, lực đến từ hông. Tập mông, đùi sau, lưng và thể lực.",
+    "instructions": [
+      "Đứng hai chân rộng hơn vai một chút, một tay cầm tạ ấm.",
+      "Gập hông, vung tạ ra sau giữa hai chân.",
+      "Bật hông ra trước để tạ tự bay lên ngang ngực.",
+      "Thả lỏng tay, giữ lưng thẳng.",
+      "Để tạ rơi về rồi gập hông tiếp, đủ số rep thì đổi tay."
+    ]
   },
   "1569": {
     "name": "deadlift tạ ấm 1 chân"
@@ -771,7 +1116,15 @@
     "name": "squat tựa tường thêm tạ trên bóng"
   },
   "1605": {
-    "name": "kéo cáp tay sau thanh EZ"
+    "name": "kéo cáp tay sau thanh EZ",
+    "description": "Kéo cáp tay sau với thanh EZ, bài quen thuộc để tập mặt sau cánh tay.",
+    "instructions": [
+      "Gắn thanh EZ vào ròng rọc cao, nắm hai tay rộng bằng vai.",
+      "Ép khuỷu tay sát hai bên thân.",
+      "Đẩy thanh xuống đến khi tay duỗi thẳng.",
+      "Siết tay sau một nhịp.",
+      "Thả thanh lên chậm đến khi cẳng tay cao hơn mức song song với sàn một chút."
+    ]
   },
   "1606": {
     "name": "kéo cáp tay sau thanh EZ nắm ngửa"
@@ -813,7 +1166,15 @@
     "name": "cuốn tay trước thanh EZ tay hẹp ghế preacher"
   },
   "1628": {
-    "name": "cuốn tay trước thanh EZ spider"
+    "name": "cuốn tay trước thanh EZ spider",
+    "description": "Nằm tì ngực trên ghế dốc, cuốn thanh EZ. Cô lập tay trước, không đung đưa được.",
+    "instructions": [
+      "Nằm tì ngực lên ghế dốc, hai chân chạm sàn.",
+      "Để tay buông thẳng xuống, nắm ngửa thanh EZ.",
+      "Giữ yên bắp tay, cuốn thanh lên phía mặt.",
+      "Siết tay trước ở trên.",
+      "Hạ chậm đến khi tay thẳng."
+    ]
   },
   "1629": {
     "name": "cuốn tay trước tạ đòn tay rộng đứng"
@@ -1026,19 +1387,70 @@
     "name": "duỗi tay sau máy Smith ghế dốc lên"
   },
   "1755": {
-    "name": "dips tay sau thêm tạ"
+    "name": "dips tay sau thêm tạ",
+    "description": "Dips tay sau trên ghế, chân duỗi và đặt thêm tạ. Nặng hơn bản không tạ.",
+    "instructions": [
+      "Ngồi ở mép ghế, hai tay nắm mép ghế cạnh hông, đặt tạ lên đùi.",
+      "Đưa mông ra trước khỏi ghế, chân duỗi ra trước.",
+      "Giữ lưng sát ghế, khuỷu tay hơi gập.",
+      "Gập khuỷu tay hạ người đến khi bắp tay song song với sàn.",
+      "Đẩy người lên đến khi tay duỗi thẳng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "1756": {
     "name": "deadlift tạ đòn 1 chân"
   },
   "1757": {
-    "name": "deadlift tạ đơn 1 chân"
+    "name": "deadlift tạ đơn 1 chân",
+    "description": "Gập hông trên một chân, tay cầm tạ đơn. Tập mông, đùi sau và thăng bằng.",
+    "instructions": [
+      "Đứng hai chân rộng bằng hông, tay phải cầm tạ đơn.",
+      "Dồn trọng lượng sang chân trái, nhấc nhẹ chân phải khỏi sàn.",
+      "Giữ lưng thẳng, gập hông hạ tạ xuống.",
+      "Đồng thời duỗi chân phải thẳng ra sau, gối trái hơi chùng.",
+      "Hạ đến khi thân và chân phải song song với sàn.",
+      "Dừng một nhịp rồi siết mông và đùi sau để đứng lên.",
+      "Lặp lại đủ số rep rồi đổi bên."
+    ]
   },
   "1758": {
     "name": "gập bụng sit-up có trợ lực"
   },
+  "1759": {
+    "name": "pistol squat",
+    "description": "Squat sâu bằng một chân, chân kia duỗi ra trước. Tập sức mạnh chân, thăng bằng và độ linh hoạt.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, hai tay duỗi ra trước.",
+      "Nhấc chân phải khỏi sàn, duỗi ra trước.",
+      "Gập gối trái, đẩy hông ra sau, hạ người chậm xuống.",
+      "Ưỡn ngực, giữ lưng thẳng trong lúc hạ.",
+      "Hạ đến khi đùi trái song song với sàn, hoặc thấp nhất mà bạn còn kiểm soát được.",
+      "Dừng một nhịp ở dưới rồi đạp gót chân trái đứng lên.",
+      "Lặp lại đủ số rep rồi đổi chân."
+    ]
+  },
   "1760": {
-    "name": "goblet squat tạ đơn"
+    "name": "goblet squat tạ đơn",
+    "description": "Squat ôm một quả tạ đơn trước ngực. Tập đùi trước và mông, giúp giữ thân thẳng.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, hai tay ôm tạ đơn dựng đứng sát ngực.",
+      "Ưỡn ngực, gồng bụng, đẩy hông ra sau và gập gối để hạ người.",
+      "Hạ đến khi đùi song song với sàn, hoặc thấp nhất mà bạn còn thấy thoải mái.",
+      "Dừng một nhịp ở dưới rồi đạp gót đứng lên.",
+      "Lặp lại đủ số rep."
+    ]
+  },
+  "1762": {
+    "name": "pistol squat có bám tay",
+    "description": "Pistol squat có bám tay để giữ thăng bằng. Tập sức mạnh từng chân, bước đệm trước khi làm pistol không bám.",
+    "instructions": [
+      "Đứng cạnh một điểm tựa chắc, bám bằng một hoặc hai tay.",
+      "Nâng một chân ra trước, đứng thăng bằng trên chân kia.",
+      "Đẩy hông ra sau, gập gối hạ xuống thấp nhất mà bạn còn kiểm soát được.",
+      "Giữ gót chạm sàn, gối theo hướng mũi chân.",
+      "Đạp chân đứng lên, chỉ bám khi cần, rồi đổi chân."
+    ]
   },
   "1767": {
     "name": "dips tay sau thêm tạ xà kép cáp cao"
@@ -1048,6 +1460,17 @@
   },
   "1771": {
     "name": "duỗi tay sau quỳ"
+  },
+  "1801": {
+    "name": "giãn xô 1 tay",
+    "description": "Vươn một tay qua đầu và nghiêng người để giãn xô từng bên. Dễ nhận ra bên nào căng hơn.",
+    "instructions": [
+      "Đứng thẳng, một tay nắm cột hoặc khung cao hơn đầu.",
+      "Ngả người ra xa tay đó, đẩy hông ra sau một chút đến khi thấy sườn căng.",
+      "Thả lỏng vai, thở chậm và đều.",
+      "Giữ 20 đến 30 giây, đừng nhún.",
+      "Thả ra nhẹ nhàng, lặp lại rồi đổi bên."
+    ]
   },
   "1851": {
     "name": "push press ghế dốc lên"
@@ -1074,7 +1497,15 @@
     "name": "dạng đùi ngồi kiểu 2"
   },
   "1870": {
-    "name": "kéo xô máy bánh tạ"
+    "name": "kéo xô máy bánh tạ",
+    "description": "Kéo xô trên máy lắp bánh tạ. Tập xô và lưng trên.",
+    "instructions": [
+      "Chỉnh ghế, nắm tay cầm trên đầu.",
+      "Ngồi thẳng, ưỡn ngực.",
+      "Kéo xuống đến khi tay cầm ngang ngực.",
+      "Ép hai bả vai lại.",
+      "Thả lên chậm đến khi xô giãn hết."
+    ]
   },
   "1871": {
     "name": "dips tay sau máy bánh tạ"
@@ -1083,7 +1514,15 @@
     "name": "cuốn tay trước máy bánh tạ ghế preacher"
   },
   "1873": {
-    "name": "đá đùi máy bánh tạ"
+    "name": "đá đùi máy bánh tạ",
+    "description": "Đá đùi trên máy lắp bánh tạ, cô lập đùi trước.",
+    "instructions": [
+      "Ngồi tựa lưng, đặt cẳng chân sau con lăn.",
+      "Nắm tay cầm.",
+      "Duỗi gối đến khi chân thẳng.",
+      "Siết đùi trước ở trên.",
+      "Hạ chậm, có kiểm soát."
+    ]
   },
   "1874": {
     "name": "đá đùi máy bánh tạ luân phiên"
@@ -1094,8 +1533,27 @@
   "1876": {
     "name": "bay vai máy bánh tạ"
   },
+  "1909": {
+    "name": "đứng giãn đùi sau kéo mũi chân",
+    "description": "Đứng gác gót trên sàn, kéo mũi chân lên để giãn đùi sau và bắp chân.",
+    "instructions": [
+      "Đứng thẳng, bước một chân ra trước, chống gót, kéo mũi chân lên.",
+      "Giữ chân trước thẳng, gối sau hơi chùng.",
+      "Gập người ở hông, lưng phẳng, đến khi thấy đùi sau căng.",
+      "Mở ngực, đừng gù lưng.",
+      "Giữ 20 đến 30 giây rồi đổi bên."
+    ]
+  },
   "2071": {
-    "name": "hip thrust 1 chân"
+    "name": "hip thrust 1 chân",
+    "description": "Hip thrust một chân, mông làm việc nặng và phải giữ hông cho vững.",
+    "instructions": [
+      "Ngồi tựa lưng trên vào ghế, một bàn chân đặt trên sàn.",
+      "Duỗi chân kia hoặc giữ trên không.",
+      "Đạp gót nâng hông lên đến khi thân song song với sàn.",
+      "Siết mông ở trên rồi hạ có kiểm soát.",
+      "Làm hết số rep rồi đổi chân."
+    ]
   },
   "2072": {
     "name": "hip thrust"
@@ -1104,13 +1562,48 @@
     "name": "gập bụng thêm tạ ghế dốc xuống"
   },
   "2133": {
-    "name": "xách tạ đi bộ"
+    "name": "xách tạ đi bộ",
+    "description": "Mỗi tay xách một quả tạ đơn và đi bộ với người thẳng. Tập lực nắm, bụng và sức mạnh toàn thân.",
+    "instructions": [
+      "Đứng thẳng, mỗi tay cầm một quả tạ đơn, lòng bàn tay hướng vào người.",
+      "Giữ lưng thẳng, kéo vai ra sau.",
+      "Bước ngắn, có kiểm soát, giữ người thẳng.",
+      "Đi đủ quãng đường hoặc thời gian bạn đặt ra.",
+      "Khi xong, dừng hẳn rồi hạ tạ xuống cẩn thận."
+    ]
   },
   "2135": {
     "name": "plank thêm tạ"
   },
   "2137": {
     "name": "đẩy vai Arnold tạ đơn"
+  },
+  "2138": {
+    "name": "đạp xe tại chỗ kiểu 3",
+    "description": "Đạp xe tại chỗ với nhịp đều vừa sức. Tập sức bền và chân.",
+    "instructions": [
+      "Chỉnh độ cao và vị trí yên cho vừa người.",
+      "Đặt chân lên bàn đạp, cài dây nếu có.",
+      "Bắt đầu đạp với tốc độ thoải mái.",
+      "Giữ nhịp đều, tăng kháng lực khi muốn.",
+      "Gồng nhẹ bụng để giữ người vững và đúng tư thế.",
+      "Đạp đủ thời gian bạn đặt ra.",
+      "Giảm dần kháng lực và tốc độ rồi mới dừng hẳn.",
+      "Giãn chân và hạ nhiệt sau buổi tập."
+    ]
+  },
+  "2141": {
+    "name": "đi bộ trên máy elliptical",
+    "description": "Đi bộ nhẹ nhàng trên máy elliptical. Cardio ít va đập, tập sức bền.",
+    "instructions": [
+      "Chỉnh kháng lực và độ dốc theo ý bạn.",
+      "Bước lên bàn đạp, nắm nhẹ tay cầm.",
+      "Đạp chân xuống, đồng thời kéo tay cầm về phía mình.",
+      "Đẩy và kéo luân phiên như đang đi bộ hoặc chạy.",
+      "Giữ nhịp đều, gồng bụng trong suốt bài.",
+      "Tập đủ thời gian bạn đặt ra.",
+      "Giảm dần cường độ và tốc độ trước khi bước xuống."
+    ]
   },
   "2144": {
     "name": "đẩy ngực cáp ngồi"
@@ -1160,17 +1653,92 @@
   "2189": {
     "name": "duỗi tay sau tạ đơn ngồi"
   },
+  "2192": {
+    "name": "đi bộ nhẹ trên máy elliptical",
+    "description": "Đi đều trên máy elliptical, ít va đập. Tập sức bền và chân mà khớp không bị dằn.",
+    "instructions": [
+      "Bước lên bàn đạp, nắm tay cầm.",
+      "Bắt đầu đi về trước với nhịp đều.",
+      "Đứng thẳng, vai thả lỏng.",
+      "Chọn kháng lực và tốc độ mà bạn giữ được trong khi vẫn thở đều.",
+      "Tập 15 đến 45 phút.",
+      "Giảm tốc độ khoảng một phút rồi mới bước xuống."
+    ]
+  },
+  "2197": {
+    "name": "chạy trên máy",
+    "description": "Chạy đều trên máy để tăng sức bền và đốt năng lượng.",
+    "instructions": [
+      "Bước lên băng chạy, kẹp khóa an toàn vào áo.",
+      "Bắt đầu bằng đi bộ rồi tăng dần đến tốc độ chạy nhẹ thoải mái.",
+      "Ưỡn ngực, vung tay thả lỏng hai bên.",
+      "Tiếp đất nhẹ ngay dưới hông, bước nhanh và ngắn.",
+      "Chạy 10 đến 30 phút ở tốc độ còn thở đều được.",
+      "Đi bộ vài phút để hạ nhiệt."
+    ]
+  },
   "2198": {
     "name": "duỗi tay sau máy kiểu 3"
   },
   "2224": {
-    "name": "đạp đùi 45°"
+    "name": "đạp đùi 45°",
+    "description": "Đạp đùi trên máy 45 độ, tập đùi và hông trong khi lưng được đỡ.",
+    "instructions": [
+      "Ngồi vào ghế, lưng và đầu áp sát đệm.",
+      "Đặt hai chân rộng bằng vai ở giữa bàn đạp.",
+      "Mở chốt an toàn, hạ bàn đạp đến khi gối gập khoảng 90 độ.",
+      "Giữ lưng dưới áp vào đệm trong lúc hạ.",
+      "Đạp cả bàn chân để duỗi chân, đừng khóa khớp gối.",
+      "Hạ có kiểm soát rồi lặp lại."
+    ]
   },
   "2234": {
-    "name": "bay vai tạ đơn đứng"
+    "name": "bay vai tạ đơn đứng",
+    "description": "Đứng nâng tạ đơn sang hai bên để tập vai giữa.",
+    "instructions": [
+      "Đứng thẳng, mỗi tay cầm một quả tạ đơn bên hông, lòng bàn tay hướng vào trong.",
+      "Khuỷu tay hơi gập, gồng bụng.",
+      "Nâng hai tay sang hai bên đến ngang vai.",
+      "Dẫn bằng khuỷu tay, đừng nhún vai.",
+      "Dừng một nhịp ở trên.",
+      "Hạ chậm rồi lặp lại."
+    ]
   },
   "2249": {
-    "name": "kéo cáp tay sau thanh chữ V"
+    "name": "kéo cáp tay sau thanh chữ V",
+    "description": "Kéo cáp xuống với thanh chữ V, cô lập tay sau.",
+    "instructions": [
+      "Gắn thanh chữ V vào ròng rọc cao, đứng quay mặt vào máy.",
+      "Nắm thanh, ép khuỷu tay sát hai bên thân.",
+      "Đẩy thanh xuống đến khi tay duỗi thẳng.",
+      "Siết tay sau một nhịp ở dưới.",
+      "Để thanh đi lên đến khi cẳng tay cao hơn mức song song với sàn một chút.",
+      "Giữ yên bắp tay trong cả set."
+    ]
+  },
+  "2258": {
+    "name": "đi bộ",
+    "description": "Đi bộ từ thong thả đến nhanh. Cách đơn giản để tăng sức bền và vận động mỗi ngày.",
+    "instructions": [
+      "Đứng thẳng, vai thả lỏng, mắt nhìn trước.",
+      "Bắt đầu đi với sải chân tự nhiên.",
+      "Vung tay nhẹ, ngược nhịp với chân.",
+      "Tiếp đất nhẹ bằng gót rồi lăn tới mũi chân.",
+      "Giữ tốc độ mà bạn vẫn thở thoải mái.",
+      "Đi 20 đến 60 phút."
+    ]
+  },
+  "2259": {
+    "name": "đi bộ trên máy chạy",
+    "description": "Đi bộ trên máy chạy, tự chỉnh được tốc độ và độ dốc. Cardio đều, ít va đập.",
+    "instructions": [
+      "Bước lên băng chạy, vịn tay cầm và bắt đầu ở tốc độ chậm.",
+      "Tăng dần đến tốc độ đi thoải mái.",
+      "Bỏ tay khỏi tay vịn, vung tay tự nhiên.",
+      "Ngẩng đầu, bước đều.",
+      "Tăng độ dốc nếu muốn khó hơn.",
+      "Đi 20 đến 45 phút, giảm tốc độ rồi mới bước xuống."
+    ]
   },
   "2265": {
     "name": "chèo máy ngồi kiểu 2"
@@ -1185,7 +1753,16 @@
     "name": "gập bụng máy nằm"
   },
   "2277": {
-    "name": "đẩy ngực máy kiểu 4"
+    "name": "đẩy ngực máy kiểu 4",
+    "description": "Đẩy ngực trên máy lắp bánh tạ, đường đẩy cố định. Tập ngực và tay sau.",
+    "instructions": [
+      "Chỉnh ghế để tay cầm ngang giữa ngực.",
+      "Ngồi tựa lưng, ép hai bả vai lại.",
+      "Đẩy tay cầm ra trước đến khi tay gần thẳng.",
+      "Đừng khóa khuỷu tay.",
+      "Đưa về chậm đến khi thấy ngực căng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "2278": {
     "name": "đẩy ngực dưới máy kiểu 2"
@@ -1200,10 +1777,28 @@
     "name": "đạp bắp chân máy"
   },
   "2290": {
-    "name": "squat Bulgarian tạ đơn"
+    "name": "squat Bulgarian tạ đơn",
+    "description": "Squat một chân với chân sau gác lên ghế. Tập sức mạnh chân và thăng bằng.",
+    "instructions": [
+      "Đứng cách ghế một sải chân, mỗi tay cầm một quả tạ đơn.",
+      "Gác mu bàn chân sau lên ghế.",
+      "Hạ thẳng người xuống đến khi đùi trước gần song song với sàn.",
+      "Giữ thân thẳng, gối trước theo hướng mũi chân.",
+      "Đạp gót chân trước để đứng lên.",
+      "Làm hết số rep rồi đổi chân."
+    ]
   },
   "2291": {
-    "name": "kéo xô tay rộng"
+    "name": "kéo xô tay rộng",
+    "description": "Kéo xô tay rộng để tập bề ngang của lưng.",
+    "instructions": [
+      "Ngồi vào máy, chèn đùi dưới đệm cho chắc.",
+      "Nắm úp thanh, hai tay thật rộng.",
+      "Hơi ngả người ra sau, kéo thanh xuống ngực trên.",
+      "Kéo khuỷu tay xuống và ra sau, ép hai bả vai lại.",
+      "Thả thanh lên có kiểm soát đến khi tay duỗi thẳng.",
+      "Đừng đung đưa người."
+    ]
   },
   "2292": {
     "name": "bay vai sau tạ đơn"
@@ -1216,6 +1811,19 @@
   },
   "2300": {
     "name": "kéo người dưới xà co gối"
+  },
+  "2311": {
+    "name": "đi máy leo cầu thang",
+    "description": "Bước đều trên máy leo cầu thang. Cardio nặng nhưng ít va đập, tập chân và mông.",
+    "instructions": [
+      "Chỉnh máy ở mức vừa sức.",
+      "Bước lên máy, vịn tay cầm cho vững.",
+      "Bắt đầu bước từng chân, luân phiên hai bên.",
+      "Giữ người thẳng, gồng bụng.",
+      "Bước đủ thời gian hoặc quãng đường bạn đặt ra.",
+      "Tăng dần cường độ hoặc tốc độ khi đã quen.",
+      "Nhớ hạ nhiệt và giãn cơ sau khi tập."
+    ]
   },
   "2314": {
     "name": "gập bụng máy nằm kiểu 2"
@@ -1236,7 +1844,27 @@
     "name": "chèo tạ đơn nắm ngửa"
   },
   "2330": {
-    "name": "kéo xô hết biên độ"
+    "name": "kéo xô hết biên độ",
+    "description": "Kéo xô trên máy cáp, đi hết biên độ. Tập xô và lưng trên.",
+    "instructions": [
+      "Ngồi vào máy, đưa gối vào dưới đệm.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Hơi ngả người ra sau, ưỡn ngực, giữ độ cong tự nhiên của lưng dưới.",
+      "Kéo thanh xuống ngực trên, ép hai bả vai lại.",
+      "Dừng một nhịp ở dưới rồi thả lên chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
+  },
+  "2331": {
+    "name": "đạp xe kết hợp tay",
+    "description": "Đạp xe với tay và chân cùng chuyển động. Cardio đều, ít va đập.",
+    "instructions": [
+      "Chỉnh độ cao yên, ngồi vào máy.",
+      "Đặt chân lên bàn đạp, nắm tay cầm.",
+      "Bắt đầu đạp đều, có kiểm soát.",
+      "Giữ nhịp, tăng kháng lực nếu muốn.",
+      "Đạp đủ thời gian bạn đặt ra."
+    ]
   },
   "2334": {
     "name": "đạp bắp chân máy nằm"
@@ -1248,7 +1876,15 @@
     "name": "dips ngực tay rộng xà kép cáp cao"
   },
   "2364": {
-    "name": "dips ngực có trợ lực tay rộng quỳ"
+    "name": "dips ngực có trợ lực tay rộng quỳ",
+    "description": "Dips ngực tay rộng trên máy trợ lực, quỳ trên đệm. Tập ngực với trọng lượng nhẹ hơn cơ thể.",
+    "instructions": [
+      "Chỉnh máy vừa tầm, đặt gối chắc trên đệm.",
+      "Nắm tay cầm rộng, khuỷu tay hơi gập.",
+      "Gập khuỷu tay hạ người đến khi bắp tay song song với sàn.",
+      "Đẩy người lên đến khi tay duỗi thẳng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "2365": {
     "name": "pullover tạ đơn thẳng tay kiểu 2"
@@ -1301,6 +1937,17 @@
   "2432": {
     "name": "đẩy ngực tay hẹp thanh EZ"
   },
+  "2461": {
+    "name": "nằm nghiêng mở gối (clam)",
+    "description": "Nằm nghiêng, mở gối trên ra như vỏ sò. Tập hông ngoài và mông.",
+    "instructions": [
+      "Nằm nghiêng, co gối, hai bàn chân chồng lên nhau, đầu gối lên tay.",
+      "Giữ hai hông chồng thẳng, gồng nhẹ bụng.",
+      "Mở gối trên lên, hai bàn chân vẫn chạm nhau.",
+      "Dừng một nhịp ở trên rồi hạ chậm.",
+      "Làm hết số rep rồi đổi bên."
+    ]
+  },
   "2462": {
     "name": "dips ngực thanh thẳng"
   },
@@ -1309,6 +1956,18 @@
   },
   "2470": {
     "name": "bay vai sau tạ đơn nằm trên sàn"
+  },
+  "2471": {
+    "name": "cầu mông 2 chân trên sàn",
+    "description": "Nằm nâng hông với hai chân đặt trên sàn. Tập mông và đùi sau.",
+    "instructions": [
+      "Nằm ngửa, co gối, hai bàn chân đặt trên sàn.",
+      "Đặt hai tay dọc thân.",
+      "Đạp gót, nâng hông lên.",
+      "Để người thẳng một đường từ vai đến gối.",
+      "Siết mông ở trên.",
+      "Hạ chậm rồi lặp lại."
+    ]
   },
   "2473": {
     "name": "cầu mông 1 chân trên ghế"
@@ -1352,11 +2011,30 @@
   "2589": {
     "name": "skull crusher tạ đơn kiểu 2"
   },
+  "2612": {
+    "name": "nhảy dây",
+    "description": "Nhảy dây với nhịp đều. Bài cardio quen thuộc, tập sức bền và phối hợp.",
+    "instructions": [
+      "Nắm hai tay cầm, lòng bàn tay hướng vào trong.",
+      "Đứng thoải mái, hơi chùng gối.",
+      "Quay dây qua đầu và nhảy qua khi dây tới chân.",
+      "Tiếp đất nhẹ bằng nửa bàn chân trước, nhảy tiếp khi dây quay lại.",
+      "Nhảy đủ thời gian hoặc số lần bạn đặt ra."
+    ]
+  },
   "2616": {
     "name": "kéo xô thanh chữ V"
   },
   "2656": {
-    "name": "cuốn tay trước cáp 1 tay kiểu 2"
+    "name": "cuốn tay trước cáp 1 tay kiểu 2",
+    "description": "Cuốn tay trước một tay với cáp. Cáp căng đều, tập riêng từng tay.",
+    "instructions": [
+      "Đứng quay mặt vào máy, tay cầm ở vị trí thấp, nắm một tay, lòng bàn tay hướng lên.",
+      "Khuỷu tay sát thân.",
+      "Cuốn tay cầm lên phía vai, siết tay trước.",
+      "Hạ chậm đến khi tay gần thẳng.",
+      "Làm hết số rep rồi đổi tay."
+    ]
   },
   "2659": {
     "name": "đẩy ngực trên máy bánh tạ"
@@ -1377,7 +2055,15 @@
     "name": "chèo máy bánh tạ ngồi"
   },
   "2665": {
-    "name": "kéo xô máy tay rộng sang bên"
+    "name": "kéo xô máy tay rộng",
+    "description": "Kéo xô trên máy với tay nắm rộng, tập bề ngang của lưng.",
+    "instructions": [
+      "Chỉnh ghế và đệm chặn đùi, nắm hai tay cầm rộng.",
+      "Ngồi thẳng, ưỡn ngực.",
+      "Kéo tay cầm xuống ngực trên, dẫn bằng khuỷu tay.",
+      "Siết xô rồi thả tay cầm lên chậm.",
+      "Đừng ngả người quá nhiều hay lấy đà."
+    ]
   },
   "2666": {
     "name": "nhón bắp chân máy bánh tạ ngồi kiểu 2"
@@ -1482,10 +2168,25 @@
     "name": "xách tạ đi bộ trap bar"
   },
   "2917": {
-    "name": "xách tạ đi bộ tạ đơn"
+    "name": "xách tạ đi bộ tạ đơn",
+    "description": "Mỗi tay xách một quả tạ đơn nặng và đi bộ. Tập lực nắm, cầu vai và tư thế.",
+    "instructions": [
+      "Mỗi tay cầm một quả tạ đơn bên hông, đứng thẳng.",
+      "Kéo vai ra sau và xuống, gồng bụng.",
+      "Đi bước nhanh, có kiểm soát, đừng để tạ đung đưa.",
+      "Đi hết quãng đường rồi hạ tạ xuống an toàn."
+    ]
   },
   "2921": {
-    "name": "hít đất pike"
+    "name": "hít đất pike",
+    "description": "Hít đất với hông nâng cao để lực đẩy đi qua đầu. Tập vai chỉ bằng trọng lượng cơ thể.",
+    "instructions": [
+      "Vào tư thế hít đất, bước chân lại gần và nâng hông lên thành hình chữ V ngược.",
+      "Giữ tay và lưng thẳng.",
+      "Gập khuỷu tay, hạ đỉnh đầu về phía sàn.",
+      "Đẩy lên đến khi tay duỗi thẳng.",
+      "Gồng bụng trong suốt bài."
+    ]
   },
   "2922": {
     "name": "cuốn tay trước đứng"
@@ -1541,6 +2242,18 @@
   "2982": {
     "name": "đẩy ngực nằm sàn tạ đơn luân phiên"
   },
+  "2987": {
+    "name": "hít xà nắm ngửa tay hẹp thêm tạ",
+    "description": "Hít xà nắm ngửa tay hẹp, đeo thêm tạ. Tập xô, tay trước và lưng trên.",
+    "instructions": [
+      "Đứng trước khung, nắm ngửa thanh, hai tay hẹp hơn hoặc bằng vai.",
+      "Treo người, tay duỗi thẳng, chân rời sàn, thân thẳng.",
+      "Dùng lưng kéo người lên, khuỷu tay sát thân.",
+      "Kéo đến khi cằm qua thanh rồi dừng một nhịp.",
+      "Hạ người chậm xuống đến khi tay duỗi hết.",
+      "Lặp lại đủ số rep."
+    ]
+  },
   "2996": {
     "name": "đẩy vai dây kháng lực 1 tay"
   },
@@ -1592,6 +2305,18 @@
   "3084": {
     "name": "cuốn tay trước tạ đơn ghế preacher 1 tay"
   },
+  "3094": {
+    "name": "nhảy dang tay chân (jumping jack)",
+    "description": "Nhảy dang tay chân rồi thu về. Bài khởi động toàn thân đơn giản, làm nhịp tim tăng nhanh.",
+    "instructions": [
+      "Đứng khép chân, hai tay để dọc thân.",
+      "Nhảy dang hai chân, đồng thời vung tay lên qua đầu.",
+      "Nhảy khép về vị trí ban đầu.",
+      "Tiếp đất nhẹ bằng nửa bàn chân trước.",
+      "Giữ nhịp đều.",
+      "Làm liên tục 30 đến 60 giây."
+    ]
+  },
   "3096": {
     "name": "chèo máy bánh tạ tay hẹp ngồi luân phiên"
   },
@@ -1599,7 +2324,16 @@
     "name": "chèo máy bánh tạ tay hẹp ngồi"
   },
   "3110": {
-    "name": "hip thrust máy Smith"
+    "name": "hip thrust máy Smith",
+    "description": "Hip thrust trên máy Smith, đường đi của thanh cố định nên dễ dồn lực vào mông.",
+    "instructions": [
+      "Ngồi trên sàn, tựa lưng trên vào ghế, thanh máy Smith ngang hông.",
+      "Lót đệm cho thanh, đặt vào nếp gấp hông.",
+      "Đặt hai bàn chân rộng bằng hông, mở khóa thanh.",
+      "Đạp gót, đẩy hông lên đến khi thân song song với sàn.",
+      "Siết mông ở trên.",
+      "Hạ chậm rồi lặp lại."
+    ]
   },
   "3114": {
     "name": "đá mông thẳng chân quỳ"
@@ -1640,17 +2374,73 @@
   "3180": {
     "name": "ưỡn lưng ghế dốc lên ngược"
   },
+  "3182": {
+    "name": "frog pump thêm tạ",
+    "description": "Nâng hông với hai lòng bàn chân áp vào nhau, đặt thêm tạ trên hông. Tập mông.",
+    "instructions": [
+      "Nằm ngửa, áp hai lòng bàn chân vào nhau, mở gối sang hai bên.",
+      "Đặt tạ lên hông.",
+      "Siết mông đẩy hông lên.",
+      "Dừng một nhịp ở trên.",
+      "Hạ xuống rồi lặp lại."
+    ]
+  },
   "3187": {
     "name": "goblet squat tạ ấm bật nhảy"
+  },
+  "3193": {
+    "description": "Nằm sấp trên ghế glute-ham rồi dùng đùi sau nâng thân lên. Tập đùi sau, mông và lưng dưới.",
+    "instructions": [
+      "Chỉnh ghế glute-ham cho vừa người.",
+      "Nằm sấp trên ghế, cổ chân được giữ chắc.",
+      "Đặt tay trước ngực hoặc khoanh tay trước ngực.",
+      "Dùng đùi sau và mông nâng thân trên lên.",
+      "Nâng đến khi người thẳng một đường từ đầu đến gót.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "3200": {
     "name": "chèo máy thanh chữ V"
   },
   "3211": {
-    "name": "hít đất quỳ"
+    "name": "hít đất quỳ",
+    "description": "Hít đất chống gối, hợp với người mới. Tập ngực, vai và tay sau, nhẹ hơn hít đất thường.",
+    "instructions": [
+      "Quỳ trên sàn, chống hai tay rộng bằng vai, ngón tay hướng ra trước.",
+      "Đưa gối ra sau để người thẳng một đường từ đầu đến gối.",
+      "Gồng bụng, gập khuỷu tay hạ người xuống, khuỷu tay sát thân.",
+      "Hạ đến khi ngực gần chạm sàn rồi đẩy lên đến khi tay duỗi thẳng.",
+      "Lặp lại đủ số rep."
+    ]
+  },
+  "3220": {
+    "name": "nhảy squat dang chân",
+    "description": "Bật nhảy từ tư thế squat rồi dang rộng chân, giống jumping jack nhưng bắt đầu từ squat. Tăng nhịp tim và tập chân.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai.",
+      "Gập gối hạ xuống tư thế squat.",
+      "Bật mạnh lên, duỗi chân và tay.",
+      "Trên không, dang chân và đưa tay sang hai bên.",
+      "Tiếp đất nhẹ, chân rộng bằng vai, chùng gối để giảm lực.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "3228": {
     "name": "ưỡn lưng nằm"
+  },
+  "3235": {
+    "name": "móc đùi cáp nằm sấp",
+    "description": "Nằm sấp móc đùi với cáp. Cô lập đùi sau với lực kéo đều.",
+    "instructions": [
+      "Chỉnh cáp ở nấc thấp nhất, gắn đai cổ chân.",
+      "Nằm sấp trên ghế, chân thẳng, cài đai vào cổ chân.",
+      "Nắm ghế cho vững.",
+      "Giữ yên thân trên, thở ra và gập gối cuốn chân về phía mông.",
+      "Dừng một nhịp ở trên, siết đùi sau.",
+      "Hít vào, hạ chân chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "3236": {
     "name": "hip thrust dây kháng lực quỳ"
@@ -1669,6 +2459,18 @@
   },
   "3286": {
     "name": "muscle-up thêm tạ"
+  },
+  "3294": {
+    "name": "hít đất archer",
+    "description": "Hít đất tay rộng, dồn người sang một tay trong khi tay kia duỗi thẳng. Bước đệm để hít đất một tay.",
+    "instructions": [
+      "Vào tư thế hít đất, hai tay đặt rộng hơn vai nhiều.",
+      "Dồn người sang một bên, tay bên kia duỗi thẳng.",
+      "Gập khuỷu tay bên trụ hạ người xuống, lưng thẳng, gồng bụng.",
+      "Đẩy lên về vị trí ban đầu.",
+      "Làm tương tự với bên kia.",
+      "Đổi bên luân phiên cho đủ số rep."
+    ]
   },
   "3305": {
     "name": "thruster tạ đòn"
@@ -1692,7 +2494,15 @@
     "name": "bay vai sau dây kháng lực"
   },
   "3322": {
-    "name": "deadlift tạ ấm"
+    "name": "deadlift tạ ấm",
+    "description": "Deadlift với tạ ấm đặt giữa hai chân, hợp với người mới. Giúp quen động tác gập hông, tập mông và đùi sau.",
+    "instructions": [
+      "Đứng hai chân rộng bằng hông, tạ ấm đặt giữa hai chân.",
+      "Đẩy hông ra sau, gập gối, hai tay nắm quai tạ.",
+      "Ưỡn ngực, giữ lưng thẳng.",
+      "Đạp chân đứng thẳng lên, siết mông.",
+      "Gập hông đặt tạ xuống sàn rồi lặp lại."
+    ]
   },
   "3324": {
     "name": "đẩy ngực trên dây kháng lực xoay người luân phiên"
@@ -1757,6 +2567,17 @@
   "3359": {
     "name": "đẩy ngực cáp đứng"
   },
+  "3381": {
+    "name": "kéo người dưới gầm bàn",
+    "description": "Nằm dưới một chiếc bàn chắc, kéo ngực lên mép bàn. Tập lưng và tay bằng trọng lượng cơ thể.",
+    "instructions": [
+      "Nằm dưới bàn chắc chắn, hai tay nắm mép bàn.",
+      "Duỗi chân, gót chạm sàn, người thẳng một đường.",
+      "Kéo ngực lên mép bàn, ép hai bả vai lại.",
+      "Hạ có kiểm soát đến khi tay thẳng.",
+      "Giữ hông cao trong suốt bài."
+    ]
+  },
   "3383": {
     "name": "hít đất pike trên ghế kiểu 2"
   },
@@ -1764,7 +2585,28 @@
     "name": "đạp đùi ngồi kiểu 2"
   },
   "3386": {
-    "name": "đá đùi ngồi kiểu 2"
+    "name": "đá đùi ngồi kiểu 2",
+    "description": "Bài máy cô lập đùi trước.",
+    "instructions": [
+      "Ngồi vào máy, tựa lưng vào đệm.",
+      "Móc cổ chân dưới con lăn, để gối thẳng hàng với trục xoay của máy.",
+      "Duỗi chân đến khi gần thẳng.",
+      "Siết đùi trước một nhịp ở trên.",
+      "Hạ chậm về vị trí ban đầu.",
+      "Đừng lấy đà hay nhấc hông."
+    ]
+  },
+  "3387": {
+    "name": "dips giữa 2 ghế",
+    "description": "Dips bằng trọng lượng cơ thể với hai chiếc ghế chắc chắn. Tập tay sau và ngực.",
+    "instructions": [
+      "Đặt hai ghế chắc chắn đối diện nhau, chèn sát tường.",
+      "Chống tay lên mặt ghế, nâng người và duỗi thẳng tay.",
+      "Gập khuỷu tay hạ người đến khi bắp tay gần song song với sàn.",
+      "Khuỷu tay hướng ra sau, ưỡn ngực.",
+      "Đẩy lên đến khi tay thẳng.",
+      "Kiểm tra để ghế không bị trượt."
+    ]
   },
   "3389": {
     "name": "gập bụng sit-up có trợ lực dùng ghế"
@@ -1777,6 +2619,19 @@
   },
   "3403": {
     "name": "nâng vai chữ Y đứng"
+  },
+  "3419": {
+    "name": "L-sit trên sàn",
+    "description": "Ngồi chống tay cạnh hông, nhấc hai chân thẳng ra trước và giữ. Tập bụng, cơ gập hông và tay sau.",
+    "instructions": [
+      "Ngồi trên sàn, duỗi thẳng chân ra trước.",
+      "Chống hai tay cạnh hông, ngón tay hướng ra trước.",
+      "Gồng bụng, ấn tay xuống và nhấc chân khỏi sàn, giữ chân thẳng.",
+      "Cố đưa chân song song với sàn để người thành hình chữ L.",
+      "Giữ lâu nhất có thể.",
+      "Hạ chân chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "3422": {
     "name": "gập bụng bóng tạ"
@@ -1821,7 +2676,16 @@
     "name": "plank nghiêng ghế dốc lên"
   },
   "3545": {
-    "name": "đẩy ngực trên tạ đơn luân phiên"
+    "name": "đẩy ngực trên tạ đơn luân phiên",
+    "description": "Đẩy tạ đơn trên ghế dốc lên, đổi tay luân phiên. Tập ngực trên và vai.",
+    "instructions": [
+      "Ngồi trên ghế dốc lên, mỗi tay cầm một quả tạ đơn, đặt trên đùi.",
+      "Ngả lưng xuống ghế, dùng đùi đẩy tạ lên ngang vai.",
+      "Xoay cổ tay để lòng bàn tay hướng ra trước.",
+      "Đẩy một quả tạ lên đến khi tay duỗi thẳng, tay kia giữ ngang vai.",
+      "Hạ tạ chậm về vị trí ban đầu rồi đẩy tay kia.",
+      "Đổi tay luân phiên cho đủ số rep."
+    ]
   },
   "3563": {
     "name": "kéo xô 1 tay"
@@ -1842,28 +2706,75 @@
     "name": "nằm nâng chân nằm trên sàn luân phiên"
   },
   "3593": {
-    "name": "squat tạ đòn"
+    "name": "squat tạ đòn",
+    "description": "Bài squat tạ đòn cơ bản, tập sức mạnh đùi và hông.",
+    "instructions": [
+      "Gác đòn lên lưng trên, đứng hai chân rộng bằng vai.",
+      "Gồng bụng, ưỡn ngực.",
+      "Đẩy hông ra sau và hạ xuống đến khi đùi gần song song với sàn.",
+      "Giữ gối theo hướng mũi chân.",
+      "Đạp cả bàn chân để đứng thẳng lên."
+    ]
   },
   "3616": {
     "name": "đạp đùi chân hẹp 45°"
   },
   "3617": {
-    "name": "đạp đùi 45° chân rộng"
+    "name": "đạp đùi 45° chân rộng",
+    "description": "Đạp đùi 45 độ với hai chân đặt rộng, thêm lực cho đùi trong và mông.",
+    "instructions": [
+      "Ngồi tựa sát lưng, đặt hai chân rộng trên bàn đạp, mũi chân hơi xoay ra ngoài.",
+      "Mở chốt an toàn.",
+      "Hạ bàn đạp, giữ gối theo hướng mũi chân.",
+      "Đạp lên, đừng khóa khớp gối.",
+      "Giữ hông luôn áp vào ghế."
+    ]
   },
   "3621": {
     "name": "gập bụng xoay người thẳng tay"
+  },
+  "3666": {
+    "name": "đi bộ dốc trên máy chạy",
+    "description": "Đi bộ trên máy chạy có độ dốc, mông và bắp chân phải làm việc nhiều hơn. Bài cardio đều, ít va đập.",
+    "instructions": [
+      "Chỉnh độ dốc theo mức bạn muốn.",
+      "Đứng lên máy, chân rộng bằng vai.",
+      "Bắt đầu đi với tốc độ thoải mái, giữ dáng đi đúng.",
+      "Gồng bụng, giữ lưng thẳng trong suốt bài.",
+      "Đi đủ thời gian bạn đặt ra.",
+      "Giảm dần độ dốc và tốc độ để hạ nhiệt trước khi dừng."
+    ]
   },
   "3667": {
     "name": "khép đùi nằm sang bên"
   },
   "3668": {
-    "name": "đẩy ngực tạ đơn nằm trên sàn"
+    "name": "đẩy ngực tạ đơn nằm trên sàn",
+    "description": "Nằm trên sàn đẩy tạ đơn. Sàn chặn bớt biên độ nên vai dễ chịu hơn.",
+    "instructions": [
+      "Nằm trên sàn, giữ tạ đơn trên ngực.",
+      "Hạ xuống đến khi bắp tay chạm sàn.",
+      "Dừng một nhịp.",
+      "Đẩy lên đến khi tay thẳng.",
+      "Giữ cổ tay thẳng."
+    ]
   },
   "3670": {
     "name": "gập bụng sit-up thêm tạ ghế dốc xuống"
   },
   "3680": {
     "name": "swing tạ ấm nắm úp"
+  },
+  "3681": {
+    "name": "đẩy ngực ép tạ đơn",
+    "description": "Đẩy ngực với hai quả tạ đơn ép sát nhau để ngực căng suốt động tác.",
+    "instructions": [
+      "Nằm trên ghế, hai tay giữ hai quả tạ đơn ép sát nhau trên ngực.",
+      "Luôn ép hai quả tạ vào nhau.",
+      "Hạ tạ xuống ngực.",
+      "Đẩy lên.",
+      "Giữ hai bàn chân đặt vững trên sàn."
+    ]
   },
   "3682": {
     "name": "cuốn tay trước tạ đơn ghế dốc lên luân phiên"
@@ -1882,6 +2793,17 @@
   },
   "3690": {
     "name": "đẩy vai tạ đơn ngồi trên bóng"
+  },
+  "3691": {
+    "name": "split squat ôm tạ đơn",
+    "description": "Split squat ôm một quả tạ đơn trước ngực. Tập riêng từng chân, tạ ở phía trước giúp thân thẳng.",
+    "instructions": [
+      "Ôm tạ đơn dựng đứng sát ngực, đứng chân trước chân sau.",
+      "Giữ thân thẳng, hạ gối sau về phía sàn.",
+      "Dừng khi đùi trước gần song song với sàn.",
+      "Đạp chân trước để đứng lên.",
+      "Làm hết số rep rồi đổi chân."
+    ]
   },
   "3694": {
     "name": "bay vai sau tạ đơn ghế dốc lên luân phiên"
@@ -1928,6 +2850,17 @@
   "3730": {
     "name": "nhún cầu vai tạ đòn sau lưng"
   },
+  "3732": {
+    "name": "curtsy lunge ôm tạ ấm",
+    "description": "Lunge bắt chéo chân ra sau, ôm tạ ấm trước ngực. Tập mông và hông ngoài.",
+    "instructions": [
+      "Ôm tạ ấm trước ngực, nắm hai bên quai, đứng thẳng.",
+      "Bước một chân ra sau và bắt chéo qua chân kia.",
+      "Hạ đến khi đùi trước gần song song với sàn.",
+      "Đạp gót chân trước để về vị trí ban đầu.",
+      "Làm hết số rep rồi đổi chân."
+    ]
+  },
   "3733": {
     "name": "deadlift thẳng chân tạ ấm"
   },
@@ -1941,7 +2874,15 @@
     "name": "bay vai tạ ấm"
   },
   "3743": {
-    "name": "squat Bulgarian dùng ghế"
+    "name": "squat Bulgarian dùng ghế",
+    "description": "Squat một chân với chân sau gác lên ghế ngồi. Tập sức mạnh và thăng bằng.",
+    "instructions": [
+      "Đứng quay lưng vào ghế, gác mu bàn chân lên mặt ghế.",
+      "Bước chân trước lên cho vững.",
+      "Hạ gối sau về phía sàn.",
+      "Đạp chân trước để đứng lên.",
+      "Làm hết số rep rồi đổi chân."
+    ]
   },
   "3751": {
     "name": "hít đất ngược"
@@ -1986,7 +2927,15 @@
     "name": "gập bụng trên ghế"
   },
   "3841": {
-    "name": "nghiêng lườn dây kháng lực"
+    "name": "nghiêng lườn dây kháng lực",
+    "description": "Đứng nghiêng người với dây kháng lực. Tập cơ liên sườn.",
+    "instructions": [
+      "Giẫm lên dây, một tay nắm đầu dây.",
+      "Ưỡn ngực, giữ hông thẳng.",
+      "Nghiêng người về phía tay cầm dây.",
+      "Đứng thẳng lại.",
+      "Làm hết số rep rồi đổi bên."
+    ]
   },
   "3845": {
     "name": "chèo dây kháng lực thẳng lưng ngồi"
@@ -2036,8 +2985,32 @@
   "3878": {
     "name": "squat bật nhảy dây kháng lực"
   },
+  "3885": {
+    "name": "nhảy dây double under",
+    "description": "Nhảy dây với dây quay hai vòng dưới chân mỗi lần nhảy. Tập thể lực và phối hợp.",
+    "instructions": [
+      "Nắm tay cầm ngang hông, khuỷu tay sát thân.",
+      "Đứng thẳng, nhảy vài cái bình thường trước.",
+      "Nhảy cao hơn một chút và quay dây nhanh bằng cổ tay.",
+      "Để dây qua chân hai lần trước khi chạm đất.",
+      "Tiếp đất nhẹ bằng nửa bàn chân trước.",
+      "Giữ bước nhảy nhỏ, người thẳng."
+    ]
+  },
   "3888": {
     "name": "snatch tạ đơn 1 tay"
+  },
+  "3893": {
+    "name": "đạp xe air bike cường độ cao",
+    "description": "Đạp air bike hết sức để tăng nhịp tim, tập cả chân và tay.",
+    "instructions": [
+      "Chỉnh độ cao yên rồi ngồi lên xe.",
+      "Nắm tay cầm, đẩy và kéo bằng tay.",
+      "Đạp mạnh với nhịp đều.",
+      "Tăng tốc theo từng hiệp.",
+      "Kiểm soát nhịp thở.",
+      "Đạp đủ thời gian hoặc quãng đường."
+    ]
   },
   "3894": {
     "name": "deadlift thẳng chân tạ đơn kiểu 3"
@@ -2097,7 +3070,14 @@
     "name": "chèo máy Smith 1 tay"
   },
   "3948": {
-    "name": "squat"
+    "description": "Squat bằng trọng lượng cơ thể, tập sức mạnh chân và độ linh hoạt.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai.",
+      "Đưa hai tay ra trước để giữ thăng bằng.",
+      "Đẩy hông ra sau và hạ xuống đến khi đùi song song với sàn.",
+      "Ưỡn ngực.",
+      "Đạp cả bàn chân để đứng lên."
+    ]
   },
   "3964": {
     "name": "hít đất xoay người"
@@ -2188,6 +3168,17 @@
   },
   "4055": {
     "name": "bay vai tạ đơn ngồi trên bóng"
+  },
+  "4057": {
+    "name": "Turkish get up tạ ấm (đến tư thế chống tay)",
+    "description": "Nửa đầu của bài Turkish get up: từ nằm lên ngồi chống tay trong khi giữ tạ ấm trên cao.",
+    "instructions": [
+      "Nằm ngửa, một tay đẩy tạ ấm lên cao, co gối cùng bên.",
+      "Mắt luôn nhìn vào tạ.",
+      "Cuộn người lên chống khuỷu tay bên kia, rồi chống bàn tay.",
+      "Giữ tư thế ngồi, tay cầm tạ thẳng đứng.",
+      "Làm ngược lại từng bước để nằm xuống rồi đổi bên."
+    ]
   },
   "4059": {
     "name": "split squat tạ ấm"
@@ -2311,6 +3302,17 @@
   },
   "4122": {
     "name": "bay vai sau cáp 1 tay"
+  },
+  "4133": {
+    "name": "deadlift tạ ấm xách 1 bên",
+    "description": "Deadlift với tạ ấm ở một bên như xách vali, tập thêm cả bụng.",
+    "instructions": [
+      "Đứng cạnh tạ ấm, gập hông xuống nắm quai.",
+      "Giữ lưng phẳng.",
+      "Đứng lên, đừng nghiêng người.",
+      "Hạ tạ xuống sàn.",
+      "Hết set thì đổi tay."
+    ]
   },
   "4134": {
     "name": "bước lên bục tạ ấm 1 chân"
@@ -2513,6 +3515,18 @@
   "4253": {
     "name": "gập bụng bóng tạ kiểu 2"
   },
+  "4256": {
+    "name": "squat 1 chân bước xuống bục",
+    "description": "Squat một chân, hạ người từ trên bục xuống. Tập đùi trước và khả năng kiểm soát gối.",
+    "instructions": [
+      "Đứng trên bục, một chân thả ra ngoài mép.",
+      "Đưa tay ra trước để giữ thăng bằng.",
+      "Squat xuống bằng chân trụ, hạ gót chân kia chạm sàn.",
+      "Giữ gối theo hướng mũi chân.",
+      "Đạp chân trụ đứng lên.",
+      "Làm hết số rep rồi đổi chân."
+    ]
+  },
   "4291": {
     "name": "cầu mông tạ đơn 1 chân"
   },
@@ -2684,6 +3698,18 @@
   "4455": {
     "name": "ưỡn lưng 45°"
   },
+  "4465": {
+    "name": "lăn bóng bắp chân",
+    "description": "Dùng bóng nhỏ tự mát xa để bắp chân bớt căng. Làm trước hoặc sau buổi tập đều được.",
+    "instructions": [
+      "Ngồi duỗi chân, đặt bóng dưới bắp chân.",
+      "Dồn trọng lượng lên bóng đến khi thấy ép vừa phải, còn chịu được.",
+      "Lăn chậm tới lui từng đoạn ngắn, mỗi lần khoảng 2 đến 3 cm.",
+      "Gặp điểm đau thì dừng ở đó, thở 20 đến 30 giây.",
+      "Thở đều, đừng lăn lên xương hoặc khớp.",
+      "Làm bên kia nếu cần."
+    ]
+  },
   "4518": {
     "name": "thruster tạ ấm 1 tay"
   },
@@ -2731,6 +3757,18 @@
   },
   "4546": {
     "name": "cuốn tay trước máy Smith drag"
+  },
+  "4553": {
+    "name": "bắc cầu xoay lưng trên",
+    "description": "Động tác bắc cầu giúp mở lưng trên và vai, kết hợp xoay cột sống.",
+    "instructions": [
+      "Ngồi trên sàn, co gối, một tay chống ra sau.",
+      "Nâng hông lên phía trần nhà.",
+      "Vươn tay còn lại lên và qua đầu, xoay ngực hướng lên trần.",
+      "Mở ngực đến mức còn thấy thoải mái.",
+      "Trở về vị trí ban đầu có kiểm soát.",
+      "Lặp lại đủ số rep rồi đổi bên."
+    ]
   },
   "4566": {
     "name": "đá tay sau cáp nắm song song"
@@ -2967,7 +4005,15 @@
     "name": "đẩy ngực tạ đơn luân phiên trên bóng"
   },
   "4837": {
-    "name": "chèo tạ đơn 1 tay"
+    "name": "chèo tạ đơn 1 tay",
+    "description": "Gập người, chèo tạ đơn từng tay. Tập xô và lưng trên từng bên.",
+    "instructions": [
+      "Một tay cầm tạ đơn, gập người ra trước, lưng phẳng.",
+      "Để tay buông thẳng xuống.",
+      "Kéo tạ về phía hông, dẫn bằng khuỷu tay.",
+      "Siết lưng ở trên.",
+      "Hạ chậm, đủ số rep thì đổi bên."
+    ]
   },
   "4838": {
     "name": "cuốn tay trước cáp 1 tay"
@@ -3327,7 +4373,15 @@
     "name": "đẩy ngực dây kháng lực đứng kiểu 2"
   },
   "5609": {
-    "name": "face pull cáp đứng"
+    "name": "face pull cáp đứng",
+    "description": "Kéo cáp về phía mặt để tập vai sau và lưng trên.",
+    "instructions": [
+      "Chỉnh cáp ngang ngực trên, gắn tay cầm.",
+      "Đứng thẳng, kéo cáp về phía mặt.",
+      "Cuối động tác, tách hai tay ra xa nhau.",
+      "Ép hai bả vai lại.",
+      "Thả về chậm."
+    ]
   },
   "5628": {
     "name": "hack squat landmine"
@@ -3479,6 +4533,17 @@
   "5944": {
     "name": "nâng vai trước tạ đơn nắm song song 1 tay"
   },
+  "5965": {
+    "name": "chạy bước nhanh 1-2",
+    "description": "Bài tập chân nhanh, giúp bước nhẹ, linh hoạt và phối hợp tốt hơn.",
+    "instructions": [
+      "Đứng tư thế sẵn sàng, hơi chùng gối.",
+      "Bước nhanh theo nhịp một, hai.",
+      "Luôn đứng trên nửa bàn chân trước.",
+      "Gập khuỷu tay, vung tay tự nhiên.",
+      "Làm 20 đến 30 giây với bước nhanh và nhẹ."
+    ]
+  },
   "5968": {
     "name": "burpee xoay người"
   },
@@ -3599,6 +4664,18 @@
   "6092": {
     "name": "plank spider"
   },
+  "6100": {
+    "name": "nhảy chân sáo",
+    "description": "Nhảy chân sáo nhẹ nhàng, vung tay rộng. Tăng nhịp tim và làm nóng chân.",
+    "instructions": [
+      "Đứng thẳng, khép chân.",
+      "Bước và nhảy lò cò trên một chân, đồng thời nâng gối kia lên.",
+      "Vung tay đối diện ra trước khi nhảy.",
+      "Đổi bên theo nhịp.",
+      "Tiếp đất nhẹ bằng nửa bàn chân trước.",
+      "Làm liên tục 30 đến 60 giây."
+    ]
+  },
   "6103": {
     "name": "gập bụng chữ V"
   },
@@ -3698,6 +4775,17 @@
   "6360": {
     "name": "cuốn cổ tay cáp đứng"
   },
+  "6392": {
+    "name": "kéo xô tay cầm MAG",
+    "description": "Kéo xô với tay cầm MAG, tập bề ngang của lưng.",
+    "instructions": [
+      "Ngồi vào máy kéo xô, nắm tay cầm trên đầu.",
+      "Hơi ngả người ra sau, ưỡn ngực.",
+      "Kéo tay cầm xuống ngực trên, kéo khuỷu tay xuống.",
+      "Siết xô ở dưới.",
+      "Thả lên chậm đến khi xô giãn hết rồi lặp lại."
+    ]
+  },
   "6406": {
     "name": "cuốn tay trước thanh EZ ghế preacher"
   },
@@ -3764,6 +4852,17 @@
   "6606": {
     "name": "lunge chéo chân máy Smith"
   },
+  "6607": {
+    "name": "đi ngang dây kháng lực",
+    "description": "Bước ngang với dây kháng lực quanh chân. Kích hoạt hông ngoài và mông.",
+    "instructions": [
+      "Đeo dây quanh chân, ngay trên gối hoặc cổ chân.",
+      "Đứng hơi hạ người, hai chân rộng bằng hông.",
+      "Bước chân dẫn sang bên, giữ dây luôn căng.",
+      "Kéo chân kia theo, đừng để hai bàn chân chạm nhau.",
+      "Đi vài bước một bên rồi đi ngược lại."
+    ]
+  },
   "6693": {
     "name": "gập bụng cáp quỳ sang bên"
   },
@@ -3798,7 +4897,15 @@
     "name": "lăn bánh xe tập bụng quỳ trên bóng"
   },
   "7108": {
-    "name": "đá đùi ngồi kiểu 3"
+    "name": "đá đùi ngồi kiểu 3",
+    "description": "Đá đùi trên máy, cô lập đùi trước. Giúp đùi trước to và khỏe hơn.",
+    "instructions": [
+      "Ngồi tựa lưng, đặt cẳng chân sau con lăn.",
+      "Để gối thẳng hàng với trục xoay của máy.",
+      "Duỗi chân đến khi gần thẳng.",
+      "Siết đùi trước ở trên.",
+      "Hạ có kiểm soát."
+    ]
   },
   "7113": {
     "name": "pullover tạ đơn thẳng tay kiểu 2"
@@ -3920,6 +5027,17 @@
   "7744": {
     "name": "face pull cáp nắm ngửa dây thừng đứng"
   },
+  "7746": {
+    "name": "Nordic curl",
+    "description": "Quỳ gối, giữ chặt cổ chân rồi hạ người chậm ra trước. Bài đùi sau rất nặng.",
+    "instructions": [
+      "Quỳ trên đệm, cổ chân được giữ chắc.",
+      "Giữ người thẳng từ gối đến đầu.",
+      "Hạ người ra trước chậm nhất có thể.",
+      "Đỡ người bằng tay khi xuống tới sàn.",
+      "Đẩy người lên rồi lặp lại."
+    ]
+  },
   "7864": {
     "name": "duỗi tay sau máy qua đầu"
   },
@@ -4011,10 +5129,29 @@
     "name": "Russian twist tạ ấm thêm tạ"
   },
   "8604": {
-    "name": "móc đùi máy bánh tạ ngồi"
+    "name": "móc đùi máy bánh tạ ngồi",
+    "description": "Ngồi móc đùi trên máy lắp bánh tạ, cô lập đùi sau.",
+    "instructions": [
+      "Ngồi vào máy, chỉnh đệm nằm ngay trên cổ chân.",
+      "Giữ lưng áp vào tựa.",
+      "Cuốn gót xuống và ra sau hết mức.",
+      "Siết đùi sau một nhịp.",
+      "Thả về chậm, đừng để tạ rơi mạnh."
+    ]
   },
   "8608": {
     "name": "squat sumo dây kháng lực"
+  },
+  "8614": {
+    "name": "duỗi tay sau cáp 1 tay ngang ngực",
+    "description": "Đứng duỗi tay sau từng tay với cáp theo phương ngang. Cô lập tay sau.",
+    "instructions": [
+      "Chỉnh cáp ngang ngực, đứng quay lưng vào máy, giữ tay cầm cạnh vai.",
+      "Đứng chân trước chân sau cho vững.",
+      "Duỗi tay ra trước đến khi thẳng.",
+      "Đưa về chậm, giữ yên khuỷu tay.",
+      "Làm hết số rep rồi đổi tay."
+    ]
   },
   "8618": {
     "name": "đẩy ngực dùng ghế ngồi"
@@ -4066,6 +5203,17 @@
   },
   "8990": {
     "name": "bay vai sau máy ngồi 1 tay sang bên"
+  },
+  "9002": {
+    "description": "Plank duỗi một tay và chân đối diện để thử thách thăng bằng. Tập độ vững của thân người.",
+    "instructions": [
+      "Vào tư thế plank chống tay hoặc cẳng tay, người thẳng một đường.",
+      "Gồng bụng, siết mông.",
+      "Nâng một tay ra trước, chân đối diện ra sau.",
+      "Giữ hông cân, đừng xoay người.",
+      "Giữ vài giây.",
+      "Thu về rồi đổi bên."
+    ]
   },
   "9009": {
     "name": "ưỡn lưng ngược trên bóng"
@@ -4131,7 +5279,15 @@
     "name": "nâng vai trước cáp nằm trên sàn"
   },
   "9819": {
-    "name": "treo xà nâng gối"
+    "name": "treo xà nâng gối",
+    "description": "Treo người trên xà, kéo gối lên phía ngực. Tập bụng dưới.",
+    "instructions": [
+      "Treo người trên xà, tay duỗi thẳng.",
+      "Gồng bụng, đừng đung đưa.",
+      "Nâng gối về phía ngực.",
+      "Cuộn xương chậu lên ở điểm cao nhất.",
+      "Hạ chậm rồi lặp lại."
+    ]
   },
   "9862": {
     "name": "cuốn tay trước máy bánh tạ ghế preacher 1 tay"
@@ -4171,6 +5327,18 @@
   },
   "9940": {
     "name": "lunge trước bao cát thêm tạ"
+  },
+  "9999": {
+    "name": "plank chạm gối",
+    "description": "Plank với gối chạm sàn luân phiên. Tập bụng và khả năng giữ thân không xoay.",
+    "instructions": [
+      "Vào tư thế plank chống cẳng tay hoặc chống tay cao.",
+      "Gồng bụng.",
+      "Hạ nhẹ một gối xuống sàn.",
+      "Đưa về rồi đổi bên.",
+      "Giữ hông cân.",
+      "Thở đều."
+    ]
   },
   "10041": {
     "name": "plank nghiêng tạ đơn kiểu 2"
@@ -4409,26 +5577,109 @@
   "11879": {
     "name": "bước lên bục máy Smith"
   },
+  "0001": {
+    "name": "gập bụng 3/4",
+    "description": "Gập bụng dừng ở khoảng 45 độ, bụng căng suốt bài.",
+    "instructions": [
+      "Nằm ngửa, co gối, hai bàn chân đặt trên sàn.",
+      "Đặt tay sau đầu, khuỷu tay mở sang hai bên.",
+      "Siết bụng, nâng thân trên chậm khỏi sàn đến khi nghiêng khoảng 45 độ.",
+      "Dừng một nhịp ở trên rồi hạ thân trên chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
+  },
   "0002": {
-    "name": "nghiêng lườn 45°"
+    "name": "nghiêng lườn 45°",
+    "description": "Đứng nghiêng người sang bên rồi thẳng lại. Tập cơ liên sườn.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, tay duỗi dọc thân.",
+      "Giữ lưng thẳng, gồng bụng, nghiêng người chậm sang một bên, tay trượt về phía gối.",
+      "Dừng một nhịp ở dưới rồi trở về chậm.",
+      "Làm tương tự với bên kia.",
+      "Đổi bên luân phiên cho đủ số rep."
+    ]
   },
   "0003": {
-    "name": "gập bụng đạp xe"
+    "name": "gập bụng đạp xe",
+    "description": "Gập bụng kiểu đạp xe, khuỷu tay chạm gối đối diện trong khi chân kia duỗi. Tập bụng và cơ liên sườn.",
+    "instructions": [
+      "Nằm ngửa, hai tay đặt sau đầu.",
+      "Nhấc chân khỏi sàn, gối gập 90 độ.",
+      "Đưa khuỷu tay phải về phía gối trái, đồng thời duỗi thẳng chân phải.",
+      "Trở về rồi làm bên kia, khuỷu tay trái về phía gối phải, chân trái duỗi.",
+      "Đổi bên liên tục như đang đạp xe cho đủ số rep."
+    ]
   },
   "0005": {
-    "name": "cuốn tay trước dây kháng lực luân phiên"
+    "name": "cuốn tay trước dây kháng lực luân phiên",
+    "description": "Cuốn tay trước từng tay với dây kháng lực giẫm dưới chân. Càng lên cao dây càng căng.",
+    "instructions": [
+      "Giẫm lên giữa dây, mỗi tay nắm một đầu.",
+      "Khuỷu tay sát thân, lòng bàn tay hướng ra trước.",
+      "Cuốn một tay lên phía vai.",
+      "Hạ chậm tay đó trong khi cuốn tay kia lên.",
+      "Giữ yên bắp tay, đừng ngả người ra sau.",
+      "Đổi tay luân phiên cho đủ số rep."
+    ]
   },
   "0007": {
-    "name": "kéo xô luân phiên"
+    "name": "kéo xô luân phiên",
+    "description": "Kéo xô từng tay một, mỗi bên được giãn và siết riêng.",
+    "instructions": [
+      "Ngồi trên ghế dưới ròng rọc cao có gắn tay cầm đơn.",
+      "Với một tay lên nắm tay cầm, tay thẳng.",
+      "Kéo tay cầm xuống cạnh vai, đưa khuỷu tay về phía sườn.",
+      "Thả lên chậm đến khi tay thẳng.",
+      "Đổi tay, luân phiên hai bên."
+    ]
   },
   "0009": {
-    "name": "dips ngực có trợ lực quỳ"
+    "name": "dips ngực có trợ lực quỳ",
+    "description": "Quỳ trên đệm trợ lực để làm dips ngực với trọng lượng nhẹ hơn cơ thể.",
+    "instructions": [
+      "Chỉnh máy vừa tầm, đặt gối chắc trên đệm.",
+      "Nắm tay cầm, tay duỗi thẳng.",
+      "Gập khuỷu tay hạ người đến khi bắp tay song song với sàn.",
+      "Dừng một nhịp rồi đẩy người lên.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0011": {
-    "name": "treo xà nâng gối có trợ lực"
+    "name": "treo xà nâng gối có trợ lực",
+    "description": "Treo xà nâng gối với máy hoặc dây trợ lực. Tập bụng dưới và cơ gập hông.",
+    "instructions": [
+      "Treo người trên xà, tay duỗi thẳng, lòng bàn tay hướng ra trước.",
+      "Gồng bụng, gập hông và gối, nâng gối về phía ngực.",
+      "Dừng một nhịp ở trên, siết bụng.",
+      "Hạ chân chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
+  },
+  "0015": {
+    "name": "hít xà tay hẹp có trợ lực",
+    "description": "Hít xà trên máy trợ lực, tay hẹp, lòng bàn tay hướng vào nhau. Tập xô và tay trước với trọng lượng nhẹ hơn.",
+    "instructions": [
+      "Chỉnh mức trợ lực và độ cao của máy.",
+      "Nắm hai thanh song song, tay hẹp, lòng bàn tay hướng vào nhau.",
+      "Treo người, tay duỗi thẳng, chân rời sàn.",
+      "Dùng lưng kéo người lên, khuỷu tay sát thân.",
+      "Kéo tiếp đến khi cằm qua thanh.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0017": {
-    "name": "hít xà có trợ lực"
+    "name": "hít xà có trợ lực",
+    "description": "Hít xà trên máy trợ lực, máy đỡ bớt trọng lượng để bạn tập dần đến hít xà thật.",
+    "instructions": [
+      "Chỉnh mức trợ lực và độ cao của máy.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Treo người, tay duỗi thẳng, chân rời sàn.",
+      "Dùng lưng kéo người lên phía tay cầm, khuỷu tay sát thân.",
+      "Kéo tiếp đến khi cằm qua tay cầm.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0019": {
     "name": "dips tay sau có trợ lực quỳ"
@@ -4440,28 +5691,104 @@
     "name": "squat trước tạ đòn trên ghế"
   },
   "0025": {
-    "name": "đẩy ngực tạ đòn"
+    "name": "đẩy ngực tạ đòn",
+    "description": "Bài đẩy ngực trên ghế phẳng kinh điển. Hạ đòn xuống ngực rồi đẩy lên, tập ngực, vai trước và tay sau.",
+    "instructions": [
+      "Nằm ngửa trên ghế, lưng áp vào ghế, hai bàn chân đặt vững trên sàn.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Nhấc đòn khỏi giá, giữ ngay trên ngực, tay duỗi thẳng.",
+      "Hạ đòn chậm xuống ngực, khuỷu tay khép vừa phải.",
+      "Dừng một nhịp khi đòn chạm ngực.",
+      "Đẩy đòn lên đến khi tay duỗi thẳng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0026": {
     "name": "squat tạ đòn trên ghế"
   },
   "0027": {
-    "name": "chèo tạ đòn"
+    "name": "chèo tạ đòn",
+    "description": "Gập người ở hông, kéo tạ đòn về ngực dưới. Bài chủ lực cho lưng trên và xô.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, hơi chùng gối.",
+      "Gập người ở hông, giữ lưng thẳng và ưỡn ngực.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Kéo đòn về ngực dưới, ép hai bả vai lại và siết lưng.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0028": {
-    "name": "clean and press tạ đòn"
+    "name": "clean and press tạ đòn",
+    "description": "Đưa đòn từ sàn lên vai trong một động tác rồi đẩy qua đầu. Bài sức mạnh toàn thân.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, thanh đòn nằm trên sàn trước mặt.",
+      "Gập gối và hông cúi xuống nắm úp đòn, hai tay rộng hơn vai một chút.",
+      "Đạp gót, duỗi hông và gối nhấc đòn khỏi sàn, giữ đòn sát người.",
+      "Khi đòn đến đùi, bật mạnh hông, nhún vai và kéo đòn lên phía ngực.",
+      "Khi đòn lên ngang ngực, hạ nhanh người xuống và đỡ đòn trên vai, khuỷu tay hướng ra trước.",
+      "Từ vai, đẩy đòn thẳng lên qua đầu đến khi tay duỗi thẳng.",
+      "Hạ đòn xuống sàn rồi lặp lại đủ số rep."
+    ]
+  },
+  "0029": {
+    "name": "squat trước tạ đòn (nắm kiểu clean)",
+    "description": "Squat trước với đòn gác trên vai, nắm kiểu clean. Tập đùi trước và mông với thân người thẳng.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, gác đòn trên vai trước, khuỷu tay hướng ra trước.",
+      "Gập gối, đẩy hông ra sau như ngồi xuống ghế.",
+      "Ưỡn ngực, giữ lưng thẳng, gối theo hướng mũi chân.",
+      "Hạ đến khi đùi song song với sàn, hoặc thấp nhất mà bạn còn thấy thoải mái.",
+      "Dừng một nhịp ở dưới rồi đạp gót đứng lên.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0030": {
-    "name": "đẩy ngực tay hẹp tạ đòn"
+    "name": "đẩy ngực tay hẹp tạ đòn",
+    "description": "Đẩy ngực với hai tay nắm hẹp. Tay sau làm việc nhiều hơn mà ngực vẫn được tập.",
+    "instructions": [
+      "Nằm ngửa trên ghế, lưng áp vào ghế, hai bàn chân đặt vững trên sàn.",
+      "Nắm úp đòn, hai tay hẹp hơn vai một chút.",
+      "Nhấc đòn khỏi giá rồi hạ chậm xuống ngực, khuỷu tay sát thân.",
+      "Dừng một nhịp khi đòn chạm ngực.",
+      "Đẩy đòn lên đến khi tay duỗi thẳng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0031": {
-    "name": "cuốn tay trước tạ đòn"
+    "name": "cuốn tay trước tạ đòn",
+    "description": "Đứng cuốn tạ đòn. Bài đơn giản và hiệu quả cho tay trước.",
+    "instructions": [
+      "Đứng thẳng, chân rộng bằng vai, nắm ngửa tạ đòn, lòng bàn tay hướng ra trước.",
+      "Khuỷu tay sát thân, thở ra và cuốn đòn lên bằng tay trước.",
+      "Cuốn tiếp đến khi tay trước siết hết và đòn ngang vai.",
+      "Giữ một nhịp, siết tay trước.",
+      "Hít vào, hạ tạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0032": {
-    "name": "deadlift tạ đòn"
+    "name": "deadlift tạ đòn",
+    "description": "Nhấc đòn từ sàn bằng lực hông và chân đến khi đứng thẳng. Tập mông, đùi sau và lưng.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, thanh đòn nằm trên sàn trước mặt.",
+      "Chùng gối, gập hông cúi xuống nắm đòn, nắm úp, hai tay rộng hơn vai một chút.",
+      "Giữ lưng thẳng, ưỡn ngực, đạp gót nhấc đòn khỏi sàn, duỗi hông và gối.",
+      "Khi đứng thẳng, siết mông và giữ bụng gồng.",
+      "Đẩy hông ra sau rồi chùng gối để hạ đòn xuống sàn, giữ lưng thẳng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0033": {
-    "name": "đẩy ngực dưới tạ đòn"
+    "name": "đẩy ngực dưới tạ đòn",
+    "description": "Đẩy tạ đòn trên ghế dốc xuống, dồn lực vào ngực dưới.",
+    "instructions": [
+      "Nằm trên ghế dốc xuống, móc chân chắc, đầu thấp hơn hông.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Nhấc đòn khỏi giá rồi hạ chậm xuống ngực, khuỷu tay khép vừa phải.",
+      "Dừng một nhịp ở dưới rồi đẩy lên về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0036": {
     "name": "đẩy ngực dưới tạ đòn tay rộng"
@@ -4476,10 +5803,30 @@
     "name": "nâng vai trước tạ đòn"
   },
   "0042": {
-    "name": "squat trước tạ đòn"
+    "name": "squat trước tạ đòn",
+    "description": "Squat với đòn gác trước vai. Nặng ở đùi trước và bụng.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mũi chân hơi xoay ra ngoài.",
+      "Gác đòn trước vai, tựa lên xương đòn và vai.",
+      "Gồng bụng, ưỡn ngực, đẩy hông ra sau và gập gối để hạ người.",
+      "Hạ đến khi đùi song song với sàn, hoặc thấp nhất mà bạn còn thấy thoải mái.",
+      "Dừng một nhịp ở dưới rồi đạp gót đứng lên.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0043": {
-    "name": "squat tạ đòn"
+    "name": "squat tạ đòn",
+    "description": "Squat sâu với đòn gác trên lưng. Tập đùi trước, mông và sức mạnh cả thân dưới.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mũi chân hơi xoay ra ngoài.",
+      "Gác đòn ngang lưng trên, tựa lên cầu vai hoặc vai sau.",
+      "Gồng bụng, ưỡn ngực rồi bắt đầu hạ người.",
+      "Gập gối và hông, đẩy hông ra sau như ngồi xuống ghế.",
+      "Hạ đến khi đùi song song với sàn hoặc thấp hơn một chút.",
+      "Giữ gối theo hướng mũi chân, trọng lượng dồn vào gót.",
+      "Đạp gót đứng lên, duỗi thẳng hông và gối.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0044": {
     "name": "good morning tạ đòn"
@@ -4488,10 +5835,43 @@
     "name": "hack squat tạ đòn"
   },
   "0047": {
-    "name": "đẩy ngực trên tạ đòn"
+    "name": "đẩy ngực trên tạ đòn",
+    "description": "Đẩy tạ đòn trên ghế dốc lên, dồn lực vào ngực trên và vai trước.",
+    "instructions": [
+      "Chỉnh ghế dốc lên khoảng 45 độ.",
+      "Nằm lên ghế, hai bàn chân đặt vững trên sàn.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Nhấc đòn khỏi giá rồi hạ chậm xuống ngực, khuỷu tay mở khoảng 45 độ so với thân.",
+      "Dừng một nhịp ở dưới rồi đẩy lên về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
+  },
+  "0048": {
+    "name": "đẩy ngực trên tạ đòn nắm ngửa kiểu 2",
+    "description": "Đẩy tạ đòn trên ghế dốc lên với tay nắm ngửa. Tập ngực trên và tay sau.",
+    "instructions": [
+      "Chỉnh ghế dốc lên khoảng 45 độ.",
+      "Nằm tựa lưng, nắm ngửa đòn, hai tay rộng hơn vai một chút.",
+      "Nhấc đòn khỏi giá, hạ xuống ngực trên, khuỷu tay sát thân.",
+      "Dừng một nhịp ở dưới rồi đẩy lên về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0049": {
     "name": "chèo tạ đòn ghế dốc lên"
+  },
+  "0050": {
+    "name": "nâng vai tạ đòn ghế dốc lên",
+    "description": "Nâng tạ đòn qua đầu trên ghế dốc lên. Tập cơ răng trước và vai.",
+    "instructions": [
+      "Chỉnh ghế dốc lên khoảng 45 độ.",
+      "Ngồi tựa lưng vào đệm, hai bàn chân đặt vững trên sàn.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Đưa đòn lên ngang vai, khuỷu tay hơi gập.",
+      "Nâng đòn chậm qua đầu đến khi tay duỗi thẳng.",
+      "Dừng một nhịp ở trên rồi hạ đòn chậm về ngang vai.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0052": {
     "name": "đẩy ngực tạ đòn JM"
@@ -4500,7 +5880,15 @@
     "name": "squat bật nhảy tạ đòn"
   },
   "0054": {
-    "name": "lunge tạ đòn"
+    "name": "lunge tạ đòn",
+    "description": "Gác đòn trên lưng, bước từng chân lên rồi hạ người. Tập mông và đùi trước từng chân.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, gác đòn lên lưng trên.",
+      "Bước chân phải lên trước, giữ thân thẳng.",
+      "Gập gối phải hạ người đến khi đùi song song với sàn.",
+      "Đạp gót chân phải để về vị trí ban đầu.",
+      "Làm tương tự với chân trái, đổi chân luân phiên cho đủ số rep."
+    ]
   },
   "0056": {
     "name": "duỗi tay sau tạ đòn tay hẹp nằm"
@@ -4512,10 +5900,26 @@
     "name": "cuốn tay trước tạ đòn ghế preacher nằm"
   },
   "0060": {
-    "name": "skull crusher tạ đòn"
+    "name": "skull crusher tạ đòn",
+    "description": "Nằm hạ đòn về phía trán rồi duỗi tay. Bài cô lập tay sau kinh điển.",
+    "instructions": [
+      "Nằm ngửa trên ghế, đầu sát đầu ghế, hai bàn chân đặt vững trên sàn.",
+      "Nắm úp đòn, hai tay rộng bằng vai, duỗi tay thẳng lên trên ngực.",
+      "Giữ yên bắp tay, gập khuỷu tay hạ đòn chậm về phía trán.",
+      "Dừng một nhịp khi đòn ở ngay trên trán rồi duỗi tay về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0061": {
-    "name": "skull crusher tạ đòn"
+    "name": "skull crusher tạ đòn",
+    "description": "Nằm duỗi tay sau với tạ đòn, chỉ gập ở khuỷu tay. Bài chủ lực cho tay sau.",
+    "instructions": [
+      "Nằm ngửa trên ghế, đầu sát đầu ghế, hai bàn chân đặt vững trên sàn.",
+      "Nắm úp đòn, hai tay rộng bằng vai, duỗi tay thẳng lên trên ngực.",
+      "Giữ yên bắp tay, gập khuỷu tay hạ đòn chậm về phía trán.",
+      "Dừng một nhịp ở dưới rồi duỗi tay về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0063": {
     "name": "squat tạ đòn chân hẹp"
@@ -4530,7 +5934,18 @@
     "name": "deadlift tạ đòn 1 tay sang bên"
   },
   "0067": {
-    "name": "snatch tạ đòn 1 tay"
+    "name": "snatch tạ đòn 1 tay",
+    "description": "Giật tạ đòn từ sàn lên qua đầu bằng một tay trong một nhịp. Cần sức bật và phối hợp tốt.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mũi chân hơi xoay ra ngoài.",
+      "Một tay nắm úp ngay giữa thanh đòn.",
+      "Gập gối hạ hông xuống, lưng thẳng, ưỡn ngực.",
+      "Bật mạnh hông, gối và cổ chân để đưa đòn lên.",
+      "Khi đòn lên ngang ngực, kéo tiếp bằng tay, giữ đòn sát người.",
+      "Xoay khuỷu tay xuống dưới đòn, duỗi thẳng tay trên đầu.",
+      "Hạ đòn xuống có kiểm soát.",
+      "Lặp lại đủ số rep rồi đổi tay."
+    ]
   },
   "0068": {
     "name": "squat tạ đòn 1 chân"
@@ -4539,7 +5954,16 @@
     "name": "squat tạ đòn qua đầu"
   },
   "0070": {
-    "name": "cuốn tay trước tạ đòn ghế preacher"
+    "name": "cuốn tay trước tạ đòn ghế preacher",
+    "description": "Cuốn tạ đòn với bắp tay tì trên ghế preacher. Lực dồn hết vào tay trước.",
+    "instructions": [
+      "Ngồi vào ghế preacher, bắp tay tì lên đệm, ngực áp vào đệm.",
+      "Nắm ngửa đòn, hai tay rộng khoảng bằng vai.",
+      "Giữ yên bắp tay, thở ra và cuốn đòn lên phía vai.",
+      "Dừng một nhịp ở trên, siết tay trước.",
+      "Hít vào, hạ tạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0072": {
     "name": "cuốn tay trước tạ đòn ghế dốc lên nằm sấp"
@@ -4572,13 +5996,33 @@
     "name": "cuốn cổ tay úp tạ đòn"
   },
   "0085": {
-    "name": "Romanian deadlift tạ đòn"
+    "name": "Romanian deadlift tạ đòn",
+    "description": "Gập hông với đòn sát chân đến khi đùi sau căng rồi đứng thẳng lên. Tập đùi sau và mông.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mũi chân hướng ra trước.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Gập hông, giữ lưng thẳng, gối hơi chùng.",
+      "Hạ đòn xuống, luôn giữ đòn sát chân.",
+      "Cảm nhận đùi sau căng dần khi đòn đi xuống.",
+      "Khi đùi sau đã căng, đẩy hông ra trước và đứng thẳng lên.",
+      "Siết mông ở trên.",
+      "Hạ đòn xuống và lặp lại đủ số rep."
+    ]
   },
   "0086": {
     "name": "đẩy vai tạ đòn ngồi sau gáy"
   },
   "0088": {
-    "name": "nhón bắp chân tạ đòn ngồi"
+    "name": "nhón bắp chân tạ đòn ngồi",
+    "description": "Ngồi nhón gót với đòn gác trên đùi. Tập bắp chân, nhất là cơ dép.",
+    "instructions": [
+      "Ngồi trên ghế, đòn gác trên đùi.",
+      "Đặt nửa bàn chân trước lên bục hoặc bánh tạ.",
+      "Chỉnh đòn nằm gần gối, hai tay giữ chắc.",
+      "Lưng thẳng, gồng bụng, nhón gót lên.",
+      "Dừng một nhịp ở trên rồi hạ gót chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0089": {
     "name": "cuốn tay trước tạ đòn tay hẹp tập trung ngồi"
@@ -4587,25 +6031,82 @@
     "name": "good morning tạ đòn ngồi"
   },
   "0091": {
-    "name": "đẩy vai tạ đòn ngồi"
+    "name": "đẩy vai tạ đòn ngồi",
+    "description": "Ngồi đẩy tạ đòn qua đầu. Tập vai và tay sau.",
+    "instructions": [
+      "Ngồi trên ghế, lưng thẳng, hai bàn chân đặt vững trên sàn.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Nhấc đòn khỏi giá, đưa về ngang vai, khuỷu tay gập, lòng bàn tay hướng ra trước.",
+      "Đẩy đòn qua đầu đến khi tay duỗi thẳng.",
+      "Dừng một nhịp ở trên rồi hạ đòn chậm về ngang vai.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0092": {
     "name": "duỗi tay sau tạ đòn ngồi qua đầu"
   },
   "0095": {
-    "name": "nhún cầu vai tạ đòn"
+    "name": "nhún cầu vai tạ đòn",
+    "description": "Cầm tạ đòn, nhún vai lên phía tai. Tập cầu vai trên.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, nắm úp tạ đòn trước người.",
+      "Giữ tay và lưng thẳng trong suốt bài.",
+      "Nhún vai lên phía tai cao nhất có thể, siết cầu vai ở trên.",
+      "Giữ một nhịp rồi hạ vai chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0097": {
     "name": "split squat tạ đòn sang bên kiểu 2"
   },
   "0098": {
-    "name": "split squat tạ đòn sang bên"
+    "name": "split squat tạ đòn sang bên",
+    "description": "Gác đòn trên lưng, dồn người sang từng bên. Tập đùi trước và đùi trong.",
+    "instructions": [
+      "Đứng hai chân rộng hơn vai nhiều, mũi chân hơi xoay ra ngoài.",
+      "Gác đòn ngang lưng trên, tựa trên cầu vai.",
+      "Gồng bụng, ưỡn ngực, gập một gối và đẩy hông ra sau, dồn người về bên đó.",
+      "Giữ chân kia thẳng, gối trụ theo hướng mũi chân, trọng lượng dồn vào gót.",
+      "Hạ thấp nhất mà bạn còn kiểm soát được rồi đạp gót về giữa.",
+      "Đổi bên luân phiên cho đủ số rep."
+    ]
   },
   "0099": {
-    "name": "split squat tạ đòn 1 chân"
+    "name": "split squat tạ đòn 1 chân",
+    "description": "Split squat với đòn trên lưng, chân sau gác cao. Rất nặng cho đùi trước và mông.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, gác đòn ngang lưng trên.",
+      "Bước một chân lên trước một bước dài, chân sau gác lên bục, thân thẳng.",
+      "Gập gối và hông chân trước để hạ người.",
+      "Hạ đến khi đùi trước song song với sàn.",
+      "Dừng một nhịp rồi đạp gót chân trước để về vị trí ban đầu.",
+      "Lặp lại đủ số rep rồi đổi chân."
+    ]
+  },
+  "0100": {
+    "name": "vung tạ đòn kiểu trượt tuyết",
+    "description": "Bài vai, vung tạ đòn theo nhịp giống trượt tuyết. Tập vai và bụng.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, nắm úp tạ đòn trước đùi.",
+      "Hơi chùng gối, gập người ở hông, giữ lưng thẳng. Ưỡn ngực.",
+      "Bật nhẹ chân, đồng thời đưa đòn lên phía vai.",
+      "Lên đến điểm cao nhất thì đổi chiều, hạ đòn về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0102": {
     "name": "squat tạ đòn quỳ"
+  },
+  "0104": {
+    "name": "cuốn cổ tay tạ đòn sau lưng",
+    "description": "Đứng cuốn cổ tay với tạ đòn ở sau lưng. Tập cẳng tay và lực nắm.",
+    "instructions": [
+      "Đứng thẳng, chân rộng bằng vai, hai tay giữ tạ đòn sau lưng, ngang mông.",
+      "Lòng bàn tay hướng ra sau, tay duỗi thẳng.",
+      "Giữ yên cánh tay, thở ra và cuốn cổ tay lên cao nhất có thể.",
+      "Giữ một nhịp, hít vào và hạ đòn chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0106": {
     "name": "cuốn tay trước tạ đòn tay hẹp đứng"
@@ -4620,13 +6121,32 @@
     "name": "cuốn tay trước tạ đòn tay rộng đứng"
   },
   "0114": {
-    "name": "bước lên bục tạ đòn"
+    "name": "bước lên bục tạ đòn",
+    "description": "Gác tạ đòn trên lưng rồi bước lên bục. Tập mông và đùi trước từng chân.",
+    "instructions": [
+      "Đứng trước ghế hoặc bục, gác đòn lên lưng trên.",
+      "Đặt trọn một bàn chân lên bục.",
+      "Đạp gót bước lên bục, duỗi thẳng hông và gối.",
+      "Dừng một nhịp ở trên rồi bước xuống.",
+      "Làm tương tự với chân kia.",
+      "Đổi chân luân phiên cho đủ số rep."
+    ]
   },
   "0116": {
     "name": "deadlift thẳng chân tạ đòn"
   },
   "0117": {
-    "name": "deadlift sumo tạ đòn"
+    "name": "deadlift sumo tạ đòn",
+    "description": "Deadlift đứng chân rộng, tay nắm hẹp. Tập mông, đùi sau và đùi trong.",
+    "instructions": [
+      "Đứng hai chân rộng hơn vai, mũi chân xoay ra ngoài.",
+      "Đặt đòn trên sàn trước mặt, ngay giữa hai chân.",
+      "Gập gối hạ hông, lưng thẳng, ưỡn ngực, nắm úp đòn.",
+      "Gồng bụng, đạp gót nhấc đòn khỏi sàn, duỗi hông và gối cùng lúc.",
+      "Trong lúc kéo, giữ ngực ưỡn và lưng thẳng, đẩy hông ra trước để siết mông.",
+      "Dừng một nhịp ở trên rồi hạ đòn chậm xuống, luôn kiểm soát tạ.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0118": {
     "name": "chèo tạ đòn nắm ngửa"
@@ -4658,8 +6178,41 @@
   "0127": {
     "name": "squat Zercher tạ đòn"
   },
+  "0128": {
+    "name": "quật dây thừng (battle rope)",
+    "description": "Quật hai đầu dây thừng nặng theo nhịp. Tăng nhịp tim, tập vai và tay.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, hơi chùng gối.",
+      "Mỗi tay nắm một đầu dây, lòng bàn tay hướng vào nhau.",
+      "Đưa tay ra trước, khuỷu tay hơi gập.",
+      "Đưa từng tay lên xuống thật nhanh để tạo sóng luân phiên.",
+      "Làm đủ thời gian hoặc số lần bạn đặt ra."
+    ]
+  },
+  "0129": {
+    "name": "dips tay sau trên ghế co gối",
+    "description": "Dips trên ghế với gối co. Kiểu dễ hơn để tập tay sau.",
+    "instructions": [
+      "Ngồi ở mép ghế, hai tay nắm mép ghế cạnh hông.",
+      "Đưa mông ra khỏi ghế, co gối, hai bàn chân đặt trên sàn.",
+      "Gập khuỷu tay hạ người xuống, lưng sát ghế.",
+      "Dừng một nhịp ở dưới rồi đẩy người lên.",
+      "Lặp lại đủ số rep."
+    ]
+  },
   "0133": {
     "name": "plank nghiêng co gối"
+  },
+  "0137": {
+    "name": "đẩy người từ plank cẳng tay",
+    "description": "Từ plank cẳng tay đẩy người lên thành chống tay thẳng. Tập tay sau.",
+    "instructions": [
+      "Vào tư thế plank cẳng tay: cẳng tay và bàn tay áp sàn, khuỷu tay dưới vai, người thẳng từ đầu đến gót.",
+      "Gồng bụng, siết mông để hông thẳng hàng với vai.",
+      "Ấn bàn tay xuống sàn, duỗi khuỷu tay nâng cẳng tay lên đến khi tay thẳng.",
+      "Dừng một nhịp ở trên rồi gập khuỷu tay hạ cẳng tay về sàn có kiểm soát.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0148": {
     "name": "đẩy vai cáp luân phiên"
@@ -4668,13 +6221,33 @@
     "name": "duỗi tay sau cáp luân phiên"
   },
   "0150": {
-    "name": "kéo xô"
+    "name": "kéo xô",
+    "description": "Kéo xô trên máy cáp với thanh thẳng. Tập xô.",
+    "instructions": [
+      "Chỉnh ròng rọc lên cao, gắn thanh thẳng.",
+      "Ngồi quay mặt vào máy, hai bàn chân đặt vững trên sàn, hơi chùng gối.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Hơi ngả người ra sau, ưỡn ngực, giữ độ cong tự nhiên của lưng dưới.",
+      "Kéo thanh xuống ngực, dẫn bằng khuỷu tay, ép hai bả vai lại.",
+      "Dừng một nhịp ở dưới rồi thả lên chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0151": {
     "name": "đẩy ngực cáp"
   },
   "0155": {
-    "name": "ép ngực cáp chéo"
+    "name": "ép ngực cáp chéo",
+    "description": "Một kiểu ép ngực với cáp chéo.",
+    "instructions": [
+      "Chỉnh hai ròng rọc ngang ngực.",
+      "Đứng giữa máy, một chân trước một chân sau.",
+      "Nắm hai tay cầm, dang tay sang hai bên.",
+      "Bước lên một bước để cáp căng, khuỷu tay hơi gập.",
+      "Giữ khuỷu tay hơi gập, ép hai tay lại trước ngực.",
+      "Dừng một nhịp rồi mở tay chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0157": {
     "name": "deadlift cáp"
@@ -4719,7 +6292,15 @@
     "name": "duỗi tay sau cáp ghế dốc lên"
   },
   "0175": {
-    "name": "gập bụng cáp quỳ"
+    "name": "gập bụng cáp quỳ",
+    "description": "Quỳ gập bụng với dây thừng sau đầu. Kéo xuống ngược lực cáp nên bụng luôn căng.",
+    "instructions": [
+      "Gắn dây thừng vào ròng rọc cao, quỳ xuống.",
+      "Hai tay nắm dây đưa ra sau đầu, khuỷu tay mở sang hai bên.",
+      "Giữ yên hông, cuộn người xuống về phía đùi.",
+      "Dừng một nhịp ở dưới rồi trở về chậm.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0176": {
     "name": "duỗi tay sau cáp quỳ"
@@ -4728,13 +6309,30 @@
     "name": "kéo xô dây thừng"
   },
   "0178": {
-    "name": "bay vai cáp"
+    "name": "bay vai cáp",
+    "description": "Đứng bay vai với cáp, tay nâng sang hai bên. Cáp luôn căng nên vai giữa làm việc suốt động tác.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, nắm úp hai tay cầm.",
+      "Giữ tay gần thẳng, gồng bụng.",
+      "Nâng tay sang hai bên đến khi song song với sàn.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0179": {
     "name": "bay ngực cáp cáp thấp"
   },
   "0180": {
-    "name": "chèo cáp cáp thấp ngồi"
+    "name": "chèo cáp thấp ngồi",
+    "description": "Ngồi chèo với ròng rọc thấp. Kéo tay cầm về thân và ép bả vai lại để tập giữa lưng.",
+    "instructions": [
+      "Ngồi vào máy, đặt hai bàn chân lên bệ, hơi chùng gối.",
+      "Nắm úp tay cầm.",
+      "Giữ lưng thẳng, hơi đổ người ra trước, khuỷu tay hơi gập.",
+      "Kéo tay cầm về phía thân, ép hai bả vai lại.",
+      "Dừng một nhịp khi siết hết mức rồi thả tay cầm chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0181": {
     "name": "cuốn tay trước cáp tay hẹp nằm"
@@ -4754,6 +6352,19 @@
   "0187": {
     "name": "skull crusher cáp"
   },
+  "0188": {
+    "name": "ép ngực cáp ngang ngực",
+    "description": "Đứng ép ngực với cáp ngang ngực. Đưa hai tay cầm lại trước mặt để siết ngực.",
+    "instructions": [
+      "Chỉnh cáp hai bên máy ngang ngực.",
+      "Đứng giữa máy, một chân hơi bước lên trước.",
+      "Nắm hai tay cầm, dang tay sang hai bên.",
+      "Khuỷu tay hơi gập, người hơi đổ ra trước.",
+      "Dùng ngực ép hai tay ra trước theo vòng cung.",
+      "Dừng một nhịp khi hai tay gặp nhau rồi mở tay chậm về.",
+      "Lặp lại đủ số rep."
+    ]
+  },
   "0189": {
     "name": "chèo cáp 1 tay"
   },
@@ -4761,7 +6372,15 @@
     "name": "cuốn tay trước cáp 1 tay"
   },
   "0192": {
-    "name": "bay vai cáp 1 tay"
+    "name": "bay vai cáp 1 tay",
+    "description": "Bay vai với cáp từng tay, nâng tay sang bên đến ngang vai. Tập vai giữa.",
+    "instructions": [
+      "Đứng nghiêng người cạnh máy cáp, chân rộng bằng vai.",
+      "Tay phía xa máy nắm tay cầm, đứng cách máy đủ xa để cáp căng.",
+      "Giữ tay gần thẳng, nâng chậm sang bên đến khi song song với sàn.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep rồi đổi bên."
+    ]
   },
   "0193": {
     "name": "chèo cao cáp thẳng lưng quỳ 1 tay"
@@ -4776,19 +6395,68 @@
     "name": "kéo cáp qua háng dây thừng"
   },
   "0197": {
-    "name": "kéo xô thanh pro lat"
+    "name": "kéo xô thanh pro lat",
+    "description": "Ngồi kéo xô với thanh pro lat. Kéo thanh xuống ngực trên để tập xô và lưng trên.",
+    "instructions": [
+      "Chỉnh ghế để đùi song song với sàn, hai bàn chân đặt vững.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Ngồi xuống, hơi ngả người ra sau, ưỡn ngực, lưng thẳng.",
+      "Kéo thanh xuống ngực, ép hai bả vai lại.",
+      "Dừng một nhịp ở dưới rồi thả lên chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0198": {
-    "name": "kéo xô"
+    "name": "kéo xô",
+    "description": "Kéo xô ngồi với thanh rộng. Kéo thanh xuống ngực để tập xô và các cơ quanh bả vai.",
+    "instructions": [
+      "Chỉnh độ cao ghế cho vừa và khóa đệm chặn đùi.",
+      "Ngồi thẳng lưng, hai bàn chân đặt vững trên sàn.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Hơi ngả người ra sau, gồng bụng.",
+      "Kéo thanh xuống ngực, ép hai bả vai lại.",
+      "Dừng một nhịp ở dưới rồi thả lên chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0200": {
-    "name": "kéo cáp tay sau dây thừng"
+    "name": "kéo cáp tay sau dây thừng",
+    "description": "Kéo cáp tay sau với dây thừng. Tách hai đầu dây ở dưới để siết tay sau mạnh hơn.",
+    "instructions": [
+      "Gắn dây thừng vào ròng rọc cao.",
+      "Đứng quay mặt vào máy, chân rộng bằng vai, hơi chùng gối.",
+      "Nắm hai đầu dây, lòng bàn tay hướng vào nhau.",
+      "Khuỷu tay ép sát thân, giữ yên bắp tay trong suốt bài.",
+      "Thở ra, duỗi khuỷu tay kéo dây xuống đến khi tay thẳng.",
+      "Dừng một nhịp, hít vào và thả dây lên chậm.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0201": {
-    "name": "kéo cáp tay sau"
+    "name": "kéo cáp tay sau",
+    "description": "Kéo cáp tay sau với thanh thẳng trên ròng rọc cao. Khuỷu tay ép sát thân, chỉ cẳng tay di chuyển.",
+    "instructions": [
+      "Gắn thanh thẳng vào ròng rọc cao.",
+      "Đứng quay mặt vào máy, chân rộng bằng vai, hơi chùng gối.",
+      "Nắm úp thanh, hai tay rộng bằng vai.",
+      "Khuỷu tay ép sát thân, giữ yên bắp tay.",
+      "Thở ra, đẩy thanh xuống đến khi tay duỗi thẳng.",
+      "Dừng một nhịp, hít vào và thả thanh lên chậm.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0203": {
-    "name": "chèo vai sau cáp dây thừng"
+    "name": "chèo vai sau cáp dây thừng",
+    "description": "Gập người chèo cáp với dây thừng, kéo về phía ngực. Tập vai sau và lưng trên.",
+    "instructions": [
+      "Gắn dây thừng vào ròng rọc thấp.",
+      "Đứng quay mặt vào máy, chân rộng bằng vai.",
+      "Nắm hai đầu dây, lòng bàn tay hướng vào nhau.",
+      "Hơi chùng gối, gập người ở hông, giữ lưng thẳng.",
+      "Khuỷu tay mở sang hai bên, kéo dây về phía ngực, ép hai bả vai lại.",
+      "Dừng một nhịp rồi thả dây chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0206": {
     "name": "cuốn tay trước cáp nắm úp"
@@ -4818,7 +6486,17 @@
     "name": "bay vai sau cáp ngồi"
   },
   "0218": {
-    "name": "chèo cáp tay rộng ngồi"
+    "name": "chèo cáp tay rộng ngồi",
+    "description": "Ngồi chèo cáp với thanh rộng. Tay rộng dồn lực vào lưng trên và vai sau.",
+    "instructions": [
+      "Ngồi vào máy, đặt hai bàn chân lên bệ, hơi chùng gối.",
+      "Nắm úp thanh, hai tay rộng.",
+      "Giữ lưng thẳng, hơi đổ người ra trước từ hông.",
+      "Kéo thanh về ngực dưới, ép hai bả vai lại.",
+      "Dừng một nhịp khi siết hết mức.",
+      "Thả thanh chậm về đến khi tay duỗi hết.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0219": {
     "name": "đẩy vai cáp"
@@ -4831,6 +6509,17 @@
   },
   "0223": {
     "name": "gập bụng cáp sang bên"
+  },
+  "0225": {
+    "name": "bay vai sau cáp chéo đứng",
+    "description": "Đứng bay vai sau với hai cáp bắt chéo. Mở tay ra sau để tập vai sau và lưng trên.",
+    "instructions": [
+      "Chỉnh hai ròng rọc lên cao, gắn tay cầm, đứng ở giữa.",
+      "Tay phải nắm tay cầm bên trái, tay trái nắm tay cầm bên phải, để cáp bắt chéo trước mặt.",
+      "Bắt đầu với hai tay bắt chéo trước ngực, khuỷu tay hơi gập.",
+      "Mở tay sang hai bên và ra sau ở ngang vai, ép hai bả vai lại.",
+      "Trở về chậm đến khi hai tay bắt chéo."
+    ]
   },
   "0226": {
     "name": "gập bụng cáp đứng"
@@ -4854,16 +6543,45 @@
     "name": "kéo xô thẳng tay dây thừng"
   },
   "0238": {
-    "name": "kéo xô thẳng tay"
+    "name": "kéo xô thẳng tay",
+    "description": "Đứng kéo thanh cáp cao xuống đùi với tay thẳng. Cô lập xô.",
+    "instructions": [
+      "Gắn thanh thẳng vào ròng rọc cao.",
+      "Đứng quay mặt vào máy, chân rộng bằng vai.",
+      "Nắm úp thanh, giữ tay gần thẳng.",
+      "Dùng xô kéo thanh xuống đùi, tay giữ thẳng suốt động tác.",
+      "Dừng một nhịp ở dưới rồi thả lên chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0239": {
-    "name": "chèo cáp thẳng lưng ngồi"
+    "name": "chèo cáp thẳng lưng ngồi",
+    "description": "Ngồi chèo cáp, lưng thẳng, nắm úp bàn tay. Tập giữa lưng và lưng trên.",
+    "instructions": [
+      "Ngồi vào máy, đặt hai bàn chân lên bệ, hơi chùng gối.",
+      "Nắm úp tay cầm.",
+      "Giữ lưng thẳng, hơi đổ người ra trước từ hông.",
+      "Kéo tay cầm về phía thân, ép hai bả vai lại.",
+      "Dừng một nhịp khi siết hết mức rồi thả tay cầm chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0240": {
     "name": "bay vai sau cáp nằm"
   },
   "0241": {
-    "name": "kéo cáp tay sau thanh chữ V"
+    "name": "kéo cáp tay sau thanh chữ V",
+    "description": "Kéo cáp tay sau với thanh chữ V. Góc nắm nghiêng giúp đẩy nặng và siết tay sau tốt.",
+    "instructions": [
+      "Gắn thanh chữ V vào ròng rọc ở nấc cao nhất.",
+      "Đứng quay mặt vào máy, chân rộng bằng vai.",
+      "Nắm úp thanh chữ V.",
+      "Khuỷu tay ép sát thân, giữ yên bắp tay trong suốt bài.",
+      "Thở ra, dùng tay sau đẩy thanh xuống đến khi tay duỗi thẳng.",
+      "Dừng một nhịp ở dưới, siết tay sau.",
+      "Hít vào, thả thanh lên chậm và có kiểm soát.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0245": {
     "name": "kéo xô nắm ngửa"
@@ -4875,7 +6593,14 @@
     "name": "cuốn cổ tay cáp"
   },
   "0251": {
-    "name": "dips ngực"
+    "name": "dips ngực",
+    "description": "Dips trên xà kép, người hơi đổ ra trước. Tập ngực dưới, tay sau và vai trước.",
+    "instructions": [
+      "Chống hai tay lên xà kép, tay duỗi thẳng, thân người thẳng.",
+      "Gập khuỷu tay hạ người xuống, hơi đổ người ra trước, đến khi bắp tay song song với sàn.",
+      "Đẩy người lên đến khi tay duỗi thẳng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0259": {
     "name": "hít đất tay hẹp"
@@ -4890,10 +6615,30 @@
     "name": "gập bụng trên bóng"
   },
   "0274": {
-    "name": "gập bụng"
+    "name": "gập bụng",
+    "description": "Gập bụng cơ bản trên sàn. Cuộn vai lên khỏi sàn để tập bụng trên.",
+    "instructions": [
+      "Nằm ngửa, co gối, hai bàn chân đặt trên sàn.",
+      "Đặt tay sau đầu, khuỷu tay mở sang hai bên.",
+      "Siết bụng, nhấc vai khỏi sàn, cuộn người về phía gối.",
+      "Dừng một nhịp ở trên rồi hạ vai chậm xuống sàn.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0275": {
     "name": "gập bụng trên sàn kiểu 2"
+  },
+  "0276": {
+    "description": "Duỗi tay và chân đối nhau trong khi lưng dưới luôn áp xuống sàn. Tập độ vững của bụng.",
+    "instructions": [
+      "Nằm ngửa, duỗi hai tay lên trần nhà.",
+      "Nhấc chân khỏi sàn, hông và gối gập 90 độ.",
+      "Gồng bụng, ép lưng dưới xuống sàn.",
+      "Hạ chậm tay phải và chân trái xuống gần sát sàn, giữ thẳng.",
+      "Dừng một nhịp rồi trở về vị trí ban đầu.",
+      "Làm tương tự với tay trái và chân phải.",
+      "Đổi bên luân phiên cho đủ số rep."
+    ]
   },
   "0277": {
     "name": "gập bụng ghế dốc xuống"
@@ -4908,7 +6653,15 @@
     "name": "gập bụng sit-up ghế dốc xuống"
   },
   "0283": {
-    "name": "hít đất tay kim cương"
+    "name": "hít đất tay kim cương",
+    "description": "Hít đất với hai bàn tay chụm thành hình kim cương dưới ngực. Dồn lực vào tay sau.",
+    "instructions": [
+      "Chống tay cao, hai bàn tay sát nhau, ngón cái và ngón trỏ tạo thành hình kim cương.",
+      "Giữ người thẳng từ đầu đến chân, gồng bụng và mông.",
+      "Hạ ngực xuống gần hai bàn tay, khuỷu tay sát thân.",
+      "Dừng một nhịp ở dưới rồi đẩy người lên.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0284": {
     "name": "nhón bắp chân donkey"
@@ -4923,22 +6676,65 @@
     "name": "đẩy vai Arnold tạ đơn kiểu 2"
   },
   "0289": {
-    "name": "đẩy ngực tạ đơn"
+    "name": "đẩy ngực tạ đơn",
+    "description": "Bài đẩy tạ đơn trên ghế phẳng. Tay di chuyển được biên độ rộng hơn tạ đòn, tập ngực, vai trước và tay sau.",
+    "instructions": [
+      "Nằm ngửa trên ghế, lưng áp vào ghế, hai bàn chân đặt vững trên sàn.",
+      "Mỗi tay cầm một quả tạ đơn, lòng bàn tay hướng về phía chân, duỗi tay trên ngực.",
+      "Hạ tạ chậm xuống hai bên ngực, khuỷu tay gập khoảng 90 độ.",
+      "Dừng một nhịp rồi đẩy tạ lên đến khi tay duỗi thẳng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0290": {
     "name": "đẩy vai tạ đơn ngồi trên ghế"
   },
   "0291": {
-    "name": "squat tạ đơn trên ghế"
+    "name": "squat tạ đơn trên ghế",
+    "description": "Squat tạ đơn chạm ghế. Chạm ghế giúp độ sâu đều nhau ở mọi rep, tập mông và đùi.",
+    "instructions": [
+      "Cầm tạ đơn, đứng trước một chiếc ghế.",
+      "Quay lưng vào ghế, hai chân rộng bằng vai.",
+      "Gập gối và hông hạ người xuống ghế, ưỡn ngực, lưng thẳng.",
+      "Khi mông chạm ghế, đạp gót đứng lên.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0292": {
-    "name": "chèo tạ đơn 1 tay"
+    "name": "chèo tạ đơn 1 tay",
+    "description": "Gập người, chèo tạ đơn từng tay một. Tập lưng trên từng bên.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, một tay cầm tạ đơn, lòng bàn tay hướng vào người.",
+      "Hơi chùng gối, gập người ở hông, giữ lưng thẳng. Gồng bụng.",
+      "Để tạ buông thẳng xuống, tay duỗi hết.",
+      "Kéo tạ lên, khuỷu tay sát thân, ép bả vai lại.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep rồi đổi bên."
+    ]
   },
   "0293": {
-    "name": "chèo tạ đơn"
+    "name": "chèo tạ đơn",
+    "description": "Gập người, chèo hai quả tạ đơn cùng lúc. Kéo tạ về phía ngực để tập lưng trên.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, hơi chùng gối, mỗi tay cầm một quả tạ đơn, lòng bàn tay hướng vào người.",
+      "Gập người ở hông, giữ lưng thẳng, gồng bụng.",
+      "Để hai tay buông thẳng xuống, khuỷu tay hơi gập.",
+      "Kéo tạ lên về phía ngực, ép hai bả vai lại.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0294": {
-    "name": "cuốn tay trước tạ đơn"
+    "name": "cuốn tay trước tạ đơn",
+    "description": "Đứng cuốn hai quả tạ đơn cùng lúc, bắp tay giữ yên. Bài cơ bản cho tay trước.",
+    "instructions": [
+      "Đứng thẳng, mỗi tay cầm một quả tạ đơn, lòng bàn tay hướng ra trước, tay duỗi hết.",
+      "Giữ yên bắp tay, thở ra và cuốn tạ lên bằng tay trước.",
+      "Cuốn tiếp đến khi tay trước siết hết và tạ ngang vai.",
+      "Giữ một nhịp, siết tay trước.",
+      "Hít vào, hạ tạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0295": {
     "name": "clean tạ đơn"
@@ -4953,7 +6749,15 @@
     "name": "deadlift tạ đơn"
   },
   "0301": {
-    "name": "đẩy ngực dưới tạ đơn"
+    "name": "đẩy ngực dưới tạ đơn",
+    "description": "Đẩy tạ đơn trên ghế dốc xuống, dồn lực vào ngực dưới.",
+    "instructions": [
+      "Nằm trên ghế dốc xuống, móc chân chắc, đầu thấp hơn hông.",
+      "Mỗi tay cầm một quả tạ đơn, duỗi tay trên ngực, lòng bàn tay hướng về phía chân.",
+      "Hạ tạ chậm xuống hai bên ngực, khuỷu tay gập khoảng 90 độ.",
+      "Đẩy tạ lên đến khi tay duỗi thẳng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0302": {
     "name": "bay ngực dưới tạ đơn"
@@ -4974,34 +6778,108 @@
     "name": "bay ngực dưới tạ đơn xoay người"
   },
   "0308": {
-    "name": "bay ngực tạ đơn"
+    "name": "bay ngực tạ đơn",
+    "description": "Bay ngực tạ đơn trên ghế phẳng. Hai tay mở theo hình vòng cung để kéo giãn rồi siết ngực.",
+    "instructions": [
+      "Nằm ngửa trên ghế, mỗi tay cầm một quả tạ đơn, lòng bàn tay hướng vào nhau.",
+      "Duỗi tay lên trên ngực, khuỷu tay hơi gập.",
+      "Giữ nguyên độ gập khuỷu tay, mở tay sang hai bên theo vòng cung rộng đến khi thấy ngực căng.",
+      "Dừng một nhịp rồi khép tay đưa tạ về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0309": {
     "name": "nâng vai trước tạ đơn kiểu 2"
   },
   "0310": {
-    "name": "nâng vai trước tạ đơn"
+    "name": "nâng vai trước tạ đơn",
+    "description": "Đứng nâng tạ đơn ra trước đến ngang vai. Tập vai trước.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mỗi tay cầm một quả tạ đơn, lòng bàn tay hướng vào đùi.",
+      "Giữ tay gần thẳng, thở ra và nâng tạ ra trước đến ngang vai.",
+      "Dừng một nhịp ở trên, hít vào và hạ tạ chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0312": {
     "name": "cuốn búa tạ đơn kiểu 2"
   },
   "0313": {
-    "name": "cuốn búa tạ đơn"
+    "name": "cuốn búa tạ đơn",
+    "description": "Cuốn tạ đơn với hai lòng bàn tay hướng vào nhau. Tập cơ cánh tay, tay trước và cẳng tay.",
+    "instructions": [
+      "Đứng thẳng, mỗi tay cầm một quả tạ đơn, lòng bàn tay hướng vào thân.",
+      "Khuỷu tay sát thân, giữ lòng bàn tay hướng vào nhau trong suốt bài.",
+      "Đây là vị trí ban đầu.",
+      "Giữ yên bắp tay, thở ra và cuốn tạ lên bằng tay trước.",
+      "Cuốn tiếp đến khi tay trước siết hết và tạ ngang vai.",
+      "Giữ một nhịp, siết tay trước.",
+      "Hít vào, hạ tạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0314": {
-    "name": "đẩy ngực trên tạ đơn"
+    "name": "đẩy ngực trên tạ đơn",
+    "description": "Đẩy tạ đơn trên ghế dốc lên. Ghế nâng lên thì lực dồn nhiều hơn vào ngực trên.",
+    "instructions": [
+      "Chỉnh ghế dốc lên khoảng 45 độ.",
+      "Ngồi tựa lưng sát ghế, hai bàn chân đặt vững trên sàn.",
+      "Mỗi tay cầm một quả tạ đơn, đưa lên ngang vai, lòng bàn tay hướng ra trước.",
+      "Hạ tạ chậm xuống hai bên ngực, khuỷu tay gập khoảng 90 độ.",
+      "Đẩy tạ lên đến khi tay duỗi thẳng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0315": {
-    "name": "cuốn tay trước tạ đơn ghế dốc lên"
+    "name": "cuốn tay trước tạ đơn ghế dốc lên",
+    "description": "Cuốn tay trước trên ghế dốc. Tay trước bị kéo giãn ngay từ đầu nên bài khó hơn cuốn đứng.",
+    "instructions": [
+      "Ngồi tựa lưng trên ghế dốc, mỗi tay cầm một quả tạ đơn, lòng bàn tay hướng ra trước, tay duỗi hết.",
+      "Giữ yên bắp tay, thở ra và cuốn tạ lên bằng tay trước.",
+      "Cuốn tiếp đến khi tay trước siết hết và tạ ngang vai.",
+      "Giữ một nhịp, siết tay trước.",
+      "Hít vào, hạ tạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
+  },
+  "0316": {
+    "name": "bay ngực trên tạ đơn (lòng bàn tay ra trước)",
+    "description": "Bay ngực trên ghế dốc lên, lòng bàn tay hướng ra trước. Tay mở rộng gần thẳng rồi khép lại trên ngực, tập ngực trên.",
+    "instructions": [
+      "Chỉnh ghế dốc lên khoảng 45 độ, ngồi tựa lưng, mỗi tay cầm một quả tạ đơn.",
+      "Đẩy tạ lên trên ngực trên, lòng bàn tay hướng ra trước, tay gần thẳng.",
+      "Khuỷu tay hơi gập, mở tay sang hai bên theo vòng cung rộng đến khi thấy ngực căng.",
+      "Siết ngực đưa tạ về gần nhau trên ngực, lòng bàn tay vẫn hướng ra trước.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0317": {
     "name": "cuốn tay trước tạ đơn ghế dốc lên kiểu 2"
   },
   "0318": {
-    "name": "cuốn tay trước tạ đơn ghế dốc lên"
+    "name": "cuốn tay trước tạ đơn ghế dốc lên",
+    "description": "Ngồi ngả lưng trên ghế dốc rồi cuốn tạ đơn. Tay trước được kéo giãn ngay từ đầu.",
+    "instructions": [
+      "Chỉnh ghế dốc khoảng 45 độ, ngồi tựa lưng, mỗi tay cầm một quả tạ đơn, lòng bàn tay hướng ra trước.",
+      "Để tay buông thẳng xuống, duỗi hết.",
+      "Giữ yên bắp tay, thở ra và cuốn tạ lên bằng tay trước.",
+      "Cuốn tiếp đến khi tay trước siết hết và tạ ngang vai.",
+      "Giữ một nhịp, siết tay trước.",
+      "Hít vào, hạ tạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0319": {
-    "name": "bay ngực trên tạ đơn"
+    "name": "bay ngực trên tạ đơn",
+    "description": "Bay ngực tạ đơn trên ghế dốc lên. Tay mở theo vòng cung để tập ngực trên.",
+    "instructions": [
+      "Chỉnh ghế dốc lên khoảng 45 độ.",
+      "Ngồi lên ghế, mỗi tay cầm một quả tạ đơn, lòng bàn tay hướng vào nhau.",
+      "Nằm tựa lưng, đẩy tạ lên ngay trên ngực.",
+      "Mở tay sang hai bên theo vòng cung rộng đến khi thấy ngực căng.",
+      "Dừng một nhịp rồi siết ngực đưa tạ về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0320": {
     "name": "cuốn búa tạ đơn ghế dốc lên"
@@ -5019,7 +6897,16 @@
     "name": "bay vai sau tạ đơn ghế dốc lên"
   },
   "0327": {
-    "name": "chèo tạ đơn ghế dốc lên"
+    "name": "chèo tạ đơn ghế dốc lên",
+    "description": "Tì ngực vào ghế dốc rồi chèo tạ đơn. Ngực có điểm tựa nên lưng dưới không phải gồng.",
+    "instructions": [
+      "Chỉnh ghế dốc lên khoảng 45 độ.",
+      "Mỗi tay cầm một quả tạ đơn, nằm tì ngực vào mặt ghế.",
+      "Để tay duỗi thẳng, tạ buông dưới vai.",
+      "Kéo tạ lên về phía ngực, ép hai bả vai lại.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0329": {
     "name": "nhún cầu vai tạ đơn ghế dốc lên"
@@ -5028,13 +6915,39 @@
     "name": "duỗi tay sau tạ đơn ghế dốc lên"
   },
   "0333": {
-    "name": "đá tay sau tạ đơn"
+    "name": "đá tay sau tạ đơn",
+    "description": "Gập người, duỗi tay ra sau với tạ đơn. Cô lập tay sau.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mỗi tay cầm một quả tạ đơn.",
+      "Hơi chùng gối, gập người ở hông, giữ lưng thẳng.",
+      "Ép bắp tay sát hai bên thân, khuỷu tay gập 90 độ.",
+      "Duỗi tay thẳng ra sau, siết tay sau ở cuối động tác.",
+      "Dừng một nhịp rồi hạ tạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0334": {
-    "name": "bay vai tạ đơn"
+    "name": "bay vai tạ đơn",
+    "description": "Đứng nâng tạ đơn sang hai bên. Bài cơ bản cho vai giữa.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mỗi tay cầm một quả tạ đơn. Lòng bàn tay hướng vào người.",
+      "Giữ lưng thẳng, gồng bụng.",
+      "Nâng tay sang hai bên đến khi song song với sàn, khuỷu tay hơi gập.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0336": {
-    "name": "lunge tạ đơn"
+    "name": "lunge tạ đơn",
+    "description": "Cầm tạ đơn, bước từng chân lên trước rồi hạ người. Tập mông, đùi trước và đùi sau.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mỗi tay cầm một quả tạ đơn.",
+      "Bước chân phải lên trước, hạ người xuống tư thế lunge.",
+      "Giữ lưng thẳng, ưỡn ngực trong lúc hạ.",
+      "Đạp gót chân phải để về vị trí ban đầu.",
+      "Làm tương tự với chân trái.",
+      "Đổi chân luân phiên cho đủ số rep."
+    ]
   },
   "0340": {
     "name": "đẩy ngực nắm song song tạ đơn nằm"
@@ -5055,7 +6968,15 @@
     "name": "duỗi tay sau tạ đơn nắm ngửa nằm 1 tay"
   },
   "0348": {
-    "name": "bay vai sau tạ đơn nằm"
+    "name": "bay vai sau tạ đơn nằm",
+    "description": "Nằm sấp trên ghế, nâng tạ đơn sang hai bên. Tập vai sau và lưng trên.",
+    "instructions": [
+      "Nằm sấp trên ghế phẳng, mỗi tay cầm một quả tạ đơn, lòng bàn tay hướng vào nhau.",
+      "Buông tay thẳng xuống sàn, khuỷu tay hơi gập.",
+      "Dùng vai sau nâng tay sang hai bên đến khi song song với sàn.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0351": {
     "name": "skull crusher tạ đơn"
@@ -5085,10 +7006,24 @@
     "name": "bay vai sau tạ đơn có điểm tựa 1 tay"
   },
   "0360": {
-    "name": "đẩy vai tạ đơn 1 tay kiểu 2"
+    "name": "đẩy vai tạ đơn 1 tay kiểu 2",
+    "description": "Đẩy vai tạ đơn một tay, kiểu thứ hai. Tập vai và tay sau, bụng gồng để người không nghiêng.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, một tay cầm tạ đơn ngang vai, lòng bàn tay hướng ra trước.",
+      "Gồng bụng, đẩy tạ thẳng lên qua đầu đến khi tay duỗi thẳng.",
+      "Dừng một nhịp ở trên rồi hạ tạ chậm về ngang vai.",
+      "Lặp lại đủ số rep rồi đổi tay."
+    ]
   },
   "0361": {
-    "name": "đẩy vai tạ đơn 1 tay"
+    "name": "đẩy vai tạ đơn 1 tay",
+    "description": "Đẩy một quả tạ đơn từ vai lên qua đầu. Tập vai và tay sau từng bên.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, một tay cầm tạ đơn ngang vai, lòng bàn tay hướng ra trước.",
+      "Đẩy tạ lên đến khi tay duỗi thẳng trên đầu.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep rồi đổi tay."
+    ]
   },
   "0362": {
     "name": "duỗi tay sau tạ đơn 1 tay trên ghế"
@@ -5118,13 +7053,30 @@
     "name": "bay vai sau tạ đơn"
   },
   "0381": {
-    "name": "lunge lùi tạ đơn"
+    "name": "lunge lùi tạ đơn",
+    "description": "Cầm tạ đơn, bước lùi rồi hạ người. Tập mông và đùi, gối đỡ chịu lực hơn lunge bước lên.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mỗi tay cầm một quả tạ đơn.",
+      "Bước chân phải ra sau, hạ người xuống tư thế lunge.",
+      "Gập gối trái, hạ đến khi đùi trái song song với sàn.",
+      "Dừng một nhịp rồi đạp gót chân trái để về vị trí ban đầu.",
+      "Làm tương tự, lần này bước lùi chân trái."
+    ]
   },
   "0382": {
     "name": "cuốn tay trước tạ đơn nắm úp"
   },
   "0383": {
-    "name": "bay vai sau tạ đơn"
+    "name": "bay vai sau tạ đơn",
+    "description": "Gập người, dang tay nâng tạ đơn sang hai bên. Tập vai sau và lưng trên.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mỗi tay cầm một quả tạ đơn.",
+      "Hơi chùng gối, gập người ở hông, giữ lưng thẳng.",
+      "Buông tay thẳng xuống, lòng bàn tay hướng vào nhau.",
+      "Khuỷu tay hơi gập, nâng tay sang hai bên đến khi song song với sàn.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0384": {
     "name": "cuốn tay trước tạ đơn ghế preacher nắm úp"
@@ -5157,7 +7109,15 @@
     "name": "bay vai tạ đơn ngồi kiểu 2"
   },
   "0396": {
-    "name": "bay vai tạ đơn ngồi"
+    "name": "bay vai tạ đơn ngồi",
+    "description": "Ngồi bay vai với tạ đơn, nâng tay sang bên đến ngang vai. Ngồi thì không mượn được lực chân, vai giữa phải làm hết.",
+    "instructions": [
+      "Ngồi trên ghế, hai bàn chân đặt vững trên sàn, mỗi tay cầm một quả tạ đơn.",
+      "Giữ lưng thẳng, gồng bụng.",
+      "Nâng tạ sang hai bên, khuỷu tay hơi gập, đến khi tay song song với sàn.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0398": {
     "name": "đá tay sau tạ đơn ngồi 1 tay"
@@ -5178,10 +7138,26 @@
     "name": "đẩy vai tạ đơn nắm song song ngồi"
   },
   "0405": {
-    "name": "đẩy vai tạ đơn ngồi"
+    "name": "đẩy vai tạ đơn ngồi",
+    "description": "Ngồi tựa lưng, đẩy tạ đơn từ ngang vai lên qua đầu. Tập vai và tay sau.",
+    "instructions": [
+      "Ngồi trên ghế, mỗi tay cầm một quả tạ đơn, đặt trên đùi.",
+      "Đưa tạ lên ngang vai, lòng bàn tay hướng ra trước.",
+      "Đẩy tạ lên đến khi tay duỗi thẳng trên đầu.",
+      "Dừng một nhịp ở trên rồi hạ tạ chậm về ngang vai.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0406": {
-    "name": "nhún cầu vai tạ đơn"
+    "name": "nhún cầu vai tạ đơn",
+    "description": "Đứng thẳng cầm tạ đơn, nhún vai lên phía tai. Tập cầu vai trên và lực nắm.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mỗi tay cầm một quả tạ đơn. Lòng bàn tay hướng vào người.",
+      "Giữ tay thẳng, để tạ buông hai bên hông.",
+      "Nhún vai lên cao nhất, như muốn chạm vai vào tai.",
+      "Giữ một giây rồi hạ vai chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0407": {
     "name": "nghiêng lườn tạ đơn"
@@ -5190,7 +7166,15 @@
     "name": "nhón bắp chân tạ đơn 1 chân"
   },
   "0410": {
-    "name": "split squat tạ đơn 1 chân"
+    "name": "split squat tạ đơn 1 chân",
+    "description": "Split squat tạ đơn với chân sau gác cao. Tập đùi, mông và thăng bằng.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mỗi tay cầm một quả tạ đơn.",
+      "Bước một chân lên trước đặt vững trên sàn, chân sau gác lên ghế hoặc bục.",
+      "Gập gối và hông chân trước hạ người xuống, gối sau gập theo.",
+      "Hạ đến khi đùi trước song song với sàn rồi đạp gót chân trước đứng lên.",
+      "Lặp lại đủ số rep rồi đổi chân."
+    ]
   },
   "0411": {
     "name": "squat tạ đơn 1 chân"
@@ -5205,7 +7189,14 @@
     "name": "cuốn tay trước tạ đơn đứng"
   },
   "0417": {
-    "name": "nhón bắp chân tạ đơn đứng"
+    "name": "nhón bắp chân tạ đơn đứng",
+    "description": "Cầm tạ đơn nhón gót lên rồi hạ chậm. Tập bắp chân.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mỗi tay cầm một quả tạ đơn.",
+      "Dùng bắp chân nhón gót lên cao nhất có thể.",
+      "Dừng một nhịp ở trên rồi hạ gót chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0418": {
     "name": "cuốn tay trước tạ đơn tập trung đứng"
@@ -5226,7 +7217,14 @@
     "name": "cuốn tay trước tạ đơn đứng 1 tay nắm úp"
   },
   "0426": {
-    "name": "đẩy vai tạ đơn đứng"
+    "name": "đẩy vai tạ đơn đứng",
+    "description": "Đứng đẩy tạ đơn từ vai lên qua đầu. Tập vai, tay sau và độ vững của thân người.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mỗi tay cầm một quả tạ đơn ngang vai, lòng bàn tay hướng ra trước.",
+      "Đẩy tạ lên đến khi tay duỗi thẳng trên đầu.",
+      "Dừng một nhịp ở trên rồi hạ tạ chậm về ngang vai.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0427": {
     "name": "đẩy vai tạ đơn nắm song song đứng"
@@ -5238,10 +7236,27 @@
     "name": "cuốn tay trước tạ đơn đứng nắm úp"
   },
   "0430": {
-    "name": "duỗi tay sau tạ đơn đứng"
+    "name": "duỗi tay sau tạ đơn đứng",
+    "description": "Đứng hạ tạ đơn ra sau đầu rồi duỗi tay lên. Tập tay sau.",
+    "instructions": [
+      "Đứng thẳng, hai tay giữ một quả tạ đơn, lòng bàn tay đỡ dưới đĩa tạ trên.",
+      "Đưa tạ qua đầu, tay thẳng.",
+      "Giữ bắp tay sát đầu, gập khuỷu tay hạ tạ ra sau đầu.",
+      "Duỗi tay nâng tạ lên.",
+      "Gồng bụng, đừng ưỡn lưng."
+    ]
   },
   "0431": {
-    "name": "bước lên bục tạ đơn"
+    "name": "bước lên bục tạ đơn",
+    "description": "Cầm tạ đơn bước lên ghế hoặc bục rồi bước xuống. Tập mông và đùi từng chân.",
+    "instructions": [
+      "Đứng trước ghế hoặc bục, mỗi tay cầm một quả tạ đơn, lòng bàn tay hướng vào người.",
+      "Đặt trọn bàn chân phải lên bục.",
+      "Đạp gót chân phải, nâng người lên và duỗi thẳng chân phải.",
+      "Đưa chân trái lên bục, đứng thẳng.",
+      "Bước chân trái xuống trước, rồi đến chân phải.",
+      "Lặp lại đủ số rep rồi đổi chân."
+    ]
   },
   "0432": {
     "name": "deadlift thẳng chân tạ đơn"
@@ -5280,19 +7295,55 @@
     "name": "duỗi tay sau thanh EZ ngồi"
   },
   "0454": {
-    "name": "cuốn tay trước thanh EZ spider"
+    "name": "cuốn tay trước thanh EZ spider",
+    "description": "Nằm sấp trên ghế dốc, cuốn thanh EZ từ tư thế tay buông thẳng. Cô lập tay trước, không lấy đà được.",
+    "instructions": [
+      "Nằm tì ngực lên ghế dốc, nắm ngửa thanh EZ, lòng bàn tay hướng lên.",
+      "Để bắp tay buông thẳng xuống sàn.",
+      "Giữ yên bắp tay, thở ra và cuốn thanh lên phía vai.",
+      "Dừng một nhịp ở trên, siết tay trước.",
+      "Hít vào, hạ tạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0458": {
     "name": "bay ngực tạ đòn trên sàn"
   },
   "0463": {
-    "name": "plank"
+    "name": "plank",
+    "description": "Plank chống cẳng tay. Giữ thân thẳng từ đầu đến gót để tập sức bền và độ vững của bụng.",
+    "instructions": [
+      "Nằm sấp, chống người bằng cẳng tay, khuỷu tay ngay dưới vai.",
+      "Nhấc hông và gối khỏi sàn, chống bằng mũi chân.",
+      "Giữ người thẳng một đường từ đầu đến gót.",
+      "Siết bụng và mông.",
+      "Giữ 20 đến 60 giây, thở đều.",
+      "Đừng để hông võng xuống hoặc nhô cao."
+    ]
   },
   "0464": {
-    "name": "plank xoay người"
+    "name": "plank xoay người",
+    "description": "Plank kết hợp xoay thân. Tập bụng, cơ liên sườn và vai.",
+    "instructions": [
+      "Chống tay cao, hai tay ngay dưới vai, người thẳng từ đầu đến chân.",
+      "Gồng bụng và mông để giữ vững.",
+      "Xoay thân sang phải, đưa tay phải lên phía trần nhà.",
+      "Giữ hông và chân ổn định khi xoay.",
+      "Giữ một nhịp rồi trở về.",
+      "Xoay sang trái tương tự.",
+      "Đổi bên luân phiên cho đủ số rep."
+    ]
   },
   "0472": {
-    "name": "treo xà nâng chân"
+    "name": "treo xà nâng chân",
+    "description": "Treo người trên xà, nâng chân ra trước. Tập bụng dưới và cơ gập hông.",
+    "instructions": [
+      "Treo người trên xà, tay duỗi thẳng, lòng bàn tay hướng ra trước.",
+      "Gồng bụng, nâng hai chân ra trước, giữ chân thẳng.",
+      "Nâng đến khi chân song song với sàn, hoặc cao nhất mà bạn làm được.",
+      "Dừng một nhịp ở trên rồi hạ chân chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0475": {
     "name": "treo xà nâng chân"
@@ -5307,7 +7358,15 @@
     "name": "hít đất tay hẹp kê tay cao"
   },
   "0493": {
-    "name": "hít đất kê tay cao"
+    "name": "hít đất kê tay cao",
+    "description": "Hít đất với hai tay đặt trên bục. Dễ hơn hít đất thường, tập ngực, vai và tay sau.",
+    "instructions": [
+      "Đặt hai tay lên ghế hoặc bục, rộng hơn vai một chút.",
+      "Duỗi chân ra sau, chống nửa bàn chân trước, người thẳng từ đầu đến gót.",
+      "Gập khuỷu tay hạ ngực xuống gần mép ghế, giữ người thẳng.",
+      "Dừng một nhịp ở dưới rồi đẩy lên đến khi tay duỗi thẳng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0494": {
     "name": "hít đất nắm ngửa kê tay cao"
@@ -5319,7 +7378,17 @@
     "name": "kéo người dưới xà kiểu 2"
   },
   "0499": {
-    "name": "kéo người dưới xà"
+    "name": "kéo người dưới xà",
+    "description": "Nằm dưới thanh xà, giữ người thẳng và kéo ngực lên xà. Tập lưng trên và tay trước.",
+    "instructions": [
+      "Đặt thanh xà ngang hông hoặc dùng dây TRX.",
+      "Đứng quay mặt vào xà hoặc dây, chân rộng bằng vai.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Ngả người ra sau, giữ người thẳng, gót chạm sàn.",
+      "Kéo ngực về phía xà hoặc tay cầm, ép hai bả vai lại.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0507": {
     "name": "gập bụng chữ V"
@@ -5329,6 +7398,21 @@
   },
   "0514": {
     "name": "squat bật nhảy"
+  },
+  "0517": {
+    "name": "windmill tạ ấm nâng cao",
+    "description": "Bản nâng cao của windmill: giữ tạ ấm trên đầu và gập người sang bên. Tập cơ liên sườn, vai và hông.",
+    "instructions": [
+      "Đứng hai chân rộng hơn vai, mũi chân hơi xoay ra ngoài.",
+      "Tay phải giữ tạ ấm thẳng trên đầu, lòng bàn tay hướng ra trước.",
+      "Xoay nhẹ bàn chân sang trái, đẩy hông sang phải.",
+      "Gập hông, hạ thân sang trái, gối trái hơi chùng nếu cần.",
+      "Tay phải luôn thẳng đứng, mắt nhìn tạ.",
+      "Giữ chân phải thẳng trong lúc hạ.",
+      "Hạ đến khi thấy đùi sau căng, tay trái với xuống sàn.",
+      "Dừng một nhịp rồi gồng bụng, đạp chân đứng thẳng lên.",
+      "Lặp lại đủ số rep rồi đổi bên."
+    ]
   },
   "0518": {
     "name": "hang clean tạ ấm luân phiên"
@@ -5349,10 +7433,27 @@
     "name": "đẩy vai Arnold tạ ấm"
   },
   "0533": {
-    "name": "squat trước tạ ấm"
+    "name": "squat trước tạ ấm",
+    "description": "Squat với tạ ấm giữ trước ngực. Tạ ở phía trước giúp thân thẳng, tập đùi trước và mông.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mũi chân hơi xoay ra ngoài.",
+      "Hai tay giữ tạ ấm trước ngực, sát người.",
+      "Gồng bụng, ưỡn ngực, hạ hông xuống và ra sau như ngồi xuống ghế.",
+      "Hạ đến khi đùi song song với sàn, hoặc thấp nhất mà bạn còn thấy thoải mái.",
+      "Đạp gót đứng lên, siết mông ở trên.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0534": {
-    "name": "goblet squat tạ ấm"
+    "name": "goblet squat tạ ấm",
+    "description": "Ôm tạ ấm sát ngực rồi squat xuống. Kiểu squat dễ làm cho đùi, mông và bụng.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, hai tay ôm tạ ấm sát ngực.",
+      "Ưỡn ngực, gồng bụng, gập gối và hông để hạ người.",
+      "Hạ đến khi đùi song song với sàn, hoặc thấp nhất mà bạn còn thấy thoải mái.",
+      "Dừng một nhịp ở dưới rồi đạp gót đứng lên.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0535": {
     "name": "hang clean tạ ấm"
@@ -5361,10 +7462,26 @@
     "name": "clean and jerk tạ ấm 1 tay"
   },
   "0540": {
-    "name": "push press tạ ấm 1 tay"
+    "name": "push press tạ ấm 1 tay",
+    "description": "Nhún nhẹ chân lấy đà rồi đẩy tạ ấm qua đầu. Đẩy được nặng hơn đẩy vai thường, tập vai, tay sau và chân.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, một tay giữ tạ ấm ngang vai.",
+      "Hơi chùng gối, gồng bụng.",
+      "Duỗi mạnh chân, đồng thời đẩy tạ lên thẳng qua đầu.",
+      "Hạ tạ về vai, chùng gối để đỡ lực.",
+      "Lặp lại đủ số rep rồi đổi tay."
+    ]
   },
   "0541": {
-    "name": "chèo tạ ấm 1 tay"
+    "name": "chèo tạ ấm 1 tay",
+    "description": "Gập người, chèo tạ ấm về hông bằng một tay. Tập xô và lưng trên, bụng giữ cho người vững.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, một tay cầm tạ ấm.",
+      "Hơi chùng gối, gập người ở hông, giữ lưng thẳng. Gồng bụng.",
+      "Kéo tạ lên, khuỷu tay sát thân, ép bả vai lại.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep rồi đổi bên."
+    ]
   },
   "0542": {
     "name": "snatch tạ ấm 1 tay"
@@ -5376,7 +7493,16 @@
     "name": "đẩy vai tạ ấm ngồi"
   },
   "0549": {
-    "name": "swing"
+    "name": "swing tạ ấm",
+    "description": "Gập hông vung tạ ấm lên ngang ngực bằng lực hông. Tập mông, đùi sau và sức bật của thân sau.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, mũi chân hơi xoay ra ngoài.",
+      "Hai tay cầm tạ ấm trước người, tay duỗi.",
+      "Hơi chùng gối, gập hông, đẩy mông ra sau.",
+      "Vung tạ ra sau giữa hai chân, tay thẳng, lưng phẳng.",
+      "Bật hông ra trước, để tạ bay lên ngang ngực đến ngang vai nhờ lực hông.",
+      "Để tạ rơi về giữa hai chân rồi lặp lại đủ số rep."
+    ]
   },
   "0550": {
     "name": "thruster tạ ấm"
@@ -5387,17 +7513,50 @@
   "0553": {
     "name": "đẩy vai tạ ấm 2 tay"
   },
+  "0554": {
+    "name": "windmill tạ ấm",
+    "description": "Giữ tạ ấm trên cao, đẩy hông sang bên và với tay xuống chân. Tập độ vững của vai, độ dẻo và bụng.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, tay phải giữ tạ ấm trên đầu.",
+      "Xoay bàn chân trái ra ngoài khoảng 45 độ, chân phải hướng thẳng.",
+      "Nghiêng người sang trái, tay phải vẫn thẳng đứng, mắt nhìn tạ.",
+      "Hạ thân thấp nhất có thể, tay trái trượt xuống theo chân trái.",
+      "Dừng một nhịp rồi dùng cơ liên sườn kéo người đứng lên.",
+      "Lặp lại đủ số rep rồi đổi bên."
+    ]
+  },
   "0569": {
     "name": "móc đùi trên bóng"
   },
   "0571": {
-    "name": "chèo máy tay hẹp ngồi luân phiên"
+    "name": "chèo máy tay hẹp ngồi luân phiên",
+    "description": "Ngồi chèo trên máy từng tay một, tay nắm hẹp. Tập xô và giữa lưng.",
+    "instructions": [
+      "Chỉnh ghế và bệ chân cho vừa người.",
+      "Ngồi thẳng lưng, đặt chân lên bệ.",
+      "Nắm tay cầm hẹp, lòng bàn tay hướng vào nhau.",
+      "Ưỡn ngực, kéo vai ra sau trong suốt bài.",
+      "Kéo một tay cầm về phía thân, tay kia giữ yên.",
+      "Ép bả vai lại ở cuối động tác.",
+      "Thả chậm về vị trí ban đầu rồi làm tay kia.",
+      "Đổi tay luân phiên cho đủ số rep."
+    ]
   },
   "0572": {
     "name": "hít xà nắm ngửa máy có trợ lực"
   },
   "0573": {
-    "name": "ưỡn lưng máy"
+    "name": "ưỡn lưng máy",
+    "description": "Ngồi trên máy, dùng lưng đẩy đệm ra sau. Tập lưng dưới, có thêm mông và đùi sau.",
+    "instructions": [
+      "Chỉnh máy vừa người và chọn biên độ.",
+      "Ngồi vào máy, lưng áp đệm, chân được giữ chắc.",
+      "Nắm tay cầm.",
+      "Gồng bụng, gập người chậm ra trước.",
+      "Dừng một nhịp ở dưới, cảm nhận lưng dưới giãn.",
+      "Dùng lưng đưa thân chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0574": {
     "name": "chèo máy"
@@ -5406,16 +7565,41 @@
     "name": "cuốn tay trước máy"
   },
   "0576": {
-    "name": "đẩy ngực máy bánh tạ"
+    "name": "đẩy ngực máy bánh tạ",
+    "description": "Đẩy ngực trên máy lắp bánh tạ. Tập ngực, vai trước và tay sau.",
+    "instructions": [
+      "Chỉnh ghế để tay cầm ngang giữa ngực, ngồi tựa sát lưng vào đệm.",
+      "Nắm úp hai tay cầm, khuỷu tay gập khoảng 90 độ.",
+      "Thở ra, đẩy tay cầm ra trước đến khi tay duỗi thẳng.",
+      "Dừng một nhịp, hít vào và đưa tay cầm về chậm.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0577": {
-    "name": "đẩy ngực máy"
+    "name": "đẩy ngực máy",
+    "description": "Đẩy tay cầm của máy ra trước ngực. Tập ngực, vai trước và tay sau.",
+    "instructions": [
+      "Chỉnh ghế để tay cầm ngang giữa ngực, ngồi tựa sát lưng vào đệm.",
+      "Nắm úp hai tay cầm, khuỷu tay gập khoảng 90 độ.",
+      "Thở ra, đẩy tay cầm ra trước đến khi tay duỗi thẳng.",
+      "Dừng một nhịp, hít vào và đưa tay cầm về chậm.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0578": {
     "name": "deadlift máy"
   },
   "0579": {
-    "name": "kéo xô máy"
+    "name": "kéo xô máy",
+    "description": "Ngồi trên máy, kéo tay cầm xuống về phía ngực. Tập xô và lưng trên.",
+    "instructions": [
+      "Chỉnh ghế, đưa gối vào dưới đệm, hai bàn chân đặt vững trên sàn.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Ngồi thẳng, ưỡn ngực, kéo vai ra sau, giữ độ cong tự nhiên của lưng dưới.",
+      "Dùng xô kéo tay cầm xuống ngực, ép hai bả vai lại.",
+      "Dừng một nhịp ở dưới rồi thả lên chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0581": {
     "name": "chèo cao máy"
@@ -5424,13 +7608,40 @@
     "name": "móc đùi quỳ"
   },
   "0584": {
-    "name": "bay vai máy"
+    "name": "bay vai máy",
+    "description": "Nâng tay sang hai bên trên máy. Cô lập vai giữa.",
+    "instructions": [
+      "Chỉnh ghế, ngồi vào máy cho vững.",
+      "Nắm tay cầm, cánh tay áp vào đệm nếu máy có đệm.",
+      "Thở ra, nâng tay sang hai bên đến khi song song với sàn.",
+      "Dừng một nhịp ở trên, hít vào và hạ tay chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0585": {
-    "name": "đá đùi"
+    "name": "đá đùi",
+    "description": "Ngồi trên máy, duỗi thẳng chân đẩy đệm lên. Bài đơn giản để tập đùi trước.",
+    "instructions": [
+      "Chỉnh độ cao ghế và tựa lưng cho vừa người.",
+      "Ngồi tựa lưng, móc cổ chân sau đệm.",
+      "Nắm tay cầm hai bên ghế cho vững.",
+      "Duỗi gối, nâng tạ lên đến khi chân thẳng.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0586": {
-    "name": "móc đùi nằm"
+    "name": "móc đùi nằm",
+    "description": "Nằm sấp trên máy, cuốn gót chân về phía mông. Bài cô lập đùi sau.",
+    "instructions": [
+      "Chỉnh máy cho vừa người và chọn mức tạ.",
+      "Nằm sấp, chân duỗi thẳng, gót móc dưới đệm.",
+      "Nắm tay cầm hoặc cạnh máy cho vững.",
+      "Giữ yên thân trên, thở ra và cuốn chân lên cao nhất có thể, hông không nhấc khỏi đệm.",
+      "Giữ một nhịp, siết đùi sau.",
+      "Hít vào, hạ chân chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0587": {
     "name": "đẩy vai máy"
@@ -5457,22 +7668,66 @@
     "name": "nhón bắp chân máy ngồi"
   },
   "0596": {
-    "name": "bay ngực máy ngồi"
+    "name": "bay ngực máy ngồi",
+    "description": "Ngồi trên máy, ép hai tay cầm lại trước mặt với tay gần thẳng. Bài cô lập ngực.",
+    "instructions": [
+      "Chỉnh ghế để tay cầm ngang giữa ngực, ngồi tựa lưng vào đệm.",
+      "Nắm hai tay cầm, khuỷu tay hơi gập.",
+      "Thở ra, ép hai tay cầm lại trước ngực.",
+      "Dừng một nhịp, siết ngực.",
+      "Hít vào, mở tay chậm về vị trí ban đầu để ngực giãn ra.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0597": {
-    "name": "dạng đùi ngồi"
+    "name": "dạng đùi ngồi",
+    "description": "Ngồi trên máy, đẩy hai gối ra ngoài. Tập hông ngoài và mông.",
+    "instructions": [
+      "Chỉnh ghế để gối gập 90 độ.",
+      "Ngồi tựa lưng, đặt chân lên bệ.",
+      "Nắm tay cầm hai bên cho vững.",
+      "Dùng hông ngoài đẩy hai chân chậm ra xa nhau.",
+      "Dừng một nhịp ở cuối động tác rồi khép chân chậm về.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0598": {
-    "name": "khép đùi ngồi"
+    "name": "khép đùi ngồi",
+    "description": "Ngồi trên máy, ép hai gối vào nhau. Tập đùi trong.",
+    "instructions": [
+      "Chỉnh ghế, ngồi tựa lưng vào đệm.",
+      "Đặt chân lên bệ, nắm tay cầm cho vững.",
+      "Dùng đùi trong khép hai chân chậm lại.",
+      "Dừng một nhịp khi siết hết mức rồi mở chân chậm về.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0599": {
-    "name": "móc đùi ngồi"
+    "name": "móc đùi ngồi",
+    "description": "Ngồi trên máy, cuốn cẳng chân xuống dưới và ra sau. Bài cô lập đùi sau.",
+    "instructions": [
+      "Chỉnh máy cho vừa người, ngồi tựa lưng vào ghế.",
+      "Đặt cẳng chân lên đệm, ngay trên cổ chân.",
+      "Nắm tay cầm hai bên ghế cho vững.",
+      "Giữ yên đùi, thở ra và cuốn chân xuống dưới, ra sau hết mức.",
+      "Giữ một nhịp, siết đùi sau.",
+      "Hít vào, thả chân chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0601": {
     "name": "bay vai sau máy nắm song song ngồi"
   },
   "0602": {
-    "name": "bay vai sau máy ngồi"
+    "name": "bay vai sau máy ngồi",
+    "description": "Tì ngực vào đệm, kéo tay cầm ra sau theo vòng cung rộng. Tập vai sau và lưng trên.",
+    "instructions": [
+      "Chỉnh ghế, ngồi tì ngực vào đệm, hai bàn chân đặt vững trên sàn.",
+      "Nắm tay cầm, khuỷu tay hơi gập.",
+      "Thở ra, ép bả vai và kéo tay cầm ra sau, sang hai bên.",
+      "Dừng một nhịp khi siết hết mức, hít vào và đưa về chậm.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0603": {
     "name": "đẩy vai máy"
@@ -5481,16 +7736,54 @@
     "name": "nhún cầu vai máy"
   },
   "0605": {
-    "name": "nhón bắp chân máy đứng"
+    "name": "nhón bắp chân máy đứng",
+    "description": "Đứng dưới đệm vai của máy, nhón gót lên rồi hạ xuống. Bài cô lập bắp chân.",
+    "instructions": [
+      "Chỉnh máy theo chiều cao, đứng hai chân rộng bằng vai.",
+      "Đưa vai vào dưới đệm, nắm tay cầm cho vững.",
+      "Nhón gót lên cao nhất có thể.",
+      "Dừng một nhịp ở trên rồi hạ gót chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0606": {
-    "name": "chèo T-bar"
+    "name": "chèo T-bar",
+    "description": "Tì ngực vào đệm, chèo tay cầm kiểu T-bar về phía thân. Tập xô, giữa lưng và vai sau.",
+    "instructions": [
+      "Chỉnh ghế và bệ chân cho vừa người.",
+      "Tì ngực vào đệm, đặt hai bàn chân lên bệ.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Giữ lưng thẳng, gồng bụng.",
+      "Kéo tay cầm về phía thân, ép hai bả vai lại.",
+      "Dừng một nhịp khi siết hết mức rồi thả tay cầm chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0607": {
     "name": "duỗi tay sau máy"
   },
+  "0612": {
+    "name": "lunge không tạ",
+    "description": "Bước một chân lên trước rồi hạ người. Tập đùi trước, mông và thăng bằng.",
+    "instructions": [
+      "Đứng thẳng, chân rộng bằng hông.",
+      "Bước một chân lên trước một bước dài.",
+      "Hạ hông đến khi hai gối gập khoảng 90 độ.",
+      "Giữ thân thẳng, gối trước nằm trên cổ chân.",
+      "Đạp gót chân trước để đứng về.",
+      "Lặp lại rồi đổi chân."
+    ]
+  },
   "0630": {
-    "name": "leo núi"
+    "name": "leo núi",
+    "description": "Chống tay cao, kéo gối về phía ngực liên tục. Tập bụng, vai và làm tăng nhịp tim.",
+    "instructions": [
+      "Chống tay cao, hai tay ngay dưới vai, người thẳng một đường.",
+      "Gồng bụng, kéo gối phải về ngực rồi đổi nhanh sang gối trái.",
+      "Đổi chân liên tục như đang chạy, giữ hông thấp và bụng gồng.",
+      "Giữ nhịp đều, thở đều.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0631": {
     "name": "muscle-up"
@@ -5513,11 +7806,45 @@
   "0639": {
     "name": "dips 1 tay"
   },
+  "0648": {
+    "name": "power clean tạ đòn",
+    "description": "Kéo đòn từ sàn rồi đỡ trên vai ở tư thế squat nông. Tập sức bật của chân, hông và lưng.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, thanh đòn nằm trên sàn trước mặt.",
+      "Cúi xuống nắm úp đòn, hai tay rộng hơn vai một chút.",
+      "Giữ lưng thẳng, ưỡn ngực, nhấc đòn khỏi sàn bằng cách duỗi hông và gối.",
+      "Khi đòn đến giữa đùi, bật mạnh hông, nhún vai và kéo khuỷu tay lên cao.",
+      "Khi đòn lên cao nhất, hạ nhanh người xuống dưới đòn, xoay khuỷu tay ra trước và đỡ đòn trên vai.",
+      "Đứng thẳng lên, duỗi hết hông và gối.",
+      "Hạ đòn xuống sàn, luôn kiểm soát tạ.",
+      "Lặp lại đủ số rep."
+    ]
+  },
   "0651": {
     "name": "hít xà nắm song song"
   },
   "0652": {
-    "name": "hít xà"
+    "name": "hít xà",
+    "description": "Treo người trên xà, nắm úp bàn tay và kéo người lên cho cằm qua xà. Bài nền tảng cho xô và lưng trên.",
+    "instructions": [
+      "Treo người trên xà, lòng bàn tay hướng ra trước, tay duỗi thẳng.",
+      "Gồng bụng, ép hai bả vai lại.",
+      "Gập khuỷu tay kéo người lên, đưa ngực về phía xà.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
+  },
+  "0654": {
+    "name": "hít đất kéo gối lên ngực",
+    "description": "Hít đất kèm kéo gối về ngực ở mỗi rep. Tập thêm bụng và thể lực.",
+    "instructions": [
+      "Vào tư thế plank, hai tay ngay dưới vai.",
+      "Hạ người hít đất.",
+      "Đẩy lên.",
+      "Kéo một gối về phía ngực.",
+      "Đưa chân về tư thế plank.",
+      "Mỗi rep đổi chân."
+    ]
   },
   "0655": {
     "name": "hít đất trên bóng"
@@ -5529,19 +7856,58 @@
     "name": "hít đất 1 tay trên bóng"
   },
   "0662": {
-    "name": "hít đất"
+    "name": "hít đất",
+    "description": "Hít đất cơ bản. Một động tác tập cả ngực, vai, tay sau và bụng.",
+    "instructions": [
+      "Chống tay cao, hai tay rộng hơn vai một chút, hai chân khép.",
+      "Gồng bụng, gập khuỷu tay hạ người xuống, giữ thân thẳng một đường.",
+      "Dừng một nhịp khi ngực gần chạm sàn rồi đẩy người lên đến khi tay duỗi thẳng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0663": {
     "name": "hít đất bóng tạ"
+  },
+  "0667": {
+    "name": "hít đất nâng 1 chân",
+    "description": "Hít đất với một chân nhấc khỏi sàn. Tập ngực, vai và khả năng giữ vững thân.",
+    "instructions": [
+      "Vào tư thế hít đất.",
+      "Nhấc một chân khỏi sàn.",
+      "Hạ ngực xuống sàn.",
+      "Đẩy lên, đừng xoay hông.",
+      "Giữ người thẳng một đường.",
+      "Mỗi set đổi chân nhấc."
+    ]
   },
   "0672": {
     "name": "dips ngược"
   },
   "0673": {
-    "name": "kéo xô máy nắm ngửa"
+    "name": "kéo xô máy nắm ngửa",
+    "description": "Ngồi kéo xô trên máy với tay nắm ngửa. Tập xô và tay trước.",
+    "instructions": [
+      "Chỉnh ghế, đưa gối vào dưới đệm, hai bàn chân đặt vững trên sàn.",
+      "Nắm ngửa thanh, hai tay rộng khoảng bằng vai.",
+      "Ngồi thẳng, ưỡn ngực, kéo vai ra sau, giữ độ cong tự nhiên của lưng dưới.",
+      "Kéo thanh xuống ngực, ép hai bả vai lại.",
+      "Dừng một nhịp ở dưới rồi thả lên chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0674": {
     "name": "hít xà nắm ngửa"
+  },
+  "0685": {
+    "name": "chạy bộ",
+    "description": "Chạy để tăng nhịp tim. Giữ tốc độ đều trong bao lâu tùy bạn.",
+    "instructions": [
+      "Đứng thẳng, chân rộng bằng hông.",
+      "Gồng bụng, thân trên thả lỏng.",
+      "Bắt đầu chạy nhẹ, nâng gối, tiếp đất êm bằng nửa bàn chân trước.",
+      "Giữ tốc độ đều cho đủ thời gian hoặc quãng đường.",
+      "Nhớ thở sâu và giữ tư thế trong suốt bài."
+    ]
   },
   "0687": {
     "name": "Russian twist"
@@ -5553,7 +7919,28 @@
     "name": "đẩy vai dây kháng lực"
   },
   "0700": {
-    "name": "nghiêng lườn trên bóng"
+    "name": "nghiêng lườn trên bóng",
+    "description": "Nằm nghiêng trên bóng, nghiêng người lên. Tập cơ liên sườn.",
+    "instructions": [
+      "Nằm nghiêng trên bóng, chân chống cho vững.",
+      "Đặt tay sau đầu.",
+      "Hạ thân trên xuống theo mặt bóng.",
+      "Siết cơ liên sườn nâng người lên.",
+      "Giữ hông cố định.",
+      "Làm hết số rep rồi đổi bên."
+    ]
+  },
+  "0703": {
+    "name": "plank nghiêng nâng chân (star)",
+    "description": "Plank nghiêng với chân trên nâng lên thành hình ngôi sao. Tập hông ngoài và cơ liên sườn.",
+    "instructions": [
+      "Vào tư thế plank nghiêng trên cẳng tay.",
+      "Giữ người thẳng.",
+      "Nâng chân trên lên phía trần nhà.",
+      "Giữ một nhịp.",
+      "Hạ chân có kiểm soát.",
+      "Đủ số rep thì đổi bên."
+    ]
   },
   "0707": {
     "name": "gập bụng sang bên kiểu 2"
@@ -5568,7 +7955,16 @@
     "name": "plank nghiêng kiểu 2"
   },
   "0715": {
-    "name": "plank nghiêng"
+    "name": "plank nghiêng",
+    "description": "Plank nghiêng, chống một cẳng tay. Tập cơ liên sườn và các cơ giữ vững thân người.",
+    "instructions": [
+      "Nằm nghiêng, khuỷu tay ngay dưới vai, hai chân chồng lên nhau.",
+      "Nâng hông để người thẳng một đường từ đầu đến chân.",
+      "Giữ hông cao, cổ thẳng tự nhiên.",
+      "Giữ 20 đến 45 giây.",
+      "Hạ xuống có kiểm soát rồi đổi bên.",
+      "Đừng để hông tụt hoặc đổ ra trước."
+    ]
   },
   "0717": {
     "name": "hít đất sang bên"
@@ -5577,7 +7973,15 @@
     "name": "gập bụng sit-up sang bên"
   },
   "0725": {
-    "name": "hít đất 1 tay"
+    "name": "hít đất 1 tay",
+    "description": "Hít đất nâng cao chỉ dùng một tay. Tập ngực, vai, tay sau và bụng.",
+    "instructions": [
+      "Vào tư thế hít đất, dang hai chân rộng, đặt một tay ngay dưới ngực.",
+      "Đưa tay còn lại ra sau lưng hoặc áp vào đùi.",
+      "Gồng bụng, gập khuỷu tay hạ người xuống, giữ vai và hông không xoay.",
+      "Đẩy người lên bằng ngực và tay sau đến khi tay thẳng.",
+      "Lặp lại đủ số rep rồi đổi tay."
+    ]
   },
   "0727": {
     "name": "nhón bắp chân tạ đơn 1 chân"
@@ -5595,10 +7999,30 @@
     "name": "đạp bắp chân máy 45°"
   },
   "0739": {
-    "name": "đạp đùi 45°"
+    "name": "đạp đùi 45°",
+    "description": "Ngồi trên máy đạp đùi 45 độ, dùng chân đẩy bàn đạp ra xa. Tập đùi trước và mông.",
+    "instructions": [
+      "Chỉnh ghế và bàn đạp cho vừa người.",
+      "Ngồi tựa lưng, hai chân đặt lên bàn đạp rộng bằng vai.",
+      "Nắm tay cầm hai bên ghế cho vững.",
+      "Duỗi chân đẩy bàn đạp ra, gót luôn áp vào bàn đạp.",
+      "Đẩy đến khi chân gần thẳng, đừng khóa khớp gối.",
+      "Dừng một nhịp rồi gập gối, hạ bàn đạp về chậm.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0743": {
-    "name": "hack squat máy"
+    "name": "hack squat máy",
+    "description": "Squat trên máy hack squat, lưng tựa vào đệm. Tập đùi trước và mông.",
+    "instructions": [
+      "Chỉnh máy vừa với chiều cao.",
+      "Đứng lên bàn đạp, hai chân rộng bằng vai, mũi chân hơi xoay ra ngoài.",
+      "Nắm tay cầm cho vững.",
+      "Gập gối và hông hạ người, lưng áp đệm, ưỡn ngực.",
+      "Hạ đến khi đùi song song với sàn hoặc thấp hơn một chút.",
+      "Dừng một nhịp rồi đạp gót đẩy người lên.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0744": {
     "name": "squat máy nằm"
@@ -5607,7 +8031,17 @@
     "name": "đẩy vai máy Smith sau gáy"
   },
   "0748": {
-    "name": "đẩy ngực máy Smith"
+    "name": "đẩy ngực máy Smith",
+    "description": "Nằm trên ghế đẩy thanh của máy Smith lên. Tập ngực, vai và tay sau.",
+    "instructions": [
+      "Chỉnh thanh của máy Smith ngang ngực.",
+      "Nằm ngửa trên ghế, hai bàn chân đặt vững trên sàn.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Mở khóa thanh, hạ xuống ngực, khuỷu tay khép vừa phải.",
+      "Dừng một nhịp khi thanh chạm ngực.",
+      "Đẩy thanh lên đến khi tay duỗi thẳng.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0749": {
     "name": "good morning máy Smith co gối"
@@ -5622,7 +8056,16 @@
     "name": "đẩy ngực dưới máy Smith"
   },
   "0754": {
-    "name": "đẩy ngực dưới máy Smith nắm ngửa"
+    "name": "đẩy ngực dưới máy Smith nắm ngửa",
+    "description": "Đẩy thanh máy Smith trên ghế dốc xuống với tay nắm ngửa. Tập ngực và tay sau.",
+    "instructions": [
+      "Đặt ghế dốc xuống trong máy Smith.",
+      "Nằm xuống ghế, móc chân chắc dưới đệm.",
+      "Nắm ngửa thanh, hai tay rộng hơn vai một chút.",
+      "Mở khóa, hạ thanh xuống ngực, khuỷu tay sát thân.",
+      "Dừng một nhịp ở dưới rồi đẩy lên về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0755": {
     "name": "hack squat máy Smith"
@@ -5631,10 +8074,28 @@
     "name": "đẩy ngực trên máy Smith"
   },
   "0758": {
-    "name": "đẩy ngực trên máy Smith nắm ngửa"
+    "name": "đẩy ngực trên máy Smith nắm ngửa",
+    "description": "Đẩy thanh máy Smith trên ghế dốc lên với tay nắm ngửa. Tập ngực trên và tay sau.",
+    "instructions": [
+      "Đặt ghế dốc trong máy Smith sao cho thanh thẳng hàng với ngực trên.",
+      "Nằm xuống, nắm ngửa thanh, lòng bàn tay hướng về mình, hai tay rộng bằng vai.",
+      "Mở khóa, hạ thanh xuống ngực trên, khuỷu tay sát thân.",
+      "Đẩy thanh lên đến khi tay thẳng.",
+      "Hạ chậm rồi lặp lại."
+    ]
   },
   "0760": {
-    "name": "đạp đùi máy Smith"
+    "name": "đạp đùi máy Smith",
+    "description": "Đạp đùi trên máy Smith bằng hai chân, đường đi cố định. Tập đùi và mông.",
+    "instructions": [
+      "Chỉnh ghế và bàn đạp cho vừa người.",
+      "Ngồi tựa lưng, hai chân đặt lên bàn đạp rộng bằng vai.",
+      "Nắm tay cầm hoặc cạnh máy cho vững.",
+      "Duỗi chân đẩy bàn đạp ra, lưng luôn áp vào tựa.",
+      "Dừng một nhịp khi chân gần thẳng.",
+      "Gập gối, hạ bàn đạp về chậm.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0762": {
     "name": "chèo vai sau máy Smith"
@@ -5649,7 +8110,16 @@
     "name": "đẩy vai máy Smith ngồi"
   },
   "0766": {
-    "name": "đẩy vai máy Smith"
+    "name": "đẩy vai máy Smith",
+    "description": "Đẩy thanh của máy Smith từ ngang vai lên qua đầu. Tập vai và tay sau.",
+    "instructions": [
+      "Chỉnh ghế trong máy Smith, ngồi vững, chân rộng bằng vai.",
+      "Nắm úp bàn tay, hai tay rộng hơn vai một chút.",
+      "Mở khóa thanh, để ngang vai, khuỷu tay gập, lòng bàn tay hướng ra trước.",
+      "Đẩy thanh lên đến khi tay duỗi thẳng trên đầu.",
+      "Dừng một nhịp ở trên rồi hạ thanh chậm về ngang vai.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0767": {
     "name": "nhún cầu vai máy Smith"
@@ -5669,8 +8139,53 @@
   "0775": {
     "name": "upright row máy Smith"
   },
+  "0776": {
+    "name": "snatch pull tạ đòn",
+    "description": "Phần kéo của snatch: kéo đòn từ sàn lên ngang ngực bằng lực bật hông và nhún vai. Tập sức bật của hông, chân và lưng.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, thanh đòn nằm trên sàn trước mặt.",
+      "Gập gối và hông hạ người xuống, nắm úp đòn với hai tay thật rộng.",
+      "Giữ lưng thẳng, ưỡn ngực, đạp gót nhấc đòn khỏi sàn.",
+      "Khi đòn lên ngang hông, bật mạnh hông và gối, nhún vai.",
+      "Kéo khuỷu tay lên cao và sang hai bên, đòn đi sát người đến ngang ngực.",
+      "Hạ đòn xuống sàn có kiểm soát.",
+      "Lặp lại đủ số rep."
+    ]
+  },
+  "0781": {
+    "name": "split squat không tạ",
+    "description": "Squat với chân trước chân sau, chân sau đứng yên một chỗ. Tập đùi trước và mông từng bên.",
+    "instructions": [
+      "Đứng chân trước chân sau, cách nhau một sải dài.",
+      "Giữ thân thẳng, gồng bụng.",
+      "Gập hai gối, hạ người đến khi gối sau gần chạm sàn.",
+      "Đạp gót chân trước để đứng lên.",
+      "Làm hết số rep rồi đổi chân."
+    ]
+  },
   "0784": {
-    "name": "squat dây kháng lực"
+    "name": "squat dây kháng lực",
+    "description": "Squat với dây kháng lực quanh chân hoặc dưới bàn chân. Tập đùi trước, mông và thói quen đẩy gối ra ngoài.",
+    "instructions": [
+      "Đeo dây vào vị trí, đứng hai chân rộng bằng vai.",
+      "Gồng bụng, ưỡn ngực.",
+      "Đẩy hông ra sau, gập gối hạ xuống tư thế squat.",
+      "Đẩy gối ra ngoài chống lại lực dây.",
+      "Đạp gót đứng lên."
+    ]
+  },
+  "0786": {
+    "name": "jerk tạ đòn",
+    "description": "Động tác cử tạ: nhún chân, đẩy đòn qua đầu và đỡ ở tư thế chân trước chân sau. Tập sức bật và độ vững khi giữ tạ trên cao.",
+    "instructions": [
+      "Gác đòn trên vai, đứng hai chân rộng bằng vai.",
+      "Nhún người xuống, ưỡn ngực, gối theo hướng mũi chân.",
+      "Bật mạnh chân, đẩy đòn lên qua đầu.",
+      "Khi đòn lên cao nhất, hạ nhanh vào tư thế một chân trước một chân sau.",
+      "Đỡ đòn trên đầu, tay duỗi thẳng, gối sau hạ thấp.",
+      "Đứng lên, thu hai chân về.",
+      "Hạ đòn về vai rồi lặp lại đủ số rep."
+    ]
   },
   "0788": {
     "name": "đẩy vai đứng sau gáy"
@@ -5684,6 +8199,17 @@
   "0793": {
     "name": "bay vai dây kháng lực đứng"
   },
+  "0798": {
+    "name": "đứng đạp xe tại chỗ",
+    "description": "Đứng trên bàn đạp xe tại chỗ, đạp như đang leo dốc. Tập chân và tăng nhịp tim.",
+    "instructions": [
+      "Chọn kháng lực vừa phải, nắm tay lái.",
+      "Nhấc người khỏi yên, đứng trên bàn đạp, người thẳng.",
+      "Đạp chậm, nhấn từng bên xuống như leo cầu thang.",
+      "Giữ hông trên bàn đạp, gồng bụng.",
+      "Giữ nhịp đều đủ thời gian rồi ngồi xuống hạ nhiệt."
+    ]
+  },
   "0801": {
     "name": "bước lên bục"
   },
@@ -5691,7 +8217,15 @@
     "name": "deadlift trap bar"
   },
   "0814": {
-    "name": "dips tay sau"
+    "name": "dips tay sau",
+    "description": "Chống tay lên mép ghế, hạ người xuống rồi đẩy lên. Tập tay sau.",
+    "instructions": [
+      "Ngồi ở mép ghế, hai tay nắm mép ghế, ngón tay hướng ra trước.",
+      "Đưa mông ra khỏi ghế, chống người bằng tay.",
+      "Gập khuỷu tay hạ người xuống, lưng sát ghế.",
+      "Dừng một nhịp ở dưới rồi đẩy người lên.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0815": {
     "name": "dips tay sau trên sàn"
@@ -5705,6 +8239,17 @@
   "0822": {
     "name": "squat xoay người"
   },
+  "0826": {
+    "name": "nâng chân trên xà kép",
+    "description": "Chống hoặc treo người giữa xà kép, nâng thẳng chân ra trước. Tập bụng và cơ gập hông.",
+    "instructions": [
+      "Chống người trên xà kép, tay duỗi thẳng, thân thẳng.",
+      "Gồng bụng, nâng chân ra trước, giữ chân thẳng.",
+      "Nâng đến khi chân song song với sàn hoặc cao hơn một chút.",
+      "Dừng một nhịp ở trên rồi hạ chân chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
+  },
   "0830": {
     "name": "dips thêm tạ trên ghế"
   },
@@ -5712,7 +8257,15 @@
     "name": "gập bụng thêm tạ co gối"
   },
   "0832": {
-    "name": "gập bụng thêm tạ"
+    "name": "gập bụng thêm tạ",
+    "description": "Gập bụng ôm tạ trên ngực. Thêm tải để bụng khỏe hơn.",
+    "instructions": [
+      "Nằm ngửa, co gối, hai bàn chân đặt trên sàn.",
+      "Giữ bánh tạ hoặc tạ đơn trên ngực.",
+      "Siết bụng, cuộn người lên đến khi bả vai rời sàn.",
+      "Dừng một nhịp ở trên rồi hạ thân trên chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0833": {
     "name": "nhón bắp chân donkey thêm tạ"
@@ -5730,7 +8283,16 @@
     "name": "gập bụng thêm tạ qua đầu trên bóng"
   },
   "0841": {
-    "name": "hít xà thêm tạ"
+    "name": "hít xà thêm tạ",
+    "description": "Hít xà đeo thêm tạ bằng đai hoặc áo tạ. Tập xô, tay trước và tăng sức mạnh.",
+    "instructions": [
+      "Nắm úp thanh xà, hai tay rộng hơn vai một chút.",
+      "Treo người, tay duỗi thẳng, thân thẳng.",
+      "Dùng lưng kéo người lên phía xà, khuỷu tay sát thân.",
+      "Kéo tiếp đến khi cằm qua xà.",
+      "Dừng một nhịp ở trên rồi hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0842": {
     "name": "pullover thêm tạ trên bóng"
@@ -5753,17 +8315,47 @@
   "0856": {
     "name": "ép đĩa trước ngực thêm tạ"
   },
+  "0857": {
+    "name": "lăn bánh xe tập bụng",
+    "description": "Quỳ gối lăn bánh xe ra trước rồi kéo về có kiểm soát. Tập bụng rất nặng.",
+    "instructions": [
+      "Quỳ trên sàn, đặt bánh xe trước mặt.",
+      "Hai tay nắm tay cầm, duỗi thẳng tay.",
+      "Gồng bụng, lăn bánh xe chậm ra trước, giữ lưng thẳng.",
+      "Lăn đến khi người duỗi hết, hoặc đến mức lưng dưới chưa bị võng.",
+      "Dừng một nhịp rồi dùng bụng kéo bánh xe chậm về gối.",
+      "Lặp lại đủ số rep."
+    ]
+  },
   "0860": {
     "name": "đá tay sau cáp"
   },
   "0861": {
-    "name": "chèo cáp ngồi"
+    "name": "chèo cáp ngồi",
+    "description": "Chèo cáp ngồi, kéo tay cầm về phía thân. Tập lưng và tay trước.",
+    "instructions": [
+      "Ngồi vào máy, đặt hai bàn chân lên bệ, hơi chùng gối.",
+      "Nắm tay cầm, giữ lưng thẳng, vai thả lỏng.",
+      "Kéo tay cầm về phía thân, ép hai bả vai lại.",
+      "Dừng một nhịp khi siết hết mức rồi thả tay cầm chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0867": {
     "name": "plank ngược"
   },
   "0868": {
-    "name": "cuốn tay trước cáp"
+    "name": "cuốn tay trước cáp",
+    "description": "Đứng cuốn tay trước với cáp, nắm ngửa. Tay trước căng suốt động tác.",
+    "instructions": [
+      "Đứng quay mặt vào máy cáp, chân rộng bằng vai.",
+      "Nắm ngửa tay cầm, lòng bàn tay hướng lên.",
+      "Khuỷu tay sát thân, giữ yên bắp tay.",
+      "Thở ra, cuốn tay cầm lên phía vai, siết tay trước.",
+      "Dừng một nhịp ở trên, siết tay trước.",
+      "Hít vào, hạ chậm về vị trí ban đầu.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0869": {
     "name": "đẩy vai máy kiểu 2"
@@ -5846,11 +8438,38 @@
   "0934": {
     "name": "upright row dây kháng lực"
   },
+  "0945": {
+    "name": "tư thế em bé",
+    "description": "Gập người trên gối, tay duỗi trên sàn. Động tác giãn nhẹ cho lưng, hông và vai.",
+    "instructions": [
+      "Quỳ trên sàn, hai ngón chân cái chạm nhau, gối mở.",
+      "Ngồi hông xuống phía gót chân.",
+      "Gập người ra trước, trượt tay ra xa.",
+      "Tì trán xuống sàn, thả lỏng vai.",
+      "Giữ 20 đến 30 giây, thở chậm."
+    ]
+  },
   "0968": {
-    "name": "cuốn tay trước dây kháng lực luân phiên"
+    "name": "cuốn tay trước dây kháng lực luân phiên",
+    "description": "Cuốn tay trước với dây kháng lực, đổi tay luân phiên.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, nắm ngửa dây, lòng bàn tay hướng lên.",
+      "Khuỷu tay sát thân, cuốn chậm một tay lên phía vai, siết tay trước ở trên.",
+      "Hạ tay xuống rồi làm tay kia.",
+      "Đổi tay luân phiên cho đủ số rep."
+    ]
   },
   "0970": {
-    "name": "hít xà dây kháng lực có trợ lực"
+    "name": "hít xà trợ lực bằng dây kháng lực",
+    "description": "Hít xà với dây kháng lực đỡ dưới chân. Tập xô và tay trước, bước đệm trước khi hít xà không trợ lực.",
+    "instructions": [
+      "Buộc dây vào xà hoặc điểm neo chắc.",
+      "Đặt chân lên dây, nắm úp thanh xà, hai tay rộng hơn vai một chút.",
+      "Treo người, tay duỗi thẳng, gồng bụng, kéo vai xuống và ra sau.",
+      "Kéo người lên, ép hai bả vai lại, đưa khuỷu tay xuống phía hông.",
+      "Kéo đến khi cằm qua xà rồi hạ người chậm xuống.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0972": {
     "name": "gập bụng đạp xe dây kháng lực"
@@ -5869,6 +8488,21 @@
   },
   "0978": {
     "name": "nâng vai trước dây kháng lực"
+  },
+  "0979": {
+    "name": "Pallof press dây kháng lực",
+    "description": "Đẩy dây kháng lực neo ở bên hông ra trước rồi giữ. Tập bụng chống xoay.",
+    "instructions": [
+      "Gắn dây vào điểm neo chắc, ngang hông.",
+      "Đứng nghiêng người so với điểm neo, chân rộng bằng vai.",
+      "Hai tay nắm dây, bước ra xa để dây căng.",
+      "Đưa hai tay về trước ngực, khuỷu tay gập sát thân.",
+      "Gồng bụng, đứng vững.",
+      "Duỗi thẳng tay ra trước, đẩy dây ra khỏi người.",
+      "Giữ vài giây, bụng luôn gồng.",
+      "Thu tay chậm về ngực, chống lại lực kéo của dây.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0983": {
     "name": "kéo xô dây kháng lực quỳ 1 tay"
@@ -5901,7 +8535,15 @@
     "name": "cuốn cổ tay úp dây kháng lực"
   },
   "0997": {
-    "name": "đẩy vai dây kháng lực"
+    "name": "đẩy vai dây kháng lực",
+    "description": "Đẩy vai với dây kháng lực giẫm dưới chân. Tập vai và tay sau.",
+    "instructions": [
+      "Đứng hai chân rộng bằng vai, giẫm lên dây.",
+      "Nắm dây, lòng bàn tay hướng ra trước, đưa tay lên ngang vai, khuỷu tay gập.",
+      "Đẩy dây qua đầu đến khi tay duỗi thẳng.",
+      "Dừng một nhịp ở trên rồi hạ chậm về ngang vai.",
+      "Lặp lại đủ số rep."
+    ]
   },
   "0998": {
     "name": "duỗi tay sau dây kháng lực sang bên"
