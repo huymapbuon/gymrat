@@ -16,12 +16,25 @@ if (!src) { console.error('usage: flat-art.mjs <flow-exercise-dataset>'); proces
 // Drawings that do not show the exercise they are named for, or are broken. These keep the old clip.
 const WRONG = new Set(fs.readFileSync(path.join(ROOT, 'scripts/catalogue/flat-art-skip.txt'), 'utf8')
   .split('\n').map(l => l.split('#')[0].trim()).filter(Boolean))
+// Exercises the set has under another id: { id, from, frame, plate } (the format is in the file).
+const SAME = fs.readFileSync(path.join(ROOT, 'scripts/catalogue/flat-art-same.txt'), 'utf8')
+  .split('\n').map(l => l.split('#')[0].trim().match(/^(\d+) (\d{4})(?::(\d))?(\+plate)?$/)).filter(Boolean)
+  .map(([, id, from, frame, plate]) => ({ id, from, frame: frame && +frame, plate: !!plate }))
+// The main muscles in red: { id: [path, path, path] }, one for each pose, on a 512 px square laid over
+// the picture. Placed from detected body joints, then looked through and corrected by hand; a pose
+// where the place was wrong has an empty path.
+const MUSCLES = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/catalogue/flat-art-muscles.json'), 'utf8'))
 // Hanging from a bar: the poses were lined up by the feet, so the bar sank instead of the body rising.
 const HANGING = /\b(pull[- ]?ups?|chin-?ups?|chin|hanging|muscle up|front lever|back lever|arm slingers|suspended reverse crunch|l-pull-up)\b/
 const NOT_HANGING = /assisted|inverted|bench|band|vertical bar|cage|cable/
 
+// Where the plate of the hip thrust sits in each pose (x, y, radius), on the same 512 px square.
+const PLATES = { 1060: [[276, 232, 60], [284, 180, 60], [286, 154, 60]] }
+
 const SIZE = 6270           // a source frame, in path units (potrace: tenths of a pixel, y up)
 const COLOR = '#F4F2ED'
+const MUSCLE = '#ff4d4d'
+const GROUND = '#241a44'     // the panel the drawings sit on (index.css .thumb.flat)
 
 // A potrace path as absolute subpaths: { x, y: start, d: the rest, relative; box: [x0, y0, x1, y1] }.
 function subpaths(d) {
@@ -107,37 +120,67 @@ function barOf(f) {
 }
 
 const round = n => +n.toFixed(1)
-const draw = (f, cls) => `<path${cls ? ` class="${cls}"` : ''} transform="translate(${round(f.tx)} ${round(f.ty + f.h * f.k)})scale(${f.k}-${f.k})" d="${f.subs.map(s => `M${s.x} ${s.y}${s.d}`).join('').replace(/ -/g, '-')}"/>`
+const body = (f, id) => `<path${id ? ` id="${id}"` : ''} transform="translate(${round(f.tx)} ${round(f.ty + f.h * f.k)})scale(${f.k}-${f.k})" d="${f.subs.map(s => `M${s.x} ${s.y}${s.d}`).join('').replace(/ -/g, '-')}"/>`
+// The muscles are clipped to the figure, so its lines stay on top of the red.
+const red = (d, n, [x, y, side]) => `<clipPath id="k${n}"><use href="#p${n}"/></clipPath><g clip-path="url(#k${n})"><path fill="${MUSCLE}" transform="translate(${x} ${y})scale(${+(side / 512).toFixed(3)})" d="${d}"/></g>`
+// A plate seen from the end of the bar.
+const disc = ([x, y, r]) => [[1.06, GROUND], [1, COLOR], [0.8, GROUND], [0.75, COLOR], [0.2, GROUND], [0.12, COLOR]]
+  .map(([k, c]) => `<circle cx="${Math.round(x)}" cy="${Math.round(y)}" r="${Math.round(r * k)}" fill="${c}"/>`).join('')
+const draw = (f, n, d, view, plate) => body(f, d && 'p' + n) + (d ? red(d, n, view) : '') + (plate ? disc(plate) : '')
 // Holds the two ends of a rep and passes through the middle: 0, 1, 2, 1.
-const STYLE = '<style>path{opacity:0;animation:1.8s step-end infinite}.a{animation-name:a}.b{animation-name:b}.c{animation-name:c}'
+const STYLE = '<style>.a,.b,.c{opacity:0;animation:1.8s step-end infinite}.a{animation-name:a}.b{animation-name:b}.c{animation-name:c}'
   + '@keyframes a{0%{opacity:1}36%{opacity:0}}@keyframes b{0%{opacity:0}36%{opacity:1}50%{opacity:0}86%{opacity:1}}@keyframes c{0%{opacity:0}50%{opacity:1}86%{opacity:0}}</style>'
 
 const out = path.join(ROOT, 'frontend/public/img/2d')
 fs.rmSync(out, { recursive: true, force: true })
 fs.mkdirSync(out, { recursive: true })
-const ids = []
-for (const e of JSON.parse(fs.readFileSync(path.join(src, 'data/exercises.json'), 'utf8'))) {
-  if (!e.animation || WRONG.has(e.id)) continue
-  if (!/^\d{4}$/.test(e.id) || !fs.existsSync(path.join(ROOT, 'catalogue/exercises', e.id + '.json'))) continue
-  const frames = [0, 1, 2].map(i => readFrame(path.join(src, `assets/${e.id}/frame-0${i}.svg`)))
+const source = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(src, 'data/exercises.json'), 'utf8')).map(e => [e.id, e]))
+const known = id => fs.existsSync(path.join(ROOT, 'catalogue/exercises', id + '.json'))
+
+function build(id, from, { only, plate } = {}) {
+  const e = source[from]
+  let frames = [0, 1, 2].map(i => readFrame(path.join(src, `assets/${from}/frame-0${i}.svg`)))
   mend(frames)
   if (HANGING.test(e.name) && !NOT_HANGING.test(e.name)) {
     const bar = barOf(frames[0])
     for (const f of frames.slice(1)) f.ty += bar - barOf(f)
   }
-  // One square around all three poses, so nothing jumps between them.
+  if (only != null) frames = [frames[only]]
+  // One square around all the poses, so nothing jumps between them.
   const b = frames.map(boxOf).reduce((a, c) => [Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.max(a[2], c[2]), Math.max(a[3], c[3])])
   const side = Math.max(b[2] - b[0], b[3] - b[1]) * 1.08
-  const view = [(b[0] + b[2] - side) / 2, (b[1] + b[3] - side) / 2, side, side].map(Math.round).join(' ')
-  const svg = inner => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" fill="${COLOR}">${inner}</svg>\n`
-  fs.writeFileSync(path.join(out, e.id + '.svg'), svg(draw(frames[1])))
-  fs.writeFileSync(path.join(out, e.id + '-move.svg'), svg(STYLE + frames.map((f, i) => draw(f, 'abc'[i])).join('')))
-  ids.push(e.id)
+  const view = [(b[0] + b[2] - side) / 2, (b[1] + b[3] - side) / 2, side].map(Math.round)
+  const plates = plate && PLATES[id].map(([x, y, r]) => [view[0] + x * view[2] / 512, view[1] + y * view[2] / 512, r * view[2] / 512])
+  const parts = frames.map((f, i) => draw(f, i, MUSCLES[id]?.[i], view, plates?.[i]))
+  const svg = inner => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view[0]} ${view[1]} ${view[2]} ${view[2]}" fill="${COLOR}">${inner}</svg>\n`
+  fs.writeFileSync(path.join(out, id + '.svg'), svg(parts[1] || parts[0]))
+  fs.writeFileSync(path.join(out, id + '-move.svg'), svg(parts.length > 1 ? STYLE + parts.map((p, i) => `<g class="${'abc'[i]}">${p}</g>`).join('') : parts[0]))
+}
+
+const ids = Object.values(source).filter(e => e.animation && !WRONG.has(e.id) && /^\d{4}$/.test(e.id) && known(e.id)).map(e => e.id)
+for (const id of ids) build(id, id)
+const shared = []
+for (const { id, from, frame, plate } of SAME) {
+  if (!known(id) || !source[from]?.animation) throw new Error('flat-art-same.txt: ' + id + ' ' + from)
+  // Listed for another muscle than its double: a picture of its own, painted differently.
+  if (frame == null && !plate && !MUSCLES[id]) { shared.push([id, from]); continue }
+  build(id, from, { only: frame, plate })
+  ids.push(id)
 }
 ids.sort()
+const lines = (list, n) => list.reduce((l, x, i) => { if (i % n === 0) l.push([]); l.at(-1).push(x); return l }, []).map((r, i) => `  ${i ? '+ ' : ''}'${r.join(' ')} '`).join('\n')
 fs.writeFileSync(path.join(ROOT, 'frontend/src/lib/flat-art.ts'), `// Generated by scripts/catalogue/flat-art.mjs: the exercises with a flat 2D drawing in public/img/2d.
-export const FLAT_ART: ReadonlySet<string> = new Set((
-${ids.reduce((l, id, i) => { if (i % 20 === 0) l.push([]); l.at(-1).push(id); return l }, []).map((r, i) => `  ${i ? '+ ' : ''}'${r.join(' ')} '`).join('\n')}
-).trim().split(' '))
+const OWN = (
+${lines(ids, 20)}
+).trim().split(' ')
+// The same movement under another id: exercise:drawing.
+const SAME = (
+${lines(shared.map(p => p.join(':')), 10)}
+).trim().split(' ')
+/** Exercise id to the id its drawing is filed under. */
+export const FLAT_ART: ReadonlyMap<string, string> = new Map([
+  ...OWN.map((id): [string, string] => [id, id]),
+  ...SAME.map(p => p.split(':') as [string, string]),
+])
 `)
-console.log(ids.length + ' exercises drawn')
+console.log(`${ids.length} drawings, ${ids.length + shared.length} exercises`)

@@ -61,7 +61,8 @@ SOFTWARE.
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). They report that the drawings were made
 with OpenAI Image Gen, that most prompts were not kept, and that neither the rights of third parties
 nor the form shown was professionally checked. `scripts/catalogue/flat-art.mjs` mends, crops and joins
-the poses; `flat-art-skip.txt` lists the drawings left out because they show another movement.
+the poses, and marks the main muscles in red (`flat-art-muscles.json`); `flat-art-skip.txt` lists the
+drawings left out because they show another movement, `flat-art-same.txt` the exercises that share one.
 
 ## Exercise media (stills and animations)
 

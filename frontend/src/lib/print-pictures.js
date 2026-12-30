@@ -107,7 +107,7 @@ async function loadOne(src, { fetchImpl, store, decode }) {
     const res = await fetchImpl(src.url, { credentials: 'same-origin' })
     if (!res || !res.ok) return null
     const svg = await res.text()
-    return svg.startsWith('<svg') ? 'data:image/svg+xml;base64,' + btoa(svg.replace('fill="#F4F2ED"', 'fill="#160d2b"')) : null
+    return svg.startsWith('<svg') ? 'data:image/svg+xml;base64,' + btoa(svg.replaceAll('#F4F2ED', '#160d2b').replaceAll('#241a44', '#fff')) : null
   }
   if (src.kind === 'catalogue') {
     const res = await fetchImpl(src.url, { credentials: 'same-origin' })

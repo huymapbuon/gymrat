@@ -12,7 +12,7 @@ afterEach(() => { vi.doUnmock('./local-build.js'); vi.resetModules() })
 
 describe('flat 2D drawings', () => {
   it('has a still and a loop for every id on the list, and nothing else', () => {
-    const want = [...FLAT_ART].flatMap(id => [`${id}-move.svg`, `${id}.svg`]).sort()
+    const want = [...new Set(FLAT_ART.values())].flatMap(id => [`${id}-move.svg`, `${id}.svg`]).sort()
     expect(fs.readdirSync(dir).sort()).toEqual(want)
   })
 
@@ -24,6 +24,24 @@ describe('flat 2D drawings', () => {
     expect(ex.isVideoSrc(ex.gifSrc(squat))).toBe(false)
     const other = ex.CATALOGUE.find(e => e.gif && !FLAT_ART.has(e.id))
     expect(ex.imgSrc(other)).toMatch(/^exercise-media\/still\//)
+  })
+
+  it('shares the drawing of the same movement', async () => {
+    const { ex } = await load(true)
+    expect(ex.imgSrc(ex.EXIDX['3593'])).toBe('img/2d/0043.svg')
+    for (const id of FLAT_ART.keys()) expect(ex.EXIDX[id], id).toBeTruthy()
+  })
+
+  it('marks the worked muscle in red, inside the outline of the figure', () => {
+    for (const f of ['0043.svg', '0043-move.svg']) {
+      const svg = fs.readFileSync(new URL(f, dir), 'utf8')
+      const clips = [...svg.matchAll(/<clipPath id="(k\d)"><use href="#(p\d)"/g)]
+      expect(clips.length).toBe(f.includes('move') ? 3 : 1)
+      for (const [, clip, figure] of clips) {
+        expect(svg).toContain(`<path id="${figure}"`)
+        expect(svg).toContain(`clip-path="url(#${clip})"><path fill="#ff4d4d"`)
+      }
+    }
   })
 
   it('leaves the upstream build alone', async () => {
