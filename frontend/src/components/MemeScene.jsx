@@ -115,7 +115,81 @@ const Cat = ({ me }) => <><Bg a="#ff9fc4" b="#f06a9c" y={196} />
   <Plate x={52} y={206} label={me.label} />
   {[[36, 40], [384, 48], [300, 34]].map(([x, y]) => <path key={x} d={`M${x} ${y - 14}Q${x} ${y} ${x + 14} ${y}Q${x} ${y} ${x} ${y + 14}Q${x} ${y} ${x - 14} ${y}Q${x} ${y} ${x} ${y - 14}Z`} fill="#fff" {...ink(3)} />)}
 </>
-export const MEMES = [Gorilla, Capy, Dogs, Cat]
+const Rays = ({ x, y, c, n = 16 }) => [...Array(n)].map((_, i) => <path key={i} d={`M${x} ${y}L${x + 460} ${y - 18}V${y + 18}Z`} fill={c} opacity=".75" transform={`rotate(${i * 360 / n} ${x} ${y})`} />)
+
+/* never trains legs */
+const RO = '#fff3dc', RO_D = '#dcbf95', W = '#d8642a', W_D = '#9c3f16'
+const Rooster = () => <><Bg a="#8fe0b0" b="#45b878" y={192} />
+  {/* mirror behind, squat rack nobody uses */}
+  <path d="M318 196V44M392 196V44M318 72H392M318 120H392" fill="none" {...ink(9)} /><path d="M318 196V44M392 196V44M318 72H392M318 120H392" fill="none" stroke="#dfe3f2" strokeWidth="3.500" />
+  {/* tail */}
+  {[['M74 118Q6 112 4 40Q36 62 84 92Z', '#2f6fe0'], ['M78 110Q22 84 34 18Q60 50 96 88Z', '#19a57a'], ['M88 98Q56 60 78 12Q92 50 112 86Z', '#7a5cff']].map(([d, c]) => <path key={c} d={d} fill={c} {...ink(5)} />)}
+  {/* legs: two sticks */}
+  {[138, 180].map(x => <g key={x}><path d={`M${x} 168V212M${x} 212L${x - 16} 222M${x} 212L${x + 16} 222M${x} 212V224`} fill="none" {...ink(10)} /><path d={`M${x} 168V212M${x} 212L${x - 16} 222M${x} 212L${x + 16} 222M${x} 212V224`} fill="none" stroke="#ffc928" strokeWidth="4" strokeLinecap="round" /></g>)}
+  <Cel d="M116 160H202Q206 178 190 184Q176 188 170 178H148Q142 188 128 184Q112 178 116 160Z" c="#3a3356" dark="#221c38" w={5} />
+  {/* a barrel of a chest */}
+  <Cel d="M126 168Q76 146 74 106Q80 72 122 70H196Q238 72 244 106Q242 146 192 168Q160 176 126 168Z" c={RO} dark={RO_D} dx={-7} w={6} />
+  <Line p={[[159, 90], [161, 112], [159, 132]]} w={5} /><Line p={[[108, 118], [132, 134], [156, 124]]} w={6} /><Line p={[[210, 118], [186, 134], [162, 124]]} w={6} />{[146, 158].map(y => <g key={y}><Line p={[[136, y], [146, y + 4], [156, y]]} /><Line p={[[182, y], [172, y + 4], [162, y]]} /></g>)}
+  {/* wings flexed like arms */}
+  <Both x={159}><Cel d="M104 84Q84 66 56 74Q30 82 30 102Q38 124 70 122Q98 120 106 104Z" c={W} dark={W_D} dx={-4} dy={-5} w={5.5} /><Cel d="M30 108Q14 84 18 54Q20 36 32 22L42 32L50 18L58 32L70 28Q76 44 66 58Q60 74 64 92Q52 116 30 108Z" c={W} dark={W_D} dx={-4} dy={-4} w={5.5} /><Line p={[[52, 106], [70, 113], [88, 106]]} w={5} /></Both>
+  {/* head */}
+  <path d="M132 34Q122 10 140 14Q144 -2 158 8Q172 -4 178 12Q196 10 186 36Z" fill="#e5192f" {...ink(5)} />
+  <Cel d="M130 82Q124 26 160 26Q194 26 190 82Q160 98 130 82Z" c={RO} dark={RO_D} w={5.5} />
+  <path d="M148 58H176L162 76Z" fill="#ffc928" {...ink(4.5)} /><path d="M154 74Q148 92 158 94Q164 88 162 78Q166 90 172 92Q180 86 170 72" fill="#e5192f" {...ink(4)} />
+  <path d="M136 46L152 52L138 56ZM186 46L172 52L184 56Z" fill="#fff" {...ink(3.5)} /><circle cx="145" cy="52" r="3" fill={INK} /><circle cx="180" cy="52" r="3" fill={INK} /><path d="M132 40L154 49M190 40L170 49" {...ink(6)} />
+  {/* where to look */}
+  <path d="M262 176Q236 170 214 190M226 178L212 192L230 198" fill="none" stroke={INK} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" /><path d="M262 176Q236 170 214 190M226 178L212 192L230 198" fill="none" stroke="#ffe14a" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+</>
+
+/* sips, says nothing */
+const G = '#6fcf4f', G_D = '#3f9438', GL = '#d9f2a8'
+const Frog = () => <><Bg a="#ffb37a" b="#c96a3a" y={178} />
+  <path d="M260 0H420V130H260Z" fill="#8fdcff" {...ink(5)} /><path d="M340 0V130M260 66H420" {...ink(5)} /><path d="M276 40L300 12M360 110L392 78" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+  <Cel d="M34 250Q36 166 96 152H196Q256 166 258 250Z" c="#ffd21f" dark="#d99200" w={6} /><path d="M104 152Q146 186 190 152L196 170Q146 204 96 170Z" fill="#fff" {...ink(5)} />
+  <Cel d="M48 104Q46 74 72 62Q66 26 98 22Q126 22 130 50Q148 46 164 50Q168 22 196 22Q228 26 222 62Q248 74 246 104Q242 158 147 160Q52 158 48 104Z" c={G} dark={G_D} dx={-7} dy={-5} w={6} />
+  <Both x={147}><circle cx="98" cy="52" r="21" fill="#fff" {...ink(4.5)} /></Both>
+  {[98, 196].map(x => <g key={x}><path d={`M${x - 22} 50Q${x} 22 ${x + 22} 50Z`} fill={G} {...ink(4.5)} /><circle cx={x + 11} cy="58" r="7" fill={INK} /><circle cx={x + 13} cy="55" r="2.500" fill="#fff" /></g>)}
+  <path d="M58 118Q100 142 160 134" fill="none" {...ink(5.5)} /><path d="M56 112Q52 116 54 122" fill="none" {...ink(4)} /><circle cx="140" cy="92" r="3" fill={INK} /><circle cx="154" cy="92" r="3" fill={INK} />
+  <ellipse cx="76" cy="104" rx="12" ry="7" fill="#f28a6a" opacity=".7" />
+  {/* a cup, lifted */}
+  <g transform="rotate(-14 214 130)"><path d="M250 112Q280 110 276 134Q272 152 244 148" fill="none" {...ink(13)} /><path d="M250 112Q280 110 276 134Q272 152 244 148" fill="none" stroke="#fff" strokeWidth="5" /><Cel d="M170 98H254L246 158Q212 172 178 158Z" c="#fff" dark="#c9d3ea" w={5.5} /><ellipse cx="212" cy="98" rx="42" ry="9" fill="#b0682c" {...ink(5)} /><g transform="translate(212 132)"><circle r="17" fill="#e5192f" {...ink(4)} /><circle r="5" fill="#dfe3f2" {...ink(3)} /></g></g>
+  <Cel d="M262 250Q286 206 266 170Q258 150 238 154Q220 160 226 172Q208 172 212 186Q202 194 214 204Q226 212 226 250Z" c={G} dark={G_D} dx={-4} w={5.5} /><path d="M228 172L244 174M214 188L236 189" {...ink(4)} />
+  <path d="M246 76Q236 66 246 54T246 32M238 0" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity=".9" />
+  {/* the bar with one plate a side, outside the window */}
+  <g transform="translate(340 192)"><path d="M-70 0H70" {...ink(12)} /><path d="M-70 0H70" stroke="#dfe3f2" strokeWidth="5" /><Both x={0}><rect x="-54" y="-32" width="17" height="64" rx="6" fill="#e5192f" {...ink(5)} /></Both></g>
+</>
+
+/* the stare */
+const HM = '#f3b765', HM_D = '#c98334'
+const Hamster = () => <><Bg a="#5a46c9" b="#3a2b94" y={206} /><Rays x={210} y={120} c="#6f5ae0" />
+  <Cel d="M70 260Q50 190 96 160H324Q370 190 350 260Z" c={HM} dark={HM_D} w={6} /><path d="M130 176Q210 210 290 176Q316 214 306 260H114Q104 214 130 176Z" fill="#fff6e6" />
+  <Both x={210}><path d="M96 66Q70 34 98 18Q130 12 142 40Z" fill={HM} {...ink(6)} /><path d="M104 54Q90 36 104 30Q120 28 126 42Z" fill="#ff9fb2" /></Both>
+  <Cel d="M78 116Q76 32 210 28Q344 32 342 116Q356 150 334 172Q300 202 210 202Q120 202 86 172Q64 150 78 116Z" c={HM} dark={HM_D} dx={-8} dy={-5} w={6.5} />
+  <path d="M210 60Q218 96 244 118Q330 112 332 148Q322 192 210 196Q98 192 88 148Q90 112 176 118Q202 96 210 60Z" fill="#fff6e6" />
+  <Both x={210}><circle cx="146" cy="100" r="35" fill={INK} /><circle cx="134" cy="86" r="11" fill="#fff" /><circle cx="158" cy="112" r="5" fill="#fff" /><path d="M116 50Q136 38 158 46" fill="none" {...ink(6)} /><ellipse cx="112" cy="152" rx="17" ry="9" fill="#ff9a8a" opacity=".8" /></Both>
+  <path d="M202 126H218L210 134Z" fill="#ff7f9f" {...ink(3.5)} /><ellipse cx="210" cy="156" rx="11" ry="15" fill="#7a1530" {...ink(5)} /><path d="M204 146H216V153H204Z" fill="#fff" {...ink(2.5)} />
+  {/* small hands on a very small dumbbell */}
+  <path d="M176 214H244" {...ink(12)} /><path d="M176 214H244" stroke="#dfe3f2" strokeWidth="5" /><Both x={210}><rect x="150" y="194" width="22" height="40" rx="6" fill="#e5192f" {...ink(5)} /><ellipse cx="192" cy="212" rx="12" ry="11" fill="#ffc9b5" {...ink(4.5)} /></Both>
+  <Both x={210}><path d="M44 60L66 74M30 112H56M44 164L64 152" {...ink(6)} stroke="#fff" /></Both>
+</>
+
+/* bamboo bar */
+const PW = '#fdfbff', PW_D = '#c4bddb', PB = '#3a3356', PB_D = '#1e1833'
+const Panda = () => <><Bg a="#ffe08a" b="#7cc65a" y={186} />
+  {[24, 60, 372, 402].map((x, i) => <g key={x}><path d={`M${x} 200V${-10}`} {...ink(17)} /><path d={`M${x} 200V${-10}`} stroke="#58b04a" strokeWidth="9" />{[30, 84, 138].map(y => <path key={y} d={`M${x - 6} ${y + i * 9}H${x + 6}`} {...ink(4)} />)}</g>)}
+  {/* the bar across the shoulders */}
+  <Cel d="M96 250Q78 176 120 148H300Q342 176 324 250Z" c={PB} dark={PB_D} w={6} /><path d="M128 196Q210 168 292 196Q304 226 298 250H122Q116 226 128 196Z" fill={PW} {...ink(5)} />
+  <path d="M-10 142H430" {...ink(24)} /><path d="M-10 142H430" stroke="#8fd45a" strokeWidth="14" /><path d="M-10 146H430" stroke="#58a03a" strokeWidth="5" />{[96, 160, 262, 326].map(x => <path key={x} d={`M${x} 134V150`} {...ink(5)} />)}
+  <Both x={210}>{[[44, 62], [22, 50]].map(([x, h]) => <g key={x}><rect x={x - 10} y={142 - h} width="20" height={h * 2} rx="8" fill="#e5192f" {...ink(5.5)} /><path d={`M${x - 4} ${152 - h}V${132 + h * .4}`} stroke="#ff7a86" strokeWidth="4" strokeLinecap="round" /></g>)}</Both>
+  <Both x={210}><circle cx="140" cy="38" r="25" fill={PB} {...ink(5)} /></Both>
+  <Cel d="M114 92Q112 28 210 26Q308 28 306 92Q304 152 210 156Q116 152 114 92Z" c={PW} dark={PW_D} dx={-8} dy={-4} w={6} />
+  <Both x={210}><path d="M146 74Q170 58 188 78Q192 98 174 112Q152 118 142 102Q138 86 146 74Z" fill={PB} /><path d="M154 94Q166 82 178 92" fill="none" stroke="#fff" strokeWidth="5.500" strokeLinecap="round" /><ellipse cx="142" cy="122" rx="13" ry="7" fill="#ff9a8a" opacity=".8" /></Both>
+  <path d="M198 104Q210 98 222 104Q220 114 210 116Q200 114 198 104Z" fill={INK} /><path d="M192 122H228V136Q210 142 192 136Z" fill="#fff" {...ink(4)} /><path d="M192 129H228M201 122V137M210 122V139M219 122V137" {...ink(2.5)} />
+  <Both x={210}><Cel d="M104 184Q88 158 92 136Q100 122 118 126Q132 132 128 150Q136 172 134 186Q118 196 104 184Z" c={PB} dark={PB_D} dx={-4} w={5.500} /></Both>
+  <path d="M296 44Q284 62 294 70Q306 70 304 56Q302 48 296 44Z" fill="#8fdcff" {...ink(3.5)} /><path d="M322 30Q312 44 320 51Q330 51 328 40Z" fill="#8fdcff" {...ink(3.5)} />
+</>
+
+export const MEMES = [Gorilla, Capy, Dogs, Cat, Rooster, Frog, Hamster, Panda]
 
 export default function MemeScene({ meme, look, shape, label, unit, bell = false, says }) {
   const Meme = MEMES[meme]
