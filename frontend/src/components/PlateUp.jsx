@@ -1,14 +1,15 @@
 // "Your first plate": ticking the set that puts a full plate on each side of the bar for the first
-// time (or the first 20s in your hands) stops the show, once per exercise and plate. Coach Buffalo
-// puts a hand on the lifter's shoulder and says what comes next. Rules in lib/plate-club.ts.
+// time (or the first 20s in your hands) stops the show, once per exercise and plate. A meme
+// animal turns up, never the same one twice running, and says what comes next. Rules in
+// lib/plate-club.ts.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { fmtNum } from '../lib/format.ts'
-import { bestMark, entryMark } from '../lib/plate-club.ts'
+import { bestMark, entryMark, nextMeme } from '../lib/plate-club.ts'
 import { throwPlates } from '../lib/confetti.ts'
 import { tl } from '../lib/local-build.js'
 import Burst from './Burst.jsx'
-import CoachScene from './CoachScene.jsx'
+import MemeScene, { MEMES } from './MemeScene.jsx'
 import { lookOf, shapeOf } from '../lib/lifter.ts'
 import { shortName } from './GymRank.jsx'
 import { Button } from './ui.jsx'
@@ -22,6 +23,8 @@ const SAYS = [
   'Four plates… From now on you coach me.',
 ]
 const COLOR = [['#ffc928', '#ffe27a'], ['#3aa6ff', '#8fd0ff'], ['#c874ff', '#e6bcff'], ['#ff5340', '#ff9a7a']]
+
+let lastMeme = -1
 
 export default function PlateUp() {
   const S = useStore(s => s.S)
@@ -46,12 +49,13 @@ export default function PlateUp() {
   const tone = COLOR[Math.min(COLOR.length, m?.level || 1) - 1]
   useEffect(() => { if (m) throwPlates([...tone, '#ffffff', '#e5192f']).catch(() => {}) }, [m, tone])
   const shape = useMemo(() => (m ? shapeOf(S) : null), [m]) // eslint-disable-line react-hooks/exhaustive-deps
+  const meme = useMemo(() => (m ? (lastMeme = nextMeme(lastMeme, MEMES.length)) : 0), [m])
   if (!m) return null
   const unit = S.unit || 'kg', u = n => `${fmtNum(n)} ${unit}`
   return <div className="moment plate-up" role="dialog" aria-modal="true" aria-label={tl('New plate milestone')}>
     <Burst color={tone[0]} line={tone[1]} />
     <div className="impact">{m.bell ? tl('First {0}s', fmtNum(m.mark)) : plateTitle(m.level)}</div>
-    <CoachScene look={lookOf(S)} shape={shape} label={fmtNum(m.bell ? m.mark : unit === 'lb' ? 45 : 20)} bell={m.bell}
+    <MemeScene meme={meme} look={lookOf(S)} shape={shape} label={fmtNum(m.bell ? m.mark : unit === 'lb' ? 45 : 20)} unit={unit.toUpperCase()} bell={m.bell}
       says={m.bell ? tl('Hold on tight. The {0}s are waiting on the rack!', fmtNum(m.next)) : tl(SAYS[Math.min(SAYS.length, m.level) - 1])} />
     <div className="moment-box">
       <div className="moment-name">{shortName(m)} {u(m.w)}</div>

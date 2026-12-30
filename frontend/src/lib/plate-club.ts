@@ -65,3 +65,9 @@ export function bestMark(s: S, id: string): PlateMark | null {
   }
   return best
 }
+
+/** Which of `n` memes to show next: any but the one shown last (`last`, -1 for none yet). */
+export function nextMeme(last: number, n: number, random: () => number = Math.random): number {
+  const i = Math.floor(random() * (last < 0 ? n : n - 1))
+  return last >= 0 && i >= last ? i + 1 : i
+}
