@@ -1,5 +1,5 @@
-// The gym rank (lib/gym-rank.ts): the Stats card with the overall medal, one medal per muscle group
-// and one per lift; a sheet that shows one medal off; and the calculator, "this much for that many
+// The gym rank (lib/gym-rank.ts): the Stats card with the overall medal, one medal per muscle group,
+// one per lift and one per plate milestone; a sheet that shows one medal off; and the calculator, "this much for that many
 // reps, which rank?", with what each tier asks for.
 import { useState } from 'react'
 import { useStore } from '../store/useStore.js'
@@ -50,8 +50,23 @@ export function GymRankCard({ S }) {
       <div className="medal-grid">{r.groups.map(g => <MedalButton key={g.group} group={g.group} name={tl(g.name)} best={g.best} onClick={() => openGroup(g)} />)}</div>
       <h3 className="medal-h">{tl('By lift')}</h3>
       <div className="medal-grid">{r.lifts.map(l => <MedalButton key={l.lift} lift={l.lift} name={shortName(l)} best={l} onClick={() => medalSheet({ l })} />)}</div>
+      <PlateMedals S={S} lifts={r.lifts} />
     </>}
   </div>
+}
+
+const GRIP_TIER = ['bronze', 'gold', 'diamond', 'grandmaster', 'challenger']
+/** Two fists on the bar for every lift that has its first plate, or the first 20s in hand. */
+function PlateMedals({ S, lifts }) {
+  const got = lifts.map(l => bestMark(S, l.id)).filter(m => m?.level > 0).sort((a, b) => b.level - a.level)
+  if (!got.length) return null
+  return <>
+    <h3 className="medal-h">{tl('Plate milestones')}</h3>
+    <div className="medal-grid">{got.map(m => <div key={m.id} className="medal-cell">
+      <RankMedal tier={GRIP_TIER[Math.min(GRIP_TIER.length, m.level) - 1]} grip={m.level} size={108} />
+      <span className="medal-name">{m.bell ? tl('{0}s in hand', fmtNum(m.mark)) : plateTitle(m.level)}</span>
+      <span className="small muted">{shortName(m)}</span></div>)}</div>
+  </>
 }
 
 /** Full plates a side so far, and what the next one takes. Nothing for a lift without a bar. */

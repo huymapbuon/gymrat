@@ -1,10 +1,13 @@
-// The moment after a workout: when it lifted something to a new rank, the medal takes the screen.
+// The moment after a workout: when it lifted something to a new rank, the medal takes the screen, and
+// the lifter puts the new muscle on.
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { gymRanks, rankName, rankUps } from '../lib/gym-rank.ts'
 import { tl } from '../lib/local-build.js'
 import { throwPlates } from '../lib/confetti.ts'
 import Burst from './Burst.jsx'
+import { lookOf, shapeOf } from '../lib/lifter.ts'
+import Lifter from './Lifter.jsx'
 import RankMedal, { LOOK } from './RankMedal.jsx'
 import { shortName } from './GymRank.jsx'
 import { Button } from './ui.jsx'
@@ -14,22 +17,35 @@ export default function RankUp() {
   const count = S.workouts?.length || 0, active = !!S.active
   const was = useRef({ count, active })
   const [ups, setUps] = useState([])
+  const [body, setBody] = useState(null)   // { from, to }: the lifter before and after
+  const [grown, setGrown] = useState(false)
   useEffect(() => {
     const before = was.current
     was.current = { count, active }
     // Only a workout finished here: an import or a restored backup adds them without a live one.
     if (!before.active || active || count !== before.count + 1) return
     const last = S.workouts.reduce((a, b) => ((b.end || 0) > (a.end || 0) ? b : a))
-    setUps(rankUps(gymRanks({ ...S, workouts: S.workouts.filter(w => w !== last) }), gymRanks(S)))
+    const old = gymRanks({ ...S, workouts: S.workouts.filter(w => w !== last) }), now = gymRanks(S)
+    setBody({ from: shapeOf(S, old), to: shapeOf(S, now) })
+    setGrown(false)
+    setUps(rankUps(old, now))
   }, [S, count, active])
   const [top, ...rest] = ups
   useEffect(() => { if (top) throwPlates([...LOOK[top.rank.tier].metal, '#ffffff']).catch(() => {}) }, [top])
+  useEffect(() => {
+    if (!top) return
+    const id = setTimeout(() => setGrown(true), 1100)
+    return () => clearTimeout(id)
+  }, [top])
   if (!top) return null
   const look = LOOK[top.rank.tier]
   return <div className="moment rank-up" role="dialog" aria-modal="true" aria-label={tl('Rank up!')}>
     <Burst color="#1d1440" line={look.metal[2]} />
     <div className="impact">{tl('Rank up!')}</div>
-    <div className="moment-medal"><RankMedal tier={top.rank.tier} division={top.rank.division} lift={top.lift} size={320} show /></div>
+    <div className="rank-stage">
+      <Lifter key={String(grown)} look={lookOf(S)} shape={grown ? body.to : body.from} pose="flex" crop="bust" joy={grown} className={grown ? 'bump' : ''} />
+      <div className="moment-medal"><RankMedal tier={top.rank.tier} division={top.rank.division} lift={top.lift} size={168} show /></div>
+    </div>
     <div className="moment-box">
       <div className="moment-name">{rankName(top.rank)}</div>
       <div>{shortName(top)}</div>

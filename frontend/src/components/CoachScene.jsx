@@ -1,25 +1,20 @@
-// Coach Buffalo with a hand on the shoulder of a lifter who just earned a plate (PlateUp.jsx). An
-// original drawing: the pose is the internet's, the characters are this app's. `label` is written on
-// the plate, or on the dumbbell when `bell`.
+// The plate moment as two manga panels (PlateUp.jsx). First the internet's shot, over the shoulder:
+// a big hand lands on you from behind and a very pleased face looks at you. Then you, with the iron.
+// The framing is the meme's, the drawing is this app's own: Coach Buffalo, a gym rat looking on, and
+// the lifter the person set up, seen from behind, as broad as they are.
 import { INK } from './RankMedal.jsx'
+import { figureOf, limb, tone } from '../lib/lifter.ts'
+import Lifter from './Lifter.jsx'
 
 const ink = (w = 5) => ({ stroke: INK, strokeWidth: w, strokeLinejoin: 'round', strokeLinecap: 'round' })
-const HIDE = '#7d7aa6', HIDE_D = '#5a5685', HIDE_L = '#a9a6cf', SKIN = '#ffd3b0', SKIN_D = '#f0a67e', HAIR = '#ff8a2a', HAIR_D = '#d85a12'
+const HIDE = '#7d7aa6', HIDE_D = '#5a5685', HIDE_L = '#a9a6cf'
 
-function Coach() {
-  const horn = 'M104 74C64 76 26 52 22 6C40 38 72 48 112 50Z'
-  return <g>
-    {/* tail of the headband, behind */}
+const horn = 'M104 74C64 76 26 52 22 6C40 38 72 48 112 50Z'
+const Coach = () => <g transform="translate(-62 -34) scale(1.32)">
     <path d="M92 74L48 104L62 106L54 122L98 90Z" fill="#d3122f" {...ink()} />
-    {/* body and singlet */}
-    <path d="M22 330Q8 236 46 194Q74 168 104 160H166Q196 166 212 184Q226 250 212 330Z" fill={HIDE} {...ink(6)} />
-    <path d="M22 330Q8 236 46 194Q60 182 74 174Q50 230 60 330Z" fill={HIDE_D} />
+    <path d="M10 330Q0 236 46 194Q74 168 104 160H166Q196 166 212 184Q226 250 212 330Z" fill={HIDE} {...ink(6)} />
     <path d="M78 172Q92 210 136 212Q180 210 192 172L206 180Q196 250 206 330H64Q76 250 64 180Z" fill="#ffd21f" {...ink()} />
-    <path d="M64 330Q76 250 64 180L78 172Q84 188 96 198Q86 260 96 330Z" fill="#f09a00" />
-    <polygon points="135,232 142,252 163,252 146,265 152,286 135,273 118,286 124,265 107,252 128,252" fill="#ff5340" {...ink(4)} />
-    {/* neck */}
     <path d="M100 140Q98 166 88 176Q110 200 136 200Q162 200 184 176Q172 166 170 140Z" fill={HIDE_D} {...ink()} />
-    {/* horns, ears */}
     {[1, -1].map(s => <g key={s} transform={s < 0 ? 'translate(270 0) scale(-1 1)' : undefined}>
       <path d={horn} fill="#f4ead2" {...ink()} /><path d="M104 74C64 76 26 52 22 6C34 50 70 64 108 64Z" fill="#c9b48c" />
       <path d="M56 40L68 58M40 24L48 42" fill="none" {...ink(3)} />
@@ -34,74 +29,80 @@ function Coach() {
     {/* headband with the star */}
     <path d="M90 66Q135 42 180 66L183 84Q135 60 87 84Z" fill="#e5192f" {...ink()} />
     <polygon points="135,51 138,59 147,59 140,65 142,73 135,68 128,73 130,65 123,59 132,59" fill="#ffe14a" />
-    {/* proud eyes, thick brows, one manly tear */}
-    <path d="M100 92L124 97M170 92L146 97" fill="none" {...ink(7)} />
-    <path d="M102 110Q113 98 124 110M146 110Q157 98 168 110" fill="none" {...ink(6)} />
-    <path d="M168 114Q178 128 170 134Q161 131 168 114Z" fill="#8fe3ff" {...ink(3)} />
+    {/* half-shut eyes on the lifter, one brow up: very pleased with himself */}
+    <path d="M97 98L125 92M147 84L173 80" fill="none" {...ink(7)} />
+    {[112, 159].map(x => <g key={x}><path d={`M${x - 14} 103H${x + 14}Q${x + 12} 118 ${x} 118Q${x - 12} 118 ${x - 14} 103Z`} fill="#fff" {...ink(4)} /><circle cx={x + 6} cy="109" r="5" fill={INK} /><path d={`M${x - 16} 103H${x + 16}`} {...ink(6)} /></g>)}
     {/* muzzle */}
     <path d="M102 132Q106 118 135 118Q164 118 168 132Q172 160 135 164Q98 160 102 132Z" fill="#d9c7dc" {...ink()} />
     <path d="M102 132Q104 124 112 121Q110 150 128 163Q98 158 102 132Z" fill="#b39dbd" />
     <ellipse cx="121" cy="131" rx="6" ry="4.500" fill={INK} /><ellipse cx="149" cy="131" rx="6" ry="4.500" fill={INK} />
-    <path d="M116 146Q138 158 158 142" fill="none" {...ink(4.500)} />
+    <path d="M108 141Q130 160 163 138M160 133Q167 136 166 143" fill="none" {...ink(5)} />
     <circle cx="135" cy="140" r="7" fill="none" stroke="#ffc928" strokeWidth="4" /><circle cx="135" cy="140" r="9.500" fill="none" stroke={INK} strokeWidth="1.500" />
-  </g>
-}
+</g>
 
-/** The arm across and the hand on the shoulder: drawn over the lifter. */
-function CoachArm() {
+/** The one in the middle who says nothing. */
+const Rat = () => <g transform="translate(212 22)">
+  <path d="M-14 128Q-6 84 22 78H42Q70 84 78 128Z" fill="#e5192f" {...ink(4)} />
+  {[4, 60].map(x => <g key={x}><circle cx={x} cy="16" r="17" fill="#b7b2dc" {...ink(4)} /><circle cx={x} cy="17" r="9" fill="#ff9fb2" /></g>)}
+  <path d="M32 18Q66 20 66 46Q62 62 48 74Q40 86 32 86Q24 86 16 74Q2 62 -2 46Q-2 20 32 18Z" fill="#b7b2dc" {...ink(4)} />
+  <path d="M8 44L24 50M56 44L40 50" {...ink(5)} /><circle cx="18" cy="55" r="3.500" fill={INK} /><circle cx="46" cy="55" r="3.500" fill={INK} />
+  <path d="M26 66Q32 62 38 66Q37 71 32 72Q27 71 26 66Z" fill="#ff9fb2" {...ink(3)} /><path d="M25 78H39" {...ink(3.500)} />
+</g>
+
+const NAPE = {
+  long: 'M-58 30Q-66 -50 0 -54Q66 -50 60 30Q70 90 78 130H-66Q-58 90 -58 30Z', bob: 'M-58 26Q-66 -50 0 -54Q66 -50 60 26Q68 62 60 84Q0 98 -58 84Q-66 60 -58 26Z',
+  spiky: 'M-56 36Q-66 10 -58 -14L-72 -22L-54 -32L-60 -50L-36 -46L-26 -66L-4 -54L14 -70L26 -52L52 -56L50 -34L68 -28L56 -10Q64 14 54 36L42 26L34 46L20 30L6 50L-8 30L-22 46L-34 28Z',
+  curly: 'M-54 40Q-72 32 -62 14Q-76 -2 -60 -16Q-66 -40 -44 -42Q-36 -64 -14 -54Q4 -70 20 -54Q44 -60 48 -38Q68 -32 60 -12Q74 4 60 18Q66 36 48 42Q38 56 24 46Q8 60 -8 47Q-24 58 -34 46Q-46 52 -54 40Z',
+}
+/** The lifter from behind: hair, ear, and a shoulder as wide as their own. */
+function FromBehind({ look, shape }) {
+  const g = figureOf(shape, look.body), wide = (g.shoulder - 38) * 0.95, trap = g.trap * 1.5, neck = 30 + (g.neck - 9) * 1.3, c = look.hairColor
+  const cloth = look.top !== 'bare', x = 348, hairy = look.hair !== 'bald'
+  const back = `M430 ${104 - trap}L${x + neck} 96Q${x} 116 ${x - neck} ${104 - trap * 0.4}Q${x - neck - 26} ${132 - trap} ${264 - wide * 0.6} ${140 - trap * 0.4}Q${222 - wide} 152 ${212 - wide} 250H430Z`
   return <g>
-    <path d="M184 176Q226 160 262 190Q290 200 300 214L286 240Q262 236 242 236Q222 242 208 236Q190 214 184 176Z" fill={HIDE} />
-    <path d="M176 172Q226 160 262 190Q290 200 300 214M286 240Q262 236 242 236Q222 242 208 234" fill="none" {...ink(6)} />
-    <path d="M206 214Q222 228 246 222Q268 220 290 232L284 237Q262 233 242 233Q222 239 211 232Z" fill={HIDE_D} />
-    <path d="M214 190Q232 178 252 192" fill="none" stroke={HIDE_L} strokeWidth="6" strokeLinecap="round" />
-    {[[312, 212, 24], [308, 226, 18], [300, 239, 10], [289, 249, 0]].map(([x, y, r]) => <rect key={y} x={x - 21} y={y - 8} width="36" height="16" rx="8" transform={`rotate(${r} ${x} ${y})`} fill={HIDE} {...ink(4.500)} />)}
-    <path d="M276 198Q292 186 306 196" fill="none" {...ink(16)} /><path d="M276 198Q292 186 306 196" fill="none" stroke={HIDE} strokeWidth="8" strokeLinecap="round" />
+    <path d={`M${x - neck} 60V${114 - trap * 0.4}Q${x} 132 ${x + neck} 110V60Z`} fill={tone(look.skin, -0.24)} {...ink()} />
+    <path d={back} fill={look.top === 'tee' ? look.topColor : look.skin} {...ink(6)} />
+    {look.top === 'tee' ? <path d={`M${x - neck - 6} ${108 - trap * 0.4}Q${x} 142 430 108`} fill="none" stroke={tone(look.topColor, -0.3)} strokeWidth="7" />
+      : cloth && <path d={`M${x - neck - 22} ${124 - trap * 0.8}L${x - neck - 50} ${134 - trap * 0.7}Q${x - neck - 30} 200 ${x - neck - 62} 250H430V190Q${x - neck + 4} 190 ${x - neck - 22} ${124 - trap * 0.8}Z`} fill={look.topColor} {...ink()} />}
+    <g transform={`translate(${x} 34)`}>
+      <ellipse cx="-54" cy="18" rx="11" ry="17" fill={look.skin} {...ink()} /><path d="M-58 12Q-50 16 -54 26" fill="none" {...ink(3)} />
+      <path d="M-50 10Q-58 -52 2 -54Q62 -52 54 10Q50 58 30 66Q0 76 -28 66Q-48 54 -50 10Z" fill={look.skin} {...ink()} />
+      {hairy && (NAPE[look.hair] ? <path d={NAPE[look.hair]} fill={c} {...ink()} />
+        : <path d="M-52 24Q-60 -54 2 -56Q64 -54 56 24Q50 46 40 52Q0 40 -36 52Q-46 44 -52 24Z" fill={c} {...ink()} />)}
+      {look.hair === 'ponytail' && <path d="M-10 -34Q18 -52 34 -30Q58 20 36 100Q14 80 14 40Q12 0 -10 -34Z" fill={tone(c, -0.2)} {...ink()} />}
+      {look.hair === 'bun' && <circle cx="4" cy="-44" r="25" fill={c} {...ink()} />}
+      {hairy && <path d="M-34 -22Q-22 -40 0 -42" fill="none" stroke={tone(c, 0.35)} strokeWidth="6" strokeLinecap="round" />}
+      {look.extra === 'headband' && <path d="M-54 -14Q0 -2 57 -14V2Q0 14 -54 2Z" fill="#e5192f" {...ink(4)} />}
+    </g>
   </g>
 }
 
-function Lifter({ label, bell }) {
-  return <g>
-    {/* body */}
-    <path d="M256 330Q254 262 274 236Q300 220 336 220Q374 220 396 240Q414 268 412 330Z" fill="#3aa6ff" {...ink(6)} />
-    <path d="M256 330Q254 262 274 236Q284 230 296 226Q280 270 288 330Z" fill="#1f6fd6" />
-    <path d="M318 200V224Q336 240 354 224V200Z" fill={SKIN_D} {...ink()} />
-    {/* back hair */}
-    <path d="M276 160Q262 100 296 88Q288 66 312 76Q322 48 342 68Q366 48 368 78Q396 74 386 100Q412 112 396 132Q408 152 394 168Q396 190 380 192H292Q276 186 276 160Z" fill={HAIR_D} {...ink(6)} />
-    {/* face */}
-    <path d="M288 134Q286 184 312 202Q336 216 360 202Q386 184 384 134Q336 96 288 134Z" fill={SKIN} {...ink()} />
-    <path d="M288 134Q288 122 300 118Q298 180 326 208Q290 196 288 134Z" fill={SKIN_D} opacity=".55" />
-    {/* eyes: big, wet, shining */}
-    {[313, 360].map(x => <g key={x}>
-      <ellipse cx={x} cy="157" rx="12" ry="16" fill="#fff" {...ink(4)} />
-      <ellipse cx={x} cy="159" rx="9" ry="13" fill="#7a3b12" /><ellipse cx={x} cy="165" rx="6" ry="6" fill="#ffb648" />
-      <circle cx={x - 3.500} cy="152" r="4.500" fill="#fff" /><circle cx={x + 4} cy="164" r="2.500" fill="#fff" />
-      <path d={`M${x - 14} 147Q${x} 134 ${x + 14} 147`} fill="none" {...ink(5)} />
-    </g>)}
-    <path d="M300 170Q290 188 300 192Q311 188 304 171ZM372 170Q382 188 372 192Q361 188 368 171Z" fill="#8fe3ff" {...ink(3)} />
-    <path d="M299 132L322 128M375 132L352 128" fill="none" stroke={HAIR_D} strokeWidth="6" strokeLinecap="round" />
-    <path d="M322 180Q337 187 352 180Q350 200 337 200Q324 200 322 180Z" fill="#a3182c" {...ink(4)} /><path d="M326 183Q337 188 348 183L347 188H327Z" fill="#fff" />
-    <ellipse cx="302" cy="179" rx="7" ry="4" fill="#ff7f7f" opacity=".7" /><ellipse cx="372" cy="179" rx="7" ry="4" fill="#ff7f7f" opacity=".7" />
-    {/* fringe */}
-    <path d="M280 146Q274 100 306 94Q300 78 320 84Q332 66 346 82Q368 70 366 90Q394 96 392 146Q384 132 378 124Q376 136 368 140Q364 126 354 118Q350 134 338 140Q336 126 328 118Q322 136 308 140Q308 130 304 124Q290 130 280 146Z" fill={HAIR} {...ink()} />
-    <path d="M308 104Q316 94 326 98M348 98Q360 94 368 104" fill="none" stroke="#ffd08a" strokeWidth="5" strokeLinecap="round" />
-    {/* the iron, held up to be seen */}
-    {bell
-      ? <g transform="rotate(-10 336 282)"><rect x="296" y="273" width="80" height="18" fill="#dfe3f2" {...ink()} />
-        {[-1, 1].map(s => <path key={s} d={`M${336 + s * 34} 252L${336 + s * 78} 252L${336 + s * 90} 268V296L${336 + s * 78} 312H${336 + s * 34}L${336 + s * 26} 296V268Z`} fill="#3c3560" {...ink(6)} />)}
-        {[-1, 1].map(s => <text key={s} x={336 + s * 58} y="290" textAnchor="middle" fontSize="24" className="medal-div" fill="#fff">{label}</text>)}</g>
-      : <g><circle cx="336" cy="284" r="52" fill="#e5192f" {...ink(6)} /><path d="M336 232A52 52 0 0 0 300 321Q286 270 336 232Z" fill="#a80d28" />
-        <circle cx="336" cy="284" r="38" fill="none" stroke="#ffd9c4" strokeWidth="4" /><circle cx="336" cy="284" r="8" fill="#dfe3f2" {...ink(4)} />
-        <text x="336" y="271" textAnchor="middle" fontSize="23" className="medal-div" fill="#fff">{label}</text>
-        <text x="336" y="312" textAnchor="middle" fontSize="10" className="medal-div" fill="#fff">GYMRAT</text></g>}
-    {(bell ? [[338, 286, -10]] : [[286, 290, -20], [386, 290, 20]]).map(([x, y, r]) => <g key={x} transform={`rotate(${r} ${x} ${y})`}>
-      <rect x={x - 14} y={y - 17} width="28" height="36" rx="12" fill={SKIN} {...ink()} /><path d={`M${x - 12} ${y - 6}h12M${x - 12} ${y + 3}h12M${x - 12} ${y + 11}h11`} {...ink(3)} fill="none" /></g>)}
-  </g>
-}
+/** The hand. It has to be too big. */
+const Hand = ({ drop }) => <g transform={`translate(0 ${drop})`}>
+  <path d={limb(70, 262, 40, 196, 176, 30)} fill={HIDE_D} {...ink(6)} />
+  <path d={limb(66, 254, 28, 194, 168, 20)} fill={HIDE} />
+  {[[262, 192, 14, 20], [286, 178, 10, 22], [302, 160, 6, 23], [298, 140, 0, 23]].map(([x, y, r, w]) => <g key={y}>
+    <path d={limb(x - 62, y - 8 - r * 0.6, w * 0.62, x, y, w * 0.52)} fill={HIDE} {...ink()} />
+    <path d={`M${x - 3} ${y - 8}Q${x + 11} ${y - 7} ${x + 9} ${y + 5}Q${x - 2} ${y + 5} ${x - 3} ${y - 8}Z`} fill="#d9c7dc" {...ink(3)} /></g>)}
+  <path d="M172 158Q196 128 236 128Q256 134 250 154Q256 170 242 182Q222 200 196 202Q168 190 172 158Z" fill={HIDE} />
+  <path d="M176 150Q196 128 238 129M240 184Q222 200 200 203" fill="none" {...ink(6)} />
+  <path d="M190 154Q206 140 226 142" fill="none" stroke={HIDE_L} strokeWidth="6" strokeLinecap="round" />
+</g>
 
-export default function CoachScene({ label, bell = false }) {
-  return <svg className="coach-scene" viewBox="0 0 420 326" aria-hidden="true">
-    <g className="coach-in"><Coach /></g>
-    <g className="lifter-in"><Lifter label={label} bell={bell} /></g>
-    <g className="coach-in"><CoachArm /></g>
-  </svg>
+export default function CoachScene({ look, shape, label, bell = false, says }) {
+  const trap = figureOf(shape, look.body).trap
+  return <div className="panels">
+    <svg className="panel shot" viewBox="0 0 420 236" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="420" height="236" fill="#8ed8c8" /><path d="M0 150H420V236H0Z" fill="#5fb3a6" />
+      {[214, 250, 286].map((x, i) => <circle key={x} cx={x} cy="134" r={30 - i * 5} fill="#3f8f86" />)}
+      <g className="coach-in"><Coach /></g>
+      <Rat />
+      <FromBehind look={look} shape={shape} />
+      <g className="hand-in"><Hand drop={-trap * 0.5} /></g>
+    </svg>
+    <div className="panel you">
+      <Lifter look={look} shape={shape} pose="hold" crop="bust" joy label={label} bell={bell} className="lifter-in" />
+      <p className="coach-says">{says}</p>
+    </div>
+  </div>
 }

@@ -1,7 +1,7 @@
 // "Your first plate": ticking the set that puts a full plate on each side of the bar for the first
 // time (or the first 20s in your hands) stops the show, once per exercise and plate. Coach Buffalo
-// has a word, and says what comes next. Rules in lib/plate-club.ts.
-import { useEffect, useRef, useState } from 'react'
+// puts a hand on the lifter's shoulder and says what comes next. Rules in lib/plate-club.ts.
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { fmtNum } from '../lib/format.ts'
 import { bestMark, entryMark } from '../lib/plate-club.ts'
@@ -9,6 +9,7 @@ import { throwPlates } from '../lib/confetti.ts'
 import { tl } from '../lib/local-build.js'
 import Burst from './Burst.jsx'
 import CoachScene from './CoachScene.jsx'
+import { lookOf, shapeOf } from '../lib/lifter.ts'
 import { shortName } from './GymRank.jsx'
 import { Button } from './ui.jsx'
 
@@ -44,14 +45,15 @@ export default function PlateUp() {
   const m = queue[0]
   const tone = COLOR[Math.min(COLOR.length, m?.level || 1) - 1]
   useEffect(() => { if (m) throwPlates([...tone, '#ffffff', '#e5192f']).catch(() => {}) }, [m, tone])
+  const shape = useMemo(() => (m ? shapeOf(S) : null), [m]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!m) return null
   const unit = S.unit || 'kg', u = n => `${fmtNum(n)} ${unit}`
   return <div className="moment plate-up" role="dialog" aria-modal="true" aria-label={tl('New plate milestone')}>
     <Burst color={tone[0]} line={tone[1]} />
     <div className="impact">{m.bell ? tl('First {0}s', fmtNum(m.mark)) : plateTitle(m.level)}</div>
-    <CoachScene label={fmtNum(m.bell ? m.mark : unit === 'lb' ? 45 : 20)} bell={m.bell} />
+    <CoachScene look={lookOf(S)} shape={shape} label={fmtNum(m.bell ? m.mark : unit === 'lb' ? 45 : 20)} bell={m.bell}
+      says={m.bell ? tl('Hold on tight. The {0}s are waiting on the rack!', fmtNum(m.next)) : tl(SAYS[Math.min(SAYS.length, m.level) - 1])} />
     <div className="moment-box">
-      <p className="coach-says">{m.bell ? tl('Hold on tight. The {0}s are waiting on the rack!', fmtNum(m.next)) : tl(SAYS[Math.min(SAYS.length, m.level) - 1])}</p>
       <div className="moment-name">{shortName(m)} {u(m.w)}</div>
       <div className="small">{m.bell ? tl('Next: {0} in each hand', u(m.next)) : tl('{0} a side. Next plate at {1}', u(m.load), u(m.next))}</div>
       <Button variant="primary" onClick={() => setQueue(q => q.slice(1))}>{tl('Keep lifting')}</Button>

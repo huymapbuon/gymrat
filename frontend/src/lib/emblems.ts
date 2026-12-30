@@ -3,10 +3,10 @@
 // speed lines.
 
 /** The kit on a lift's medal. */
-export type Kit = 'rack' | 'bench' | 'floor' | 'bar' | 'ez' | 'bell' | 'bells' | 'latbar' | 'rope' | 'grip' | 'sled' | 'stack'
+export type Kit = 'rack' | 'bench' | 'floor' | 'bar' | 'ez' | 'bell' | 'bells' | 'hand' | 'latbar' | 'rope' | 'grip' | 'sled' | 'stack'
 const KIT: Record<string, Kit> = {
   squat: 'rack', frontSquat: 'rack', bench: 'bench', incline: 'bench', deadlift: 'floor', rdl: 'floor', row: 'floor',
-  press: 'bar', hipThrust: 'bar', curl: 'ez', dbBench: 'bells', dbIncline: 'bells', dbPress: 'bell', dbCurl: 'bell', lateralRaise: 'bell',
+  press: 'bar', hipThrust: 'bar', curl: 'ez', dbBench: 'bells', dbIncline: 'bells', dbPress: 'bell', dbCurl: 'bell', lateralRaise: 'hand',
   latPulldown: 'latbar', cableRow: 'grip', pushdown: 'rope', legPress: 'sled',
 }
 export const kitOf = (lift: string): Kit => KIT[lift] || 'stack'
