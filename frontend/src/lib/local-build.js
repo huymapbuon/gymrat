@@ -153,6 +153,8 @@ const VI = {
   'Drinks': 'Đồ uống',
   'Suggest another': 'Gợi ý món khác',
   '{0} to choose from': '{0} món để chọn',
+  'Photo: {0}': 'Ảnh: {0}',
+  'Photo of a similar dish.': 'Ảnh món gần giống.',
   'How to order': 'Gọi thế này',
   'Almost no calories': 'Gần 0 calo',
   'Low in calories': 'Ít calo',
