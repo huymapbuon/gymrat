@@ -6,7 +6,8 @@ import { t } from '../lib/i18n.js'
 import { registerCustom, healCustomEx } from '../lib/exercises.ts'
 import { syncGymInventory } from '../lib/gym-inventory.ts'
 import { DEMO, DEMO_SEEDED } from '../lib/demo.js'
-import { LOCAL, LOCAL_CONFIG } from '../lib/local-build.js'
+import { LOCAL, LOCAL_CONFIG, SYNC_URL } from '../lib/local-build.js'
+import { CLOUD_TOKEN, cloudToken, setCloudToken } from '../lib/cloud-token.ts'
 import { rememberDefaultLang } from '../lib/default-lang.js'
 import { guestAllowed } from '../lib/guest.js'
 import { stateJson } from '../lib/state-json.js'
@@ -577,6 +578,7 @@ export const useStore = create((set, get) => {
   // under an earlier version, which kept no address.
   const serverBase = () => {
     if (MOBILE) return pairedBase
+    if (SYNC_URL) return SYNC_URL
     try { return location.origin && location.origin !== 'null' ? location.origin + appBase().replace(/\/$/, '') : null } catch { return null }
   }
 
@@ -1184,6 +1186,26 @@ export const useStore = create((set, get) => {
     }
     return MOBILE ? Promise.all([wiped, coachGone]).then(([w]) => w) : wiped
   }
+
+  // This device leaves the sync account and keeps its copy, which is nobody's from here on: the
+  // next account it signs in to asks about it like any guest's (adoptProfile). Without the owner
+  // gone first, that account would take the copy for the previous one's and replace it (setUser).
+  const detach = () => {
+    setCloudToken(null)
+    localStorage.removeItem('gym_owner_name')
+    localStorage.removeItem('gym_owner')
+    seenOwner = null
+    handedOver = false
+    clearLegacy()
+    get().setUser(null)
+    releaseAdopt()
+    forgetSync()
+    get().setGuest(true)
+    persist(get().S, false, false)
+    setSync({ pending: false, lastSynced: 0 })
+  }
+  // Signed in or out in another tab of this browser: this one's requests follow.
+  if (SYNC_URL) window.addEventListener('storage', e => { if (e.key === CLOUD_TOKEN) setRemoteAuth(SYNC_URL, cloudToken()) })
 
   /* The changes a forced sign-out or disconnect keeps, so that no change is ever lost silently.
      Keyed by server and account — '' for the server of a phone whose pairing was lost with its
@@ -2204,6 +2226,20 @@ export const useStore = create((set, get) => {
       return left.owed ? owedResult(left, { stashed: true }) : { owed: false }
     },
 
+    // The static build's sync (components/CloudSync.jsx): in with a fresh sign-in's answer, and out
+    // again, with everything still on this device. Turning it off works offline too, where the
+    // session it leaves on the server runs out by itself; deleting the account has to be answered.
+    async joinCloud({ user, token }, ask) {
+      setCloudToken(token)
+      get().setUser(user, { adopt: true })
+      return get().adoptProfile(ask)
+    },
+    async leaveCloud({ forget = false } = {}) {
+      if (forget) await api('/api/account/delete', { method: 'POST', body: JSON.stringify({ name: get().user?.name }) })
+      else { await settle(); await api('/api/logout', { method: 'POST', body: '{}' }).catch(() => {}) }
+      detach()
+    },
+
     // Settings → "Delete my account": the server removes the profile and everything of it
     // (POST /api/account/delete, `name` typed back to confirm, `proof` the owner's: a passkey
     // assertion or the current password, from ProveOwner in components/PasswordAuth.jsx), then
@@ -2330,9 +2366,20 @@ export const useStore = create((set, get) => {
       if (LOCAL) {
         rememberDefaultLang(LOCAL_CONFIG)
         set({ config: LOCAL_CONFIG })
-        if (get().user) get().setUser(null)
-        get().setGuest(true)
+        const user = get().user
+        if (!(user && cloudToken())) {
+          if (user || readOwner()) detach()
+          else get().setGuest(true)
+          finishBoot()
+          return
+        }
+        // Sync is on: open at once on this device's copy and ask the server behind it. A change made
+        // meanwhile goes out against the revision the copy has, like one made on any open device.
+        setRemoteAuth(SYNC_URL, cloudToken())
+        get().setUser(user)
         finishBoot()
+        if (adoptOwed()) get().resumeAdoption()
+        else get().pullState().then(() => { if (!get().sync.lastError) return applyStash() }).catch(() => {})
         return
       }
       // Opened from a device-link QR code (#95): the code comes off the address at once — a reload,

@@ -1,0 +1,16 @@
+// Deployed by hand or by Workers Builds (README.md). One Worker in front, one SQLite Durable
+// Object behind it that holds every account: all of it fits the Workers Free plan.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gymrat-dong-bo",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  // Tuesday and Friday, 23:30 in Vietnam
+  "triggers": { "crons": ["30 16 * * TUE,FRI"] }
+}
