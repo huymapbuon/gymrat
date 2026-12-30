@@ -11,6 +11,7 @@ import { registerDailyFormSource } from './lib/daily-form.js'
 import './admin.css'
 import './coach.css'
 import './index.css'
+import './anime/anime.css'
 import { hideBoot, handOverFromLaunchScreen } from './lib/boot.js'
 import { guardFocusZoom } from './lib/viewport-zoom.js'
 import { initBuildCaps } from './lib/channel.js'
@@ -31,6 +32,8 @@ if (!MOBILE) guardFocusZoom()
 
 // Settings → Look & Home → Motion and Text size, before anything draws.
 applyDisplay()
+// This fork's look: everything in anime/anime.css hangs off this attribute.
+if (LOCAL) document.documentElement.dataset.look = 'anime'
 
 // Settings → About → Network log (lib/net-log.js): from the very first request on.
 if (MOBILE) startNetLog()

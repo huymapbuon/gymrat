@@ -1,0 +1,86 @@
+// Your lifter on the Stats page, and the sheet that sets it up. The look is a choice; the body is
+// earned: muscle by muscle from the gym rank, the belly from body fat (lib/lifter.ts).
+import { useMemo, useState } from 'react'
+import { useStore } from '../store/useStore.js'
+import { useUI } from '../store/useUI.js'
+import { fmtNum, todayISO } from '../lib/format.ts'
+import { emptyMeasurement, lengthUnitOf } from '../lib/measurements.js'
+import { BEARDS, CLOTHES, EXTRAS, EYES, HAIRS, HAIR_COLORS, SKINS, TOPS, bodyFatOf, lookOf, shapeOf } from '../lib/lifter.ts'
+import { tl } from '../lib/local-build.js'
+import Lifter from './Lifter.jsx'
+import { Button, Segmented, Stepper } from './ui.jsx'
+
+const NAME = {
+  spiky: 'Spiky', twoblock: 'Two-block', undercut: 'Undercut', buzz: 'Buzz cut', bald: 'Bald', curly: 'Curly', bob: 'Bob', long: 'Long hair', ponytail: 'Ponytail', bun: 'Bun',
+  bright: 'Bright', fierce: 'Fierce', cool: 'Cool', happy: 'Smiling', none: 'None', stubble: 'Stubble', goatee: 'Goatee', full: 'Full beard',
+  tank: 'Tank top', tee: 'T-shirt', bare: 'Bare', headband: 'Headband', glasses: 'Glasses',
+}
+const FAT_FROM = { logged: 'logged', tape: 'from your tape measure', bmi: 'guessed from height and weight' }
+
+export function LifterCard({ S }) {
+  const look = lookOf(S), fat = bodyFatOf(S), shape = useMemo(() => shapeOf(S), [S])
+  return <div className="card lifter-card" data-lifter>
+    <Lifter look={look} shape={shape} title={tl('Your lifter')} />
+    <div className="grow">
+      <h2>{tl('Your lifter')}</h2>
+      <p className="small muted">{tl('Rank a muscle group up and that muscle grows here too.')}</p>
+      <p className="small muted">{fat ? tl('Body fat {0}%, {1}.', fmtNum(fat.pct), tl(FAT_FROM[fat.source])) : tl('Add your height or body fat to give the belly its real size.')}</p>
+      <Button variant="tinted" size="sm" icon="pencil" onClick={lifterSheet}>{tl('Edit lifter')}</Button>
+    </div>
+  </div>
+}
+
+function LifterSheet({ close }) {
+  const S = useStore(s => s.S), update = useStore(s => s.update)
+  const [look, setLook] = useState(() => lookOf(S))
+  const inches = lengthUnitOf(S) === 'in', known = bodyFatOf(S)
+  const [height, setHeight] = useState(() => (Number(S.heightCm) > 0 ? Math.round(S.heightCm / (inches ? 2.54 : 1)) : 0))
+  const [fat, setFat] = useState(null)   // null: not touched, the known or guessed one stands
+  const heightCm = height ? (Number(S.heightCm) > 0 && Math.round(S.heightCm / (inches ? 2.54 : 1)) === height ? S.heightCm : Math.round(height * (inches ? 2.54 : 1) * 10) / 10) : undefined
+  const draft = { ...S, lifter: look, heightCm }
+  const guess = bodyFatOf(draft), shape = shapeOf(draft, undefined, fat ?? guess?.pct ?? null)
+  const set = patch => setLook(l => ({ ...l, ...patch }))
+  const anyOf = list => list[Math.floor(Math.random() * list.length)]
+  const shuffle = () => set({ skin: anyOf(SKINS), hair: anyOf(HAIRS), hairColor: anyOf(HAIR_COLORS), eyes: anyOf(EYES), beard: anyOf(BEARDS), top: anyOf(TOPS), topColor: anyOf(CLOTHES), shorts: anyOf(CLOTHES), extra: anyOf(EXTRAS) })
+  const save = () => {
+    update(s => {
+      s.lifter = look
+      if (heightCm) s.heightCm = heightCm
+      if (fat != null && fat > 0) {
+        const d = todayISO(), list = s.measurements || (s.measurements = [])
+        let e = list.find(m => m.d === d)
+        if (!e) { e = emptyMeasurement(d, s.customMeasurements); list.push(e) }
+        e.bodyFat = fat
+        e.t = Date.now()
+      }
+    })
+    close()
+  }
+  const swatches = (key, colors, label) => <div className="lf-row"><h4>{label}</h4><div className="lf-opts" role="radiogroup" aria-label={label}>
+    {colors.map((c, i) => <button key={c} type="button" role="radio" aria-checked={look[key] === c} aria-label={`${label} ${i + 1}`} className="lf-swatch" onClick={() => set({ [key]: c })}><i style={{ background: c }} /></button>)}</div></div>
+  const heads = (key, list, label) => <div className="lf-row"><h4>{label}</h4><div className="lf-opts" role="radiogroup" aria-label={label}>
+    {list.map(v => <button key={v} type="button" role="radio" aria-checked={look[key] === v} className="lf-pick" onClick={() => set({ [key]: v })}>
+      <Lifter look={{ ...look, [key]: v }} shape={shape} crop={key === 'top' ? 'bust' : 'head'} /><span>{tl(NAME[v])}</span></button>)}</div></div>
+  return <>
+    <h3>{tl('Your lifter')}</h3>
+    <div className="lf-stage"><Lifter look={look} shape={shape} pose="flex" /></div>
+    <Segmented value={look.body} onChange={body => set({ body })} options={[{ value: 'male', label: tl('Male') }, { value: 'female', label: tl('Female') }]} />
+    {swatches('skin', SKINS, tl('Skin'))}
+    {heads('hair', HAIRS, tl('Hair'))}
+    {swatches('hairColor', HAIR_COLORS, tl('Hair colour'))}
+    {heads('eyes', EYES, tl('Eyes'))}
+    {look.body === 'male' && heads('beard', BEARDS, tl('Beard'))}
+    {heads('extra', EXTRAS, tl('Accessory'))}
+    {heads('top', TOPS, tl('Top'))}
+    {(look.top !== 'bare' || look.body === 'female') && swatches('topColor', CLOTHES, tl('Top colour'))}
+    {swatches('shorts', CLOTHES, tl('Shorts'))}
+    <h4>{tl('Body')}</h4>
+    <div className="row between rank-field"><span>{tl('Height')} ({inches ? 'in' : 'cm'})</span><Stepper ariaLabel={tl('Height')} value={height || null} nullable placeholder="–" step={1} min={0} max={inches ? 100 : 250} decimal={false} onChange={v => setHeight(v || 0)} /></div>
+    <div className="row between rank-field"><span>{tl('Body fat')} (%)</span><Stepper ariaLabel={tl('Body fat')} value={fat ?? guess?.pct ?? null} nullable placeholder="–" step={0.5} min={0} max={60} onChange={setFat} /></div>
+    <p className="small dim">{tl('A body fat you change here is saved to today in Measurements.')}{!known && fat == null && ' ' + tl('Without one, the app guesses from height and weight, and guesses too high for muscular people.')}</p>
+    <Button variant="primary" onClick={save}>{tl('Save')}</Button>
+    <Button variant="ghost" icon="shuffle" onClick={shuffle}>{tl('Surprise me')}</Button>
+    <Button variant="ghost" className="dim" onClick={close}>{tl('Close')}</Button>
+  </>
+}
+export const lifterSheet = () => useUI.getState().openSheet(close => <LifterSheet close={close} />)

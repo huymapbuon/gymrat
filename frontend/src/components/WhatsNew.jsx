@@ -8,11 +8,12 @@ import { DEMO } from '../lib/demo.js'
 import Icon from './Icon.jsx'
 import { Button } from './ui.jsx'
 
-function WhatsNewSheet({ version, rows, close }) {
+// Reads the notes as it draws: at start-up the sheet can open before the language pack has loaded.
+function WhatsNewSheet({ version, close }) {
   return <>
     <h3 style={{ marginBottom: 10 }}>{t('New in {0}', version)}</h3>
     <div className="list menu-list">
-      {rows.map((r, i) => <div key={i} className="item menu-item" style={{ cursor: 'default' }}>
+      {notesFor(version).map((r, i) => <div key={i} className="item menu-item" style={{ cursor: 'default' }}>
         <span className="lrow-i"><Icon name={r.icon} /></span>
         <div className="grow"><div className="tt" style={{ whiteSpace: 'normal' }}>{r.text}</div></div>
       </div>)}
@@ -25,10 +26,9 @@ function WhatsNewSheet({ version, rows, close }) {
 
 /** Opens the sheet for `version` (by default this one, or the last that had notes). */
 export function openWhatsNew(version = latestNoted(__APP_VERSION__)) {
-  const rows = notesFor(version)
-  if (!rows) return false
+  if (!notesFor(version)) return false
   const v = String(version).replace(/^v/, '').split('+')[0]
-  useUI.getState().openSheet(close => <WhatsNewSheet version={v} rows={rows} close={close} />)
+  useUI.getState().openSheet(close => <WhatsNewSheet version={v} close={close} />)
   return true
 }
 
