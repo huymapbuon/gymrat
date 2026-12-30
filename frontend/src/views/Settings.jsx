@@ -1411,6 +1411,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             The spans keep each link's words above its neighbours' 44 px tap targets (index.css). */}
         Exercise media © Aliaksandr Makatserchyk, <a href="https://gymvisual.com/" target="_blank" rel="noopener"><span>Gym visual</span></a>, gymvisual.com.
         Media licensed for use in openGym only; see <a href="https://github.com/DuarteSantos8/openGym/blob/main/NOTICE.md" target="_blank" rel="noopener"><span>NOTICE.md</span></a>
+        {LOCAL && <><br />Hình bài tập 2D: <a href="https://github.com/ozansozuozgit/flow-exercise-dataset" target="_blank" rel="noopener"><span>Flow Exercise Dataset</span></a> (CC0)</>}
       </div>
     </>,
 

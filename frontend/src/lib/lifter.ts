@@ -72,31 +72,22 @@ export function shapeOf(S: Profile, ranks: GymRanks | null = gymRanks(S), fatPct
 }
 
 export interface Figure {
-  neck: number, trap: number, shoulder: number, delt: number, chest: number, waist: number, hip: number, arm: number, elbow: number, fore: number
-  thigh: number, knee: number, calf: number, leg: number, cheek: number, jaw: number
+  neck: number, trap: number, shoulder: number, delt: number, chest: number, waist: number, hip: number, arm: number, elbow: number, fore: number, wrist: number
+  thigh: number, knee: number, calf: number, leg: number, cheek: number, jaw: number, chin: number
 }
-/** The half-widths and radii the character is drawn from, in its own 300 by 420 box. */
+/** The half-widths the character is drawn from, in its own 340 by 556 box: about six heads tall. */
 export function figureOf(s: Shape, body: Look['body']): Figure {
-  const f = s.fat, w = body === 'female', arms = (s.biceps + s.triceps) / 2, k = w ? 0.72 : 1
-  const thigh = (w ? 17 : 16) + 12 * k * s.quads + 3 * s.hamstrings + 9 * f
-  const hip = (w ? 35 : 31) + 5 * s.glutes + 13 * f
+  const f = s.fat, w = body === 'female', arms = (s.biceps + s.triceps) / 2, k = w ? 0.62 : 1
+  const thigh = (w ? 20 : 18) + 12 * k * s.quads + 3 * s.hamstrings + 10 * f
+  const hip = (w ? 38 : 34) + 6 * s.glutes + 14 * f
   return {
-    neck: (w ? 9 : 11) + 8 * k * (s.back + s.shoulders) / 2 + 5 * f, trap: 12 * k * s.back,
-    shoulder: (w ? 38 : 43) + 24 * k * s.shoulders + 5 * k * s.back + 6 * f, delt: (w ? 11 : 12) + 11 * k * s.shoulders + 4 * f,
-    chest: (w ? 32 : 34) + 9 * k * s.chest + 13 * k * s.back + 9 * f, waist: (w ? 24 : 28) + 4 * s.back + 27 * f, hip,
-    arm: (w ? 8.5 : 9.5) + 13 * k * arms + 7 * f, elbow: 7.5 + 3 * k * arms + 3 * f, fore: (w ? 8 : 9) + 7 * k * arms + 4 * f,
-    thigh, knee: 10 + 3 * s.quads + 3 * f, calf: 10 + 8 * k * s.calves + 4 * f, leg: Math.max(hip * 0.54, thigh * 0.96),
-    cheek: (w ? 37 : 38) + 6 * f, jaw: (w ? 15 : 19) + 5 * k * (s.back + s.chest) / 2 + 9 * f,
+    neck: (w ? 10 : 13) + 8 * k * (s.back + s.shoulders) / 2 + 5 * f, trap: 13 * k * s.back,
+    shoulder: (w ? 47 : 55) + 32 * k * s.shoulders + 6 * k * s.back + 6 * f, delt: (w ? 11.5 : 14) + 12 * k * s.shoulders + 4 * f,
+    chest: (w ? 33 : 39) + 7 * k * s.chest + 16 * k * s.back + 10 * f, waist: (w ? 26 : 32) + 5 * k * s.back + 38 * f, hip,
+    arm: (w ? 7.5 : 9) + 16 * k * arms + 7 * f, elbow: (w ? 6.5 : 7.5) + 3 * k * arms + 3 * f, fore: (w ? 7.5 : 8.5) + 10 * k * arms + 4 * f, wrist: (w ? 5 : 6) + 1.5 * k * arms + 1.5 * f,
+    thigh, knee: 11 + 3 * k * s.quads + 3 * f, calf: 11.5 + 9 * k * s.calves + 4 * f, leg: Math.max(hip * 0.52, thigh * 0.92),
+    cheek: (w ? 34 : 34.5) + 5 * f, jaw: (w ? 18 : 23) + 4 * k * (s.back + s.chest) / 2 + 8 * f, chin: (w ? 3.5 : 7) + 7 * f,
   }
-}
-
-const r1 = (n: number) => Math.round(n * 10) / 10
-/** A tapered limb: from a circle at one joint to a circle at the other. */
-export function limb(x1: number, y1: number, a: number, x2: number, y2: number, b: number): string {
-  const d = Math.max(Math.hypot(x2 - x1, y2 - y1), Math.abs(a - b) + 0.01)
-  const dir = Math.atan2(y2 - y1, x2 - x1), t = Math.acos((a - b) / d)
-  const at = (x: number, y: number, r: number, q: number) => `${r1(x + r * Math.cos(q))} ${r1(y + r * Math.sin(q))}`
-  return `M${at(x1, y1, a, dir + t)}L${at(x2, y2, b, dir + t)}A${r1(b)} ${r1(b)} 0 0 0 ${at(x2, y2, b, dir - t)}L${at(x1, y1, a, dir - t)}A${r1(a)} ${r1(a)} 0 ${a > b ? 1 : 0} 0 ${at(x1, y1, a, dir + t)}Z`
 }
 
 /** `#rrggbb` darker (`by` below 0) or lighter, for the second cel tone. */
