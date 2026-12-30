@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { bestMark, entryMark, plateMark, weightAt } from './plate-club.ts'
+import { bestMark, entryMark, nextMeme, plateMark, weightAt } from './plate-club.ts'
 
 const entry = (id, w, extra = {}) => ({ id, target: { mode: 'reps', sets: 1, reps: 5 }, sets: [{ w, r: 5, done: true, ...extra }] })
 const BENCH = '0025', DB_BENCH = '0289', PULLDOWN = '0150'
@@ -31,5 +31,11 @@ describe('plate club', () => {
     const S = { unit: 'kg', workouts: [{ entries: [entry(BENCH, 100)] }, { entries: [entry(BENCH, 60)] }] }
     expect(bestMark(S, BENCH).level).toBe(2)
     expect(bestMark(S, '0043')).toBeNull()
+  })
+  it('shows any meme first, then never the last one again', () => {
+    const rolls = [0, 0.3, 0.6, 0.99]
+    expect(rolls.map(r => nextMeme(-1, 4, () => r))).toEqual([0, 1, 2, 3])
+    expect(rolls.map(r => nextMeme(1, 4, () => r))).toEqual([0, 0, 2, 3])
+    expect(rolls.map(r => nextMeme(3, 4, () => r))).toEqual([0, 0, 1, 2])
   })
 })
