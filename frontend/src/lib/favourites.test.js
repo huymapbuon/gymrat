@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { favIds, isFav, toggleFav, sortFavouritesFirst, sortYoursFirst, usageOf } from './favourites.js'
+import { favIds, isFav, toggleFav, sortFavouritesFirst, sortTranslatedFirst, sortYoursFirst, usageOf } from './favourites.js'
+import { _setLangState } from './i18n-core.ts'
 
 const ex = id => ({ id, n: id })
 
@@ -42,5 +43,20 @@ describe('sortYoursFirst', () => {
   })
   it('counts routines and logged workouts as use', () => {
     expect(usageOf({ routines: [{ ex: [{ id: 'a' }] }], workouts: [{ entries: [{ id: 'a' }, { id: 'b' }] }] })).toEqual({ a: 2, b: 1 })
+  })
+})
+
+describe('sortTranslatedFirst', () => {
+  const list = [{ id: 'mine', n: 'mine', custom: true }, ex('1'), ex('2'), ex('3'), ex('4')]
+  const ids = l => l.map(e => e.id)
+
+  it('puts what is written in the language first, then what has a name in it, your own in front', () => {
+    _setLangState('vi', {}, { 4: ['Nằm xuống.'] }, { 3: 'chèo', 4: 'đẩy ngực' })
+    expect(ids(sortTranslatedFirst(list))).toEqual(['mine', '4', '3', '1', '2'])
+    _setLangState('en', {}, null, null)
+  })
+
+  it('leaves the list alone in English', () => {
+    expect(sortTranslatedFirst(list)).toBe(list)
   })
 })

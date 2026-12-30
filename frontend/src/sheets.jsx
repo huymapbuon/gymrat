@@ -123,7 +123,7 @@ import WarmupConfig from './components/WarmupConfig.jsx'
 import { warmupModeOf, ownRowsOf } from './lib/warmup-ramp.js'
 import { useSheetKeyboard, useRevealActiveChip, tappable } from './lib/use-sheet-keyboard.js'
 import { useAutoMore } from './lib/use-auto-more.js'
-import { isFav, toggleFav, sortFavouritesFirst, sortYoursFirst } from './lib/favourites.js'
+import { isFav, toggleFav, sortFavouritesFirst, sortTranslatedFirst, sortYoursFirst } from './lib/favourites.js'
 import { buildSessionEntries, buildPlannedEntry, buildSessionEntry, plannedConfigOf, startsFromLast } from './lib/session-start.js'
 import { finishCompare, finishCardio } from './lib/finish-compare.js'
 import { workoutFit, fitFileName } from './lib/fit-export.js'
@@ -2145,7 +2145,7 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
   // On the same-muscle list the equipment order wins: what is on the same kit comes first,
   // favourites leading within each half.
   // While searching, what you have logged or planned follows right after them.
-  const ranked = q.trim() ? sortYoursFirst(narrowedList, st, usage) : sortFavouritesFirst(narrowedList, st)
+  const ranked = q.trim() ? sortYoursFirst(narrowedList, st, usage) : sortFavouritesFirst(bp === '★' ? narrowedList : sortTranslatedFirst(narrowedList), st)
   const f = bp === SAME ? sameMuscleFirst(ranked, likeEx) : ranked
   const showSuggestions = !!like && !q.trim() && bp !== '★' && bp !== '☆'
   // A planned backup is already listed first, so it is not suggested a second time.

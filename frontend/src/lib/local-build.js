@@ -5,8 +5,14 @@ import { getLang } from './i18n-core.ts'
 
 export const LOCAL = import.meta.env?.VITE_LOCAL === '1'
 
-/** What /api/config would have said. */
-export const LOCAL_CONFIG = { allow_guest: true, default_lang: 'vi' }
+/** What /api/config would have said (gzip_body and no coach: cloudflare/dong-bo). */
+export const LOCAL_CONFIG = { allow_guest: true, default_lang: 'vi', gzip_body: true, coach: null }
+
+/** The optional sync server (cloudflare/dong-bo). Empty: the app has no sync and shows none. */
+export const SYNC_URL = LOCAL ? (import.meta.env.VITE_SYNC_URL || '').replace(/\/$/, '') : ''
+
+/** The routes that server has. Every other one is openGym's own and has nobody to answer it here. */
+export const syncRoute = path => !!SYNC_URL && /^\/api\/(data|register|login|logout|account|snapshots?)\b/.test(path)
 
 // Strings only this fork has. Kept out of locales/, where a key has to exist in all 29 packs.
 const VI = {
@@ -22,6 +28,45 @@ const VI = {
   'Share or save': 'Chia sẻ hoặc lưu',
   'Could not make the PDF.': 'Không tạo được PDF.',
   'Close': 'Đóng',
+  'Sync between devices': 'Đồng bộ nhiều thiết bị',
+  'Off by default. Turned on, your phone and computer share one training log, and a copy is kept every Tuesday and Friday.': 'Mặc định là tắt. Khi bật, điện thoại và máy tính dùng chung một nhật ký tập, và cứ thứ Ba, thứ Sáu máy chủ giữ lại một bản sao lưu.',
+  'Turn on sync': 'Bật đồng bộ',
+  'First device: make an account with {0}.': 'Máy đầu tiên: tạo tài khoản bằng {0}.',
+  'I already have an account': 'Tôi đã có tài khoản',
+  'Second device: sign in with {0}.': 'Máy thứ hai: đăng nhập bằng {0}.',
+  'Enter a sync code': 'Nhập mã đồng bộ',
+  'When {0} does not work on this device.': 'Dùng khi máy này không mở được bằng {0}.',
+  'Pick a name, then confirm with {0}. What is on this device goes into the account.': 'Đặt tên rồi xác nhận bằng {0}. Dữ liệu đang có trên máy này sẽ được đưa vào tài khoản.',
+  'Sync is on': 'Đã bật đồng bộ',
+  'Could not turn sync on.': 'Không bật được đồng bộ.',
+  'No new accounts can be made right now. Try again tomorrow.': 'Hiện chưa tạo thêm tài khoản được. Mai bạn thử lại nhé.',
+  'On your first device: Settings, your name at the top, Sync code.': 'Xem mã trên máy đầu tiên: vào Cài đặt, bấm tên bạn ở trên cùng, chọn Mã đồng bộ.',
+  'Sync code': 'Mã đồng bộ',
+  'Sign in': 'Đăng nhập',
+  'That code is not right. Check it on your other device.': 'Mã chưa đúng. Xem lại trên máy kia nhé.',
+  'Opens your account on a device without your passkey': 'Để mở tài khoản trên máy không có passkey của bạn',
+  'Anyone with this code can open your account. Keep it like a password.': 'Ai có mã này cũng mở được tài khoản của bạn. Giữ kỹ như mật khẩu.',
+  'Copy code': 'Sao chép mã',
+  'Code copied': 'Đã sao chép mã',
+  'Make a new code': 'Đổi mã khác',
+  'The old code stops working and your other devices have to sign in again.': 'Mã cũ hết dùng được và các máy khác phải đăng nhập lại.',
+  'Use {0} on this device next time': 'Lần sau mở bằng {0} trên máy này',
+  'Done': 'Xong',
+  'Backups': 'Bản sao lưu',
+  'Every Tuesday and Friday, the last 8 are kept': 'Mỗi thứ Ba và thứ Sáu, giữ 8 bản gần nhất',
+  'No backup yet. The first one is made on the next Tuesday or Friday evening.': 'Chưa có bản nào. Bản đầu tiên được tạo vào tối thứ Ba hoặc thứ Sáu tới.',
+  '{0} workouts': '{0} buổi tập',
+  'Turn off sync on this device': 'Tắt đồng bộ trên máy này',
+  'Turn off sync?': 'Tắt đồng bộ?',
+  'This device keeps its data and stops syncing. Your account stays on the server.': 'Máy này vẫn giữ nguyên dữ liệu, chỉ ngừng đồng bộ. Tài khoản vẫn còn trên máy chủ.',
+  'Turn off': 'Tắt',
+  'Sync is off. Your data is still here.': 'Đã tắt đồng bộ. Dữ liệu vẫn còn trên máy này.',
+  'Delete sync account': 'Xóa tài khoản đồng bộ',
+  'Removes the account, its synced copy and its backups from the server. This device keeps its data.': 'Xóa tài khoản, bản đồng bộ và các bản sao lưu trên máy chủ. Dữ liệu trên máy này vẫn còn.',
+  'Account deleted. Your data is still on this device.': 'Đã xóa tài khoản. Dữ liệu vẫn còn trên máy này.',
+  'Could not reach the server. Try again when you are online.': 'Không kết nối được máy chủ. Có mạng rồi thử lại nhé.',
+  'Synced between your devices': 'Đồng bộ giữa các máy của bạn',
+  'Photos and videos you add stay on the device they were added on.': 'Ảnh và video bạn tự thêm chỉ nằm trên máy đã thêm.',
   'Gym rank': 'Hạng gym',
   'Average of your best {0} lifts': 'Trung bình {0} bài mạnh nhất của bạn',
   'Chest': 'Ngực',
@@ -146,6 +191,34 @@ const VI = {
   'Estimated 1RM: {0}': '1RM ước tính: {0}',
   'From (1RM)': 'Từ mức (1RM)',
   'each': 'mỗi bên',
+  'What to eat out?': 'Ăn ngoài món gì?',
+  'Lean Vietnamese food and drinks, and how to order them': 'Hơn 100 món và nước uống lean, kèm câu gọi món',
+  'Lean Vietnamese food and drinks': 'Món Việt và nước uống lean',
+  'All food': 'Món ăn',
+  'Noodle soup, porridge': 'Món nước',
+  'Rice, noodles, rolls': 'Cơm, bún, cuốn',
+  'Grilled, steamed': 'Món đạm',
+  'Light bites': 'Ăn nhẹ',
+  'Drinks': 'Đồ uống',
+  'Suggest another': 'Gợi ý món khác',
+  '{0} to choose from': '{0} món để chọn',
+  'How to order': 'Gọi thế này',
+  'Almost no calories': 'Gần 0 calo',
+  'Low in calories': 'Ít calo',
+  'Tell the cook': 'Nói với quán',
+  'What this changes': 'Gọi vậy thì khác gì?',
+  'Lean': 'Lean',
+  'Fairly lean': 'Khá lean',
+  '{0} g protein': '{0} g đạm',
+  'Look lean, but are not': 'Tưởng lean mà không phải',
+  'Instead: {0}': 'Thay bằng: {0}',
+  'Usual serving': 'Suất bình thường',
+  'Ordered this way': 'Gọi như gợi ý',
+  'Protein': 'Đạm',
+  'Fat': 'Béo',
+  'Carbs': 'Tinh bột',
+  'Sources disagree a lot on this one, or the serving size is unclear.': 'Các nguồn ghi món này rất khác nhau, hoặc không rõ khẩu phần.',
+  'Mostly from the dish table of Vietnam’s National Institute of Nutrition, the rest estimated. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.': 'Phần lớn số liệu lấy từ bảng món ăn của Viện Dinh dưỡng Quốc gia, còn lại là ước tính. Mỗi quán nấu một kiểu. Nếu có bệnh thận, tiểu đường hoặc gout thì hỏi bác sĩ trước.',
   'For fun: tiers are cut from published strength standards, by body weight, sex and age.': 'Cho vui thôi: các hạng chia theo bảng chuẩn sức mạnh công khai, tính theo cân nặng, giới tính và tuổi.',
 }
 

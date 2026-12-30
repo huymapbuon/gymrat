@@ -54,6 +54,13 @@ SOFTWARE.
   FONTS Project Authors, https://github.com/coz-m/MPLUS_FONTS), both under the
   [SIL Open Font License 1.1](frontend/src/anime/OFL.txt).
 
+## Food pictures (this fork)
+
+The ingredients in `frontend/src/assets/food/` are from [Noto Emoji](https://github.com/googlefonts/noto-emoji)
+by Google, under the [Apache License 2.0](frontend/src/assets/food/LICENSE.txt). Changed here: converted
+to WebP with a dark outline added. The bowls, plates, glasses and the other ingredients
+(`frontend/src/components/DishArt.jsx`) are our own.
+
 ## Exercise media (stills and animations)
 
 The exercise stills and animations in `catalogue/media/` (and inside the published container

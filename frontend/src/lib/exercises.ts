@@ -1,7 +1,7 @@
 import { EXDB, EXALIAS } from './exercises-data.js'
 import MUSCLE_MAP from './exercise-muscle-map.json' with { type: 'json' }
 import V13_IDS from './catalogue-v13-ids.json' with { type: 'json' }
-import { t, getVersion, exerciseNameSearchText, bindOwnExercise } from './i18n-core.ts'
+import { instrTranslated, t, getVersion, exerciseNameSearchText, bindOwnExercise } from './i18n-core.ts'
 import { exerciseAliases, aliasSnapshot } from './exercise-aliases.js'
 import type { State, WeightUnit } from '../types/model.ts'
 import type { CatalogueExercise, ExOrId, Exercise } from '../types/library.ts'
@@ -725,6 +725,10 @@ function rankByRelevance<E extends Exercise>(found: E[], tokens: string[]): E[] 
   const bodyTok = (tok: string) => formsOf(tok).some(f => found.some(e => bodyWordsOf(e).has(f)))
   const bodyMode = tokens.length > 0 && tokens.every(bodyTok)
   const wantsStretch = tokens.some(tok => /^(stretch|mobil|yoga|dehn|étir|estir|allung)/.test(tok))
+  // In a language whose exercise pack covers only part of the catalogue, what is written out in it
+  // leads: "lunge" is the lunge a Vietnamese reader can read about before "static lunge" in English.
+  // A complete pack gives every exercise the same, so nothing moves there.
+  const written = (e: E) => (instrTranslated(e) || isCustomEx(e) ? 15 : 0)
   const scored = found.map((e, i) => {
     const entry = corpusOf(e)
     if (bodyMode) {
@@ -732,7 +736,7 @@ function rankByRelevance<E extends Exercise>(found: E[], tokens: string[]): E[] 
       const trains = tokens.every(tok => formsOf(tok).some(f => bw.has(f)))
       const named = Math.min(60, tokens.reduce((sum, tok) => sum + tokenScore(entry, tok, ctx), 0))
       const score = (trains ? 70 : named) + (STAPLES.has(e.id) ? 30 : 0) + priorOf(e)
-        + (STRETCHY.has(e.cat) && !wantsStretch ? -25 : 0)
+        + (STRETCHY.has(e.cat) && !wantsStretch ? -25 : 0) + written(e)
       return { e, i, score, len: entry.nameWords.length }
     }
     // The name exactly as typed wins outright ("burpee" before "dumbbell burpee"), and every
@@ -740,7 +744,7 @@ function rankByRelevance<E extends Exercise>(found: E[], tokens: string[]): E[] 
     const plain = entry.name.split(' (')[0]!.replace(/[-‐-―]/g, ' ')
     const whole = Math.max(wholeNameScore(plain, typedForms), meantScore(e, typedForms))
     const extra = Math.max(0, entry.nameWords.length - tokens.length) * 3
-    return { e, i, score: tokens.reduce((sum, tok) => sum + tokenScore(entry, tok, ctx), 0) + priorOf(e) + whole - extra, len: entry.nameWords.length }
+    return { e, i, score: tokens.reduce((sum, tok) => sum + tokenScore(entry, tok, ctx), 0) + priorOf(e) + whole - extra + written(e), len: entry.nameWords.length }
   })
   scored.sort((a, b) => b.score - a.score || a.len - b.len || a.i - b.i)
   return scored.map(x => x.e)

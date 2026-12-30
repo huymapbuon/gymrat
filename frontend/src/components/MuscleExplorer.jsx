@@ -15,7 +15,7 @@ import Icon from './Icon.jsx'
 import ExerciseViewToggle from './ExerciseViewToggle.jsx'
 import { Button, Segmented } from './ui.jsx'
 import { useAutoMore } from '../lib/use-auto-more.js'
-import { favIds, isFav, sortFavouritesFirst } from '../lib/favourites.js'
+import { favIds, isFav, sortFavouritesFirst, sortTranslatedFirst } from '../lib/favourites.js'
 
 const FAV = '☆'
 
@@ -79,7 +79,7 @@ export default function MuscleExplorer({ onPick, onDetail, onPlan, onBuild, pick
   const base = searchWithBrands(targeted.filter(e => favOn ? isFav(S, e.id) : (!bp || e.bp === bp)), S, q)
   const { opts: eqOpts, on: eqOn, list: byEq } = byEquipment(base, eq)
   // Favourites float to the top of whatever the filters left (issue #6), the rest keeps its order.
-  const exercises = sortFavouritesFirst(byEq, S)
+  const exercises = sortFavouritesFirst(q.trim() ? byEq : sortTranslatedFirst(byEq), S)
   const choose = ex => onPick ? onPick(ex) : onDetail(ex)
   // The live count and the × of the Library's search (#338): the count while a search or a
   // filter narrows the muscle's list, the × while there is text.

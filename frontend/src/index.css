@@ -5037,7 +5037,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .lf-pick span{display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lf-swatch[aria-checked=true],.lf-pick[aria-checked=true]{border-color:var(--acc)}
 
-/* ---------- the big moments (components/RankUp.jsx, PlateUp.jsx, Burst.jsx, CoachScene.jsx, Lifter.jsx) ---------- */
+/* ---------- the big moments (components/RankUp.jsx, PlateUp.jsx, Burst.jsx, MemeScene.jsx, Lifter.jsx) ---------- */
 .moment{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:calc(var(--sat) + 12px) 16px calc(var(--sab) + 16px);color:#160d2b;text-align:center;overflow:hidden auto}
 .moment-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 .bg-line{opacity:0;animation:bg-line .24s steps(1,end) infinite}
@@ -5053,8 +5053,6 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .panel.you{position:relative;display:flex;align-items:flex-end;gap:4px;padding:0 12px 0 0;margin-top:-10px;clip-path:polygon(0 6%,100% 0,100% 100%,0 100%);background:#fff3c4}
 .panel.you .lifter{flex:none;width:auto;height:min(50vw,26vh,220px)}
 .panel.you .coach-says{align-self:center;flex:1;padding:10px 12px;background:#fff;border:3px solid #160d2b;border-radius:18px 18px 18px 4px}
-.hand-in{animation:hand .3s .45s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes hand{from{transform:translate(-60%,30%)}}
 .lifter{display:block;width:100%;height:auto}
 @media (max-height:640px){.moment .impact{font-size:30px;margin-bottom:4px}.panel.shot{height:22vh}.panel.you .lifter{height:21vh}.panel.you .coach-says{padding:6px 8px;font-size:var(--fs-footnote);line-height:1.3}.panels{margin-bottom:4px}.moment-box{padding:8px 12px 12px;gap:2px}.moment-name{font-size:19px}}
 .rank-stage{position:relative;width:min(100%,340px);margin-bottom:-8px}
@@ -5062,7 +5060,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .rank-stage .moment-medal{position:absolute;right:-14px;bottom:-14px;margin:0}
 .lifter.bump{transform-origin:50% 100%;animation:bump .6s cubic-bezier(.2,1.7,.4,1) both}
 @keyframes bump{0%{transform:scale(.94,1.04)}35%{transform:scale(1.16,1.1)}100%{transform:none}}
-.coach-in{animation:from-left .45s .1s cubic-bezier(.2,1.2,.4,1) both}
+.meme-in{animation:from-left .45s .1s cubic-bezier(.2,1.2,.4,1) both}
 .lifter-in{animation:from-right .45s .1s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes from-left{from{transform:translateX(-110%)}}
 @keyframes from-right{from{transform:translateX(110%)}}
