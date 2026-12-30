@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { FLAT_ART } from './flat-art.ts'
+import { FLAT_ART, FLAT_VERSION } from './flat-art.ts'
 
 const dir = new URL('../../public/img/2d/', import.meta.url)
 const load = async local => {
@@ -19,8 +19,8 @@ describe('flat 2D drawings', () => {
   it('shows the drawing in the gymrat build, and the catalogue clip where there is none', async () => {
     const { ex } = await load(true)
     const squat = ex.EXIDX['0043']
-    expect(ex.imgSrc(squat, 'female')).toBe('img/2d/0043.svg')
-    expect(ex.gifSrc(squat)).toBe('img/2d/0043-move.svg')
+    expect(ex.imgSrc(squat, 'female')).toBe(`img/2d/0043.svg?v=${FLAT_VERSION}`)
+    expect(ex.gifSrc(squat)).toBe(`img/2d/0043-move.svg?v=${FLAT_VERSION}`)
     expect(ex.isVideoSrc(ex.gifSrc(squat))).toBe(false)
     const other = ex.CATALOGUE.find(e => e.gif && !FLAT_ART.has(e.id))
     expect(ex.imgSrc(other)).toMatch(/^exercise-media\/still\//)
@@ -28,7 +28,7 @@ describe('flat 2D drawings', () => {
 
   it('shares the drawing of the same movement', async () => {
     const { ex } = await load(true)
-    expect(ex.imgSrc(ex.EXIDX['3593'])).toBe('img/2d/0043.svg')
+    expect(ex.imgSrc(ex.EXIDX['3593'])).toBe(`img/2d/0043.svg?v=${FLAT_VERSION}`)
     for (const id of FLAT_ART.keys()) expect(ex.EXIDX[id], id).toBeTruthy()
   })
 
