@@ -57,8 +57,8 @@ export function bodyFatOf(S: Profile): { pct: number, source: FatSource } | null
 const MUSCLES = ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'quads', 'hamstrings', 'glutes', 'calves'] as const
 export type Shape = Record<typeof MUSCLES[number] | 'fat', number>
 const unit = (n: number) => Math.min(1, Math.max(0, n))
-/** A rank score (0 Iron to 9 and up Challenger) as muscle size, 0 to 1. The first ranks show the most. */
-export const muscleOf = (score: number): number => unit(score / 9) ** 0.8
+/** A rank score (0 Wood to 10 and up Challenger) as muscle size, 0 to 1. The first ranks show the most. */
+export const muscleOf = (score: number): number => unit(score / 10) ** 0.8
 
 /** The body: every muscle 0 to 1, and fat 0 (contest lean) to 1. A group without a rank follows the others, a little behind. */
 export function shapeOf(S: Profile, ranks: GymRanks | null = gymRanks(S), fatPct: number | null = bodyFatOf(S)?.pct ?? null): Shape {

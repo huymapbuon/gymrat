@@ -114,14 +114,14 @@ export function trainingSheetHTML(S, { range = '4w', from, to, owner = '', today
   const cell = (label, value, small, sub) => `<div class="top-c"><span>${esc(label)}</span><b>${esc(value)}${small ? ` <small>${esc(small)}</small>` : ''}</b><span>${esc(sub)}</span></div>`
   const time = R.totals.ms && R.workouts.length ? fmtDur(R.totals.ms / R.workouts.length) : ''
   const top = `<div class="top keep">`
-    + (ranks ? `<div class="top-m">${medalHTML({ tier: ranks.overall.tier, division: ranks.overall.division, size: 84 })}<div><span>${esc(tl('Gym rank'))}</span><b>${esc(rankName(ranks.overall))}</b><span>${ranks.overall.lp} LP</span></div></div>` : '')
+    + (ranks ? `<div class="top-m">${medalHTML({ tier: ranks.overall.tier, division: ranks.overall.division, size: 84 })}<div><span>${esc(tl('Gym rank'))}</span><b>${esc(rankName(ranks.overall))}</b><span>${esc(tl('{0} points', ranks.overall.lp))}</span></div></div>` : '')
     + cell(t('Workouts'), fmtNum(R.totals.workouts), '', before)
     + cell(tl('Workouts a week'), fmtNum(R.perWeek), '', time ? tl('{0} each', time) : '')
     + cell(tl('Total lifted'), fmtVol(R.totals.volume, unit), '', tn('{0} new best', '{0} new bests', R.totals.prs)) + '</div>'
   const block = (title, html) => `<div class="keep"><div class="bar-h">${esc(title)}</div>${html}</div>`
   const lifts = R.lifts.filter(l => l.points.length).map(l => {
     const k = rankOfExercise(ranks, l.id)
-    return trend(nameOf(l.id), l.points, unit, { best: true, sub: k ? `${rankName(k.rank)} · ${k.rank.lp} LP` : '', lead: k ? medalHTML({ tier: k.rank.tier, division: k.rank.division, lift: k.lift, size: 58, plain: true }) : '' })
+    return trend(nameOf(l.id), l.points, unit, { best: true, sub: k ? `${rankName(k.rank)} · ${tl('{0} points', k.rank.lp)}` : '', lead: k ? medalHTML({ tier: k.rank.tier, division: k.rank.division, lift: k.lift, size: 58, plain: true }) : '' })
   })
   const remarks = R.workouts.length ? remarksOf({ groups, lifts: R.lifts, weightChange: R.totals.bwChange }) : []
   const body = top

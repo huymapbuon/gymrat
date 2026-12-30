@@ -4982,6 +4982,9 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .rank-row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px;border:0;border-top:var(--hair) solid var(--sep);background:none;color:inherit;font:inherit;text-align:start}
 .rank-row.on{background:var(--surface-2);border-radius:10px}
 .rank-row .grow,.rank-top .grow{flex:1;min-width:0}
+.rank-levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:3px;font-size:var(--fs-caption,12px);color:var(--label-2);font-variant-numeric:tabular-nums}
+.rank-levels span{text-align:center;white-space:nowrap;border-radius:6px;padding:1px 0}
+.rank-levels .on{background:var(--label);color:var(--bg)}
 .rank-field{gap:12px;padding:6px 0}
 .rank-field .stp{flex:none;width:190px}
 .medal{display:block;flex:none;overflow:visible}

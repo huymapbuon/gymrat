@@ -9,7 +9,7 @@ import { EXIDX } from '../lib/exercises.ts'
 import { estimate1RM, formulaOf } from '../lib/onerm.ts'
 import { bodyweightAt } from '../lib/bodyweight.js'
 import { STANDARDS, sexOf, ageOf } from '../lib/strength-level.js'
-import { gymRanks, nextRank, rankName, rankOfLift, rankTable, GROUPS, TIER_NAME } from '../lib/gym-rank.ts'
+import { gymRanks, nextRank, rankName, rankOfLift, rankTable, tierName, DIVISIONS, GROUPS } from '../lib/gym-rank.ts'
 import { tl } from '../lib/local-build.js'
 import RankMedal, { LOOK } from './RankMedal.jsx'
 import RankBody from './RankBody.jsx'
@@ -21,11 +21,11 @@ const nameOf = id => (EXIDX[id] ? exerciseNameText(EXIDX[id]) : id)
 /** Without the English name in brackets, for a caption under a medal. */
 export const shortName = l => nameOf(l.id).replace(/ \([^()]*\)$/, '')
 
-const LpBar = ({ rank }) => <div className="rank-lp" aria-hidden="true"><span style={{ width: rank.lp + '%', background: LOOK[rank.tier].metal[1] }} /></div>
+const LpBar = ({ rank }) => <div className="rank-lp" aria-hidden="true"><span style={{ width: Math.min(100, rank.lp) + '%', background: LOOK[rank.tier].metal[1] }} /></div>
 
 function MedalButton({ name, best, lift, group, onClick }) {
   return <button type="button" className="medal-cell" onClick={onClick}>
-    <RankMedal tier={best ? best.rank.tier : 'iron'} division={best?.rank.division} lift={lift} group={group} locked={!best} size={108} />
+    <RankMedal tier={best ? best.rank.tier : 'wood'} division={best?.rank.division} lift={lift} group={group} locked={!best} size={108} />
     <span className="medal-name">{name}</span>
     <span className="small muted">{best ? rankName(best.rank) : tl('Not ranked')}</span>
   </button>
@@ -43,7 +43,7 @@ export function GymRankCard({ S }) {
         <RankMedal tier={r.overall.tier} division={r.overall.division} size={230} show />
         <div className="rank-name">{rankName(r.overall)}</div>
         <LpBar rank={r.overall} />
-        <div className="small muted">{r.overall.lp} LP · {tl('Average of your best {0} lifts', r.counted)}</div>
+        <div className="small muted">{tl('{0} points', r.overall.lp)} · {tl('Average of your best {0} lifts', r.counted)}</div>
       </div>
       <h3 className="medal-h">{tl('By muscle')}</h3>
       <RankBody groups={r.groups} body={S.body} onPick={openGroup} />
@@ -55,7 +55,7 @@ export function GymRankCard({ S }) {
   </div>
 }
 
-const GRIP_TIER = ['bronze', 'gold', 'diamond', 'grandmaster', 'challenger']
+const GRIP_TIER = ['bronze', 'gold', 'emerald', 'ruby', 'challenger']
 /** Two fists on the bar for every lift that has its first plate, or the first 20s in hand. */
 function PlateMedals({ S, lifts }) {
   const got = lifts.map(l => bestMark(S, l.id)).filter(m => m?.level > 0).sort((a, b) => b.level - a.level)
@@ -89,7 +89,7 @@ function MedalSheet({ l, group, close }) {
     <div className="muted">{group ? tl(GROUPS[group].name) : nameOf(l.id)}</div>
     <div className="rank-name">{rankName(l.rank)}</div>
     <LpBar rank={l.rank} />
-    <div className="small muted">{l.rank.lp} LP · {tl('Estimated 1RM: {0}', fmtNum(l.e1rm) + ' ' + unit + each)}</div>
+    <div className="small muted">{tl('{0} points', l.rank.lp)} · {tl('Estimated 1RM: {0}', fmtNum(l.e1rm) + ' ' + unit + each)}</div>
     {group && <div className="small muted">{tl('From your best lift: {0}', nameOf(l.id))}</div>}
     {next && <div style={{ marginTop: 8 }}>{tl('{0} from {1}', rankName(next.rank), `${fmtNum(next.weight)} ${unit}${each}`)}</div>}
     {!group && <PlateLine id={l.id} />}
@@ -126,14 +126,18 @@ function RankSheet({ from, close }) {
         <div className="small muted">{tl('You would be')}</div>
         <div className="rank-name">{rankName(rank)}</div>
         <LpBar rank={rank} />
-        <div className="small muted">{rank.lp} LP · {tl('Estimated 1RM: {0}', fmtNum(e1rm) + ' ' + unit)}</div>
+        <div className="small muted">{tl('{0} points', rank.lp)} · {tl('Estimated 1RM: {0}', fmtNum(e1rm) + ' ' + unit)}</div>
       </div>
     </div>
     <div className="small muted" style={{ textAlign: 'end' }}>{tl('From (1RM)')}</div>
     {rankTable(lift, bw || 1, who).reverse().map(row => <div key={row.tier} className={'rank-row' + (row.tier === rank.tier ? ' on' : '')}>
       <RankMedal tier={row.tier} size={44} plain />
-      <span className="grow">{TIER_NAME[row.tier]}</span>
-      <span className="small">{row.index ? `${fmtNum(row.weight)} ${unit}${each}` : `< ${fmtNum(rankTable(lift, bw || 1, who)[1].weight)} ${unit}${each}`}</span>
+      <div className="grow">
+        <div className="row between"><span>{tierName(row.tier)}</span><span className="small">{`${fmtNum(row.weight)} ${unit}${each}`}</span></div>
+        {row.levels.length > 0
+          ? <div className="rank-levels">{row.levels.map((kg, i) => <span key={i} className={row.tier === rank.tier && DIVISIONS[i] === rank.division ? 'on' : ''}><b>{DIVISIONS[i]}</b> {fmtNum(kg)}</span>)}</div>
+          : <div className="small muted">{tl('No levels up here: 100 points for every 10% more.')}</div>}
+      </div>
     </div>)}
     <div className="small dim" style={{ margin: '10px 0 14px' }}>{tl('For fun: tiers are cut from published strength standards, by body weight, sex and age.')}</div>
     <Button variant="ghost" className="dim" onClick={close}>{tl('Close')}</Button>

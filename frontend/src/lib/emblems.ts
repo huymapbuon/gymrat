@@ -11,8 +11,8 @@ const KIT: Record<string, Kit> = {
 }
 export const kitOf = (lift: string): Kit => KIT[lift] || 'stack'
 
-/** Plates a side by tier, Iron to Challenger: the higher the rank, the fuller the bar. */
-export const PLATES_BY_TIER = [1, 1, 2, 2, 3, 3, 4, 4, 5, 6]
+/** Plates a side by tier, Wood to Challenger: the higher the rank, the fuller the bar. */
+export const PLATES_BY_TIER = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6]
 
 // The same numbers every time: a drawing that changed between two renders would flicker.
 const seeded = (seed: number) => () => {

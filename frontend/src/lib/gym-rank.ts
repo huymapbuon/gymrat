@@ -1,17 +1,19 @@
-// Gym ranks, League of Legends style: Iron to Challenger, divisions IV to I and points to the next
-// one. A game on top of lib/strength-level.js: the same published bodyweight ratios (by sex and
+// Gym ranks: wood, then the metals, then the gems, five levels each (I up to V), and Challenger on
+// top, where only points count. A game on top of lib/strength-level.js: the same published bodyweight ratios (by sex and
 // age), cut into more steps. Only a lift strength-level.js has a standard for gets a rank, and a
 // muscle group is as good as its best lift.
 import { strengthLevels, thresholdsFor as standardFor } from './strength-level.js'
+import { tl } from './local-build.js'
 
-export const TIERS = ['iron', 'bronze', 'silver', 'gold', 'platinum', 'emerald', 'diamond', 'master', 'grandmaster', 'challenger'] as const
+export const TIERS = ['wood', 'iron', 'bronze', 'silver', 'gold', 'platinum', 'emerald', 'sapphire', 'ruby', 'diamond', 'challenger'] as const
 export type Tier = typeof TIERS[number]
-export const TIER_NAME: Record<Tier, string> = {
-  iron: 'Iron', bronze: 'Bronze', silver: 'Silver', gold: 'Gold', platinum: 'Platinum', emerald: 'Emerald',
-  diamond: 'Diamond', master: 'Master', grandmaster: 'Grandmaster', challenger: 'Challenger',
+const TIER_NAME: Record<Tier, string> = {
+  wood: 'Wood', iron: 'Iron', bronze: 'Bronze', silver: 'Silver', gold: 'Gold', platinum: 'Platinum',
+  emerald: 'Emerald', sapphire: 'Sapphire', ruby: 'Ruby', diamond: 'Diamond', challenger: 'Challenger',
 }
-const DIVISIONS = ['IV', 'III', 'II', 'I']
-const FIRST_APEX = TIERS.indexOf('master')   // from here up there are no divisions
+export const tierName = (tier: Tier): string => tl(TIER_NAME[tier])
+export const DIVISIONS = ['I', 'II', 'III', 'IV', 'V']
+const TOP = TIERS.indexOf('challenger')   // no levels up here, only points
 /** How many of the best lifts the overall rank averages. */
 export const TOP_LIFTS = 3
 
@@ -39,33 +41,31 @@ export interface GymRanks { lifts: RankedLift[], groups: RankedGroup[], counted:
 /** The bodyweight ratio each tier starts at, from a lift's five strength-level thresholds. */
 export function tierStarts([beginner = 0, novice = 0, intermediate = 0, advanced = 0, elite = 0]: number[]): number[] {
   return [
-    0, beginner, novice, (novice + intermediate) / 2, intermediate, (intermediate + advanced) / 2,
-    advanced, advanced + (elite - advanced) * 0.6, elite, elite * 1.1,
+    0, beginner, (beginner + novice) / 2, novice, (novice + intermediate) / 2, intermediate,
+    intermediate + (advanced - intermediate) / 3, advanced - (advanced - intermediate) / 3,
+    advanced, (advanced + elite) / 2, elite,
   ]
 }
 
-/** A ratio as one number: the tier's index plus how far through it (0 to 0.999). */
+/** A ratio as one number: the tier's index plus how far through it. Challenger has no end: 1 more for every 10% over its start. */
 export function scoreOf(ratio: number, thresholds: number[]): number {
   const starts = tierStarts(thresholds)
   let i = 0
   while (i < starts.length - 1 && ratio >= starts[i + 1]! - 1e-9) i++
-  const from = starts[i]!, to = starts[i + 1] ?? from * 1.1
+  const from = starts[i]!, to = starts[i + 1]
+  if (to == null) return i + Math.max(0, ratio / from - 1) * 10
   return i + Math.min(0.999, Math.max(0, (ratio - from) / (to - from)))
 }
 
-/** A score as a rank: `division` is '' from Master up, `lp` runs 0 to 99. */
+/** A score as a rank: `lp` runs 0 to 99 through a level. Challenger has no `division`, and points without a limit. */
 export function rankFor(score: number): Rank {
-  const index = Math.min(TIERS.length - 1, Math.floor(score))
-  const within = Math.min(0.999, score - index)
-  const steps = index < FIRST_APEX ? DIVISIONS.length : 1
-  const step = Math.floor(within * steps + 1e-9)
-  return {
-    tier: TIERS[index]!, index, division: steps > 1 ? DIVISIONS[step]! : '',
-    lp: Math.max(0, Math.min(99, Math.floor((within * steps - step) * 100 + 1e-6))),
-  }
+  if (score >= TOP) return { tier: 'challenger', index: TOP, division: '', lp: Math.floor((score - TOP) * 100 + 1e-6) }
+  const index = Math.floor(score), at = Math.min(0.999, score - index) * DIVISIONS.length
+  const step = Math.floor(at + 1e-9)
+  return { tier: TIERS[index]!, index, division: DIVISIONS[step]!, lp: Math.max(0, Math.min(99, Math.floor((at - step) * 100 + 1e-6))) }
 }
 
-export const rankName = (r: Rank): string => TIER_NAME[r.tier] + (r.division ? ' ' + r.division : '')
+export const rankName = (r: Rank): string => tierName(r.tier) + (r.division ? ' ' + r.division : '')
 
 /** Every graded lift's rank, best first, every muscle group's and the overall one; null without a graded lift. */
 export function gymRanks(S: unknown): GymRanks | null {
@@ -74,32 +74,43 @@ export function gymRanks(S: unknown): GymRanks | null {
     .sort((a, b) => b.score - a.score)
   if (!lifts.length) return null
   const top = lifts.slice(0, TOP_LIFTS)
+  const mean = (cap: number) => top.reduce((n, l) => n + Math.min(cap, l.score), 0) / top.length
+  // One lift's Challenger points do not lift the others: they count once every lift is up there.
+  const overall = mean(TOP) >= TOP ? mean(Infinity) : mean(TOP)
   return {
-    lifts, counted: top.length, overall: rankFor(top.reduce((n, l) => n + l.score, 0) / top.length),
+    lifts, counted: top.length, overall: rankFor(overall),
     groups: Object.entries(GROUPS).map(([group, g]) => ({ group, name: g.name, best: lifts.find(l => g.lifts.includes(l.lift)) || null })),
   }
 }
 
-/** The next division or tier from a score, and the one-rep max it starts at; null at the very top. */
+/** Levels from the bottom: Wood I is 0. */
+const stepOf = (r: Rank): number => r.index * DIVISIONS.length + Math.max(0, DIVISIONS.indexOf(r.division))
+/** The 1RM a score up to Challenger's start takes, to the half kilo or pound. */
+function weightAt(score: number, starts: number[], bw: number): number {
+  const i = Math.floor(score + 1e-9), from = starts[i]!
+  return Math.ceil((from + (score - i) * ((starts[i + 1] ?? from) - from)) * bw * 2 - 1e-6) / 2
+}
+
+/** The next level or tier from a score, and the one-rep max it starts at; null for a Challenger. */
 export function nextRank(l: Pick<RankedLift, 'score' | 'rank' | 'thresholds' | 'bw'>): { rank: Rank, weight: number } | null {
-  const steps = l.rank.index < FIRST_APEX ? DIVISIONS.length : 1
-  const score = l.rank.index + (Math.floor((l.score - l.rank.index) * steps + 1e-9) + 1) / steps
-  if (score >= TIERS.length) return null
-  const starts = tierStarts(l.thresholds), i = Math.floor(score)
-  const ratio = starts[i]! + (score - i) * ((starts[i + 1] ?? starts[i]!) - starts[i]!)
-  return { rank: rankFor(score), weight: Math.ceil(ratio * l.bw * 2 - 1e-6) / 2 }
+  if (l.rank.index >= TOP) return null
+  const score = (stepOf(l.rank) + 1) / DIVISIONS.length
+  return { rank: rankFor(score + 1e-9), weight: weightAt(score, tierStarts(l.thresholds), l.bw) }
 }
 
-/** The lifts in `now` that reached a higher tier or division than in `before`, best first. */
+/** The lifts in `now` that reached a higher tier or level than in `before`, best first. */
 export function rankUps(before: GymRanks | null, now: GymRanks | null): RankedLift[] {
-  const step = (r: Rank) => r.index * 4 + Math.max(0, DIVISIONS.indexOf(r.division))
-  const was = new Map((before?.lifts || []).map(l => [l.lift, step(l.rank)]))
-  return (now?.lifts || []).filter(l => step(l.rank) > (was.get(l.lift) ?? -1))
+  const was = new Map((before?.lifts || []).map(l => [l.lift, stepOf(l.rank)]))
+  return (now?.lifts || []).filter(l => stepOf(l.rank) > (was.get(l.lift) ?? -1))
 }
 
-/** The 1RM each tier starts at for a lift at body weight `bw`, Iron (from nothing) first. */
-export function rankTable(lift: string, bw: number, who: Who): { tier: Tier, index: number, weight: number }[] {
-  return tierStarts(thresholdsFor(lift, who)).map((ratio, index) => ({ tier: TIERS[index]!, index, weight: Math.ceil(ratio * bw * 2 - 1e-9) / 2 }))
+/** The 1RM each tier starts at for a lift at body weight `bw`, Wood (from nothing) first, and in `levels` what I to V ask for. */
+export function rankTable(lift: string, bw: number, who: Who): { tier: Tier, index: number, weight: number, levels: number[] }[] {
+  const starts = tierStarts(thresholdsFor(lift, who))
+  return TIERS.map((tier, index) => ({
+    tier, index, weight: weightAt(index, starts, bw),
+    levels: index < TOP ? DIVISIONS.map((_, i) => weightAt(index + i / DIVISIONS.length, starts, bw)) : [],
+  }))
 }
 
 /** The rank a one-rep max gives at body weight `bw`. */

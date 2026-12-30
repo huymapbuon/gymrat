@@ -2,7 +2,7 @@
 // lift's medal is the kit it is done with, breaking out of a round frame, with more of the gym piled
 // up round it; a muscle group's is that muscle lit up on a shield; a plate milestone's is two fists
 // on the loaded bar; the overall one is a bumper plate. The iron gets
-// heavier with the tier, and the aura grows from nothing (Iron) to a blaze with lightning
+// heavier with the tier, and the aura grows from nothing (Wood) to a blaze with lightning
 // (Challenger). All drawn here; the muscles are the body map's (lib/body-geometry.js).
 import { useEffect, useId, useState } from 'react'
 import { GROUP_SLUGS, GROUP_VIEW, PLATES_BY_TIER, auraPath, boltPoints, kitOf } from '../lib/emblems.ts'
@@ -11,16 +11,17 @@ export const INK = '#160d2b'
 
 // Per tier: `metal` highlight, flat and shadow tone; `aura` outer, middle and core of the flame.
 export const LOOK = {
+  wood: { metal: ['#ecd6ad', '#b58f5e', '#74572f'], aura: ['#74572f', '#b58f5e', '#ecd6ad'] },
   iron: { metal: ['#c9c3cf', '#8d8697', '#5a5366'], aura: ['#6f6880', '#948da3', '#c9c3cf'] },
   bronze: { metal: ['#ffcf9a', '#d07f3f', '#8a4620'], aura: ['#a8501f', '#ee9148', '#ffd9a8'] },
   silver: { metal: ['#ffffff', '#b9c9dc', '#7488a3'], aura: ['#6d8bb5', '#a9c8ec', '#f1f8ff'] },
   gold: { metal: ['#fff3a6', '#ffc02e', '#d47a08'], aura: ['#f08a00', '#ffc928', '#fff7b8'] },
   platinum: { metal: ['#d9fff6', '#4fd8c4', '#168c8c'], aura: ['#0f9aa0', '#45e3cf', '#dcfff7'] },
   emerald: { metal: ['#dbffd9', '#37d67a', '#0f8a4f'], aura: ['#079a55', '#41ea85', '#e2ffd9'] },
-  diamond: { metal: ['#eef6ff', '#6fa8ff', '#3658d8'], aura: ['#2f56e8', '#66b4ff', '#eafaff'] },
-  master: { metal: ['#ffe3ff', '#c874ff', '#7a2fd0'], aura: ['#7a22d8', '#d873ff', '#ffe6ff'] },
-  grandmaster: { metal: ['#ffd9c4', '#ff5340', '#b3122c'], aura: ['#d3122f', '#ff7038', '#ffe9a8'] },
-  challenger: { metal: ['#fffbd0', '#ffd21f', '#f07a00'], aura: ['#ff2d55', '#ff9a1f', '#fff6a0'] },
+  sapphire: { metal: ['#d3e2ff', '#4a7dff', '#1f3fc0'], aura: ['#1c3fd8', '#5a93ff', '#dbe9ff'] },
+  ruby: { metal: ['#ffd0dc', '#f0325c', '#980d38'], aura: ['#b80d3c', '#ff4f73', '#ffd9e2'] },
+  diamond: { metal: ['#ffffff', '#a6ebff', '#5a9df0'], aura: ['#4c8cf0', '#97e6ff', '#ffffff'] },
+  challenger: { metal: ['#ffe14a', '#9b3dff', '#5512b8'], aura: ['#ff2d55', '#ff9a1f', '#fff6a0'] },
 }
 const TIER_KEYS = Object.keys(LOOK)
 
@@ -29,7 +30,7 @@ const ink = w => ({ stroke: INK, strokeWidth: w, strokeLinejoin: 'round', stroke
 
 /** The fire, three drawings of it when it burns (`show`), shown in turn like cels. */
 function Aura({ look, rank, show }) {
-  const reach = 26 + rank * 6.5, rx = 88 + rank * 1.6, ry = 84 + rank
+  const reach = 26 + rank * 6, rx = 88 + rank * 1.6, ry = 84 + rank
   const cel = frame => <>
     <path d={auraPath(CX, 112, rx, ry, reach, frame)} fill={look.aura[0]} />
     <path d={auraPath(CX, 114, rx * 0.97, ry * 0.97, reach * 0.66, frame + 1)} fill={look.aura[1]} />
@@ -204,6 +205,7 @@ function Bumper({ rank, look }) {
   return <g><Steel d={`M${CX - n * 9 - 24} ${96 - n * 5}L${CX} 106`} w={17} />
     {Array.from({ length: n - 1 }, (_, i) => n - 1 - i).map(i => <circle key={i} cx={CX - i * 9} cy={106 - i * 5} r="86" fill={i % 2 ? dark : mid} {...ink(6)} />)}
     <circle cx={CX} cy="106" r="86" fill={mid} {...ink(7)} /><path d={`M${CX + 59} 47A83 83 0 1 1 ${CX - 59} 165A110 110 0 0 0 ${CX + 59} 47Z`} fill={dark} />
+    <Grain look={look} />
     <circle cx={CX} cy="106" r="66" fill="none" {...ink(5)} /><circle cx={CX} cy="106" r="61" fill="none" stroke={light} strokeWidth="4" />
     <path d={`M${CX - 72} 78A77 77 0 0 1 ${CX - 30} 35`} fill="none" stroke={light} strokeWidth="7" strokeLinecap="round" />
     <text x={CX} y="77" fontSize="19" {...word}>GYM</text><text x={CX} y="152" fontSize="19" {...word}>RAT</text>
@@ -212,6 +214,15 @@ function Bumper({ rank, look }) {
 
 const SHIELD = 'M140 14L224 36Q232 130 198 176L140 220L82 176Q48 130 56 36Z'
 const DISC = 'M58 106A82 82 0 1 0 222 106A82 82 0 1 0 58 106Z'
+// What the tier is made of, over the frame and the plate: wood grain, a gem's cut; the metals stay smooth.
+const GEMS = ['emerald', 'sapphire', 'ruby', 'diamond'].map(t => LOOK[t])
+const Grain = ({ look }) => (look === LOOK.wood
+  ? <g fill="none" stroke={look.metal[2]} strokeWidth="4" strokeLinecap="round" opacity=".75">
+    <path d="M72 78Q104 64 138 74T206 66M64 104Q92 96 112 102M166 104Q190 94 216 102M68 132Q104 144 140 134T212 138M88 160Q120 170 150 162T194 164" /></g>
+  : GEMS.includes(look) ? <g stroke={look.metal[look === LOOK.diamond ? 2 : 0]} strokeWidth="3" strokeLinejoin="round" opacity=".8">
+    <path d="M140 26L196 50L220 106L196 162L140 186L84 162L60 106L84 50Z" fill="none" />
+    <path d="M140 26L108 50H172ZM84 50H108L74 82ZM60 106L74 82V130Z" fill={look.metal[0]} fillOpacity=".55" />
+    <path d="M172 50H196L206 82ZM220 106L206 82V130ZM206 130L196 162H172ZM140 186L172 162H108ZM84 162H108L74 130Z" fill={look.metal[2]} fillOpacity=".6" /></g> : null)
 const Frame = ({ d, look }) => <g>
   <path d={d} fill={look.metal[2]} {...ink(10)} />
   <path d={d} fill={INK} opacity=".42" transform="translate(140 110) scale(.88) translate(-140 -110)" />
@@ -222,7 +233,7 @@ const Rim = ({ d, look }) => <g fill="none"><path d={d} {...ink(10)} /><path d={
 const SPARKS = [[34, 40], [246, 32], [236, 196], [40, 190], [140, -30], [262, 114], [16, 114]]
 
 /**
- * `division` IV to I, '' from Master up. `lift` shows that lift's kit, `group` that muscle, `grip`
+ * `division` I up to V, '' for Challenger. `lift` shows that lift's kit, `group` that muscle, `grip`
  * two fists on a bar with that many plates, none of them the overall plate. `locked`: not earned yet. `show`: the fire burns and the iron moves; without it
  * the medal is one still drawing. `plain`, for a list: no ribbon, no aura.
  */
@@ -231,7 +242,7 @@ export default function RankMedal({ tier, division = '', size = 72, lift, group,
   const look = LOOK[tier], rank = TIER_KEYS.indexOf(tier), live = show && !locked
   return <svg className={'medal' + (locked ? ' locked' : '') + (live ? ' show' : '')} viewBox="0 -58 280 308" width={size} height={size} aria-hidden="true">
     {!locked && !plain && rank > 0 && <Aura look={look} rank={rank} show={live} />}
-    {!locked && !plain && rank >= 7 && [[34, -20, 92, 1], [246, -26, 98, -1]].slice(0, rank - 6).map(([x, y, h, s]) =>
+    {!locked && !plain && rank >= 8 && [[34, -20, 92, 1], [246, -26, 98, -1]].slice(0, rank - 7).map(([x, y, h, s]) =>
       <polygon key={x} className="medal-bolt" points={boltPoints(x, y, h, s)} fill="#fffbd6" {...ink(5)} paintOrder="stroke" />)}
     {group ? <>
       <Frame d={SHIELD} look={look} />
