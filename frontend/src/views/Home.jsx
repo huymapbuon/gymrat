@@ -261,9 +261,9 @@ export default function Home() {
       <SeasonDeco spot="home-hero" />
     </div>
 
-    {/* Three lean meals out (views/Meals.jsx), this fork only. */}
+    {/* Lean food and drinks out (views/Meals.jsx), this fork only. */}
     {LOCAL && <div className="card tap-host">
-      <CardHead icon="flame" tint="var(--orange)" title={tl('Eating out today')} sub={tl('3 lean Vietnamese meals and how to order them')}
+      <CardHead icon="flame" tint="var(--orange)" title={tl('What to eat out?')} sub={tl('Lean Vietnamese food and drinks, and how to order them')}
         open={{ onClick: () => nav('/meals') }} action={<Icon name="chevronRight" className="chev" />} />
     </div>}
 

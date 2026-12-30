@@ -1,4 +1,4 @@
-// Four small drawings for the meal cards (views/Meals.jsx): a bowl, a plate, a bánh mì, rolls.
+// Small drawings for the food and drinks to get out (views/Meals.jsx), one per kind of dish.
 // Flat colour in an ink outline, our own, so nothing here needs a photo licence.
 const INK = '#160d2b'
 const ART = {
@@ -30,7 +30,35 @@ const ART = {
       <path d="m24 46 16-15" stroke="#f0805e" strokeWidth="7" /><path d="m31 51 15-13" stroke="#4fae52" strokeWidth="4" />
     </g>)}
   </>,
+  fish: <>
+    <ellipse cx="44" cy="58" rx="40" ry="19" fill="#fff" />
+    <path d="M12 46q18-20 42-9 7 4 11 9l14-11q-2 12 0 23L65 49q-22 20-53-3Z" fill="#f0805e" />
+    <path d="M34 34q6 11 0 25M44 36q5 9 0 21" fill="none" strokeWidth="2.500" /><circle cx="23" cy="44" r="2" fill={INK} />
+    <path d="M30 68q8-6 14 0M46 68q8-6 14 0" stroke="#4fae52" strokeWidth="4" fill="none" />
+  </>,
+  shrimp: <>
+    <ellipse cx="44" cy="62" rx="39" ry="15" fill="#fff" />
+    <path d="M66 22Q34 8 21 32T44 66l14-3-7-10q-15 0-12-11t27-4q10-8 0-16Z" fill="#f0805e" />
+    <path d="m40 18 4 17M25 28l14 11M21 46l18-1M34 61l8-9" strokeWidth="2.500" fill="none" /><circle cx="60" cy="28" r="2" fill={INK} />
+    <path d="M68 24q9-9 14-10M69 28q8-3 14 0" fill="none" strokeWidth="2.500" /><path d="m44 66-6 9 12 1 8-13Z" fill="#d8574a" />
+  </>,
+  egg: <>
+    <ellipse cx="44" cy="64" rx="38" ry="13" fill="#4b8df0" />
+    <path d="M12 47q2-29 18-29t18 29q-4 17-18 17T12 47Z" fill="#fff" />
+    <path d="M42 50q2-27 17-27t17 27q-4 17-17 17T42 50Z" fill="#fff" /><circle cx="59" cy="50" r="9" fill="#f7b32b" />
+  </>,
+  glass: <>
+    <path d="M52 30 62 5l9-1" fill="none" strokeWidth="4" stroke="#e5533f" />
+    <path d="M20 20h48l-6 56H26Z" fill="#e8f5ff" /><path d="M22 35h44l-4 41H26Z" fill="#f7b32b" stroke="none" />
+    <path d="m29 40 11-3 3 11-11 3ZM46 47l10-3 3 10-10 3Z" fill="#fff" strokeWidth="2.500" /><path d="M20 20h48l-6 56H26Z" fill="none" />
+    <circle cx="67" cy="22" r="10" fill="#a4d65e" /><path d="M67 15v14M60 22h14" strokeWidth="2" />
+  </>,
+  cup: <>
+    <path className="dish-steam" d="M32 24q-5-5 0-9t0-8M46 24q-5-5 0-9t0-8" stroke="var(--label-3)" fill="none" />
+    <ellipse cx="42" cy="70" rx="36" ry="8" fill="#fff" /><path d="M64 40q17-2 15 10T60 60" fill="none" strokeWidth="5" />
+    <path d="M14 34h52q0 34-18 36H32Q14 68 14 34Z" fill="#4fae52" /><ellipse cx="40" cy="35" rx="26" ry="6" fill="#d9e59a" />
+  </>,
 }
-export default function DishArt({ shape }) {
-  return <svg className="dish-art" viewBox="0 0 88 84" width="76" height="73" aria-hidden="true" stroke={INK} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{ART[shape]}</svg>
+export default function DishArt({ shape, size = 76 }) {
+  return <svg className="dish-art" viewBox="0 0 88 84" width={size} height={Math.round(size * 84 / 88)} aria-hidden="true" stroke={INK} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{ART[shape]}</svg>
 }
