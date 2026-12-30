@@ -1,0 +1,27 @@
+# Flow drawings the gymrat build does not use (flat-art.mjs). All of them were looked at; these show
+# another movement than their name and instructions, or are broken. They keep the old clip.
+0022 # pullover to press: a row
+0076 # rear delt row: a lunge
+0078 # rear lunge: a row
+0100 # barbell skier: a side bend
+0296 # close-grip press lying down: seated overhead
+0353 # inverted colours
+0609 # london bridge: a pull-down
+0636 # hammer curl: a palms-up curl
+0696 # inverse leg curl, kneeling: lying down
+0697 # inverse leg curl, kneeling: lying down
+0972 # not a person
+1582 # reclining big toe pose: kneeling
+1731 # close grip press lying down: seated overhead
+2204 # roller body saw: ring dips
+3122 # seated shoulder press: a row
+3236 # hip thrust on the knees: a lying leg raise
+3291 # stalder press: a squat
+3295 # front lever reps: the bar jumps
+3297 # back lever: the bar jumps
+3314 # straddle maltese: pieces missing
+3315 # full maltese: a toe touch
+0276 # dead bug: scraps beside the figure
+0664 # push-up to side plank: scraps beside the figure
+0710 # side hip abduction: scraps beside the figure
+1312 # chest push with run: scraps beside the figure

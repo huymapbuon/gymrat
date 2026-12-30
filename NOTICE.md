@@ -54,6 +54,15 @@ SOFTWARE.
   FONTS Project Authors, https://github.com/coz-m/MPLUS_FONTS), both under the
   [SIL Open Font License 1.1](frontend/src/anime/OFL.txt).
 
+## Flat 2D exercise drawings (this fork)
+
+`frontend/public/img/2d/` comes from [Flow Exercise Dataset](https://github.com/ozansozuozgit/flow-exercise-dataset)
+(commit 961bb273), whose authors dedicate the artwork under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). They report that the drawings were made
+with OpenAI Image Gen, that most prompts were not kept, and that neither the rights of third parties
+nor the form shown was professionally checked. `scripts/catalogue/flat-art.mjs` mends, crops and joins
+the poses; `flat-art-skip.txt` lists the drawings left out because they show another movement.
+
 ## Exercise media (stills and animations)
 
 The exercise stills and animations in `catalogue/media/` (and inside the published container

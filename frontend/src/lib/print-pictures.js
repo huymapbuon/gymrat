@@ -16,7 +16,7 @@
 // phone's print views load it with no base URL (ios PrintPlugin.swift, android PrintPlugin.java),
 // so a relative path would never load there. Loading happens before the print starts, with a
 // deadline: whatever is not decoded by then is left out and that exercise prints as text.
-import { EXIDX, imgSrc, figureOf, isCustomEx } from './exercises.ts'
+import { EXIDX, imgSrc, figureOf, isCustomEx, isFlat } from './exercises.ts'
 import { mediaOf } from './media-refs.js'
 
 /** The largest catalogue picture a printout may carry, in px on either side. */
@@ -67,7 +67,7 @@ export function printPictureSource(S, id, index = EXIDX) {
   }
   if (!ex.img && !ex.fv && !ex.mv) return null
   // The still, never gifSrc or an animation pack: see the licence note at the top.
-  return { kind: 'catalogue', url: imgSrc(ex, figureOf(S)) }
+  return { kind: isFlat(ex) ? 'flat' : 'catalogue', url: imgSrc(ex, figureOf(S)) }
 }
 
 // A file as a data: URL, in plain JS (no FileReader, so it runs the same in every WebView and in
@@ -102,6 +102,13 @@ async function decodedSize(blob) {
 
 async function loadOne(src, { fetchImpl, store, decode }) {
   let blob = null
+  // The gymrat build's own drawings: vectors, cream for a dark screen, so dark on paper.
+  if (src.kind === 'flat') {
+    const res = await fetchImpl(src.url, { credentials: 'same-origin' })
+    if (!res || !res.ok) return null
+    const svg = await res.text()
+    return svg.startsWith('<svg') ? 'data:image/svg+xml;base64,' + btoa(svg.replace('fill="#F4F2ED"', 'fill="#160d2b"')) : null
+  }
   if (src.kind === 'catalogue') {
     const res = await fetchImpl(src.url, { credentials: 'same-origin' })
     if (!res || !res.ok) return null
