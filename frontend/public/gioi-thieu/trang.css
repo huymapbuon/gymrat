@@ -51,8 +51,7 @@ section{padding-block:64px}
 .three img:nth-child(2){flex:210}
 .three img:nth-child(3){flex:340}
 .comic{border:4px solid var(--ink);background:var(--white);align-self:center;transform:rotate(-1.5deg)}
-.memes{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--ink);border-bottom:4px solid var(--ink)}
-.comic img{width:100%}
+.comic img{width:100%;border-bottom:4px solid var(--ink)}
 .comic p{padding:16px 20px;font-weight:800;font-size:1.125rem}
 
 .more{background:var(--red);color:var(--paper)}
