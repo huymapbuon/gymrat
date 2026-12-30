@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DISHES, TRAPS } from './meals-data.ts'
+import { hasPicture } from '../components/DishArt.jsx'
 import { asOrdered, dishTier, dishesIn, kcalText, pickDish, spread, tierOf } from './meals.ts'
 
 const by = id => DISHES.find(d => d.id === id)
@@ -18,6 +19,10 @@ describe('dish data', () => {
   it.each(DISHES.map(d => [d.id, d]))('%s is worth suggesting once ordered that way', (_, d) => {
     expect(dishTier(d)).not.toBe('heavy')
     expect(d.tweaks.length).toBeGreaterThan(0)
+  })
+  it('has a picture for every dish, none like another in the same group', () => {
+    for (const d of DISHES) for (const name of d.art.split(' ').slice(1)) expect(hasPicture(name), `${d.id}: ${name}`).toBe(true)
+    expect(new Set(DISHES.map(d => d.group + d.art + d.tint)).size).toBe(DISHES.length)
   })
   it.each(TRAPS.map(d => [d.name, d]))('%s is a trap', (_, d) => expect(tierOf(d.base, d.group)).toBe('heavy'))
 })

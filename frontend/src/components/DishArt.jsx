@@ -1,64 +1,81 @@
-// Small drawings for the food and drinks to get out (views/Meals.jsx), one per kind of dish.
-// Flat colour in an ink outline, our own, so nothing here needs a photo licence.
+// The picture of a dish or drink (views/Meals.jsx): a bowl, plate or glass drawn here, holding the
+// ingredients that tell it from the next one. `art` in lib/meals-data.ts names them: 'bowl beef herb'.
+// The ingredients in assets/food are Noto Emoji (Apache 2.0, NOTICE.md), redrawn with an ink outline.
 const INK = '#160d2b'
-const ART = {
-  bowl: <>
-    <path d="M50 26 74 6M56 30 82 13" stroke="#b5622d" strokeWidth="4" />
-    <path className="dish-steam" d="M26 20q-5-5 0-9t0-8M39 18q-5-5 0-9t0-8" stroke="var(--label-3)" strokeWidth="3" fill="none" />
-    <ellipse cx="44" cy="38" rx="36" ry="13" fill="#f7c56b" />
-    <path d="M18 38q7-8 14 0t14 0 14 0" fill="none" stroke="#fff6dd" strokeWidth="5" />
-    <path d="M44 31q10-5 17 2-6 7-17 3Z" fill="#d8574a" /><circle cx="27" cy="33" r="3.500" fill="#4fae52" stroke="none" /><circle cx="37" cy="44" r="3" fill="#4fae52" stroke="none" />
-    <path d="M8 39q36 21 72 0 0 24-20 34v5H28v-5Q8 63 8 39Z" fill="#4b8df0" />
-    <path d="M16 56q28 13 56 0" fill="none" stroke="#fff" strokeWidth="4" />
+const files = import.meta.glob('../assets/food/*.webp', { eager: true, query: '?url', import: 'default' })
+
+// Drawn here, because the set has none.
+const OWN = {
+  pork: <><path d="M4 20Q8 6 24 8t18 14q-6 16-20 14T4 20Z" fill="#fff0e4" /><path d="M9 20q4-9 15-7t13 9q-5 9-15 8T9 20Z" fill="#e8a08c" stroke="none" /><path d="m17 17 4 7M26 17l3 6" stroke="#c97a68" strokeWidth="2" /></>,
+  tofu: <><path d="M4 16 22 8l20 7-18 9Z" fill="#fffdf2" /><path d="m4 16 20 8v15L4 30Z" fill="#f6e7bd" /><path d="m42 15-18 9v15l18-9Z" fill="#e9d19a" /></>,
+  balls: <><circle cx="15" cy="25" r="11" fill="#d9a184" /><circle cx="33" cy="21" r="11" fill="#e3b196" /><path d="M29 15q3-3 7-1M10 20q2-3 6-3" stroke="#fff" strokeWidth="2.500" fill="none" /></>,
+  slices: <><path d="M15 12Q24 1 37 7t6 16q-7 8-18 4T15 12Z" fill="#fff0e4" /><path d="M19 13q7-8 17-4t4 13q-6 5-14 2T19 13Z" fill="#a85a3c" stroke="none" /><path d="M2 26Q7 13 20 17t11 17q-6 10-18 6T2 26Z" fill="#fff0e4" /><path d="M6 27q4-9 14-6t7 12q-5 6-13 3T6 27Z" fill="#b9694a" stroke="none" /><path d="m13 25 3 6M20 26l2 5M29 13l4 5" stroke="#7d3d27" strokeWidth="2" /></>,
+  mushroom: <><path d="M17 24h12l2 15q-8 5-16 0Z" fill="#fff3dc" /><path d="M4 24Q6 6 23 6t19 18q-19 9-38 0Z" fill="#a9744a" /><path d="M13 16q3-5 8-5" stroke="#dcb48c" fill="none" /></>,
+  bamboo: <><path d="M8 40Q8 18 30 4q10 18 2 38-12 4-24-2Z" fill="#f3e39a" /><path d="M30 4Q12 20 20 42M14 24q10-1 20 5M9 35q12-3 24 2" fill="none" strokeWidth="2" stroke="#b79a3e" /></>,
+  flower: <>{[0, 72, 144, 216, 288].map(a => <ellipse key={a} cx="23" cy="12" rx="7" ry="10" fill="#fff" transform={`rotate(${a} 23 23)`} />)}<circle cx="23" cy="23" r="5" fill="#f7d65a" /></>,
+  leaves: <><path d="M4 40Q-1 16 22 8q8 22-18 32Z" fill="#4fae52" /><path d="M10 40q6-20 32-20-2 22-32 20Z" fill="#7cc75a" /><path d="M6 36 17 18M15 37l17-10" strokeWidth="2" /></>,
+  dates: <><ellipse cx="15" cy="17" rx="10" ry="13" fill="#b3261e" transform="rotate(-20 15 17)" /><ellipse cx="31" cy="28" rx="10" ry="13" fill="#d23b2c" transform="rotate(25 31 28)" /><path d="m12 10 1 9M30 21l-2 9" stroke="#ff9d8a" strokeWidth="2" /></>,
+  halfegg: <><ellipse cx="23" cy="23" rx="19" ry="16" fill="#fff" /><circle cx="24" cy="24" r="8.500" fill="#f7b32b" /></>,
+}
+export const hasPicture = name => name in OWN || `../assets/food/${name}.webp` in files
+
+function Item({ name, x, y, s }) {
+  if (OWN[name]) return <g transform={`translate(${x} ${y}) scale(${s / 46})`}>{OWN[name]}</g>
+  return <image href={files[`../assets/food/${name}.webp`]} x={x} y={y} width={s} height={s} />
+}
+// Where one, two or three ingredients go: [x, y, size], the last on top.
+const IN_BOWL = [[], [[23, 3, 42]], [[8, 6, 38], [42, 7, 36]], [[27, -1, 34], [6, 9, 34], [47, 9, 34]]]
+const ON_PLATE = [[], [[16, 14, 56]], [[8, 16, 46], [44, 31, 36]], [[25, 8, 40], [8, 30, 36], [44, 30, 36]]]
+const BY_RICE = [[], [[38, 22, 44]], [[44, 16, 38], [32, 39, 32]], [[46, 15, 36], [27, 41, 28], [53, 38, 29]]]
+const put = (spots, items) => items.map((name, i) => { const [x, y, s] = spots[items.length][i]; return <Item key={name} name={name} x={x} y={y} s={s} /> })
+
+const BOWL_BACK = <ellipse cx="44" cy="40" rx="38" ry="13" fill="var(--tint, #f7c56b)" />
+const BOWL = <><path d="M6 41q38 21 76 0 0 24-22 33v5H28v-5Q6 65 6 41Z" fill="#4b8df0" /><path d="M14 58q30 14 60 0" fill="none" stroke="#fff" strokeWidth="4" /></>
+const PLATE = <><ellipse cx="44" cy="58" rx="41" ry="21" fill="#fff" /><ellipse cx="44" cy="55" rx="31" ry="13" fill="#dfeaf7" strokeWidth="2" /></>
+
+const VESSEL = {
+  bowl: items => <>
+    <path d="M58 30 78 4M64 33 86 11" stroke="#b5622d" strokeWidth="4" />
+    {BOWL_BACK}{put(IN_BOWL, items)}
+    <path d="M10 44q6-8 12 0t11 1 11 0 11-1 11 0 12-1" fill="none" strokeWidth="8" /><path d="M10 44q6-8 12 0t11 1 11 0 11-1 11 0 12-1" fill="none" stroke="#fff6dd" strokeWidth="4" />
+    {BOWL}
   </>,
-  plate: <>
-    <ellipse cx="44" cy="54" rx="40" ry="24" fill="#fff" /><ellipse cx="44" cy="51" rx="29" ry="15" fill="#dfeaf7" strokeWidth="2" />
-    <path d="M17 49q2-23 19-23t17 23q-18 9-36 0Z" fill="#fff8e6" />
-    <path d="M43 50q3-16 19-13 13 4 7 13-10 11-26 0Z" fill="#c9743a" /><path d="m52 43 5 8M60 41l4 8" strokeWidth="2.500" />
-    <path d="M24 57q8-7 15 0-7 7-15 0Z" fill="#4fae52" /><path d="M41 60q8-6 14 0-6 6-14 0Z" fill="#e5533f" />
+  soup: items => <>
+    <path d="M66 34 82 10" strokeWidth="8" /><path d="M66 34 82 10" stroke="#dfeaf7" strokeWidth="4" />
+    {BOWL_BACK}{put(IN_BOWL, items)}{BOWL}
   </>,
-  bread: <>
+  rice: items => <>{PLATE}<path d="M9 55q1-29 22-29t22 29q-22 11-44 0Z" fill="#fffdf4" /><path d="M20 40l3-2M29 34l3 1M27 45l4-1M38 40l3 2M18 50l3 1" stroke="#cfc6a8" strokeWidth="2" />{put(BY_RICE, items)}</>,
+  plate: items => <>{PLATE}{put(ON_PLATE, items)}</>,
+  bread: items => <>
     <path d="M7 55Q15 33 45 25T81 34q1 10-9 18L20 71Q6 70 7 55Z" fill="#c9743a" />
     <path d="M14 57q8-7 14-5t12-6 13-3 12-7 13-2l-3 10-55 22Z" fill="#4fae52" /><path d="m22 58 45-18" stroke="#f7c56b" strokeWidth="6" />
-    <path d="M10 52Q18 29 46 20t33 9q-6 8-32 16T10 52Z" fill="#eda650" />
-    <path d="m30 33 7 7M44 26l7 8M59 22l6 8" stroke="#fff0c9" />
+    <path d="M10 52Q18 29 46 20t33 9q-6 8-32 16T10 52Z" fill="#eda650" /><path d="m30 33 7 7M44 26l7 8M59 22l6 8" stroke="#fff0c9" />
+    {put([[], [[48, 42, 38]], [[28, 48, 32], [54, 42, 34]]], items)}
   </>,
-  roll: <>
-    <ellipse cx="44" cy="62" rx="39" ry="14" fill="#4b8df0" />
-    {[[0, 0], [22, 5]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`}>
-      <path d="M12 46 40 20q9-3 13 5t-2 13L25 60q-9 4-13-2t0-12Z" fill="#f4fbf2" />
+  roll: items => <>
+    <ellipse cx="44" cy="64" rx="40" ry="15" fill="#4b8df0" />
+    {[[0, 4], [20, 9]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`}>
+      <path d="M12 46 40 20q9-3 13 5t-2 13L25 60q-9 4-13-2t0-12Z" fill="var(--tint, #f4fbf2)" />
       <path d="m24 46 16-15" stroke="#f0805e" strokeWidth="7" /><path d="m31 51 15-13" stroke="#4fae52" strokeWidth="4" />
     </g>)}
+    {put([[], [[50, 2, 36]], [[4, 0, 32], [54, 2, 34]]], items)}
   </>,
-  fish: <>
-    <ellipse cx="44" cy="58" rx="40" ry="19" fill="#fff" />
-    <path d="M12 46q18-20 42-9 7 4 11 9l14-11q-2 12 0 23L65 49q-22 20-53-3Z" fill="#f0805e" />
-    <path d="M34 34q6 11 0 25M44 36q5 9 0 21" fill="none" strokeWidth="2.500" /><circle cx="23" cy="44" r="2" fill={INK} />
-    <path d="M30 68q8-6 14 0M46 68q8-6 14 0" stroke="#4fae52" strokeWidth="4" fill="none" />
+  glass: items => <>
+    <path d="M36 30 46 4l10-2" fill="none" strokeWidth="7" /><path d="M36 30 46 4l10-2" fill="none" strokeWidth="3" stroke="#e5533f" />
+    <path d="M14 20h48l-6 60H20Z" fill="#e8f5ff" /><path d="M16 34h44l-4.500 46h-35Z" fill="var(--tint, #f7b32b)" stroke="none" />
+    <path d="m23 40 11-3 3 11-11 3ZM40 47l10-3 3 10-10 3Z" fill="#ffffffb0" strokeWidth="2" /><path d="M14 20h48l-6 60H20Z" fill="none" />
+    {put([[], [[44, 34, 42]], [[46, 6, 34], [46, 42, 38]]], items)}
   </>,
-  shrimp: <>
-    <ellipse cx="44" cy="62" rx="39" ry="15" fill="#fff" />
-    <path d="M66 22Q34 8 21 32T44 66l14-3-7-10q-15 0-12-11t27-4q10-8 0-16Z" fill="#f0805e" />
-    <path d="m40 18 4 17M25 28l14 11M21 46l18-1M34 61l8-9" strokeWidth="2.500" fill="none" /><circle cx="60" cy="28" r="2" fill={INK} />
-    <path d="M68 24q9-9 14-10M69 28q8-3 14 0" fill="none" strokeWidth="2.500" /><path d="m44 66-6 9 12 1 8-13Z" fill="#d8574a" />
-  </>,
-  egg: <>
-    <ellipse cx="44" cy="64" rx="38" ry="13" fill="#4b8df0" />
-    <path d="M12 47q2-29 18-29t18 29q-4 17-18 17T12 47Z" fill="#fff" />
-    <path d="M42 50q2-27 17-27t17 27q-4 17-17 17T42 50Z" fill="#fff" /><circle cx="59" cy="50" r="9" fill="#f7b32b" />
-  </>,
-  glass: <>
-    <path d="M52 30 62 5l9-1" fill="none" strokeWidth="4" stroke="#e5533f" />
-    <path d="M20 20h48l-6 56H26Z" fill="#e8f5ff" /><path d="M22 35h44l-4 41H26Z" fill="var(--drink, #f7b32b)" stroke="none" />
-    <path d="m29 40 11-3 3 11-11 3ZM46 47l10-3 3 10-10 3Z" fill="#fff" strokeWidth="2.500" /><path d="M20 20h48l-6 56H26Z" fill="none" />
-    <circle cx="67" cy="22" r="10" fill="#a4d65e" /><path d="M67 15v14M60 22h14" strokeWidth="2" />
-  </>,
-  cup: <>
-    <path className="dish-steam" d="M32 24q-5-5 0-9t0-8M46 24q-5-5 0-9t0-8" stroke="var(--label-3)" fill="none" />
-    <ellipse cx="42" cy="70" rx="36" ry="8" fill="#fff" /><path d="M64 40q17-2 15 10T60 60" fill="none" strokeWidth="5" />
-    <path d="M14 34h52q0 34-18 36H32Q14 68 14 34Z" fill="#4fae52" /><ellipse cx="40" cy="35" rx="26" ry="6" fill="#d9e59a" />
+  cup: items => <>
+    <path className="dish-steam" d="M26 24q-5-5 0-9t0-8M42 24q-5-5 0-9t0-8" stroke="var(--label-3)" fill="none" />
+    <ellipse cx="38" cy="72" rx="34" ry="8" fill="#fff" /><path d="M60 42q17-2 15 10T56 62" fill="none" strokeWidth="5" />
+    <path d="M10 36h52q0 34-18 36H28Q10 70 10 36Z" fill="#fff" /><path d="M13 52q23 9 46 0" stroke="#4b8df0" strokeWidth="4" fill="none" />
+    <ellipse cx="36" cy="37" rx="26" ry="7" fill="var(--tint, #b9c94a)" />
+    {put([[], [[46, 38, 42]], [[0, 44, 34], [48, 40, 38]]], items)}
   </>,
 }
-export default function DishArt({ shape, tint, size = 76 }) {
-  return <svg style={tint && { '--drink': tint }} className="dish-art" viewBox="0 0 88 84" width={size} height={Math.round(size * 84 / 88)} aria-hidden="true" stroke={INK} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{ART[shape]}</svg>
+
+export default function DishArt({ art, tint, size = 96 }) {
+  const [vessel, ...items] = art.split(' ')
+  return <svg style={tint && { '--tint': tint }} className="dish-art" viewBox="0 -2 88 86" width={size} height={Math.round(size * 86 / 88)} aria-hidden="true" stroke={INK} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{VESSEL[vessel](items)}</svg>
 }

@@ -29,7 +29,7 @@ function Facts({ dish }) {
 
 const Say = ({ dish }) => <div className="meal-say"><div className="small muted">{tl(isDrink(dish) ? 'How to order' : 'Tell the cook')}</div>“{dish.order}”</div>
 
-const Disclaimer = () => <p className="small dim">{tl('Estimates from published figures, not lab tests. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.')}</p>
+const Disclaimer = () => <p className="small muted">{tl('Estimates from published figures, not lab tests. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.')}</p>
 
 function DishSheet({ dish, close }) {
   const after = asOrdered(dish)
@@ -37,6 +37,7 @@ function DishSheet({ dish, close }) {
   const about = (m, i) => '~' + (i ? Math.round(m[i]) + ' g' : m[0] < 100 ? m[0] : Math.round(m[0] / 10) * 10)
   const row = (label, i) => <tr><th scope="row">{label}</th><td>{about(dish.base, i)}</td>{changed && <td><b>{about(after, i)}</b></td>}</tr>
   return <>
+    <div className="meal-pic"><DishArt art={dish.art} tint={dish.tint} size={132} /></div>
     <h3>{dish.name}</h3>
     <Facts dish={dish} />
     <Say dish={dish} />
@@ -59,7 +60,7 @@ const openDish = dish => useUI.getState().openSheet(close => <DishSheet dish={di
 function Reel({ strip, run }) {
   return <div className="reel" aria-hidden="true">
     <div key={run} className={'reel-strip' + (run ? ' run' : '')} style={{ '--land': LAND }}>
-      {strip.map((d, i) => <div key={i} className="reel-tile"><DishArt shape={d.shape} tint={d.tint} /><span>{d.name}</span></div>)}
+      {strip.map((d, i) => <div key={i} className="reel-tile"><DishArt art={d.art} tint={d.tint} /><span>{d.name}</span></div>)}
     </div>
   </div>
 }
@@ -122,7 +123,7 @@ export default function Meals() {
     <section className="card meal-list" aria-labelledby="meal-list">
       <h2 id="meal-list">{tl('{0} to choose from', list.length)}</h2>
       {list.map(d => <button key={d.id} type="button" className="meal-row" onClick={() => openDish(d)}>
-        <DishArt shape={d.shape} tint={d.tint} size={40} />
+        <DishArt art={d.art} tint={d.tint} size={48} />
         <span className="meal-row-t"><b>{d.name}</b><span className="small muted">{tierName(d)} · {kcalText(asOrdered(d)[0])}{!isDrink(d) && ' · ' + proteinText(asOrdered(d)[1])}</span></span>
         <Icon name="chevronRight" className="chev" />
       </button>)}

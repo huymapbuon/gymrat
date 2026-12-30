@@ -1,11 +1,11 @@
 /* Something lean to eat or drink out (views/Meals.jsx). */
 .meal-chips{margin-bottom:14px}
-.reel{--tile:118px;position:relative;overflow:hidden;margin:0 -16px 12px;padding:4px 0}
+.reel{--tile:128px;position:relative;overflow:hidden;margin:0 -16px 12px;padding:4px 0}
 .reel::after{content:'';position:absolute;inset:0;left:calc(50% - var(--tile) / 2);width:var(--tile);border:3px solid var(--acc);border-radius:16px;pointer-events:none}
 .reel-strip{display:flex;margin-left:calc(50% - var(--tile) / 2);transform:translateX(calc(var(--land) * var(--tile) * -1))}
 .reel-strip.run{animation:reel 1.3s cubic-bezier(.12,.75,.2,1) both}
 @keyframes reel{from{transform:translateX(0)}}
-.reel-tile{flex:none;width:var(--tile);height:138px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:var(--fs-footnote);line-height:1.25}
+.reel-tile{flex:none;width:var(--tile);height:154px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:var(--fs-footnote);line-height:1.25}
 .reel-tile span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .dish-art{flex:none}
 .meal-result{transition:opacity .2s}
@@ -28,3 +28,4 @@
 .meal-tweaks{margin-top:8px}
 .meal-tweaks li{display:flex;justify-content:space-between;gap:12px;padding:7px 4px}
 .meal-tweaks li .small{flex:none}
+.meal-pic{text-align:center}
