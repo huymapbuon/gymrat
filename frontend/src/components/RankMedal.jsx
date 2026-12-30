@@ -1,104 +1,131 @@
-// A gym rank's medal: a crest of bevelled metal that grows with the tier (more points, more
-// feathers, gems, turning rays), and in the middle the lift's own figure, the muscle group, or the
-// star of a bronze drum. Every facet is shaded from the same light, top left. The feathers are the
-// long ones of the Lạc birds on that drum. All drawn here; nothing comes from a game or an app.
+// A gym rank's medal, drawn like an anime cel: ink outline, two flat tones and a hard highlight. A
+// lift's medal is the kit it is done with, breaking out of a round frame; a muscle group's is that
+// muscle lit up on a shield behind a loaded bar; the overall one is a bumper plate. The iron gets
+// heavier with the tier, and the aura grows from nothing (Iron) to a blaze with lightning
+// (Challenger). All drawn here; the muscles are the body map's (lib/body-geometry.js).
 import { useEffect, useId, useState } from 'react'
-import { FIGURES, GROUP_VIEW } from '../lib/lift-figures.ts'
+import { GROUP_SLUGS, GROUP_VIEW, PLATES_BY_TIER, auraPath, boltPoints, kitOf } from '../lib/emblems.ts'
 
-// Per tier: `metal` light to dark, `face` the enamel behind the figure (middle, edge), `glow` rays
-// and sparks, `edge` the right half of the outline from the top point to the bottom one, `feathers`
-// on each wing and their `span`.
+export const INK = '#160d2b'
+
+// Per tier: `metal` highlight, flat and shadow tone; `aura` outer, middle and core of the flame.
 export const LOOK = {
-  iron: { metal: ['#c9c2bc', '#837b75', '#34302d'], face: ['#4a4541', '#1c1a18'], glow: '#a39a93', feathers: 0, span: 0,
-    edge: [[0, -54], [40, -44], [45, 6], [30, 40], [0, 58]] },
-  bronze: { metal: ['#ffd2a1', '#b8743c', '#4a230c'], face: ['#6e3a18', '#250f04'], glow: '#e0975a', feathers: 2, span: 84,
-    edge: [[0, -54], [24, -58], [48, -42], [49, 8], [32, 42], [0, 60]] },
-  silver: { metal: ['#ffffff', '#a6b5c4', '#3d4b59'], face: ['#526577', '#18222c'], glow: '#d5e3f0', feathers: 3, span: 98,
-    edge: [[0, -64], [18, -53], [50, -50], [49, 8], [32, 43], [0, 66]] },
-  gold: { metal: ['#fff6c4', '#e9ac2c', '#6b3c02'], face: ['#8a5607', '#2b1801'], glow: '#ffd35c', feathers: 3, span: 110,
-    edge: [[0, -70], [15, -52], [42, -60], [55, -38], [50, 12], [34, 45], [0, 70]] },
-  platinum: { metal: ['#eafffc', '#53bdb4', '#0c4548'], face: ['#17686a', '#042123'], glow: '#7ff0e3', feathers: 4, span: 116,
-    edge: [[0, -70], [22, -58], [48, -48], [58, -14], [51, 22], [32, 48], [0, 72]] },
-  emerald: { metal: ['#dcffe8', '#33bd70', '#064526'], face: ['#0f7040', '#02200f'], glow: '#6dffa9', feathers: 4, span: 120,
-    edge: [[0, -74], [14, -58], [34, -62], [52, -44], [61, -8], [48, 28], [28, 52], [0, 74]] },
-  diamond: { metal: ['#ffffff', '#7ba4ff', '#1d2b92'], face: ['#2f49c4', '#0a103f'], glow: '#9fc3ff', feathers: 5, span: 126,
-    edge: [[0, -80], [18, -60], [38, -66], [54, -50], [64, -10], [52, 22], [40, 34], [24, 56], [0, 80]] },
-  master: { metal: ['#fdeaff', '#b764ee', '#3f0f74'], face: ['#6c21ad', '#1c0533'], glow: '#e6a3ff', feathers: 5, span: 130,
-    edge: [[0, -84], [13, -61], [36, -72], [46, -54], [68, -42], [60, -6], [64, 18], [42, 42], [22, 58], [0, 84]] },
-  grandmaster: { metal: ['#ffe9d6', '#ef4a3a', '#5c0709'], face: ['#a01418', '#2a0304'], glow: '#ff8a6b', feathers: 6, span: 134,
-    edge: [[0, -88], [13, -63], [40, -80], [49, -56], [74, -48], [62, -10], [69, 18], [46, 40], [36, 58], [18, 62], [0, 88]] },
-  challenger: { metal: ['#fffce0', '#ffc93d', '#7a4300'], face: ['#c01f1f', '#3b0405'], glow: '#ffe27a', feathers: 7, span: 140,
-    edge: [[0, -94], [11, -66], [28, -84], [42, -62], [72, -66], [63, -34], [77, -8], [61, 16], [62, 42], [40, 48], [22, 64], [0, 92]] },
+  iron: { metal: ['#c9c3cf', '#8d8697', '#5a5366'], aura: ['#6f6880', '#948da3', '#c9c3cf'] },
+  bronze: { metal: ['#ffcf9a', '#d07f3f', '#8a4620'], aura: ['#a8501f', '#ee9148', '#ffd9a8'] },
+  silver: { metal: ['#ffffff', '#b9c9dc', '#7488a3'], aura: ['#6d8bb5', '#a9c8ec', '#f1f8ff'] },
+  gold: { metal: ['#fff3a6', '#ffc02e', '#d47a08'], aura: ['#f08a00', '#ffc928', '#fff7b8'] },
+  platinum: { metal: ['#d9fff6', '#4fd8c4', '#168c8c'], aura: ['#0f9aa0', '#45e3cf', '#dcfff7'] },
+  emerald: { metal: ['#dbffd9', '#37d67a', '#0f8a4f'], aura: ['#079a55', '#41ea85', '#e2ffd9'] },
+  diamond: { metal: ['#eef6ff', '#6fa8ff', '#3658d8'], aura: ['#2f56e8', '#66b4ff', '#eafaff'] },
+  master: { metal: ['#ffe3ff', '#c874ff', '#7a2fd0'], aura: ['#7a22d8', '#d873ff', '#ffe6ff'] },
+  grandmaster: { metal: ['#ffd9c4', '#ff5340', '#b3122c'], aura: ['#d3122f', '#ff7038', '#ffe9a8'] },
+  challenger: { metal: ['#fffbd0', '#ffd21f', '#f07a00'], aura: ['#ff2d55', '#ff9a1f', '#fff6a0'] },
+}
+const TIER_KEYS = Object.keys(LOOK)
+
+const CX = 140
+const ink = w => ({ stroke: INK, strokeWidth: w, strokeLinejoin: 'round', strokeLinecap: 'round' })
+
+/** The fire, three drawings of it when it burns (`show`), shown in turn like cels. */
+function Aura({ look, rank, show }) {
+  const reach = 26 + rank * 6.5, rx = 88 + rank * 1.6, ry = 84 + rank
+  const cel = frame => <>
+    <path d={auraPath(CX, 112, rx, ry, reach, frame)} fill={look.aura[0]} />
+    <path d={auraPath(CX, 114, rx * 0.97, ry * 0.97, reach * 0.66, frame + 1)} fill={look.aura[1]} />
+    <path d={auraPath(CX, 116, rx * 0.95, ry * 0.95, reach * 0.34, frame + 2)} fill={look.aura[2]} />
+  </>
+  if (!show) return <g>{cel(0)}</g>
+  return <>{[0, 1, 2].map(i => <g key={i} className="cel" style={{ animationDelay: `${i * 0.12}s` }}>{cel(i)}</g>)}</>
 }
 
-const CX = 100, CY = 98
-const outline = (half, k) => [
-  ...half, ...half.slice(1, -1).reverse().map(([x, y]) => [-x, y]),
-].map(([x, y]) => [CX + x * k, CY + y * k])
-const pts = list => list.map(p => p.map(n => n.toFixed(1)).join()).join(' ')
+/** A steel bar through `d`: ink, steel, and its shadow side. */
+const Steel = ({ d, w = 9 }) => <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+  <path d={d} stroke={INK} strokeWidth={w + 8} /><path d={d} stroke="#dfe3f2" strokeWidth={w} />
+  <path d={d} stroke="#8f93b3" strokeWidth={w * 0.32} transform={`translate(0 ${w * 0.3})`} /></g>
 
-const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
-const mix = (a, b, t) => {
-  const x = rgb(a), y = rgb(b)
-  return `rgb(${x.map((v, i) => Math.round(v + ((y[i] ?? v) - v) * t)).join()})`
-}
-/** The metal as a surface facing `angle` shows it, 1 straight at the light. */
-const shade = ([light, mid, dark], dot) => (dot > 0 ? mix(mid, light, dot) : mix(mid, dark, -dot))
-
-/** A ring of facets between two scales of the outline; `sink` turns the light round for the inner slope. */
-function Bevel({ look, from, to, sink = false }) {
-  const a = outline(look.edge, from), b = outline(look.edge, to)
-  return <>{a.map((p, i) => {
-    const j = (i + 1) % a.length, q = a[j], c = b[j], d = b[i]
-    const nx = q[1] - p[1], ny = p[0] - q[0], n = Math.hypot(nx, ny) || 1
-    const dot = ((nx * -0.45 + ny * -0.89) / n) * (sink ? -1 : 1)
-    const fill = shade(look.metal, dot)
-    return <polygon key={i} points={pts([p, q, c, d])} fill={fill} stroke={fill} strokeWidth=".4" />
-  })}</>
-}
-
-function Wing({ look, flip }) {
-  const n = look.feathers
-  return <g transform={flip ? `translate(${CX * 2} 0) scale(-1 1)` : undefined}><g className="medal-wing">
-    {Array.from({ length: n }, (_, i) => {
-      const k = n - 1 - i   // the lowest first, so the upper ones lie over it
-      const angle = -58 + k * (78 / Math.max(3, n)), len = look.span * (1 - k * 0.085)
-      return <g key={k} transform={`translate(${CX} ${CY + 6}) rotate(${angle})`}>
-        <path d={`M22 0Q${len * 0.6} -20 ${len} -9L${len * 0.86} 0Z`} fill={shade(look.metal, 0.55 - k * 0.09)} />
-        <path d={`M22 0L${len * 0.86} 0L${len} -9Q${len * 0.72} 13 22 12Z`} fill={shade(look.metal, -0.5 - k * 0.05)} />
-        <path d={`M28 0L${len * 0.86} 0`} stroke={look.metal[2]} strokeWidth=".8" />
-      </g>
-    })}
-  </g></g>
-}
-
-function Gem({ x, y, r, look }) {
-  const t = [x, y - r * 1.25], b = [x, y + r * 1.25], l = [x - r, y], s = [x + r, y], c = [x, y]
-  return <g stroke={look.metal[2]} strokeWidth=".7" strokeLinejoin="round">
-    <polygon points={pts([t, c, l])} fill="#fff" /><polygon points={pts([t, s, c])} fill={mix(look.glow, '#ffffff', 0.35)} />
-    <polygon points={pts([l, c, b])} fill={look.glow} /><polygon points={pts([c, s, b])} fill={mix(look.glow, look.metal[2], 0.55)} />
+/** One plate seen edge on, `h` high, standing on the bar at (x, y) and leaning with it. */
+function Plate({ x, y, h, w, tilt = 0, look, alt }) {
+  const [light, mid, dark] = look.metal
+  return <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={w / 3} fill={alt ? dark : mid} {...ink(4.500)} />
+    <rect x={-w / 2 + 3} y={-h / 2 + 6} width={w / 4} height={h * 0.5} rx={w / 8} fill={light} />
   </g>
 }
 
-const star = (n, R, r) => pts(Array.from({ length: n * 2 }, (_, i) => {
-  const a = (Math.PI * i) / n, d = i % 2 ? r : R
-  return [CX + d * Math.sin(a), CY - d * Math.cos(a)]
-}))
-
-function LiftFigure({ lift }) {
-  const f = FIGURES[lift]
-  if (!f) return null
-  return <g transform={`translate(${CX - 33} ${CY - 34}) scale(.66)`} fill="none" strokeLinecap="round" strokeLinejoin="round">
-    <g className="fig-bench" strokeWidth="5">{f.bench?.map(p => <polyline key={p} points={p} />)}</g>
-    <g className="fig-body" strokeWidth="9.500">{f.limbs.map(p => <polyline key={p} points={p} />)}<circle cx={f.head[0]} cy={f.head[1]} r="8.500" stroke="none" /></g>
-    <g className="fig-iron" strokeWidth="4.500">{f.bar?.map(p => <polyline key={p} points={p} />)}
-      {f.plates?.map(([x, y, r]) => <g key={x}><circle cx={x} cy={y} r={r} /><circle cx={x} cy={y} r={r * 0.28} /></g>)}
-      {f.bells?.map(([x, y]) => <path key={x} d={`M${x - 11} ${y - 7}v14M${x + 11} ${y - 7}v14M${x - 11} ${y}h22`} strokeWidth="6" />)}</g>
+/** A loaded bar, level: `y` its height, `from` where the plates start, `big` the plates' height. Heavier bars bend. */
+function Bar({ rank, look, y = 182, from = 46, w = 12.5, big = 78 }) {
+  const n = PLATES_BY_TIER[rank], bend = 3 + rank * 2.6, end = from + n * w + 14
+  const d = `M${CX - end} ${y + bend}Q${CX} ${y - bend} ${CX + end} ${y + bend}`
+  return <g><Steel d={d} w={8} />
+    {[-1, 1].map(s => Array.from({ length: n }, (_, i) => {
+      const x = from + i * w + w / 2, h = big + rank * 1.2 - (i === n - 1 && n > 1 ? big * 0.26 : 0) - i * 2 - (rank === 0 ? big * 0.35 : 0)
+      return <Plate key={s + '-' + i} x={CX + s * x} y={y + bend * (x / end) ** 2 * 1.4 - bend * 0.4} h={h} w={w} tilt={s * bend * 2 * x / end ** 2 * 46} look={look} alt={i % 2 === 1} />
+    }))}
   </g>
+}
+
+/** The bar at a slant, big: pressed overhead, thrust up, or the EZ bar of a curl. */
+function SlantBar({ rank, look, ez }) {
+  const n = PLATES_BY_TIER[rank]
+  return <g transform={`rotate(-24 ${CX} 106)`}>
+    <Steel d={ez ? `M${CX - 126} 106H${CX - 34}L${CX - 20} 120L${CX - 7} 98H${CX + 7}L${CX + 20} 120L${CX + 34} 106H${CX + 126}` : `M${CX - 126} 106H${CX + 126}`} w={10} />
+    {[-1, 1].map(s => Array.from({ length: n }, (_, i) =>
+      <Plate key={s + '-' + i} x={CX + s * (46 + i * 14)} y={106} h={(ez ? 104 : 126) - (i === n - 1 && n > 1 ? 34 : i * 3) - (rank === 0 ? 40 : 0)} w={15} look={look} alt={i % 2 === 1} />))}
+  </g>
+}
+
+function Bell({ look, rank, turn = -28 }) {
+  const [light, mid, dark] = look.metal, k = 0.86 + rank * 0.03
+  return <g transform={`rotate(${turn} ${CX} 106) translate(${CX} 106) scale(${k})`}>
+    <rect x="-50" y="-13" width="100" height="26" fill="#dfe3f2" {...ink(7)} /><path d="M-30 -5H30" stroke="#8f93b3" strokeWidth="4" strokeDasharray="5 5" />
+    {[-1, 1].map(s => <g key={s} transform={`scale(${s} 1)`}>
+      <path d="M34 -52H78L98 -30V30L78 52H34L24 40V-40Z" fill={mid} {...ink(7)} /><path d="M27 14H95V29L77 49H35L27 39Z" fill={dark} />
+      <path d="M50 -52V52M74 -52V52" {...ink(4)} /><path d="M36 -38V-6M60 -38V-10" stroke={light} strokeWidth="6" strokeLinecap="round" /></g>)}
+  </g>
+}
+
+/** A machine's weight stack, a slab more every other tier, with the pin in. */
+function Slabs({ rank, look, bottom = 206, w = 104 }) {
+  const n = 2 + Math.ceil(PLATES_BY_TIER[rank] * 0.7), h = 14, top = bottom - n * h, [light, mid, dark] = look.metal
+  return <g>{Array.from({ length: n }, (_, i) => <g key={i}>
+    <rect x={CX - w / 2} y={top + i * h} width={w} height={h} rx="3" fill={i % 2 ? dark : mid} {...ink(4)} />
+    <rect x={CX - w / 2 + 7} y={top + i * h + 4} width="30" height="3" rx="1.500" fill={light} /></g>)}
+    <path d={`M${CX} ${bottom - h / 2}H${CX + w / 2 + 16}`} {...ink(10)} /><path d={`M${CX} ${bottom - h / 2}H${CX + w / 2 + 14}`} stroke="#ffe14a" strokeWidth="4" />
+    <circle cx={CX + w / 2 + 18} cy={bottom - h / 2} r="8" fill="#ffe14a" {...ink(4)} /></g>
+}
+
+function LiftKit({ lift, rank, look }) {
+  const kit = kitOf(lift), [light, mid, dark] = look.metal
+  const post = (x, y, h) => <g key={x}><rect x={x - 8} y={y} width="16" height={h} rx="3" fill={dark} {...ink(5)} /><path d={`M${x} ${y + 12}V${y + h - 8}`} stroke={INK} strokeWidth="4" strokeDasharray="1 11" strokeLinecap="round" /></g>
+  const pad = (d, key) => <g key={key}><path d={d} fill="none" {...ink(30)} /><path d={d} fill="none" stroke={mid} strokeWidth="20" strokeLinecap="round" /><path d={d} fill="none" stroke={light} strokeWidth="5" strokeLinecap="round" transform="translate(0 -5)" /></g>
+  if (kit === 'rack') return <g>{post(CX - 36, 28, 166)}{post(CX + 36, 28, 166)}<path d={`M${CX - 36} 40H${CX + 36}`} {...ink(18)} /><path d={`M${CX - 34} 40H${CX + 34}`} stroke={mid} strokeWidth="9" />
+    <Bar rank={rank} look={look} y={98} from={52} w={13} big={112} />{[-1, 1].map(s => <path key={s} d={`M${CX + s * 36 - 12} 92V112H${CX + s * 36 + 12}V92`} fill="none" stroke={light} strokeWidth="5" strokeLinejoin="round" />)}</g>
+  if (kit === 'bench') return <g><path d={`M${CX} 160V200M${CX - 34} 200H${CX + 34}`} {...ink(18)} /><path d={`M${CX} 160V200M${CX - 34} 200H${CX + 34}`} stroke={dark} strokeWidth="9" strokeLinecap="round" />
+    {pad(lift === 'incline' ? `M${CX - 50} 168H${CX - 4}L${CX + 46} 122` : `M${CX - 56} 158H${CX + 56}`)}<Bar rank={rank} look={look} y={88} from={52} w={13} big={104} /></g>
+  if (kit === 'floor') return <g><path d={`M${CX - 116} 176H${CX + 116}L${CX + 96} 200H${CX - 96}Z`} fill={dark} {...ink(6)} />
+    <path d={`M${CX - 70} 178L${CX - 58} 188L${CX - 66} 199M${CX + 66} 178L${CX + 54} 187L${CX + 64} 199M${CX - 4} 178L${CX + 6} 188L${CX - 2} 199`} fill="none" {...ink(4)} />
+    <Bar rank={rank} look={look} y={118} from={48} w={13} big={118} />
+    <g fill="#fff" opacity=".9">{[[52, 168, 7], [70, 160, 5], [228, 168, 7], [210, 160, 5]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} />)}</g></g>
+  if (kit === 'bar') return <SlantBar rank={rank} look={look} />
+  if (kit === 'ez') return <SlantBar rank={rank} look={look} ez />
+  if (kit === 'bell') return <Bell rank={rank} look={look} />
+  if (kit === 'bells') return <g><g transform="translate(140 106) scale(.88) translate(-140 -106)"><Bell rank={rank} look={{ metal: [mid, dark, INK] }} turn={34} /><Bell rank={rank} look={look} turn={-34} /></g></g>
+  if (kit === 'sled') return <g><path d={`M${CX - 88} 196L${CX + 74} 34`} {...ink(24)} /><path d={`M${CX - 88} 196L${CX + 74} 34`} stroke="#dfe3f2" strokeWidth="13" strokeLinecap="round" />
+    <g transform={`rotate(45 ${CX + 6} 96)`}><rect x={CX - 66} y="84" width="144" height="26" rx="6" fill={mid} {...ink(7)} /><path d={`M${CX - 56} 91H${CX + 20}`} stroke={light} strokeWidth="5" strokeLinecap="round" />
+      {[-1, 1].map(s => Array.from({ length: Math.min(4, PLATES_BY_TIER[rank]) }, (_, i) => <Plate key={s + '-' + i} x={CX + 6 + s * (34 + i * 13)} y={56} h={58 - (i % 2) * 8} w={13} look={look} alt={i % 2 === 1} />))}</g></g>
+  // Cables: a handle on its steel rope over the stack it lifts.
+  const hang = {
+    latbar: <Steel d={`M${CX - 88} 96L${CX - 58} 66H${CX + 58}L${CX + 88} 96`} w={11} />,
+    rope: <g>{[-1, 1].map(s => <g key={s}><path d={`M${CX} 56Q${CX + s * 14} 84 ${CX + s * 36} 116`} fill="none" {...ink(20)} /><path d={`M${CX} 56Q${CX + s * 14} 84 ${CX + s * 36} 116`} fill="none" stroke={mid} strokeWidth="11" strokeDasharray="7 3" /><circle cx={CX + s * 38} cy="120" r="12" fill={dark} {...ink(6)} /></g>)}</g>,
+    grip: <g><Steel d={`M${CX} 54L${CX - 42} 112H${CX + 42}Z`} w={10} /><path d={`M${CX - 28} 112H${CX + 28}`} {...ink(24)} /><path d={`M${CX - 26} 112H${CX + 26}`} stroke={mid} strokeWidth="14" strokeLinecap="round" /></g>,
+  }[kit]
+  return <g><Slabs rank={rank} look={look} w={hang ? 96 : 116} />{hang
+    ? <><path d={`M${CX} -4V58`} {...ink(9)} /><path d={`M${CX} -4V58`} stroke="#dfe3f2" strokeWidth="3" />{hang}<circle cx={CX} cy="58" r="9" fill={light} {...ink(5)} /></>
+    : <><path d={`M${CX} 6V130`} {...ink(16)} /><path d={`M${CX} 6V130`} stroke="#dfe3f2" strokeWidth="8" /><circle cx={CX} cy="58" r="30" fill={mid} {...ink(7)} /><circle cx={CX} cy="58" r="17" fill="none" stroke={light} strokeWidth="5" /><circle cx={CX} cy="58" r="7" fill={INK} /></>}</g>
 }
 
 let bodies = null
-function GroupFigure({ group }) {
+function Muscle({ group, look }) {
   const [body, setBody] = useState(null)
   useEffect(() => {
     let gone = false
@@ -106,57 +133,82 @@ function GroupFigure({ group }) {
     bodies.then(b => { if (!gone) setBody(b) }, () => { bodies = null })
     return () => { gone = true }
   }, [])
-  const v = GROUP_VIEW[group]
+  const v = GROUP_VIEW[group], [light, mid, dark] = look.metal
   if (!v || !body) return null
-  return <svg x={CX - 37} y={CY - 37} width="74" height="74" viewBox={v.box}>
-    {Object.entries(body[v.side].p).map(([slug, list]) => list.map((d, i) =>
-      <path key={slug + i} d={d} className={v.lit.includes(slug) ? 'fig-lit' : 'fig-dim'} />))}
+  const parts = Object.entries(body[v.side].p), lit = GROUP_SLUGS[group]
+  return <svg x="44" y="14" width="192" height="200" viewBox={v.box} preserveAspectRatio="xMidYMid slice">
+    <g stroke={INK} strokeWidth="12" strokeLinejoin="round" fill={INK}>{parts.map(([slug, list]) => list.map((d, i) => <path key={slug + i} d={d} />))}</g>
+    {parts.map(([slug, list]) => list.map((d, i) => (lit.includes(slug)
+      ? <path key={slug + i} d={d} fill={mid} stroke={light} strokeWidth="5" />
+      : <path key={slug + i} d={d} fill={dark} opacity=".5" />)))}
   </svg>
 }
 
-const SPARKS = [[26, 22], [176, 34], [168, 176], [30, 166], [100, -16], [206, 104], [-8, 98]]
+/** A flexed arm, for the two groups the body map shows too small: the biceps lights up, or the triceps under it. */
+function FlexedArm({ group, look }) {
+  const [light, mid, dark] = look.metal
+  const lit = { fill: mid, stroke: light, strokeWidth: 4, strokeLinejoin: 'round' }, dim = { fill: dark, ...ink(4) }
+  return <g transform="translate(0 -6)">
+    <path d="M44 146Q72 116 100 112Q124 78 156 104Q152 78 156 62H200Q214 92 210 126Q206 160 186 172Q150 192 112 182Q80 190 44 196Z" fill={dark} {...ink(8)} />
+    <path d="M160 74Q160 96 164 112Q176 128 186 160Q204 146 204 118Q206 92 196 72Z" fill={mid} opacity=".45" />
+    <path d="M150 34Q152 22 166 24H196Q210 26 210 40V56Q208 70 194 70H164Q150 68 150 54Z" {...dim} />
+    <path d="M166 26V46M180 25V46M194 26V46M152 50Q172 44 184 54" fill="none" {...ink(4)} />
+    <path d="M94 128Q122 76 160 112Q154 142 124 144Q102 142 94 128Z" {...(group === 'biceps' ? lit : dim)} />
+    <path d="M74 172Q118 148 178 154Q184 160 182 167Q150 186 112 176Q92 180 74 172Z" {...(group === 'triceps' ? lit : dim)} />
+    {group === 'biceps' && <path d="M108 122Q120 102 136 102" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />}
+    {group === 'triceps' && <path d="M108 166Q126 160 146 160" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />}
+  </g>
+}
+
+/** The overall medal's bumper plate, face on, the others racked behind it. */
+function Bumper({ rank, look }) {
+  const [light, mid, dark] = look.metal, n = PLATES_BY_TIER[rank], word = { textAnchor: 'middle', className: 'medal-div', fill: '#fff', stroke: INK, strokeWidth: 5, paintOrder: 'stroke' }
+  return <g><Steel d={`M${CX - n * 9 - 24} ${96 - n * 5}L${CX} 106`} w={17} />
+    {Array.from({ length: n - 1 }, (_, i) => n - 1 - i).map(i => <circle key={i} cx={CX - i * 9} cy={106 - i * 5} r="86" fill={i % 2 ? dark : mid} {...ink(6)} />)}
+    <circle cx={CX} cy="106" r="86" fill={mid} {...ink(7)} /><path d={`M${CX + 59} 47A83 83 0 1 1 ${CX - 59} 165A110 110 0 0 0 ${CX + 59} 47Z`} fill={dark} />
+    <circle cx={CX} cy="106" r="66" fill="none" {...ink(5)} /><circle cx={CX} cy="106" r="61" fill="none" stroke={light} strokeWidth="4" />
+    <path d={`M${CX - 72} 78A77 77 0 0 1 ${CX - 30} 35`} fill="none" stroke={light} strokeWidth="7" strokeLinecap="round" />
+    <text x={CX} y="77" fontSize="19" {...word}>GYM</text><text x={CX} y="152" fontSize="19" {...word}>RAT</text>
+    <circle cx={CX} cy="106" r="21" fill="#dfe3f2" {...ink(6)} /><circle cx={CX} cy="106" r="9" fill={INK} /></g>
+}
+
+const SHIELD = 'M140 14L224 36Q232 130 198 176L140 220L82 176Q48 130 56 36Z'
+const DISC = 'M58 106A82 82 0 1 0 222 106A82 82 0 1 0 58 106Z'
+const Frame = ({ d, look }) => <g>
+  <path d={d} fill={look.metal[2]} {...ink(10)} />
+  <path d={d} fill={INK} opacity=".42" transform="translate(140 110) scale(.88) translate(-140 -110)" />
+</g>
+const Rim = ({ d, look }) => <g fill="none"><path d={d} {...ink(10)} /><path d={d} stroke={look.metal[0]} strokeWidth="4" /></g>
+
+// Sparks around the medal, on its own grid.
+const SPARKS = [[34, 40], [246, 32], [236, 196], [40, 190], [140, -30], [262, 114], [16, 114]]
 
 /**
- * `division` IV to I, '' from Master up. `lift` or `group` picks the figure in the middle, neither
- * the drum's star. `locked`: not earned yet. `show`: rays, sparks and beating wings; without it only
- * the light sweeps over. `plain`, for a list: the bare crest.
+ * `division` IV to I, '' from Master up. `lift` shows that lift's kit, `group` that muscle, neither
+ * the overall plate. `locked`: not earned yet. `show`: the fire burns and the iron moves; without it
+ * the medal is one still drawing. `plain`, for a list: no ribbon, no aura.
  */
 export default function RankMedal({ tier, division = '', size = 72, lift, group, locked = false, show = false, plain = false }) {
   const id = useId().replace(/[^\w-]/g, '')
-  const look = LOOK[tier], rank = Object.keys(LOOK).indexOf(tier)
-  const face = outline(look.edge, 0.76)
-  const bottom = CY + (look.edge.at(-1)?.[1] ?? 60)
-  let middle = <><polygon points={star(12, 26, 12)} className="fig-lit" /><circle cx={CX} cy={CY} r="6" fill={look.face[1]} /></>
-  if (lift) middle = <LiftFigure lift={lift} />
-  else if (group) middle = <g clipPath={`url(#${id}m)`}><GroupFigure group={group} /></g>
-  return <svg className={'medal' + (locked ? ' locked' : '') + (show ? ' show' : '')} viewBox="-42 -34 284 270" width={size} height={size} aria-hidden="true">
-    <defs>
-      <radialGradient id={id + 'f'} cx="50%" cy="38%" r="70%"><stop offset="0" stopColor={look.face[0]} /><stop offset="1" stopColor={look.face[1]} /></radialGradient>
-      <radialGradient id={id + 'g'}><stop offset=".25" stopColor={look.glow} stopOpacity=".6" /><stop offset="1" stopColor={look.glow} stopOpacity="0" /></radialGradient>
-      <radialGradient id={id + 'r'} gradientUnits="userSpaceOnUse" cx={CX} cy={CY} r="130"><stop offset=".35" stopColor={look.glow} stopOpacity=".7" /><stop offset="1" stopColor={look.glow} stopOpacity="0" /></radialGradient>
-      <linearGradient id={id + 's'}><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".75" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
-      <clipPath id={id + 'm'}><circle cx={CX} cy={CY} r="36" /></clipPath>
-      <clipPath id={id + 'c'}><polygon points={pts(outline(look.edge, 1))} /></clipPath>
-    </defs>
-    {!locked && !plain && (show || rank >= 3) && <circle className="medal-glow" cx={CX} cy={CY} r="132" fill={`url(#${id}g)`} />}
-    {!locked && show && <g className="medal-rays" fill={`url(#${id}r)`}>{Array.from({ length: 12 }, (_, i) =>
-      <path key={i} d={`M${CX} ${CY}L${CX - (i % 2 ? 4 : 8)} -34H${CX + (i % 2 ? 4 : 8)}Z`} transform={`rotate(${i * 30} ${CX} ${CY})`} opacity={i % 2 ? 0.45 : 0.8} />)}</g>}
-    <Wing look={look} /><Wing look={look} flip />
-    <polygon points={pts(outline(look.edge, 1.04))} fill={look.metal[2]} />
-    <Bevel look={look} from={1} to={0.86} />
-    <Bevel look={look} from={0.86} to={0.76} sink />
-    <polygon points={pts(face)} fill={`url(#${id}f)`} />
-    <g fill={look.metal[1]} opacity=".32">{Array.from({ length: 28 }, (_, i) => <rect key={i} x={CX - 0.7} y={CY - 40} width="1.400" height="5" transform={`rotate(${(i * 360) / 28} ${CX} ${CY})`} />)}</g>
-    <g style={{ '--fl': look.metal[0], '--fm': look.metal[1], '--fd': look.face[1] }}>{middle}</g>
-    {!locked && !plain && <g clipPath={`url(#${id}c)`}><rect className="medal-shine" x="-60" y="-20" width="46" height="250" fill={`url(#${id}s)`} /></g>}
-    {rank >= 3 && <Gem x={CX} y={CY + (look.edge[0]?.[1] ?? 0) + 9} r={5 + rank * 0.35} look={look} />}
-    {rank >= 6 && [-1, 1].map(s => <Gem key={s} x={CX + s * (look.edge[4]?.[0] ?? 60) * 0.94} y={CY + (look.edge[4]?.[1] ?? 0)} r={5} look={look} />)}
-    {!locked && !plain && (division
-      ? <g><path d={`M${CX - 24} ${bottom - 20}H${CX + 24}L${CX + 31} ${bottom - 9}L${CX + 24} ${bottom + 2}H${CX - 24}L${CX - 31} ${bottom - 9}Z`} fill={look.metal[1]} stroke={look.metal[2]} strokeWidth="2.500" />
-        <path d={`M${CX - 23} ${bottom - 18.5}H${CX + 23}`} stroke={look.metal[0]} strokeWidth="1.500" />
-        <text x={CX} y={bottom - 3} textAnchor="middle" fontSize="17" fontWeight="800" fill={look.metal[2]}>{division}</text></g>
-      : <Gem x={CX} y={bottom - 8} r={11} look={look} />)}
-    {!locked && show && SPARKS.slice(0, 3 + Math.floor(rank / 2)).map(([x, y], i) =>
-      <path key={i} className="medal-spark" style={{ animationDelay: i * 0.45 + 's' }} fill="#fff" d={`M${x} ${y - 8}Q${x} ${y} ${x + 8} ${y}Q${x} ${y} ${x} ${y + 8}Q${x} ${y} ${x - 8} ${y}Q${x} ${y} ${x} ${y - 8}Z`} />)}
+  const look = LOOK[tier], rank = TIER_KEYS.indexOf(tier), live = show && !locked
+  return <svg className={'medal' + (locked ? ' locked' : '') + (live ? ' show' : '')} viewBox="0 -58 280 308" width={size} height={size} aria-hidden="true">
+    {!locked && !plain && rank > 0 && <Aura look={look} rank={rank} show={live} />}
+    {!locked && !plain && rank >= 7 && [[34, -20, 92, 1], [246, -26, 98, -1]].slice(0, rank - 6).map(([x, y, h, s]) =>
+      <polygon key={x} className="medal-bolt" points={boltPoints(x, y, h, s)} fill="#fffbd6" {...ink(5)} paintOrder="stroke" />)}
+    {group ? <>
+      <Frame d={SHIELD} look={look} />
+      <clipPath id={id}><path d={SHIELD} /></clipPath>
+      <g clipPath={`url(#${id})`}>{GROUP_VIEW[group] ? <Muscle group={group} look={look} /> : <FlexedArm group={group} look={look} />}</g>
+      <Rim d={SHIELD} look={look} />
+      <g className="medal-iron"><Bar rank={rank} look={look} /></g>
+    </> : lift ? <>
+      <Frame d={DISC} look={look} /><Rim d={DISC} look={look} />
+      <g className="medal-iron"><LiftKit lift={lift} rank={rank} look={look} /></g>
+    </> : <g className="medal-iron"><Bumper rank={rank} look={look} /></g>}
+    {!locked && !plain && division && <g transform={`translate(${CX} 224)`}>
+      <path d="M-33 -15H37L30 15H-40Z" fill={INK} /><path d="M-30 -11H31L26 11H-35Z" fill={look.metal[0]} />
+      <text x="-1" y="7.500" textAnchor="middle" fontSize="21" className="medal-div" fill={INK}>{division}</text></g>}
+    {live && SPARKS.slice(0, 2 + Math.floor(rank / 2)).map(([x, y], i) =>
+      <path key={i} className="medal-spark" style={{ animationDelay: i * 0.45 + 's' }} fill="#fff" d={`M${x} ${y - 12}Q${x} ${y} ${x + 12} ${y}Q${x} ${y} ${x} ${y + 12}Q${x} ${y} ${x - 12} ${y}Q${x} ${y} ${x} ${y - 12}Z`} />)}
   </svg>
 }

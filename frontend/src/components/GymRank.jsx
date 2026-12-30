@@ -12,6 +12,9 @@ import { STANDARDS, sexOf, ageOf } from '../lib/strength-level.js'
 import { gymRanks, nextRank, rankName, rankOfLift, rankTable, GROUPS, TIER_NAME } from '../lib/gym-rank.ts'
 import { tl } from '../lib/local-build.js'
 import RankMedal, { LOOK } from './RankMedal.jsx'
+import RankBody from './RankBody.jsx'
+import { plateTitle } from './PlateUp.jsx'
+import { bestMark } from '../lib/plate-club.ts'
 import { Button, SelectRow, Stepper } from './ui.jsx'
 
 const nameOf = id => (EXIDX[id] ? exerciseNameText(EXIDX[id]) : id)
@@ -22,7 +25,7 @@ const LpBar = ({ rank }) => <div className="rank-lp" aria-hidden="true"><span st
 
 function MedalButton({ name, best, lift, group, onClick }) {
   return <button type="button" className="medal-cell" onClick={onClick}>
-    <RankMedal tier={best ? best.rank.tier : 'iron'} division={best?.rank.division} lift={lift} group={group} locked={!best} size={96} />
+    <RankMedal tier={best ? best.rank.tier : 'iron'} division={best?.rank.division} lift={lift} group={group} locked={!best} size={108} />
     <span className="medal-name">{name}</span>
     <span className="small muted">{best ? rankName(best.rank) : tl('Not ranked')}</span>
   </button>
@@ -37,17 +40,28 @@ export function GymRankCard({ S }) {
     </div>
     {!r ? <div className="muted small">{tl('Log a weigh-in and one main lift (bench, squat, deadlift…) to get your rank.')}</div> : <>
       <div className="medal-hero">
-        <RankMedal tier={r.overall.tier} division={r.overall.division} size={210} show />
+        <RankMedal tier={r.overall.tier} division={r.overall.division} size={230} show />
         <div className="rank-name">{rankName(r.overall)}</div>
         <LpBar rank={r.overall} />
         <div className="small muted">{r.overall.lp} LP · {tl('Average of your best {0} lifts', r.counted)}</div>
       </div>
       <h3 className="medal-h">{tl('By muscle')}</h3>
-      <div className="medal-grid">{r.groups.map(g => <MedalButton key={g.group} group={g.group} name={tl(g.name)} best={g.best}
-        onClick={() => (g.best ? medalSheet({ l: g.best, group: g.group }) : rankSheet({ lift: GROUPS[g.group].lifts[0] }))} />)}</div>
+      <RankBody groups={r.groups} body={S.body} onPick={openGroup} />
+      <div className="medal-grid">{r.groups.map(g => <MedalButton key={g.group} group={g.group} name={tl(g.name)} best={g.best} onClick={() => openGroup(g)} />)}</div>
       <h3 className="medal-h">{tl('By lift')}</h3>
       <div className="medal-grid">{r.lifts.map(l => <MedalButton key={l.lift} lift={l.lift} name={shortName(l)} best={l} onClick={() => medalSheet({ l })} />)}</div>
     </>}
+  </div>
+}
+
+/** Full plates a side so far, and what the next one takes. Nothing for a lift without a bar. */
+function PlateLine({ id }) {
+  const S = useStore(s => s.S)
+  const m = bestMark(S, id)
+  if (!m || m.bell) return null
+  return <div className="plate-line">
+    <span className="plate-dots" aria-hidden="true">{Array.from({ length: Math.max(4, m.level) }, (_, i) => <i key={i} className={i < m.level ? 'on' : ''} />)}</span>
+    <span className="small muted">{m.level > 0 && plateTitle(m.level) + ' '}{tl('Next plate at {0}', `${fmtNum(m.next)} ${S.unit || 'kg'}`)}</span>
   </div>
 }
 
@@ -63,11 +77,13 @@ function MedalSheet({ l, group, close }) {
     <div className="small muted">{l.rank.lp} LP · {tl('Estimated 1RM: {0}', fmtNum(l.e1rm) + ' ' + unit + each)}</div>
     {group && <div className="small muted">{tl('From your best lift: {0}', nameOf(l.id))}</div>}
     {next && <div style={{ marginTop: 8 }}>{tl('{0} from {1}', rankName(next.rank), `${fmtNum(next.weight)} ${unit}${each}`)}</div>}
+    {!group && <PlateLine id={l.id} />}
     <div style={{ height: 16 }} />
     <Button variant="primary" onClick={() => { close(); rankSheet(l) }}>{tl('Rank table')}</Button>
     <Button variant="ghost" className="dim" onClick={close}>{tl('Close')}</Button>
   </div>
 }
+const openGroup = g => (g.best ? medalSheet({ l: g.best, group: g.group }) : rankSheet({ lift: GROUPS[g.group].lifts[0] }))
 const medalSheet = props => useUI.getState().openSheet(close => <MedalSheet {...props} close={close} />)
 
 function RankSheet({ from, close }) {

@@ -66,6 +66,7 @@ import SyncBanner from './components/SyncBanner.jsx'
 import RestTimer from './components/RestTimer.jsx'
 import { LOCAL } from './lib/local-build.js'
 import RankUp from './components/RankUp.jsx'
+import PlateUp from './components/PlateUp.jsx'
 import TimerFlash from './components/TimerFlash.jsx'
 import { SeasonalLayer } from './components/Seasonal.jsx'
 import { WrappedLayer } from './components/WrappedEntry.jsx'
@@ -143,7 +144,7 @@ function applyPrefs(theme, accent) {
   de.dataset.theme = resolveTheme(theme)
   applyAccent(de, accent, de.dataset.theme)
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.content = de.dataset.theme === 'light' ? '#f2f2f7' : '#000000'
+  if (meta) meta.content = de.dataset.theme === 'light' ? (LOCAL ? '#d9eeff' : '#f2f2f7') : (LOCAL ? '#15102b' : '#000000')
   if (MOBILE) { setSystemBarsLight(de.dataset.theme === 'light'); setSystemAccent(accent) }
 }
 
@@ -469,7 +470,7 @@ function Shell() {
       <Modals />
       <Toast />
       <TimerFlash />
-      {LOCAL && <RankUp />}
+      {LOCAL && <><RankUp /><PlateUp /></>}
       {tour && authed && <Suspense fallback={null}><Tour /></Suspense>}
       {/* Seasonal decoration (lib/seasonal.js): nothing, and nothing loaded, out of season. Never
           over a running workout or the first-launch screens. */}
