@@ -43,7 +43,6 @@ import { MeasurementsCard } from '../components/MeasurementsCard.jsx'
 import { isOn } from '../lib/modules.js'
 import { LOCAL, tl } from '../lib/local-build.js'
 import { Arranged, CustomizeLink } from '../components/PageLayout.jsx'
-import { LOCAL } from '../lib/local-build.js'
 
 // Home = what to do now + a quick glance. Deep charts & history live in Stats.
 export default function Home() {
