@@ -93,12 +93,12 @@
 .hello .card h2{margin:0 0 10px}
 .hello .ai-steps{margin:0 0 14px}
 .hello p{margin:4px 0 0;line-height:1.45}
-/* Your numbers (components/BodyNumbers.jsx): the lifter fills out as they are typed */
-.body-top{display:flex;align-items:flex-end;gap:14px;margin-bottom:14px;padding:10px 14px 0;overflow:hidden;border:3px solid #160d2b;border-radius:16px;color:#160d2b;background:#8fd0ff radial-gradient(circle,rgba(255,255,255,.55) 2px,transparent 2.5px) 0 0/14px 14px}
-.body-top .lifter{flex:none;width:auto;height:min(26vh,210px)}
+/* Your numbers (components/BodyNumbers.jsx): the logo's lifter fills out as they are typed */
+.body-top{display:flex;align-items:flex-end;gap:4px;margin-bottom:14px;padding:8px 12px 0 2px;overflow:hidden;border:3px solid #160d2b;border-radius:16px;color:#fff1dc;background:#e5192f}
+.body-top .lifter{flex:none;width:auto;height:min(26vh,210px,52vw)}
 .body-now{flex:1;align-self:center;display:flex;flex-direction:column;gap:2px;text-align:start;font-weight:800}
-.body-now b{font-family:var(--f-display);font-weight:400;font-size:2rem;line-height:1.2;white-space:nowrap}
-.body-now i{font:800 1rem var(--f-text)}
+.body-now b{font-family:var(--f-display);font-weight:400;font-size:min(1.75rem,6.9vw);line-height:1.2;white-space:nowrap}
+.body-now i{display:block;font:800 1rem var(--f-text)}
 .body-form h4{margin:12px 0 8px}
 .body-act{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .body-act button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:56px;padding:8px 2px;border:2px solid var(--ink);border-radius:12px;background:var(--surface-2);color:inherit;font:800 var(--fs-subhead) var(--f-text)}

@@ -4,14 +4,14 @@ import { useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { ACTIVITY, bodyNumbers } from '../lib/energy.ts'
-import { lookOf, shapeOf } from '../lib/lifter.ts'
+import { shapeOf } from '../lib/lifter.ts'
 import { logWeighIn } from '../lib/bodyweight.js'
 import { lengthUnitOf } from '../lib/measurements.js'
 import { fmtNum } from '../lib/format.ts'
 import { tl } from '../lib/local-build.js'
 import CardHead from './CardHead.jsx'
 import Icon from './Icon.jsx'
-import Lifter from './Lifter.jsx'
+import Hero from './Hero.jsx'
 import { Button, Segmented, Stepper } from './ui.jsx'
 
 const round1 = n => Math.round(n * 10) / 10
@@ -33,6 +33,7 @@ export function BodyForm({ onDone, later }) {
     if (activity) s.activity = activity
     return s
   }
+  const woman = sex === 'female'
   const draft = put({ ...S, bodyweight: weight ? [{ w: weight, d: '2000-01-01' }] : [] })
   const now = bodyNumbers(draft)
   const save = () => {
@@ -48,13 +49,12 @@ export function BodyForm({ onDone, later }) {
   const field = (label, unit, value, set, usual, step = 1) => <div className="row between rank-field"><span>{label}</span>
     <Stepper ariaLabel={label} unit={unit} value={value} nullable placeholder="–" step={step} min={0} max={400} decimal={step < 1}
       onStep={(v, by, dir) => (v ? v + dir * by : usual)} onChange={v => set(v || null)} /></div>
-  const woman = sex === 'female'
   return <div className="body-form">
     <div className="body-top">
-      <Lifter look={lookOf({ ...draft, lifter: { ...S.lifter, ...(sex && sex !== S.sex ? { body: sex } : {}) } })} shape={shapeOf({ ...draft, measurements: S.measurements })} pose="flex" />
+      <Hero kind={woman ? 'nu' : 'blond'} shape={shapeOf({ ...draft, lifter: { body: sex || 'male' }, measurements: S.measurements })} />
       <div className="body-now" aria-live="polite">
         <span>{tl('You burn a day')}</span>
-        <b>{now.tdee ? '~' + fmtNum(now.tdee) : '?'}<i> kcal</i></b>
+        <b>{now.tdee ? '~' + fmtNum(now.tdee) : '?'}<i>kcal</i></b>
         <span>BMI {now.bmi ? fmtNum(now.bmi) : '?'}</span>
       </div>
     </div>
