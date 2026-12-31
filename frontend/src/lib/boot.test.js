@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { bootWait } from './boot.js'
 
 it('lets the lifters finish their poses before it goes', () => {
-  expect(bootWait(100, false)).toBe(1400)
+  expect(bootWait(100, false)).toBe(1300)
   expect(bootWait(1500, false)).toBe(0)
   expect(bootWait(6200, false)).toBe(0)
 })

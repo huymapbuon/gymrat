@@ -2,9 +2,10 @@ import { registerPlugin } from '@capacitor/core'
 
 // The boot screen in index.html: markup and CSS only, so the web image's CSP needs no new hash.
 // It goes once the app can draw, or on a script error before that, so it never lifts forever.
-// Never mid-move: the two lifters first hit their poses, flame up and glint (1.5 s). After that
-// only the flame burns on, and it can go at any moment.
-const BUILT_MS = 1500
+// Never mid-move: the two lifters first hit their poses, flame up and glint (1.4 s). After that
+// only the flame and the glint go on, and it can go at any moment. It leaves through the glint,
+// which opens onto the app (boot-door in index.html).
+const BUILT_MS = 1400, LEAVE_MS = 520
 
 export function bootWait(t, reduced) {
   return reduced || !Number.isFinite(t) ? 0 : Math.max(0, BUILT_MS - t)
@@ -24,7 +25,7 @@ export function hideBoot(e) {
   }
   setTimeout(() => {
     b.className = 'out'
-    setTimeout(() => b.remove(), 260)
+    setTimeout(() => b.remove(), LEAVE_MS)
   }, wait)
 }
 

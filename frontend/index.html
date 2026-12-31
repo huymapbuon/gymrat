@@ -80,7 +80,7 @@
 <!-- The boot screen: painted with the HTML, before any script runs, so the gap before the first
      real screen is our logo coming together instead of a black page: the lettering lands, the
      plates slide on, the two lifters come up and hit their poses (the Arnold on the left, the
-     David Laid on the right), a flame bursts up behind them and the raised hand glints once. The
+     David Laid on the right), a flame bursts up behind them and the raised hand glints. The
      flame is four drawings flipped like cel animation. The figures are cut at the shoulders, elbows, wrist and neck:
      every .boot-j turns about its own joint, --a is how far it starts from the pose and --t when
      it goes. Every part is an svg of its own so the moves run on the compositor and stay smooth
@@ -89,9 +89,11 @@
      names start with boot- so no app style (.pr is one) reaches them. lib/boot.js takes it away
      once the app can draw. -->
 <style>
-  #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:#e5192f;transition:opacity .22s ease-out}
-  #boot.out{opacity:0;pointer-events:none}
-  #boot .boot-lg{position:relative;width:min(82vw,380px,90vh);aspect-ratio:780/580}
+  #boot{--w:min(82vw,380px,90vh);--x:calc(50% + var(--w)*.372);--y:calc(50% - var(--w)*.318);position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:#e5192f}
+  /* Leaving: the glint at --x --y grows into a door, white at its edge, with the app inside it. */
+  #boot.out{pointer-events:none;animation:boot-door .5s linear both}
+  #boot.out::after{content:'';position:absolute;inset:0;background:#fff;animation:boot-light .5s linear both}
+  #boot .boot-lg{position:relative;width:var(--w);aspect-ratio:780/580}
   #boot svg{position:absolute;overflow:visible}
   #boot .boot-lg>svg{inset:0;width:100%;height:100%}
   #boot .boot-men{position:absolute;inset:0 0 auto;aspect-ratio:780/426;clip-path:inset(-50vh -50vw 0)}
@@ -109,10 +111,13 @@
   #boot .boot-fl:nth-child(2){animation-delay:.09s}
   #boot .boot-fl:nth-child(3){animation-delay:.18s}
   #boot .boot-fl:nth-child(4){animation-delay:.27s}
-  #boot .boot-ting{left:66.2%;top:-28.6%;width:42%;aspect-ratio:1;transform:scale(0);animation:boot-ting .42s ease-out 1.06s}
+  #boot .boot-ting{left:66.2%;top:-28.6%;width:42%;aspect-ratio:1;transform:scale(0);animation:boot-ting .3s ease-out 1.06s both,boot-twinkle .5s ease-in-out 1.36s infinite alternate}
   @keyframes boot-blaze{from{transform:scale(.7,0)}55%{transform:scale(1.03,1.14)}}
   @keyframes boot-lick{0%{opacity:1}25%,to{opacity:0}}
-  @keyframes boot-ting{0%{transform:scale(0) rotate(-35deg)}35%{transform:scale(1.1)}60%{transform:scale(.9)}to{transform:scale(0) rotate(20deg)}}
+  @keyframes boot-ting{0%{transform:scale(0) rotate(-35deg)}55%{transform:scale(1.14)}to{transform:none}}
+  @keyframes boot-twinkle{from{transform:none}to{transform:scale(.84)}}
+  @keyframes boot-door{0%,14%{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(var(--x) + 0vmax) calc(var(--y) + 0vmax),calc(var(--x) + 0vmax) calc(var(--y) + 0vmax),calc(var(--x) + 0vmax) calc(var(--y) + 0vmax),calc(var(--x) + 0vmax) calc(var(--y) + 0vmax),calc(var(--x) + 0vmax) calc(var(--y) + 0vmax),calc(var(--x) + 0vmax) calc(var(--y) + 0vmax),calc(var(--x) + 0vmax) calc(var(--y) + 0vmax),calc(var(--x) + 0vmax) calc(var(--y) + 0vmax),calc(var(--x) + 0vmax) calc(var(--y) + 0vmax))}50%{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(var(--x) + 43.8vmax) calc(var(--y) + 43.8vmax),calc(var(--x) + 0vmax) calc(var(--y) + 7vmax),calc(var(--x) + -43.8vmax) calc(var(--y) + 43.8vmax),calc(var(--x) + -7vmax) calc(var(--y) + 0vmax),calc(var(--x) + -43.8vmax) calc(var(--y) + -43.8vmax),calc(var(--x) + 0vmax) calc(var(--y) + -7vmax),calc(var(--x) + 43.8vmax) calc(var(--y) + -43.8vmax),calc(var(--x) + 7vmax) calc(var(--y) + 0vmax),calc(var(--x) + 43.8vmax) calc(var(--y) + 43.8vmax))}to{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(var(--x) + 134vmax) calc(var(--y) + 134vmax),calc(var(--x) + 0vmax) calc(var(--y) + 95vmax),calc(var(--x) + -134vmax) calc(var(--y) + 134vmax),calc(var(--x) + -95vmax) calc(var(--y) + 0vmax),calc(var(--x) + -134vmax) calc(var(--y) + -134vmax),calc(var(--x) + 0vmax) calc(var(--y) + -95vmax),calc(var(--x) + 134vmax) calc(var(--y) + -134vmax),calc(var(--x) + 95vmax) calc(var(--y) + 0vmax),calc(var(--x) + 134vmax) calc(var(--y) + 134vmax))}}
+  @keyframes boot-light{0%{clip-path:polygon(calc(var(--x) + 6.4vmax) calc(var(--y) + 6.4vmax),calc(var(--x) + 0vmax) calc(var(--y) + 0.8vmax),calc(var(--x) + -6.4vmax) calc(var(--y) + 6.4vmax),calc(var(--x) + -0.8vmax) calc(var(--y) + 0vmax),calc(var(--x) + -6.4vmax) calc(var(--y) + -6.4vmax),calc(var(--x) + 0vmax) calc(var(--y) + -0.8vmax),calc(var(--x) + 6.4vmax) calc(var(--y) + -6.4vmax),calc(var(--x) + 0.8vmax) calc(var(--y) + 0vmax))}36%{clip-path:polygon(calc(var(--x) + 43.8vmax) calc(var(--y) + 43.8vmax),calc(var(--x) + 0vmax) calc(var(--y) + 8vmax),calc(var(--x) + -43.8vmax) calc(var(--y) + 43.8vmax),calc(var(--x) + -8vmax) calc(var(--y) + 0vmax),calc(var(--x) + -43.8vmax) calc(var(--y) + -43.8vmax),calc(var(--x) + 0vmax) calc(var(--y) + -8vmax),calc(var(--x) + 43.8vmax) calc(var(--y) + -43.8vmax),calc(var(--x) + 8vmax) calc(var(--y) + 0vmax))}76%,to{clip-path:polygon(calc(var(--x) + 134vmax) calc(var(--y) + 134vmax),calc(var(--x) + 0vmax) calc(var(--y) + 95vmax),calc(var(--x) + -134vmax) calc(var(--y) + 134vmax),calc(var(--x) + -95vmax) calc(var(--y) + 0vmax),calc(var(--x) + -134vmax) calc(var(--y) + -134vmax),calc(var(--x) + 0vmax) calc(var(--y) + -95vmax),calc(var(--x) + 134vmax) calc(var(--y) + -134vmax),calc(var(--x) + 95vmax) calc(var(--y) + 0vmax))}}
   @keyframes boot-land{from{transform:scale(1.7);opacity:0}}
   @keyframes boot-slide{from{transform:translateX(var(--x))}}
   @keyframes boot-up{from{transform:translateY(104%)}}
@@ -123,7 +128,9 @@
   #boot.fail code{display:block;margin:14px 0 18px;padding:10px;border-radius:10px;background:#1a1d24;color:#a9b0bc;font-size:12px;text-align:left;word-break:break-word;-webkit-user-select:text;user-select:text}
   #boot.fail button{font:inherit;font-weight:600;color:#0c0e12;background:#a3e635;border:0;border-radius:12px;min-height:44px;padding:0 28px}
   @media (prefers-reduced-motion:reduce){
-    #boot .boot-lg *{animation:none!important}
+    #boot .boot-lg *,#boot.out{animation:none!important}
+    #boot.out{opacity:0;transition:opacity .22s ease-out}
+    #boot.out::after{content:none}
     #boot .boot-lg{animation:boot-breathe 1.6s ease-in-out infinite}
     @keyframes boot-breathe{50%{opacity:.7}}
   }
