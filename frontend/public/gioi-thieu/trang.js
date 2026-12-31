@@ -31,6 +31,45 @@ if (inApp) {
   $('inapp').hidden = false
 }
 
+// The seven mandatory poses in the order judges call them (IFBB men's bodybuilding rules).
+const POSES = [
+  ['Front double biceps', 'Chuột đâu? Đưa đây coi.'],
+  ['Front lat spread', 'Bung xô ra. Tủ lạnh hai cánh đâu?'],
+  ['Side chest', 'Ngực lên! Thở để lát nữa.'],
+  ['Back double biceps', 'Quay lưng lại, khỏi chào.'],
+  ['Rear lat spread', 'Lưng này đậu xe được.'],
+  ['Side triceps', 'Tay sau thật hay tay áo rộng?'],
+  ['Abdominals and thighs', 'Siết bụng! Trà sữa tính sau.'],
+]
+const stage = document.querySelector('.stage'), men = [...document.querySelectorAll('.man')]
+let pose = 0, turn
+function hit(n) {
+  pose = n
+  for (const m of men) [...m.querySelectorAll('img')].forEach((g, i) => g.classList.toggle('on', i === n))
+  for (const [i, b] of [...$('pips').children].entries()) b.setAttribute('aria-pressed', i === n)
+  $('call').firstElementChild.textContent = POSES[n][0]
+  $('call').lastElementChild.textContent = POSES[n][1]
+  stage.classList.remove('hit')
+  void stage.offsetWidth
+  stage.classList.add('hit')
+}
+// Two rounds, then they hold the first pose. A tap on a number stops them on that one.
+let left = 14
+const next = () => { hit((pose + 1) % 7); if (--left <= 0) clearInterval(turn) }
+POSES.forEach(([name], i) => {
+  const b = document.createElement('button')
+  b.type = 'button'
+  b.textContent = i + 1
+  b.setAttribute('aria-label', name)
+  b.addEventListener('click', () => { clearInterval(turn); left = 0; hit(i) })
+  $('pips').append(b)
+})
+$('pips').firstChild.setAttribute('aria-pressed', true)
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+function pose1() { if (!left) return; hit(pose); if (!still) turn = setInterval(next, 2300) }
+if ($('boot')) addEventListener('intro-done', pose1, { once: true })
+else pose1()
+
 let timer
 function toast(text) {
   $('toast').textContent = text

@@ -81,6 +81,38 @@ const swStamp = {
   }
 }
 
+// The introduction page (public/gioi-thieu) opens with the app's own boot screen. The build copies it
+// from index.html, holiday clothes included, so it is drawn in one place. The page goes on when the
+// lifters have hit their poses (lib/boot.js has the same times), or at a click or a key. Someone sent
+// straight to a part of the page (#cai-dat) does not get it.
+const introPage = {
+  name: 'gymrat-intro-page',
+  apply: 'build',
+  closeBundle() {
+    const page = join(outDir, 'gioi-thieu/index.html')
+    if (!existsSync(page)) return
+    const app = readFileSync(new URL('./index.html', import.meta.url), 'utf8')
+    const day = app.match(/  try \{\n    var now = new Date\(\)[\s\S]*?\n  \} catch \(e\) \{\}/)?.[0]
+    const boot = app.match(/<style>\n  #boot\{[\s\S]*?\n<\/div>(?=\n<div id="root">)/)?.[0]
+    const html = readFileSync(page, 'utf8'), at = /<!-- intro: .*-->/
+    if (!day || !boot || !at.test(html)) throw new Error('gioi-thieu: the boot screen in index.html was not found')
+    writeFileSync(page, html.replace(at, () => `<noscript><style>#boot{display:none!important}</style></noscript>
+<script>${day}</script>
+${boot}
+<script>
+(function () {
+  var b = document.getElementById('boot'), gone;
+  function done() { b.remove(); dispatchEvent(new Event('intro-done')); }
+  function go() { if (gone) return; gone = 1; b.className = 'out'; removeEventListener('keydown', go); setTimeout(done, 520); }
+  if (location.hash) return b.remove();
+  b.onclick = go;
+  addEventListener('keydown', go);
+  setTimeout(go, matchMedia('(prefers-reduced-motion: reduce)').matches ? 500 : 1500);
+})()
+</script>`))
+  }
+}
+
 // The phone flavour says so in its index.html. A web build that ran into the same dist/ between
 // the mobile build and `cap sync` (two builds in one worktree) shipped the web shell inside an
 // APK: no Android-only settings, a service worker, the passkey login. scripts/check-mobile-bundle.mjs
@@ -111,7 +143,7 @@ export default defineConfig({
   // __SEASON_CLOCK__: the seasonal QA date hook (src/lib/season-clock.js), only in a build made
   // with VITE_SEASON_CLOCK=1 for screenshots. false everywhere else, so the hook is compiled out.
   define: { __APP_VERSION__: JSON.stringify(appVersion), __SEASON_CLOCK__: JSON.stringify(process.env.VITE_SEASON_CLOCK === '1') },
-  plugins: [react(), umami, flavor, swStamp, catalogueMedia],
+  plugins: [react(), umami, flavor, swStamp, introPage, catalogueMedia],
   base: './',
   server: {
     // The Coach's core (payload, validator, prompts, HTTP adapters) lives in ../api/coach/core
