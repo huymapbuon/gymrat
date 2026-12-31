@@ -83,3 +83,29 @@
 .ai-soon{display:flex;align-items:center;gap:14px;margin-top:20px}
 .ai-soon img{flex:none;width:104px}
 .ai-soon b,.ai-soon span{display:block}
+
+/* First open (components/Welcome.jsx): the logo as a poster, torn off on a slant */
+.hello{max-width:440px;margin:0 auto;text-align:center}
+.hello-art{margin:calc(-1*(var(--sat) + var(--conn) + 8px)) calc(-1*var(--pad)) 14px;filter:drop-shadow(0 5px 0 var(--ink))}
+.hello-art img{display:block;width:100%;height:min(37vh,340px);object-fit:contain;object-position:50% 100%;background:#e5192f;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.hello h1{font-size:min(1.6rem,6.1vw);margin:0 0 14px;text-wrap:balance}
+.hello .card{margin-top:22px;padding-bottom:12px}
+.hello .card h2{margin:0 0 10px}
+.hello .ai-steps{margin:0 0 14px}
+.hello p{margin:4px 0 0;line-height:1.45}
+/* Your numbers (components/BodyNumbers.jsx): the lifter fills out as they are typed */
+.body-top{display:flex;align-items:flex-end;gap:14px;margin-bottom:14px;padding:10px 14px 0;overflow:hidden;border:3px solid #160d2b;border-radius:16px;color:#160d2b;background:#8fd0ff radial-gradient(circle,rgba(255,255,255,.55) 2px,transparent 2.5px) 0 0/14px 14px}
+.body-top .lifter{flex:none;width:auto;height:min(26vh,210px)}
+.body-now{flex:1;align-self:center;display:flex;flex-direction:column;gap:2px;text-align:start;font-weight:800}
+.body-now b{font-family:var(--f-display);font-weight:400;font-size:2rem;line-height:1.2;white-space:nowrap}
+.body-now i{font:800 1rem var(--f-text)}
+.body-form h4{margin:12px 0 8px}
+.body-act{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.body-act button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:56px;padding:8px 2px;border:2px solid var(--ink);border-radius:12px;background:var(--surface-2);color:inherit;font:800 var(--fs-subhead) var(--f-text)}
+.body-act button[aria-checked=true]{background:var(--acc);color:var(--on-acc)}
+.body-act span{display:flex}
+.body-act .ico,.body-act svg{width:18px;height:18px;opacity:.25}
+.body-act .on{opacity:1}
+.hello .body-form{text-align:start}
+.hello .body-form p{text-align:center;margin:0 0 12px}
+.body-form .unset .seg-sel{display:none}
