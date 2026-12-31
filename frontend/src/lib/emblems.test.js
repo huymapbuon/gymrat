@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import geometry from './body-geometry.js'
 import { GROUPS, TIERS } from './gym-rank.ts'
-import { GROUP_SLUGS, GROUP_VIEW, PLATES_BY_TIER, auraOf, auraPath, kitOf } from './emblems.ts'
+import { GROUP_SLUGS, GROUP_VIEW, PLATES_BY_TIER, auraOf, auraPath } from './emblems.ts'
 
 describe('medal emblems', () => {
   it('every muscle group has a view, and its muscles are on it', () => {
@@ -10,10 +10,6 @@ describe('medal emblems', () => {
       const parts = Object.keys(geometry[body][GROUP_VIEW[g].side].p)
       expect(GROUP_SLUGS[g].some(slug => parts.includes(slug)), `${body} ${g}`).toBe(true)
     }
-  })
-  it('a lift without its own kit shows a weight stack', () => {
-    expect(kitOf('squat')).toBe('rack')
-    expect(kitOf('chestPress')).toBe('stack')
   })
   it('the fire is the same drawing every time, and another one per frame', () => {
     expect(auraPath(140, 112, 90, 90, 40, 1)).toBe(auraPath(140, 112, 90, 90, 40, 1))

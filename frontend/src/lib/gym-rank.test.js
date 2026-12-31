@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { tierStarts, scoreOf, rankFor, rankName, rankTable, rankOfLift, gymRanks, rankUps, nextRank, DIVISIONS, GROUPS, TIERS } from './gym-rank.ts'
+import { tierStarts, scoreOf, rankFor, rankName, rankTable, rankOfLift, gymRanks, rankUps, nextRank, tierFor, DIVISIONS, GROUPS, TIERS } from './gym-rank.ts'
 import { STANDARDS } from './strength-level.js'
 
 const bench = STANDARDS.bench.m   // 0.5, 0.75, 1, 1.5, 2
@@ -85,5 +85,15 @@ describe('the overall rank', () => {
   })
   it('counts points once every lift is a Challenger', () => {
     expect(gymRanks(S(['0025', 220], ['0043', 275])).overall).toMatchObject({ tier: 'challenger', lp: 50 })
+  })
+})
+
+describe('the colour of an exercise without a standard', () => {
+  const ranks = { overall: { tier: 'gold' }, groups: [{ group: 'chest', best: { rank: { tier: 'ruby' } } }, { group: 'back', best: null }] }
+  it("is its muscle's tier, then the overall one, then Wood", () => {
+    expect(tierFor(ranks, 'pectorals')).toBe('ruby')
+    expect(tierFor(ranks, 'lats')).toBe('gold')
+    expect(tierFor(ranks, 'abs')).toBe('gold')
+    expect(tierFor(null, 'pectorals')).toBe('wood')
   })
 })

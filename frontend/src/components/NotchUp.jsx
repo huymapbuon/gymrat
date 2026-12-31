@@ -4,9 +4,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { fmtNum } from '../lib/format.ts'
-import { gymRanks } from '../lib/gym-rank.ts'
+import { EXIDX } from '../lib/exercises.ts'
+import { kitFor } from '../lib/exercise-kit.ts'
+import { gymRanks, tierFor } from '../lib/gym-rank.ts'
 import { liftOf } from '../lib/strength-level.js'
-import { bestNotch, entryNotch, notchStep } from '../lib/weight-notch.ts'
+import { bestNotch, entryNotch } from '../lib/weight-notch.ts'
 import { tl } from '../lib/local-build.js'
 import RankMedal from './RankMedal.jsx'
 import { shortName } from './GymRank.jsx'
@@ -24,11 +26,14 @@ export default function NotchUp() {
     if (fresh) seen.current = { start: active.start, mark: {} }
     const mark = seen.current.mark, news = []
     for (const e of active.entries || []) {
-      const lift = liftOf(e?.id), n = lift && entryNotch(S, e)
+      const n = entryNotch(S, e)
       if (!n || n.mark <= (mark[n.id] || 0)) continue
       mark[n.id] = n.mark
       // A workout picked up again after a reload has had its moment.
-      if (!fresh && n.mark > (bestNotch(S, n.id)?.mark || 0)) news.push({ ...n, lift, rank: gymRanks(S)?.lifts.find(l => l.lift === lift)?.rank })
+      if (!fresh && n.mark > (bestNotch(S, n.id)?.mark || 0)) {
+        const lift = liftOf(n.id), ranks = gymRanks(S)
+        news.push({ ...n, rank: ranks?.lifts.find(l => l.lift === lift)?.rank || { tier: tierFor(ranks, EXIDX[n.id]?.tg) } })
+      }
     }
     if (news.length) setQueue(q => [...q, ...news])
   }, [S, active])
@@ -41,7 +46,7 @@ export default function NotchUp() {
   if (!n) return null
   const u = kg => `${fmtNum(kg)} ${S.unit || 'kg'}`
   return <button key={n.id + n.mark} type="button" className="notch-up" onClick={() => setQueue(q => q.slice(1))}>
-    <RankMedal tier={n.rank?.tier || 'wood'} division={n.rank?.division} lift={n.lift} load={n.mark} step={notchStep(S)} size={92} />
+    <RankMedal tier={n.rank.tier} division={n.rank.division} kit={kitFor(EXIDX[n.id])} load={n.mark} size={92} show />
     <span role="status"><b>{tl('{0} unlocked!', u(n.mark))}</b><span>{shortName(n)}</span><span className="small">{tl('Next notch: {0}', u(n.next))}</span></span>
   </button>
 }

@@ -4998,6 +4998,10 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 @keyframes medal-heave{45%{transform:translateY(-7px)}60%{transform:translateY(2px)}}
 .show .medal-bolt{animation:medal-bolt 1.4s steps(1,end) infinite}
 @keyframes medal-bolt{0%,44%{opacity:1}45%,52%{opacity:0}53%,60%{opacity:1}61%,68%{opacity:0}69%{opacity:1}}
+.show .medal-kilos{transform-origin:140px 50px;animation:kilos-in .55s .15s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes kilos-in{from{opacity:0;transform:scale(2.2) rotate(-8deg)}}
+.medal-glint{transform:translateX(-30px);animation:kilos-glint 2.8s .8s ease-in-out infinite}
+@keyframes kilos-glint{0%{transform:translateX(-30px)}45%,100%{transform:translateX(130px)}}
 .medal-spark{transform-box:fill-box;transform-origin:center;animation:medal-spark 2.4s ease-in-out infinite both}
 @keyframes medal-spark{0%,100%{transform:scale(0) rotate(0)}45%{transform:scale(1.15) rotate(45deg)}}
 .medal-hero{display:flex;flex-direction:column;align-items:center;text-align:center}

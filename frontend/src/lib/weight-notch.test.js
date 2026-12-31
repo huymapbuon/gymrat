@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { EXDB } from './exercises.ts'
 import { bestNotch, entryNotch } from './weight-notch.ts'
 
 const BENCH = '0025', DB_BENCH = '0289'
@@ -30,6 +31,9 @@ describe('weight notches', () => {
   it('goes down to the notch below, and by 5 in pounds', () => {
     expect(entryNotch(kg, entry(61.2, [8, 8, 8]))).toMatchObject({ mark: 60, next: 62.5 })
     expect(entryNotch({ unit: 'lb' }, entry(138, [8, 8, 8]))).toMatchObject({ mark: 135, next: 140 })
+  })
+  it('help from an assisted machine is no weight lifted', () => {
+    expect(entryNotch(kg, entry(20, [8, 8, 8], { id: EXDB.find(e => /assisted.*chin-up/.test(e.n) && e.eq === 'leverage machine').id }))).toBeNull()
   })
   it('a rep range has to reach its top', () => {
     const range = { target: { reps: 9, repsMin: 8 }, planned: { reps: 12, repsMin: 8 } }

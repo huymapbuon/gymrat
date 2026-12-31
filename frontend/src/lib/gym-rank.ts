@@ -83,6 +83,16 @@ export function gymRanks(S: unknown): GymRanks | null {
   }
 }
 
+// The catalogue's target muscle to a group above; abs and the like have none.
+const GROUP_OF: Record<string, string> = {
+  pectorals: 'chest', 'serratus anterior': 'chest', lats: 'back', 'upper back': 'back', traps: 'back', spine: 'back', 'levator scapulae': 'back',
+  'front delts': 'shoulders', 'side delts': 'shoulders', 'rear delts': 'shoulders', biceps: 'biceps', forearms: 'biceps', triceps: 'triceps',
+  quads: 'quads', adductors: 'quads', 'hip flexors': 'quads', hamstrings: 'hamstrings', glutes: 'glutes', abductors: 'glutes', calves: 'calves', shins: 'calves',
+}
+/** The tier a medal wears for an exercise without a standard of its own: its muscle's, else the overall one, else Wood. */
+export const tierFor = (r: GymRanks | null, target: string | undefined): Tier =>
+  (r?.groups.find(g => g.group === GROUP_OF[target || ''])?.best?.rank ?? r?.overall)?.tier ?? 'wood'
+
 /** Levels from the bottom: Wood I is 0. */
 const stepOf = (r: Rank): number => r.index * DIVISIONS.length + Math.max(0, DIVISIONS.indexOf(r.division))
 /** The 1RM a score up to Challenger's start takes, to the half kilo or pound. */

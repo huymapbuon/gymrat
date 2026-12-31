@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import RankMedal from '../components/RankMedal.jsx'
 import { EXIDX } from './exercises.ts'
+import { kitFor } from './exercise-kit.ts'
 import { fmtNum, fmtVol, fmtDate, fmtDur, exerciseNameText, todayISO } from './format.ts'
 import { t, tn } from './i18n-core.ts'
 import { tl } from './local-build.js'
@@ -121,7 +122,7 @@ export function trainingSheetHTML(S, { range = '4w', from, to, owner = '', today
   const block = (title, html) => `<div class="keep"><div class="bar-h">${esc(title)}</div>${html}</div>`
   const lifts = R.lifts.filter(l => l.points.length).map(l => {
     const k = rankOfExercise(ranks, l.id)
-    return trend(nameOf(l.id), l.points, unit, { best: true, sub: k ? `${rankName(k.rank)} · ${tl('{0} points', k.rank.lp)}` : '', lead: k ? medalHTML({ tier: k.rank.tier, division: k.rank.division, lift: k.lift, size: 58, plain: true }) : '' })
+    return trend(nameOf(l.id), l.points, unit, { best: true, sub: k ? `${rankName(k.rank)} · ${tl('{0} points', k.rank.lp)}` : '', lead: k ? medalHTML({ tier: k.rank.tier, division: k.rank.division, kit: kitFor(EXIDX[k.id]), size: 58, plain: true }) : '' })
   })
   const remarks = R.workouts.length ? remarksOf({ groups, lifts: R.lifts, weightChange: R.totals.bwChange }) : []
   const body = top

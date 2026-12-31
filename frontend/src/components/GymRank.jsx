@@ -7,10 +7,12 @@ import { useUI } from '../store/useUI.js'
 import { fmtNum, exerciseNameText } from '../lib/format.ts'
 import { EXIDX } from '../lib/exercises.ts'
 import { estimate1RM, formulaOf } from '../lib/onerm.ts'
+import { isBellEx } from '../lib/dumbbells.ts'
 import { bodyweightAt } from '../lib/bodyweight.js'
-import { STANDARDS, sexOf, ageOf } from '../lib/strength-level.js'
-import { gymRanks, nextRank, rankName, rankOfLift, rankTable, tierName, DIVISIONS, GROUPS } from '../lib/gym-rank.ts'
-import { bestNotch, notchStep } from '../lib/weight-notch.ts'
+import { STANDARDS, liftOf, sexOf, ageOf } from '../lib/strength-level.js'
+import { gymRanks, nextRank, rankName, rankOfLift, rankTable, tierFor, tierName, DIVISIONS, GROUPS } from '../lib/gym-rank.ts'
+import { kitFor } from '../lib/exercise-kit.ts'
+import { bestNotch, bestNotches, notchStep } from '../lib/weight-notch.ts'
 import { tl } from '../lib/local-build.js'
 import RankMedal, { LOOK } from './RankMedal.jsx'
 import RankBody from './RankBody.jsx'
@@ -20,13 +22,13 @@ import { Button, SelectRow, Stepper } from './ui.jsx'
 
 const nameOf = id => (EXIDX[id] ? exerciseNameText(EXIDX[id]) : id)
 /** Without the English name in brackets, for a caption under a medal. */
-export const shortName = l => nameOf(l.id).replace(/ \([^()]*\)$/, '')
+export const shortName = l => nameOf(l.id).replace(/ \((?:[^()]|\([^()]*\))*\)$/, '')
 
 const LpBar = ({ rank }) => <div className="rank-lp" aria-hidden="true"><span style={{ width: Math.min(100, rank.lp) + '%', background: LOOK[rank.tier].metal[1] }} /></div>
 
-function MedalButton({ name, best, lift, group, load, step, onClick }) {
+function MedalButton({ name, best, kit, group, load, onClick }) {
   return <button type="button" className="medal-cell" onClick={onClick}>
-    <RankMedal tier={best ? best.rank.tier : 'wood'} division={best?.rank.division} lift={lift} group={group} load={load} step={step} locked={!best} size={108} />
+    <RankMedal tier={best ? best.rank.tier : 'wood'} division={best?.rank.division} kit={kit} group={group} load={load} locked={!best} size={108} />
     <span className="medal-name">{name}</span>
     <span className="small muted">{best ? rankName(best.rank) : tl('Not ranked')}</span>
   </button>
@@ -50,10 +52,29 @@ export function GymRankCard({ S }) {
       <RankBody groups={r.groups} body={S.body} onPick={openGroup} />
       <div className="medal-grid">{r.groups.map(g => <MedalButton key={g.group} group={g.group} name={tl(g.name)} best={g.best} onClick={() => openGroup(g)} />)}</div>
       <h3 className="medal-h">{tl('By lift')}</h3>
-      <div className="medal-grid">{r.lifts.map(l => <MedalButton key={l.lift} lift={l.lift} name={shortName(l)} best={l} load={bestNotch(S, l.id)?.mark} step={notchStep(S)} onClick={() => medalSheet({ l })} />)}</div>
+      <div className="medal-grid">{r.lifts.map(l => <MedalButton key={l.lift} kit={kitFor(EXIDX[l.id])} name={shortName(l)} best={l} load={bestNotch(S, l.id)?.mark} onClick={() => medalSheet({ l })} />)}</div>
       <PlateMedals S={S} lifts={r.lifts} />
     </>}
+    <NotchMedals S={S} ranks={r} />
   </div>
+}
+
+const SHOWN = 9
+/** Every other exercise with kilos opened, heaviest first: no standard to rank it by, so it wears its muscle's tier. */
+function NotchMedals({ S, ranks }) {
+  const [all, setAll] = useState(false)
+  const got = Object.values(bestNotches(S)).filter(n => EXIDX[n.id] && !liftOf(n.id)).sort((a, b) => b.mark - a.mark)
+  if (!got.length) return null
+  return <>
+    <h3 className="medal-h">{tl('Kilos opened on other exercises')}</h3>
+    <div className="medal-grid">{got.slice(0, all ? got.length : SHOWN).map(n => {
+      const l = { id: n.id, rank: { tier: tierFor(ranks, EXIDX[n.id].tg), division: '' }, perBell: isBellEx(n.id), ungraded: true }
+      return <button key={n.id} type="button" className="medal-cell" onClick={() => medalSheet({ l })}>
+        <RankMedal tier={l.rank.tier} kit={kitFor(EXIDX[n.id])} load={n.mark} size={108} />
+        <span className="medal-name">{shortName(n)}</span></button>
+    })}</div>
+    {got.length > SHOWN && !all && <Button variant="ghost" onClick={() => setAll(true)}>{tl('Show all {0}', got.length)}</Button>}
+  </>
 }
 
 const GRIP_TIER = ['bronze', 'gold', 'emerald', 'ruby', 'challenger']
@@ -94,20 +115,22 @@ function NotchLine({ S, notch, each }) {
 function MedalSheet({ l, group, close }) {
   const S = useStore(s => s.S), unit = S.unit || 'kg'
   const notch = group ? null : bestNotch(S, l.id)
-  const next = nextRank(l)
+  const next = l.ungraded ? null : nextRank(l)
   const each = l.perBell ? ' ' + tl('each') : ''
   return <div className="medal-hero">
-    <RankMedal tier={l.rank.tier} division={l.rank.division} lift={group ? undefined : l.lift} group={group} load={notch?.mark} step={notchStep(S)} size={280} show />
+    <RankMedal tier={l.rank.tier} division={l.rank.division} kit={group ? undefined : kitFor(EXIDX[l.id])} group={group} load={notch?.mark} size={280} show />
     <div className="muted">{group ? tl(GROUPS[group].name) : nameOf(l.id)}</div>
-    <div className="rank-name">{rankName(l.rank)}</div>
-    <LpBar rank={l.rank} />
-    <div className="small muted">{tl('{0} points', l.rank.lp)} · {tl('Estimated 1RM: {0}', fmtNum(l.e1rm) + ' ' + unit + each)}</div>
+    {l.ungraded ? <div className="small muted">{tl('No strength standard for this one: the colour is the rank of its muscle.')}</div> : <>
+      <div className="rank-name">{rankName(l.rank)}</div>
+      <LpBar rank={l.rank} />
+      <div className="small muted">{tl('{0} points', l.rank.lp)} · {tl('Estimated 1RM: {0}', fmtNum(l.e1rm) + ' ' + unit + each)}</div>
+    </>}
     {group && <div className="small muted">{tl('From your best lift: {0}', nameOf(l.id))}</div>}
     {next && <div style={{ marginTop: 8 }}>{tl('{0} from {1}', rankName(next.rank), `${fmtNum(next.weight)} ${unit}${each}`)}</div>}
     {!group && <NotchLine S={S} notch={notch} each={each} />}
     {!group && <PlateLine id={l.id} />}
     <div style={{ height: 16 }} />
-    <Button variant="primary" onClick={() => { close(); rankSheet(l) }}>{tl('Rank table')}</Button>
+    <Button variant="primary" onClick={() => { close(); rankSheet(l.ungraded ? undefined : l) }}>{tl('Rank table')}</Button>
     <Button variant="ghost" className="dim" onClick={close}>{tl('Close')}</Button>
   </div>
 }
@@ -134,7 +157,7 @@ function RankSheet({ from, close }) {
     {field(tl('Weight lifted') + ` (${unit}${each})`, w, setW, { step: plate, min: 0, max: 1500 })}
     {field(tl('Reps'), reps, setReps, { step: 1, min: 1, max: 12, decimal: false })}
     <div className="rank-top" style={{ margin: '14px 0' }} role="status">
-      <RankMedal tier={rank.tier} division={rank.division} lift={lift} size={128} />
+      <RankMedal tier={rank.tier} division={rank.division} kit={kitFor(EXIDX[STANDARDS[lift].ids[0]])} size={128} />
       <div className="grow">
         <div className="small muted">{tl('You would be')}</div>
         <div className="rank-name">{rankName(rank)}</div>
