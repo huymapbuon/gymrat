@@ -5019,6 +5019,16 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .plate-dots i{width:22px;height:22px;border-radius:50%;border:2.5px solid #160d2b;background:radial-gradient(circle,#160d2b 0 18%,transparent 19%),var(--surface-3)}
 .plate-dots i.on{background:radial-gradient(circle,#160d2b 0 18%,transparent 19%),#e5192f}
 
+.notch-line{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px}
+.notches{display:flex;gap:6px;font-variant-numeric:tabular-nums}
+.notches>*{min-width:52px;padding:3px 8px;border-radius:8px;border:2px solid var(--label);background:var(--label);color:var(--bg);font-style:normal}
+.notches>i{background:none;color:var(--label-2);border-style:dashed;border-color:var(--label-3)}
+.notch-up{position:fixed;z-index:9000;top:calc(var(--sat) + 10px);left:50%;width:min(calc(100% - 24px),400px);translate:-50% 0;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 8px;border:4px solid #160d2b;border-radius:20px;background:#fff;color:#160d2b;font:inherit;text-align:start;box-shadow:0 6px 0 #160d2b;animation:notch-in .45s cubic-bezier(.2,1.5,.4,1) both}
+.notch-up>span{display:flex;flex-direction:column;min-width:0}
+.notch-up b{font-family:var(--f-display,inherit);font-size:22px;line-height:1.3}
+@keyframes notch-in{from{transform:translateY(-140%)}}
+@media (prefers-reduced-motion:reduce){.notch-up{animation:none}}
+
 /* ---------- your lifter (components/LifterSheet.jsx) ---------- */
 .lifter-card{display:flex;align-items:center;gap:14px}
 .lifter-card .lifter{flex:none;width:42%;max-width:190px}

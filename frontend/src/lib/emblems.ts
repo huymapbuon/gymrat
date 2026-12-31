@@ -13,8 +13,6 @@ export const kitOf = (lift: string): Kit => KIT[lift] || 'stack'
 
 /** Plates a side by tier, Wood to Challenger: the higher the rank, the fuller the bar. */
 export const PLATES_BY_TIER = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6]
-/** Kilos between two slabs of a cable machine's stack, by tier. */
-export const STACK_STEP = [5, 5, 5, 10, 10, 10, 15, 15, 15, 20, 20]
 
 /** The fire behind a medal by tier: its longest tongue, how far it stands off the plate, and its coats of colour. Slow at first, then a blaze. */
 export function auraOf(rank: number): { reach: number, spread: number, coats: number } {

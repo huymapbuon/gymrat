@@ -10,6 +10,7 @@ import { estimate1RM, formulaOf } from '../lib/onerm.ts'
 import { bodyweightAt } from '../lib/bodyweight.js'
 import { STANDARDS, sexOf, ageOf } from '../lib/strength-level.js'
 import { gymRanks, nextRank, rankName, rankOfLift, rankTable, tierName, DIVISIONS, GROUPS } from '../lib/gym-rank.ts'
+import { bestNotch, notchStep } from '../lib/weight-notch.ts'
 import { tl } from '../lib/local-build.js'
 import RankMedal, { LOOK } from './RankMedal.jsx'
 import RankBody from './RankBody.jsx'
@@ -23,9 +24,9 @@ export const shortName = l => nameOf(l.id).replace(/ \([^()]*\)$/, '')
 
 const LpBar = ({ rank }) => <div className="rank-lp" aria-hidden="true"><span style={{ width: Math.min(100, rank.lp) + '%', background: LOOK[rank.tier].metal[1] }} /></div>
 
-function MedalButton({ name, best, lift, group, onClick }) {
+function MedalButton({ name, best, lift, group, load, step, onClick }) {
   return <button type="button" className="medal-cell" onClick={onClick}>
-    <RankMedal tier={best ? best.rank.tier : 'wood'} division={best?.rank.division} lift={lift} group={group} locked={!best} size={108} />
+    <RankMedal tier={best ? best.rank.tier : 'wood'} division={best?.rank.division} lift={lift} group={group} load={load} step={step} locked={!best} size={108} />
     <span className="medal-name">{name}</span>
     <span className="small muted">{best ? rankName(best.rank) : tl('Not ranked')}</span>
   </button>
@@ -49,7 +50,7 @@ export function GymRankCard({ S }) {
       <RankBody groups={r.groups} body={S.body} onPick={openGroup} />
       <div className="medal-grid">{r.groups.map(g => <MedalButton key={g.group} group={g.group} name={tl(g.name)} best={g.best} onClick={() => openGroup(g)} />)}</div>
       <h3 className="medal-h">{tl('By lift')}</h3>
-      <div className="medal-grid">{r.lifts.map(l => <MedalButton key={l.lift} lift={l.lift} name={shortName(l)} best={l} onClick={() => medalSheet({ l })} />)}</div>
+      <div className="medal-grid">{r.lifts.map(l => <MedalButton key={l.lift} lift={l.lift} name={shortName(l)} best={l} load={bestNotch(S, l.id)?.mark} step={notchStep(S)} onClick={() => medalSheet({ l })} />)}</div>
       <PlateMedals S={S} lifts={r.lifts} />
     </>}
   </div>
@@ -80,18 +81,30 @@ function PlateLine({ id }) {
   </div>
 }
 
+/** The kilos opened on a lift, the last three and the next, and what opens that one. */
+function NotchLine({ S, notch, each }) {
+  const step = notchStep(S), u = kg => `${fmtNum(kg)} ${S.unit || 'kg'}${each}`
+  if (!notch) return <div className="small muted">{tl('Do every set of the plan at its reps to put your kilos on this medal.')}</div>
+  return <div className="notch-line">
+    <div className="notches" aria-hidden="true">{[2, 1, 0].map(i => notch.mark - i * step).filter(kg => kg > 0).map(kg => <b key={kg}>{fmtNum(kg)}</b>)}<i>{fmtNum(notch.next)}</i></div>
+    <div className="small muted">{tl('{0} open. For {1}, do {2} reps in every set.', u(notch.mark), u(notch.next), notch.reps)}</div>
+  </div>
+}
+
 function MedalSheet({ l, group, close }) {
-  const unit = useStore(s => s.S.unit) || 'kg'
+  const S = useStore(s => s.S), unit = S.unit || 'kg'
+  const notch = group ? null : bestNotch(S, l.id)
   const next = nextRank(l)
   const each = l.perBell ? ' ' + tl('each') : ''
   return <div className="medal-hero">
-    <RankMedal tier={l.rank.tier} division={l.rank.division} lift={group ? undefined : l.lift} group={group} size={280} show />
+    <RankMedal tier={l.rank.tier} division={l.rank.division} lift={group ? undefined : l.lift} group={group} load={notch?.mark} step={notchStep(S)} size={280} show />
     <div className="muted">{group ? tl(GROUPS[group].name) : nameOf(l.id)}</div>
     <div className="rank-name">{rankName(l.rank)}</div>
     <LpBar rank={l.rank} />
     <div className="small muted">{tl('{0} points', l.rank.lp)} · {tl('Estimated 1RM: {0}', fmtNum(l.e1rm) + ' ' + unit + each)}</div>
     {group && <div className="small muted">{tl('From your best lift: {0}', nameOf(l.id))}</div>}
     {next && <div style={{ marginTop: 8 }}>{tl('{0} from {1}', rankName(next.rank), `${fmtNum(next.weight)} ${unit}${each}`)}</div>}
+    {!group && <NotchLine S={S} notch={notch} each={each} />}
     {!group && <PlateLine id={l.id} />}
     <div style={{ height: 16 }} />
     <Button variant="primary" onClick={() => { close(); rankSheet(l) }}>{tl('Rank table')}</Button>

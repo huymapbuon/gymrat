@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import geometry from './body-geometry.js'
 import { GROUPS, TIERS } from './gym-rank.ts'
-import { GROUP_SLUGS, GROUP_VIEW, PLATES_BY_TIER, STACK_STEP, auraOf, auraPath, kitOf } from './emblems.ts'
+import { GROUP_SLUGS, GROUP_VIEW, PLATES_BY_TIER, auraOf, auraPath, kitOf } from './emblems.ts'
 
 describe('medal emblems', () => {
   it('every muscle group has a view, and its muscles are on it', () => {
@@ -25,7 +25,7 @@ describe('medal emblems', () => {
     for (let i = 1; i < reach.length; i++) expect(reach[i]).toBeGreaterThan(reach[i - 1])
     expect(reach.at(-1) / reach[0]).toBeGreaterThan(5)
   })
-  it('every tier has its plates and its stack', () => {
-    expect([PLATES_BY_TIER.length, STACK_STEP.length]).toEqual([TIERS.length, TIERS.length])
+  it('every tier has its plates', () => {
+    expect(PLATES_BY_TIER.length).toBe(TIERS.length)
   })
 })
