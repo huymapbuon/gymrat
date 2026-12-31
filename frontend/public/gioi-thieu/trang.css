@@ -57,6 +57,8 @@ section{padding-block:64px}
 .more{background:var(--red);color:var(--paper)}
 .more dl{display:grid;gap:26px 56px}
 .more dt{font-weight:800;font-size:1.25rem}
+.soon{margin-top:40px;border-top:3px solid var(--paper);padding-top:28px}
+.soon p{margin-top:8px}
 
 .install{background:var(--paper);scroll-margin-top:0}
 .lead{font-size:1.125rem}

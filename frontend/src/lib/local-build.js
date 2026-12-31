@@ -234,6 +234,8 @@ const VI = {
   'See the message': 'Xem tin nhắn sẽ gửi',
   'Here is a workout I logged. Compare it with my earlier sessions below: which exercises went up, stayed or dropped, and what weight and reps should I aim for next time? Keep it short. Warm-up sets are left out. If something is missing, ask me instead of guessing.': 'Đây là một buổi tập của tôi. So với các buổi trước ở bên dưới thì bài nào tiến bộ, bài nào giữ nguyên, bài nào tụt, và buổi tới nên tập mức tạ với số rep bao nhiêu? Trả lời ngắn gọn thôi. Set khởi động không có trong danh sách. Thiếu thông tin gì thì hỏi lại tôi, đừng đoán.',
   'This session': 'Buổi này',
+  'Coming soon: AI that reads your log itself': 'Sắp tới: AI tự đọc nhật ký tập',
+  'Connect the app to your AI through MCP and just ask, no more pasting. With Gemini this needs a Google One account with an AI plan, the cheapest one or higher.': 'Kết nối app với AI qua MCP, bạn chỉ cần hỏi, không phải chép dán nữa. Muốn dùng với Gemini thì cần tài khoản Google One có đăng ký gói AI, từ gói rẻ nhất trở lên.',
   'Earlier sessions, same exercises only': 'Các buổi trước, chỉ gồm bài trùng',
   'No earlier session with these exercises.': 'Chưa có buổi nào trước đó tập các bài này.',
   'For fun: tiers are cut from published strength standards, by body weight, sex and age.': 'Cho vui thôi: các hạng chia theo bảng chuẩn sức mạnh công khai, tính theo cân nặng, giới tính và tuổi.',

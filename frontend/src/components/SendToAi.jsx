@@ -82,6 +82,8 @@ function SendToAi({ w }) {
       <summary className="small muted">{tl('See the message')}</summary>
       <div className="small" style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginTop: 8 }}>{text}</div>
     </details>
+    <h4 className="sec" style={{ marginTop: 18 }}>{tl('Coming soon: AI that reads your log itself')}</h4>
+    <p className="muted small">{tl('Connect the app to your AI through MCP and just ask, no more pasting. With Gemini this needs a Google One account with an AI plan, the cheapest one or higher.')}</p>
   </>
 }
 
