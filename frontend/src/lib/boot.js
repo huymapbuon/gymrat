@@ -2,14 +2,14 @@ import { registerPlugin } from '@capacitor/core'
 
 // The boot screen in index.html: markup and CSS only, so the web image's CSP needs no new hash.
 // It goes once the app can draw, or on a script error before that, so it never lifts forever.
-// Never mid-move: the logo first finishes coming together (1 s), and once the lifters are
-// flexing it leaves between two flexes, not halfway through one.
-const BUILT_MS = 1000, REP_DELAY_MS = 1050, REP_MS = 1400
+// Never mid-move: the two lifters first finish hitting their poses (1.25 s). On a slow start they
+// let go and hit them again, 0.85 s of every 1.6 s, and it only waits out such a move.
+const BUILT_MS = 1250, REP_DELAY_MS = 1700, REP_MS = 1600, MOVE_MS = 850
 
 export function bootWait(t, reduced) {
   if (reduced || !Number.isFinite(t)) return 0
   if (t < REP_DELAY_MS) return Math.max(0, BUILT_MS - t)
-  return (REP_MS - ((t - REP_DELAY_MS) % REP_MS)) % REP_MS
+  return Math.max(0, MOVE_MS - (t - REP_DELAY_MS) % REP_MS)
 }
 
 export function hideBoot(e) {
@@ -20,7 +20,9 @@ export function hideBoot(e) {
   if (!(e instanceof Event)) {
     try {
       const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-      wait = bootWait(Number(b.querySelector('.boot-mf')?.getAnimations?.()[0]?.currentTime), reduced)
+      // The first move's clock stops when it is done, the repeating one's keeps going.
+      const clocks = (b.querySelector('.boot-j')?.getAnimations?.() || []).map(a => Number(a.currentTime))
+      wait = bootWait(Math.max(...clocks), reduced)
     } catch { wait = 0 }
   }
   setTimeout(() => {
