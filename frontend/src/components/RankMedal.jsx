@@ -144,27 +144,26 @@ function Grip({ n, look }) {
     <g fill="#fff">{[[84, 58, 6], [140, 48, 5], [196, 60, 6], [112, 42, 3], [170, 40, 4]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} />)}</g></g>
 }
 
-/** A machine's weight stack: the slab lifted out carries the kilos (Kilos, over it) and the pin, the rest stay down, plain. */
+/** A few slabs of a machine's weight stack: the one with the pin in is lit and carries the kilos (Kilos, over it), two thin ones on top, two under it. */
 function Slabs({ look }) {
   const [light, mid, dark] = look.metal, w = 128
   return <g>
-    {[-1, 1].map(s => <g key={s}><path d={`M${CX + s * 40} 60V110`} {...ink(13)} /><path d={`M${CX + s * 40} 60V110`} stroke="#dfe3f2" strokeWidth="6" /></g>)}
-    {[0, 1, 2, 3, 4].map(i => <g key={i} transform={`translate(${CX} ${93 + i * 21})`}>
-      <rect x={-w / 2} width={w} height="21" rx="3" fill={dark} {...ink(4.5)} /><path d={`M${-w / 2 + 6} 5H${w / 2 - 6}`} stroke={mid} strokeWidth="3" strokeLinecap="round" /><circle cy="12.5" r="3.5" fill={INK} /></g>)}
-    <path d={`M${CX + 60} 52H${CX + 82}`} {...ink(13)} /><path d={`M${CX + 60} 52H${CX + 82}`} stroke="#dfe3f2" strokeWidth="6" /><circle cx={CX + 88} cy="52" r="10" fill="#ffe14a" {...ink(5)} />
+    {[[-1, 14], [13, 14], [75, 20], [95, 20]].map(([y, h]) => <g key={y} transform={`translate(${CX} ${y})`}>
+      <rect x={-w / 2} width={w} height={h} rx="3" fill={dark} {...ink(5)} /><path d={`M${-w / 2 + 7} 5H${w / 2 - 7}`} stroke={mid} strokeWidth="3" strokeLinecap="round" />{y > 70 && <circle cy="12" r="3.5" fill={INK} />}</g>)}
+    <path d={`M${CX + 60} 52H${CX + 82}`} {...ink(13)} /><path d={`M${CX + 60} 52H${CX + 82}`} stroke={STEEL} strokeWidth="6" /><circle cx={CX + 88} cy="52" r="10" fill="#ffe14a" {...ink(5)} />
     <rect x={CX - w / 2 - 4} y="27" width={w + 8} height="48" rx="6" fill={mid} {...ink(7)} /><rect x={CX - w / 2 + 1} y="32" width={w - 2} height="38" rx="3" fill="none" stroke={light} strokeWidth="3.5" />
   </g>
 }
 
-/** What hangs on the cable, drawn up from its hook at (0, 0). */
+/** What is pulled on, hanging down from its hook at (0, 0). */
 const ATTACHMENT = {
-  latbar: () => <Steel d="M-80 10L-54 -16H54L80 10M0 -16V0" w={10} />,
-  straight: ([, mid]) => <g><Steel d="M-54 -16H54M0 -16V0" w={10} /><path d="M-52 -16H-24M24 -16H52" stroke={mid} strokeWidth="12" strokeLinecap="round" /></g>,
-  rope: ([, mid, dark]) => <g>{[-1, 1].map(s => <g key={s}><path d={`M0 0Q${s * 6} -22 ${s * 27} -40`} fill="none" {...ink(18)} /><path d={`M0 0Q${s * 6} -22 ${s * 27} -40`} fill="none" stroke={mid} strokeWidth="10" strokeDasharray="6 3" /><circle cx={s * 29} cy="-42" r="9" fill={dark} {...ink(5)} /></g>)}</g>,
-  grip: ([, mid]) => <g><Steel d="M0 0L-36 -40H36Z" w={8} /><path d="M-24 -40H24" {...ink(21)} /><path d="M-23 -40H23" stroke={mid} strokeWidth="12" strokeLinecap="round" /></g>,
-  handle: ([light, mid]) => <g><path d="M0 0L-22 -38M0 0L22 -38" {...ink(14)} /><path d="M0 0L-22 -38M0 0L22 -38" stroke={mid} strokeWidth="7" strokeLinecap="round" /><path d="M-24 -40H24" {...ink(20)} /><path d="M-23 -40H23" stroke={light} strokeWidth="11" strokeLinecap="round" /></g>,
-  cuff: ([light, mid, dark]) => <g><ellipse cy="-36" rx="30" ry="11" fill={INK} stroke={dark} strokeWidth="5" /><path d="M-33 -36V-14A33 12 0 0 0 33 -14V-36A33 12 0 0 1 -33 -36Z" fill={mid} {...ink(6)} /><path d="M-24 -9Q0 1 24 -9" fill="none" stroke={light} strokeWidth="3.5" strokeLinecap="round" /></g>,
-  stack: ([, mid]) => <g><circle cy="-16" r="19" fill={mid} {...ink(6)} /><circle cy="-16" r="6" fill="#dfe3f2" {...ink(4)} /></g>,
+  latbar: () => <Steel d="M-78 44L-52 20H52L78 44M0 0V20" w={11} />,
+  straight: ([, mid]) => <g><Steel d="M-66 28H66M0 0V28" w={11} />{line('M-64 28H-28M28 28H64', mid, 15, 7)}</g>,
+  rope: ([, mid, dark]) => <g>{[-1, 1].map(s => <g key={s}><path d={`M0 0Q${s * 8} 24 ${s * 30} 46`} fill="none" {...ink(20)} /><path d={`M0 0Q${s * 8} 24 ${s * 30} 46`} fill="none" stroke={mid} strokeWidth="12" strokeDasharray="7 3" /><circle cx={s * 33} cy="49" r="11" fill={dark} {...ink(6)} /></g>)}</g>,
+  grip: ([, mid]) => <g><Steel d="M0 0L-42 46H42Z" w={9} />{line('M-28 46H28', mid, 14, 9)}</g>,
+  handle: ([light, mid]) => <g>{line('M0 0L-24 44M0 0L24 44', mid, 8)}{line('M-26 46H26', light, 13, 9)}</g>,
+  cuff: ([light, mid, dark]) => <g><Steel d="M0 0V16" w={8} /><ellipse cy="24" rx="36" ry="12" fill={INK} stroke={dark} strokeWidth="5" /><path d="M-39 24V48A39 13 0 0 0 39 48V24A39 13 0 0 1 -39 24Z" fill={mid} {...ink(6)} /><path d="M-28 53Q0 62 28 53" fill="none" stroke={light} strokeWidth="4" strokeLinecap="round" /></g>,
+  stack: ([light, mid]) => <g><circle cy="28" r="29" fill={mid} {...ink(7)} /><circle cy="28" r="19" fill="none" stroke={light} strokeWidth="4" /><circle cy="28" r="7" fill={STEEL} {...ink(4)} /></g>,
 }
 
 /** Everything that is neither a bar, a dumbbell nor a cable, drawn round (0, 0) about 160 wide. */
@@ -248,9 +247,9 @@ function LiftKit({ kit, rank, look, load }) {
     <g transform={`rotate(45 ${CX + 6} 96)`}><rect x={CX - 66} y="84" width="144" height="26" rx="6" fill={mid} {...ink(7)} /><path d={`M${CX - 56} 91H${CX + 20}`} stroke={light} strokeWidth="5" strokeLinecap="round" />
       {[-1, 1].map(s => Array.from({ length: Math.min(4, PLATES_BY_TIER[rank]) }, (_, i) => <Plate key={s + '-' + i} x={CX + 6 + s * (34 + i * 13)} y={56} h={58 - (i % 2) * 8} w={13} look={look} alt={i % 2 === 1} />))}</g></g>, .66)
   if (ART[kit]) return under(<g transform={`translate(${CX} 106)`}>{ART[kit]({ look, metal: look.metal, n: PLATES_BY_TIER[rank] })}</g>)
-  // Cables and machines: the attachment on its steel rope, and the stack it lifts.
-  return <g><path d={`M${CX} 6V30`} {...ink(12)} /><path d={`M${CX} 6V30`} stroke={STEEL} strokeWidth="5" /><Slabs look={look} />
-    <g transform={`translate(${CX} 8)`}>{ATTACHMENT[kit](look.metal)}<circle r="7" fill={light} {...ink(5)} /></g></g>
+  // Cables and machines: the stack on its steel rope, and under it what is pulled on.
+  return <g><path d={`M${CX} -22V2`} {...ink(12)} /><path d={`M${CX} -22V2`} stroke={STEEL} strokeWidth="5" />
+    <g transform={`translate(${CX} 128)`}>{ATTACHMENT[kit](look.metal)}<circle r="7" fill={light} {...ink(5)} /></g><Slabs look={look} /></g>
 }
 
 let bodies = null
