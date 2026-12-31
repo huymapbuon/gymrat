@@ -2,14 +2,13 @@ import { registerPlugin } from '@capacitor/core'
 
 // The boot screen in index.html: markup and CSS only, so the web image's CSP needs no new hash.
 // It goes once the app can draw, or on a script error before that, so it never lifts forever.
-// Never mid-move: the logo first finishes building (about 0.7 s), and once the bar is going up
-// and down it leaves when the bar is back on the floor, not halfway through a rep.
-const BUILT_MS = 700, REP_DELAY_MS = 750, REP_MS = 1250
+// Never mid-move: the two lifters first hit their poses, flame up and glint (1.4 s). After that
+// only the flame and the glint go on, and it can go at any moment. It leaves through the glint,
+// which opens onto the app (boot-door in index.html).
+const BUILT_MS = 1400, LEAVE_MS = 520
 
 export function bootWait(t, reduced) {
-  if (reduced || !Number.isFinite(t)) return 0
-  if (t < REP_DELAY_MS) return Math.max(0, BUILT_MS - t)
-  return (REP_MS - ((t - REP_DELAY_MS) % REP_MS)) % REP_MS
+  return reduced || !Number.isFinite(t) ? 0 : Math.max(0, BUILT_MS - t)
 }
 
 export function hideBoot(e) {
@@ -20,12 +19,13 @@ export function hideBoot(e) {
   if (!(e instanceof Event)) {
     try {
       const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-      wait = bootWait(Number(b.querySelector('.db')?.getAnimations?.()[0]?.currentTime), reduced)
+      // The flame burns from the first paint until the end, so its clock is the screen's age.
+      wait = bootWait(Number(b.querySelector('.boot-fl')?.getAnimations?.()[0]?.currentTime), reduced)
     } catch { wait = 0 }
   }
   setTimeout(() => {
     b.className = 'out'
-    setTimeout(() => b.remove(), 260)
+    setTimeout(() => b.remove(), LEAVE_MS)
   }, wait)
 }
 
