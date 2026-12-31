@@ -8,6 +8,11 @@ export async function copyText(text) {
       return true
     }
   } catch { /* refused (no permission, page not focused): the selection copy may still work */ }
+  return copySelection(text)
+}
+
+/** The selection copy alone. Done when it returns, so a tap can copy and follow a link in one go. */
+export function copySelection(text) {
   try {
     const area = document.createElement('textarea')
     area.value = text
