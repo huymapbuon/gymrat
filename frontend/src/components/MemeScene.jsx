@@ -1,9 +1,27 @@
 // The plate moment as two manga panels (PlateUp.jsx): on top one of the internet's memes, redrawn here
 // as an animal of this app's own, a different one each time (lib/plate-club.ts nextMeme). Then you, with
 // the iron. Every scene fills a 420 by 236 box; `me` is what the lifter in it needs to be drawn.
+import { useId } from 'react'
 import { INK } from './RankMedal.jsx'
 import { brush } from '../lib/ink.ts'
-import Lifter, { Cel } from './Lifter.jsx'
+import { tone } from '../lib/lifter.ts'
+import Lifter from './Lifter.jsx'
+
+const list = d => (Array.isArray(d) ? d : [d])
+/** The two flat tones: the shape in shadow, and itself again in light, moved towards the sun and cut to
+ *  the shape. The light covers the inner half of the line, so the line is heavier on the shadow side. */
+function Cel({ d, c, dark = tone(c, -0.24), dx = -5, dy = -4, w = 4.6, line = true, children }) {
+  const id = 'c' + useId().replace(/\W/g, ''), ds = list(d)
+  return <>
+    {line && ds.map((p, i) => <path key={i} d={p} fill={INK} stroke={INK} strokeWidth={w} strokeLinejoin="round" />)}
+    <clipPath id={id}>{ds.map((p, i) => <path key={i} d={p} />)}</clipPath>
+    <g clipPath={`url(#${id})`}>
+      {ds.map((p, i) => <path key={i} d={p} fill={dark} />)}
+      <g transform={`translate(${dx} ${dy})`}>{ds.map((p, i) => <path key={i} d={p} fill={c} />)}</g>
+      {children}
+    </g>
+  </>
+}
 
 const ink = (w = 5) => ({ stroke: INK, strokeWidth: w, strokeLinejoin: 'round', strokeLinecap: 'round' })
 const Line = ({ p, w = 4, c = INK }) => <path d={brush(p, w)} fill={c} />
