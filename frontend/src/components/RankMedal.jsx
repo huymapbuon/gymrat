@@ -219,8 +219,8 @@ function Kilos({ load, look, id, live }) {
     <text {...at} fill={INK} {...ink(11)}>{text}</text>
     <text {...at} y="67" fill={mid} stroke={mid} strokeWidth="2">{text}</text>
     <text {...at} fill={`url(#${id}m)`}>{text}</text>
-    {live && <><clipPath id={id + 'k'}><text {...at}>{text}</text></clipPath>
-      <g clipPath={`url(#${id}k)`}><path className="medal-glint" d="M66 74L82 28H100L84 74Z" fill={mid} /></g></>}
+    {live && <><mask id={id + 'k'}><text {...at} fill="#fff">{text}</text></mask>
+      <g mask={`url(#${id}k)`}><path className="medal-glint" d="M66 74L82 28H100L84 74Z" fill={mid} opacity=".5" /></g></>}
   </g>
 }
 
