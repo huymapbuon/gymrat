@@ -15,15 +15,25 @@ import { copyText, copySelection } from '../lib/clipboard.js'
 import { aiChatLink, aiMessage } from '../lib/send-to-ai.ts'
 import { Button, TextField } from './ui.jsx'
 import Icon from './Icon.jsx'
+import copyArt from '../anime/ai/chep.svg?inline'
+import pasteArt from '../anime/ai/dan.svg?inline'
+import replyArt from '../anime/ai/nhan.svg?inline'
+import webArt from '../anime/ai/mo-web.svg?inline'
+import addressArt from '../anime/ai/chep-link.svg?inline'
+import fieldArt from '../anime/ai/dan-link.svg?inline'
+import soonArt from '../anime/ai/doc-nhat-ky.svg?inline'
 
 const toast = m => useUI.getState().toast(m)
 const nameOf = e => (EXIDX[e.id] ? exerciseNameFor(EXIDX[e.id]) : (e.n || e.id))
 
 const WRONG = {
-  link: 'That is not a web address. It starts with https://',
-  share: 'That is a public share link, which opens a copy. Copy the address from the address bar instead.',
-  new: 'That address starts a new conversation. Open the one you want first, then copy its address.',
+  link: 'The address starts with https://',
+  share: 'That is a share link. Copy the one in the address bar.',
+  new: 'That opens a new chat. Open yours first, then copy.',
 }
+
+// Three pictures with a word or two each, in place of a paragraph.
+const Steps = ({ of }) => <ol className="ai-steps">{of.map(([art, label]) => <li key={label}><img src={art} alt="" width="160" height="130" />{tl(label)}</li>)}</ol>
 
 function SendToAi({ w }) {
   const st = useStore(s => s.S)
@@ -48,7 +58,7 @@ function SendToAi({ w }) {
   const copyAndGo = e => {
     // Both ways at once: some iPhones say yes to the selection copy and copy nothing.
     navigator.clipboard?.writeText(text).catch(() => {})
-    if (copySelection(text)) { toast(tl('Copied. Paste it into the conversation.')); return }
+    if (copySelection(text)) { toast(tl('Copied. Paste it into the chat.')); return }
     e.preventDefault()
     copy()
   }
@@ -58,32 +68,30 @@ function SendToAi({ w }) {
 
   return <>
     <h3>{tl('Send to AI')}</h3>
-    <p className="muted small" style={{ marginBottom: 14 }}>{tl('Gemini, ChatGPT, Claude or any other. The message holds this workout, your last sessions of the same exercises and a request for feedback.')}</p>
     {chat && !editing ? <>
-      <a className="btn primary" href={chat} target="_blank" rel="noopener noreferrer" onClick={copyAndGo}><Icon name="copy" /><span>{tl('Copy and open my conversation')}</span></a>
-      <p className="muted small" style={{ margin: '8px 0 4px' }}>{tl('The message is copied for you. In the conversation, paste it and send.')}</p>
-      <Button variant="ghost" className="dim" onClick={() => setEditing(true)}>{tl('Change conversation')}</Button>
+      <Steps of={[[copyArt, 'Copy'], [pasteArt, 'Paste and send'], [replyArt, 'AI replies']]} />
+      <a className="btn primary" href={chat} target="_blank" rel="noopener noreferrer" onClick={copyAndGo}><Icon name="copy" /><span>{tl('Copy and open my chat')}</span></a>
+      <Button variant="ghost" className="dim" onClick={() => setEditing(true)}>{tl('Change chat')}</Button>
     </> : <>
-      <h4 className="sec">{tl('Always send to the same conversation')}</h4>
-      <p className="muted small" style={{ marginBottom: 8 }}>{tl('Open that conversation in a browser (gemini.google.com for Gemini), copy the address from the address bar and paste it here. You only do this once.')}</p>
-      <TextField type="url" inputMode="url" autoComplete="off" value={link} placeholder="https://gemini.google.com/app/…" aria-label={tl('Address of the conversation')}
+      <h4 className="sec">{tl('Save your chat, just once')}</h4>
+      <Steps of={[[webArt, 'Open it on the web'], [addressArt, 'Copy the address'], [fieldArt, 'Paste it here']]} />
+      <TextField type="url" inputMode="url" autoComplete="off" value={link} placeholder="https://gemini.google.com/app/…" aria-label={tl('Address of the chat')}
         onChange={e => { setLink(e.target.value); setWrong(null) }} />
       {wrong && <p role="alert" className="small" style={{ color: 'var(--red)', marginTop: 6 }}>{tl(WRONG[wrong])}</p>}
       <div style={{ height: 8 }} />
       <Button variant="primary" disabled={!link.trim() && !st.aiChat} onClick={save}>{t('Save')}</Button>
+      <div style={{ height: 12 }} />
     </>}
-    <div style={{ height: 14 }} />
-    {typeof navigator.share === 'function' && <>
-      <Button variant="tinted" icon="share" onClick={share}>{tl('Pick an app to share to')}</Button>
-      <p className="muted small" style={{ margin: '6px 0 10px' }}>{tl('The app you pick may start a new conversation.')}</p>
-    </>}
-    <Button icon="copy" onClick={copy}>{tl('Just copy the message')}</Button>
-    <details style={{ marginTop: 14 }}>
+    <div className="ai-other">
+      {typeof navigator.share === 'function' && <Button variant="tinted" icon="share" onClick={share}>{tl('Other app')}</Button>}
+      <Button variant="tinted" icon="copy" onClick={copy}>{tl('Copy')}</Button>
+    </div>
+    <details style={{ marginTop: 16 }}>
       <summary className="small muted">{tl('See the message')}</summary>
       <div className="small" style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginTop: 8 }}>{text}</div>
     </details>
-    <h4 className="sec" style={{ marginTop: 18 }}>{tl('Coming soon: AI that reads your log itself')}</h4>
-    <p className="muted small">{tl('Connect the app to your AI through MCP and just ask, no more pasting. With Gemini this needs a Google One account with an AI plan, the cheapest one or higher.')}</p>
+    <div className="ai-soon"><img src={soonArt} alt="" width="320" height="220" />
+      <div><b>{tl('Coming soon: AI reads your log')}</b><span className="muted small">{tl('Gemini needs Google One with any AI plan')}</span></div></div>
   </>
 }
 

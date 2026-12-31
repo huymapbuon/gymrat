@@ -74,7 +74,7 @@ it('shares the text through the share sheet', async () => {
   const share = vi.fn(() => Promise.resolve())
   vi.stubGlobal('navigator', { ...navigator, share })
   open()
-  await act(async () => { button('Pick an app to share to').click() })
+  await act(async () => { button('Other app').click() })
   expect(share.mock.calls[0][0].text).toContain('80 kg × 5')
 })
 
@@ -85,7 +85,7 @@ it('never links to an address a restored backup made up', () => {
 
 it('forgets the conversation', () => {
   open(CHAT)
-  act(() => button('Change conversation').click())
+  act(() => button('Change chat').click())
   type('')
   act(() => button('Save').click())
   expect(useStore.getState().S.aiChat).toBeUndefined()
