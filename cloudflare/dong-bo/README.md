@@ -21,7 +21,7 @@ Gồm một Worker và một Durable Object dùng SQLite, nằm trong gói miễ
 3. Bấm **Save and Deploy**. Xong thì mở `https://<địa chỉ Worker>/api/health`, thấy `{"ok":true}` là chạy.
 4. Ghi địa chỉ Worker vào `VITE_SYNC_URL` trong `frontend/.env.production`, đẩy lên `main`. Mục Đồng bộ hiện ra trong app.
 
-App chạy thêm ở địa chỉ khác thì vào Worker, **Settings**, **Variables**, thêm `ORIGINS` với các địa chỉ đó, cách nhau bằng dấu phẩy. Passkey gắn với từng địa chỉ, nên ở địa chỉ mới đăng nhập lần đầu bằng mã đồng bộ. Đổi repo sang tên người khác thì sửa `APP_ORIGIN` trong `src/index.js`.
+App chạy thêm ở địa chỉ khác thì vào Worker, **Settings**, **Variables**, thêm `ORIGINS` với các địa chỉ đó, cách nhau bằng dấu phẩy. Passkey gắn với từng địa chỉ, nên ở địa chỉ mới đăng nhập lần đầu bằng mã đồng bộ. Đổi repo sang tên người khác thì sửa `APP_ORIGINS` trong `src/index.js`.
 
 ## Chạy thử trên máy
 
