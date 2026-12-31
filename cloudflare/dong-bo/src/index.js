@@ -10,7 +10,8 @@ import {
 import { stampPut } from '../../../api/sync-stamps.js'
 
 const DAY = 86400000
-const APP_ORIGIN = 'https://huymapbuon.github.io'
+// The app's address, and its first one, which some logs still live at (cloudflare/dia-chi-cu.js).
+const APP_ORIGINS = ['https://huymapbuon.github.io', 'https://gymrat.quanghuycreation.workers.dev']
 const MAX_BODY = 5 * 1024 * 1024     // one profile, unzipped; openGym's own limit
 const SESSION_DAYS = 180             // counted from the last day the device was used
 const CHALLENGE_MS = 5 * 60000
@@ -20,7 +21,7 @@ const STORE_FULL = 800 * 1024 * 1024 // the Free plan stops one object at 1 GB
 const WID_KEEP = 50
 
 // The addresses the app is served from. ORIGINS (dashboard → Variables) adds more, comma separated.
-const originsOf = env => [APP_ORIGIN, ...String(env.ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)]
+const originsOf = env => [...APP_ORIGINS, ...String(env.ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)]
 
 const corsFor = origin => ({
   'Access-Control-Allow-Origin': origin,
