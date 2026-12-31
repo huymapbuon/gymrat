@@ -42,6 +42,7 @@ import { ChallengesCard } from '../components/Challenges.jsx'
 import { MeasurementsCard } from '../components/MeasurementsCard.jsx'
 import { isOn } from '../lib/modules.js'
 import { LOCAL, tl } from '../lib/local-build.js'
+import HundredCard from '../components/HundredCard.jsx'
 import { BodyCard } from '../components/BodyNumbers.jsx'
 import { Arranged, CustomizeLink } from '../components/PageLayout.jsx'
 
@@ -261,6 +262,8 @@ export default function Home() {
       </div>}
       <SeasonDeco spot="home-hero" />
     </div>
+
+    {LOCAL && <HundredCard S={S} />}
 
     {/* What a day burns (components/BodyNumbers.jsx), then lean food and drinks out (views/Meals.jsx): this fork only. */}
     {LOCAL && <BodyCard S={S} />}
