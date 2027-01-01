@@ -45,7 +45,7 @@ export function hangOf(g, t) {
 
 export function Sleeve({ g, w, k }) {
   const { aw, fw, wr, ax, EX, WX, WY, hold } = g, t = topOf(w), [defs, fill, print] = useCloth(w)
-  const e = EX(k), x = WX(k), y = WY(k), arm = w.p !== CREAM ? w.p : ![CREAM, RED].includes(w.a) ? w.a : w.c === INK ? CREAM : INK, part = t.contrast ? { c: arm } : { c: fill, p: t.says ? undefined : print }, fold = t.contrast ? (dark(arm) ? CREAM : INK) : w.k
+  const e = EX(k), x = WX(k), y = WY(k), arm = w.p !== CREAM ? w.p : ![CREAM, RED].includes(w.a) ? w.a : w.c === INK ? '#b9b4ad' : INK, part = t.contrast ? { c: arm } : { c: fill, p: t.says ? undefined : print }, fold = t.contrast ? (dark(arm) ? CREAM : INK) : w.k
   if (t.sleeve === 'short' || t.sleeve === 'elbow') {
     const wide = t.sleeve === 'elbow', a = aw * 1.08 + (wide ? 7 : 3), at1 = wide ? .68 : .42, m = mix(ax, e, at1), end = wide ? 176 : 152
     return <Cel w={3.5} {...part} dx={-1.9} dy={-.6} d={O(g.bone(k, [[ax - aw * .85, 97, a * .3, a * .5], [ax - aw * .1, 105, a * .84, a * .9], [ax + aw * .05, 124, a * 1.08, a], [m, end, a * 1.08, a * 1.04]]))}>{defs}
