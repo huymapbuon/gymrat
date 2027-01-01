@@ -68,7 +68,7 @@ describe('drawing', () => {
     expect(dress(look, { bottom: 'kho' })).toEqual({ top: 'tank', bottom: 'kho' })
     expect(dress({ top: 'venice' }, { extra: 'nonla' })).toEqual({ top: 'tank', extra: 'nonla' })
     expect(dress(look, { top: 'gi' }).top).toBe('gi')
-    expect(dress(look, { body: 'female' }).top).toBe('shadow')
+    for (const p of [{ body: 'female' }, { hair: 'bald' }, { face: 'calm' }]) expect(dress(look, p).top).toBe('shadow')
     expect(dress({ top: 'gi' }, { bottom: 'kho' }).top).toBe('gi')
   })
   it('never draws something owned, and keeps going once every heritage piece is', () => {

@@ -8,6 +8,7 @@ import { confirmSheet } from '../sheets.jsx'
 import { DAYS as TOTAL, DELOAD_WEEKS, SPLITS, buildRoutines, cells, endHundred, hundredOf, hundredStatus, kcalFor, noCut, proteinFor, rirOf, startHundred, swapDays, targetWeight, weekOf } from '../lib/hundred.ts'
 import { bodyNumbers } from '../lib/energy.ts'
 import { bodyFatOf, lookOf, shapeOf } from '../lib/lifter.ts'
+import { ownBody } from '../lib/wardrobe.ts'
 import { moodOf } from '../lib/mood.ts'
 import { currentSchedule } from '../lib/programmes.js'
 import { fmtNum } from '../lib/format.ts'
@@ -83,7 +84,7 @@ function Pick({ S }) {
   const built = mode && week && buildRoutines(mode, split, beginner, week)
   const by = built && Object.fromEntries(Object.entries(built.days).map(([d, [id]]) => [d, [built.routines.find(r => r.id === id)]]))
   const choose = v => { setSplit(v); setMoved(null) }
-  const look = lookOf(S), shape = shapeOf(S)
+  const look = ownBody(lookOf(S)), shape = shapeOf(S)
   const w = lastBW(S)?.w || null
   const kcal = mode && kcalFor(mode, body), protein = mode && proteinFor(mode, body.weightKg, bodyFatOf(S)?.pct ?? null), target = mode && targetWeight(mode, w, S.unit, body)
   const start = () => {

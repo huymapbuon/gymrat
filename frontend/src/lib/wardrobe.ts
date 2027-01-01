@@ -185,9 +185,9 @@ export const SECRET: Record<string, Suit> = {
 }
 /** The suit an id stands for, if it is one. */
 export const suitWith = (id: unknown): Suit | undefined => (typeof id !== 'string' ? undefined : Object.hasOwn(SECRET, id) ? SECRET[id] : Object.hasOwn(PRO, id) ? PRO[id] : undefined)
-/** `look` with `pieces` put on. A suit comes off for anything but another body, since nothing shows over it. */
+/** `look` with `pieces` put on. A suit comes off for any other clothes, since nothing shows over it. */
 export const dress = <T extends { top: string }, P extends object>(look: T, pieces: P): T & P =>
-  ({ ...look, ...(suitWith(look.top) && !('body' in pieces) ? { top: 'tank' } : {}), ...pieces })
+  ({ ...look, ...(suitWith(look.top) && SLOTS.some(s => s in pieces) ? { top: 'tank' } : {}), ...pieces })
 
 /** `c` the light of the aura; what counts for each slot: one-look ids, or a cut in any print and colour. */
 export interface Outfit { name: string, c: string, slots: Partial<Record<Slot, string[]>> }
@@ -252,6 +252,9 @@ export const setWith = (id: string, sets: Collected[]): Collected | undefined =>
 /** The outfit worn from head to toe, or undefined. */
 export const wornSet = (look: Record<Slot, string> & { body: Who }): Outfit | undefined =>
   Object.entries(SETS).find(([id]) => { const all = needs(id, look.body); return all.length > 2 && all.every(p => p.ids.includes(keyOf(look[p.slot]))) })?.[1]
+/** `look` in a tank instead of clothes that come with a body of their own, for a screen that is about the body underneath. */
+export const ownBody = <T extends Record<Slot, string> & { body: Who }>(look: T): T =>
+  (suitWith(look.top) || (Object.hasOwn(ANIME, look.top) && wornSet(look)) ? { ...look, top: 'tank' } : look)
 
 /* ---- bags ---- */
 type Bags = Record<string, { v?: string, _ts?: number }>

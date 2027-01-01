@@ -7,6 +7,7 @@ import { tl } from '../lib/local-build.js'
 import { throwPlates } from '../lib/confetti.ts'
 import Burst from './Burst.jsx'
 import { lookOf, shapeOf } from '../lib/lifter.ts'
+import { ownBody } from '../lib/wardrobe.ts'
 import Lifter from './Lifter.jsx'
 import RankMedal, { LOOK } from './RankMedal.jsx'
 import { EXIDX } from '../lib/exercises.ts'
@@ -46,7 +47,7 @@ export default function RankUp() {
     <Burst color="#1d1440" line={look.metal[2]} />
     <div className="impact">{tl('Rank up!')}</div>
     <div className="rank-stage">
-      <Lifter key={String(grown)} look={lookOf(S)} shape={grown ? body.to : body.from} crop="knee" mood={grown ? 'joy' : undefined} className={grown ? 'bump' : ''} />
+      <Lifter key={String(grown)} look={ownBody(lookOf(S))} shape={grown ? body.to : body.from} crop="knee" mood={grown ? 'joy' : undefined} className={grown ? 'bump' : ''} />
       <div className="moment-medal"><RankMedal tier={top.rank.tier} division={top.rank.division} kit={kitFor(EXIDX[top.id])} load={bestNotch(S, top.id)?.mark} size={168} show /></div>
     </div>
     <div className="moment-box">
