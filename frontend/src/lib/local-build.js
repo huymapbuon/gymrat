@@ -197,6 +197,7 @@ const VI = {
   'Light bites': 'Ăn nhẹ',
   'Drinks': 'Đồ uống',
   'Suggest another': 'Gợi ý món khác',
+  'Skip to the dish': 'Xem luôn',
   '{0} to choose from': '{0} món để chọn',
   'How to order': 'Gọi thế này',
   'Almost no calories': 'Gần 0 calo',

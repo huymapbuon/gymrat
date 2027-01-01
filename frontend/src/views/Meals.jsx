@@ -13,9 +13,9 @@ import { Button } from '../components/ui.jsx'
 import './Meals.css'
 
 const FILTERS = [['food', 'All food'], ['drink', 'Drinks'], ['soup', 'Noodle soup, porridge'], ['rice', 'Rice, noodles, rolls'], ['protein', 'Grilled, steamed'], ['light', 'Light bites']]
-const SPIN_MS = 1900   // Meals.css .reel-strip.run0
+const SPIN_MS = 5000   // Meals.css .reel-strip.run0
 const FROM = 2         // where on the strip the dish shown until now sits, with what stood on either side
-const LAND = 14        // where the answer sits
+const LAND = 34        // where the answer sits
 const still = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion')
 
 const isDrink = d => d.group === 'drink'
@@ -60,10 +60,10 @@ const openDish = dish => useUI.getState().openSheet(close => <DishSheet dish={di
 
 // The tiles around the last answer open the next strip and keep their keys, so a spin leaves from what
 // is on screen. Two names for one animation: another name is what starts it again.
-function Reel({ strip, spins, spinning }) {
-  return <div className="reel" aria-hidden="true">
-    <div className={'reel-strip' + (spinning ? ' run' + spins % 2 : '')} style={{ '--from': FROM, '--land': LAND }}>
-      {strip.map((d, i) => <div key={spins * (LAND - FROM) + i} className={'reel-tile' + (spins && !spinning && i === LAND ? ' hit' : '')}>
+function Reel({ strip, spins, off, spinning }) {
+  return <div className={'reel' + (spinning ? ' on' : '')} aria-hidden="true">
+    <div className={'reel-strip' + (spinning ? ' run' + spins % 2 : '')} style={{ '--from': FROM, '--land': LAND, '--off': off }}>
+      {strip.map((d, i) => <div key={spins * (LAND - FROM) + i} className={'reel-tile ' + dishTier(d) + (spins && !spinning && i === LAND ? ' hit' : '')}>
         <DishArt art={d.art} tint={d.tint} /><span>{d.name}</span></div>)}
     </div>
   </div>
@@ -79,7 +79,8 @@ export default function Meals() {
     seen.current = [...seen.current, dish.id].slice(-100)
     const strip = last ? last.strip.slice(LAND - FROM) : []
     while (strip.length < LAND + 3) strip.push(strip.length === LAND ? dish : pickDish(f, [...strip.map(d => d.id), dish.id]))
-    return { dish, strip, before: last?.dish, spins: last ? last.spins + 1 : 0 }
+    // off: how far from the middle of its tile the reel first stops, before it slides over
+    return { dish, strip, before: last?.dish, spins: last ? last.spins + 1 : 0, off: Math.random() * .7 - .35 }
   }
   const [drawn, setDrawn] = useState(() => draw('food'))
   const [spinning, setSpinning] = useState(false)
@@ -93,6 +94,7 @@ export default function Meals() {
     setSpinning(true)
     timer.current = setTimeout(() => setSpinning(false), SPIN_MS)
   }
+  const skip = () => { clearTimeout(timer.current); setSpinning(false) }
   const choose = f => { if (f !== filter) { setFilter(f); suggest(f) } }
 
   const list = dishesIn(filter)
@@ -106,14 +108,14 @@ export default function Meals() {
       aria-pressed={filter === id} onClick={() => choose(id)}>{tl(name)}</button>)}</div>
 
     <section className={'card meal' + (spinning ? ' spin' : '')} aria-labelledby="meal-now" aria-busy={spinning}>
-      <Reel strip={drawn.strip} spins={drawn.spins} spinning={spinning} />
-      <div className="meal-result" aria-live="polite">
+      <Reel strip={drawn.strip} spins={drawn.spins} off={drawn.off} spinning={spinning} />
+      <div className="meal-result" aria-live="polite" inert={spinning}>
         <h2 id="meal-now" className="meal-name">{dish.name}</h2>
         <Facts dish={dish} />
         <Say dish={dish} />
         <Button size="sm" variant="ghost" trailingIcon="chevronRight" onClick={() => openDish(dish)}>{tl('What this changes')}</Button>
       </div>
-      <Button variant="primary" icon="shuffle" disabled={spinning} onClick={() => suggest(filter)}>{tl('Suggest another')}</Button>
+      <Button variant="primary" icon={spinning ? undefined : 'shuffle'} onClick={() => (spinning ? skip() : suggest(filter))}>{tl(spinning ? 'Skip to the dish' : 'Suggest another')}</Button>
     </section>
 
     {traps.length > 0 && <details className="card meal-more">

@@ -10,7 +10,7 @@ import { dishesIn } from '../lib/meals.ts'
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 let root, box
 const shown = () => DISHES.find(d => d.name === box.querySelector('.meal-name').textContent)
-const click = async el => { await act(async () => el.click()); await act(async () => vi.advanceTimersByTime(2000)) }
+const click = async el => { await act(async () => el.click()); await act(async () => vi.advanceTimersByTime(5000)) }
 beforeEach(async () => {
   vi.useFakeTimers()
   box = document.body.appendChild(document.createElement('div'))
@@ -28,7 +28,7 @@ it('suggests another dish, and the strip stops on it', async () => {
   const before = shown()
   await click(box.querySelector('.btn.primary'))
   expect(shown()).not.toBe(before)
-  expect(box.querySelectorAll('.reel-tile')[14].textContent).toBe(shown().name)
+  expect(box.querySelectorAll('.reel-tile')[34].textContent).toBe(shown().name)
   expect(box.querySelector('.meal').className).not.toContain('spin')
 })
 it('spins from the dish on screen and names the next one only when it stops', async () => {
@@ -36,13 +36,22 @@ it('spins from the dish on screen and names the next one only when it stops', as
   for (let i = 0; i < 4; i++) {
     const before = shown(), was = names()
     await act(async () => box.querySelector('.btn.primary').click())
-    expect(names().slice(0, 5)).toEqual(was.slice(12))
+    expect(names().slice(0, 5)).toEqual(was.slice(32))
     expect(names()[2]).toBe(before.name)
     expect(shown()).toBe(before)
-    await act(async () => vi.advanceTimersByTime(2000))
-    expect(shown().name).toBe(names()[14])
+    await act(async () => vi.advanceTimersByTime(5000))
+    expect(shown().name).toBe(names()[34])
     names().forEach((n, k, all) => k && expect(n).not.toBe(all[k - 1]))
   }
+})
+it('shows the dish at once when the spin is skipped', async () => {
+  const before = shown()
+  const tap = () => act(async () => box.querySelector('.btn.primary').click())
+  await tap()
+  expect(shown()).toBe(before)
+  await tap()
+  expect(shown().name).toBe(box.querySelectorAll('.reel-tile')[34].textContent)
+  expect(box.querySelector('.meal').className).not.toContain('spin')
 })
 it('keeps to drinks once they are chosen', async () => {
   await click([...box.querySelectorAll('.chip')][1])
