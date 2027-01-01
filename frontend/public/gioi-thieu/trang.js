@@ -116,7 +116,7 @@ const next = () => { hit((pose + 1) % 7); if (--left <= 0) clearInterval(turn) }
 function begin() {
   if (!left) return
   hit(pose)
-  if (!still) turn = setInterval(next, 2800)
+  if (!still) turn = setInterval(next, 1700)
 }
 // The picture in the page is the first pose; the drawing with joints takes its place and then moves.
 fetch('bay-dang.svg').then(r => r.ok ? r.text() : Promise.reject(r.status)).then(text => {
