@@ -12,6 +12,8 @@ import { effectiveRoutines } from './history.ts'
 import { coveredOn } from './today-done.js'
 import { isoOf } from './format.ts'
 import { queueOf } from './queue.ts'
+import { TIERS } from './gym-rank.ts'
+import type { Rank, Tier } from './gym-rank.ts'
 import type { State } from '../types/model.ts'
 
 export const SLOTS = ['top', 'bottom', 'shoes', 'extra'] as const
@@ -155,8 +157,9 @@ export const ANIME: Record<string, Heritage> = Object.fromEntries(Object.entries
 })))
 
 /** A whole outfit in one bag: kept and worn as a top, it takes the place of every slot. A slot it leaves out stays bare;
- *  on a woman, a bare chest and posing trunks become a sports bra and bike shorts (Garments.jsx suitOf). `glow` is its aura. */
-export interface Suit extends Heritage { glow: string, wears: Partial<Record<Slot, { cut: string, ink: Ink, print?: string }>> }
+ *  on a woman, a bare chest and posing trunks become a sports bra and bike shorts (Garments.jsx suitOf). `glow` is its aura,
+ *  `as` who a man turns into while he wears it: his hair, his height next to everyone else's, and `huge` for more than the body of its rarity (lib/lifter.ts CHAMPION). */
+export interface Suit extends Heritage { glow: string, as?: { tall: number, hair?: string, huge?: boolean }, wears: Partial<Record<Slot, { cut: string, ink: Ink, print?: string }>> }
 const suit = (name: string, era: string, place: string, glow: string, wears: Suit['wears']): Suit => ({ ...old('top', name, era, place, 'suit', 'plain', wears.bottom?.ink || ink(K, W, W)), glow, wears })
 const RED = '#a80d1e', GREY = ink('#b9b4ad', K, '#8f8a84'), FEET = { cut: 'feet', ink: ink(W, K, K) }, BELT = { cut: 'liftbelt', ink: ink(BROWN, WHITE, GOLD) }, TEAM = ink(RED, GOLD, GOLD)
 /** S+: the bodybuilders of Vietnam: the pros, a world champion eight times over, a champion who repairs the machines of his own gym. Board shorts above the knee for physique, black posing shorts for
@@ -165,8 +168,8 @@ export const PRO: Record<string, Suit> = {
   proboard: suit('Pro physique stage', '2020s', 'Vietnam', GOLD, { bottom: { cut: 'board', ink: TEAM, print: 'splash' }, shoes: FEET }),
   proclassic: suit('Pro classic stage', '2020s', 'Vietnam', '#7cc7f2', { bottom: { cut: 'posingshorts', ink: ink(K, W, GOLD) }, shoes: FEET, extra: { cut: 'medal', ink: TEAM } }),
   proteam: suit('Vietnam team tracksuit', '2020s', 'Vietnam', '#ffb27a', { top: { cut: 'track', ink: TEAM }, bottom: { cut: 'trackpants', ink: TEAM }, shoes: { cut: 'runner', ink: ink(WHITE, RED, RED) }, extra: { cut: 'medal', ink: TEAM } }),
-  world: suit('Eight-time world champion', '2001–2026', 'Vietnam', GOLD, { bottom: { cut: 'posing', ink: ink('#1f3a9a', GOLD, GOLD) }, shoes: FEET, extra: { cut: 'winner', ink: TEAM } }),
-  mechanic: suit('Gym owner and mechanic', '', 'Vietnam', '#b6ff2e', { top: { cut: 'tank', ink: ink('#4d4855', W, GOLD) }, bottom: { cut: 'cargo', ink: ink('#1f3a7a', W, GOLD) }, shoes: { cut: 'wrestler', ink: ink(BROWN, W, GOLD) }, extra: { cut: 'tools', ink: BELT.ink } }),
+  world: { ...suit('Eight-time world champion', '2001–2026', 'Vietnam', GOLD, { bottom: { cut: 'posing', ink: ink('#1f3a9a', GOLD, GOLD) }, shoes: FEET, extra: { cut: 'winner', ink: TEAM } }), as: { tall: 0.84 } },
+  mechanic: { ...suit('Gym owner and mechanic', '', 'Vietnam', '#b6ff2e', { top: { cut: 'stringer', ink: ink('#4d4855', W, GOLD) }, bottom: { cut: 'shortshorts', ink: ink('#1f3a7a', W, GOLD) }, shoes: { cut: 'lowtop', ink: ink(BROWN, W, GOLD) }, extra: { cut: 'tools', ink: BELT.ink } }), as: { tall: 0.84, hair: 'bald', huge: true } },
 }
 /** SS+: the culprit of a detective story before the reveal, all shadow but for two eyes and a grin; what the lifters of
  *  the golden age wore in the gym and on stage; and seven Asian titles in a row. People's names and faces are theirs, so
@@ -211,6 +214,16 @@ export function itemOf(id: unknown, body?: Who): Item | null {
   if (!base || (body && base.who && base.who !== body)) return null
   if (h) return { ...h, id, rarity: suit ? (Object.hasOwn(PRO, id) ? 'pro' : 'secret') : anime ? 'epic' : 'legend' }
   return { ...base, id, cut: c, print, ink: INKS[i]!, rarity: INKS[i]!.to ? 'epic' : base.rare || FANCY.includes(print) ? 'rare' : 'common' }
+}
+
+/** The overall gym rank that anime, S+ and SS+ clothes ask for before they go on. They can be drawn and kept without it. */
+const NEEDS = { anime: 'gold', pro: 'ruby', secret: 'diamond' } as const
+export const needOf = (i: Pick<Item, 'id' | 'rarity'>): Tier | null =>
+  i.rarity === 'pro' || i.rarity === 'secret' ? NEEDS[i.rarity] : Object.hasOwn(ANIME, i.id) ? NEEDS.anime : null
+/** The rank still missing to put an item on, or null when it can be worn. */
+export const lockOf = (i: Pick<Item, 'id' | 'rarity'>, rank: Rank | undefined): Tier | null => {
+  const need = needOf(i)
+  return need && (rank?.index ?? 0) < TIERS.indexOf(need) ? need : null
 }
 
 const fits = (o: Cut, slot: Slot, body: Who) => o.slot === slot && (!o.who || o.who === body)

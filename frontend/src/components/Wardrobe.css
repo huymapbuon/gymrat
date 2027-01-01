@@ -25,3 +25,7 @@
 .wd-set.none .lifter{background:var(--surface-2)}
 .wd-set.none .lifter>*{filter:brightness(0);opacity:.5}
 .wd-item[aria-checked=true]{border-color:var(--acc)}
+.wd-lock{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-style:normal;font-weight:800}
+.wd-item .wd-lock{color:var(--label)}
+.wd-lock svg{width:14px;height:14px}
+.wd-item:has(.wd-lock) .lifter{filter:saturate(.35) brightness(.8)}

@@ -15,7 +15,9 @@ vi.mock('../lib/confetti.ts', () => ({ throwPlates: async () => {} }))
 const ids = ['0025', '0043'], sets = [{ w: 50, r: 8, done: true }]
 const workout = n => ({ id: 'w1', d: todayISO(), start: 1, end: 2, routineId: 'r', entries: ids.slice(0, n).map(id => ({ id, sets })) })
 const week = Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(d => [d, ['r']]))
-const set = (workouts, active = null) => act(() => useStore.setState({ S: { ...JSON.parse(JSON.stringify(DEF)), routines: [{ id: 'r', name: 'A', ex: ids.map(id => ({ id, sets: 1, reps: 8 })) }], week, workouts, active } }))
+// Weighing 40 kg, these lifts are enough for any clothes.
+const weigh = kg => [{ d: todayISO(), w: kg }]
+const set = (workouts, active = null) => act(() => useStore.setState({ S: { ...JSON.parse(JSON.stringify(DEF)), routines: [{ id: 'r', name: 'A', ex: ids.map(id => ({ id, sets: 1, reps: 8 })) }], week, workouts, active, bodyweight: weigh(40) } }))
 const button = text => [...host.querySelectorAll('button')].find(b => b.textContent === text || b.getAttribute('aria-label') === text)
 const S = () => useStore.getState().S
 let root, host
@@ -42,19 +44,20 @@ it('comes up after the workout that finishes the day, and dresses the lifter', (
   expect(host.textContent).toBe('')   // one bag a day
 })
 
-it('shows an outfit that is complete, and puts all of it on', () => {
+it.each([['puts all of it on', 40], ['keeps it locked below the rank it asks for', 120]])('shows an outfit that is complete, and %s', (_, kg) => {
   const day = n => { const d = new Date(); d.setDate(d.getDate() - 20 - n); return d.toISOString().slice(0, 10) }
   const pool = Object.keys(ANIME).filter(id => !id.startsWith('magic'))
   // Everything but one piece is owned, so an anime bag holds that one; the workout id is the seed.
   const own = Object.fromEntries(pool.slice(1).map((v, i) => [day(i), { v, _ts: 1 }]))
   const id = Array.from({ length: 200 }, (_, i) => 'x' + i).find(x => drawItem(`${todayISO()}:${x}`, 'male', pool.slice(1)) === pool[0])
   set([{ ...workout(2), id }])
-  act(() => useStore.setState({ S: { ...S(), bags: own } }))
+  act(() => useStore.setState({ S: { ...S(), bags: own, bodyweight: weigh(kg) } }))
   act(() => useUI.setState({ bag: true }))
   act(() => root.render(<MysteryBag />))
   act(() => button('Tap to open').click())
   for (let i = 0; i < 6; i++) act(() => vi.advanceTimersByTime(500))
   expect(host.textContent).toContain('Set complete')
+  if (kg > 100) { expect(host.textContent).toContain('Needs Gold rank'); expect(button('Wear the set')).toBeUndefined(); return }
   act(() => button('Wear the set').click())
   expect(S().lifter).toMatchObject({ top: 'dojo-top', bottom: 'dojo-bottom', shoes: 'dojo-shoes', extra: 'dojo-extra' })
 })

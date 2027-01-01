@@ -2,12 +2,12 @@
 // between the parts. It stands at ease; lib/lifter.ts turns ranks and body fat into its widths, and
 // muscle lines are only there on someone lean enough to show them.
 import { useEffect, useRef } from 'react'
-import { buildOf } from '../lib/lifter.ts'
+import { CHAMPION, buildOf } from '../lib/lifter.ts'
 import { brush, limb, lock } from '../lib/ink.ts'
-import { wornSet } from '../lib/wardrobe.ts'
+import { ANIME, itemOf, wornSet } from '../lib/wardrobe.ts'
 import { Armgear, Backgear, Headgear, Legwear, Neckwear, Shoe, Waistgear, isHat, tallShoe } from './Footwear.jsx'
 import { Bottom, CoatBack, HoodBack, Shoulders, Sleeve, Top, covers, hangOf, topOf, suitOf, wearOf } from './Garments.jsx'
-import { B, CREAM, Cel, INK, Ink, L, Line, O, RED, PRINT, Skin, both, circles, mix, outline, pair, step } from './lifter-pen.jsx'
+import { B, CREAM, Cel, INK, Ink, L, Line, O, RED, PRINT, Skin, both, circles, mix, outline, pair, r1, step } from './lifter-pen.jsx'
 
 /* ---- hair, in the head's own box: it looks to the left, the crown is near 58 6, the ear at 64 56.
    `back` hangs behind the body, `over` falls in front of it. ---- */
@@ -136,18 +136,21 @@ const Emote = ({ mood }) => mood === 'miss' || mood === 'hungry'
       : <><Ink d="M66 0H110Q108 18 94 18H82Q68 18 66 0Z" /><Ink c={RED} d="M68 4H108V8H69Z" />{[78, 88, 98].map(x => <Line key={x} d={`M${x} -5q-4 -4 0 -8t0 -7`} strokeWidth="2.600" />)}</>}</Cel></g>
   : (EMOTE[mood] || []).map(([d, x, y, k], i) => <g key={i} transform={`translate(${x} ${y}) scale(${k})`}><g className="lf-emo" style={{ animationDelay: i * .45 + 's' }}><path d={d} transform="translate(3 3)" fill={INK} /><path d={d} fill={CREAM} />{d === FLAME && <path d={d} transform="translate(1 6) scale(.5)" fill={RED} />}</g></g>)
 
-function Body({ look, s, pose, mood, label, bell, aura }) {
+function Body({ look: picked, s: shape, pose, mood, label, bell, aura }) {
+  const suit = suitOf(picked), full = !suit && wornSet(picked), as = picked.body === 'male' && suit?.suit.as, look = as?.hair ? { ...picked, hair: as.hair } : picked
+  // Champions' clothes come with the body of one.
+  const s = suit ? CHAMPION[as?.huge ? 'huge' : itemOf(picked.top).rarity] : full && ANIME[picked.top] ? CHAMPION.anime : shape
   const w = look.body === 'female', f = s.fat, { sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, cut } = buildOf(s, look.body)
   const tone = m => cut * step(.02, .75, m), arms = (s.biceps + s.triceps) / 2, abs = tone((s.chest + s.back) / 2)
-  const hold = pose === 'hold', suit = suitOf(look), culprit = look.top === 'shadow', worn = suit || { top: wearOf(look.top, look.body), bottom: wearOf(look.bottom, look.body), shoes: wearOf(look.shoes, look.body), extra: wearOf(look.extra, look.body) }
-  const torso = [[nk, 62], [nk + 1, 92 - trap], [mix(nk, sh, .5), 101 - trap * .55], [sh - aw * .7, 106], [ch + 1, 140], [ch, 156], [mix(ch, wa, .7), 188], [wa, 212], [be, 240], [hi, 268], [hi + 1, 292]]
+  const hold = pose === 'hold', culprit = look.top === 'shadow', worn = suit || { top: wearOf(look.top, look.body), bottom: wearOf(look.bottom, look.body), shoes: wearOf(look.shoes, look.body), extra: wearOf(look.extra, look.body) }
+  const torso = [[nk, 62], [nk + 1, 92 - trap], [mix(nk, sh, .5), 101 - trap * .55], [sh - aw * .7, 106], [ch + 1, 140], [ch, 156], [mix(ch, wa, s.taper ? .58 : .7), 188], [wa, 212], [be, 240], [hi, 268], [hi + 1, 292]]
   const X = y => { const i = torso.findIndex(p => p[1] >= y), a = torso[i - 1], b = torso[i]; return mix(a[0], b[0], (y - a[1]) / (b[1] - a[1])) }
 
   // The bone of each arm from shoulder to wrist, then its width outside and inside. The far hand rests in
   // the pocket; `hold` brings both to the middle.
   const ax = sh - aw, ex = Math.max(sh - fw * .3, be * .93 + fw + 2, wa + fw + 3) + (hold ? 6 : 0), wx = Math.max(ex - 3 * arms, hi + wr + 1)
   const pocket = k => !hold && k > 0
-  const EX = k => ex + (pocket(k) ? 15 : 0), WX = k => (pocket(k) ? hi - 3 : wx), WY = k => (pocket(k) ? 262 : 258)
+  const EX = k => ex + (pocket(k) ? (s.taper ? 9 : 15) : 0), WX = k => (pocket(k) ? hi - 3 : wx), WY = k => (pocket(k) ? 262 : 258)
   const bone = (k, l) => limb(l.map(([x, y, out, inn]) => [k * x, y, k > 0 ? out : inn, k > 0 ? inn : out]))
   const upper = e => [[ax - aw * .75, 99, aw * .3, aw * .5], [ax - aw * .1, 107, aw * .82, aw * .9], [ax + aw * .05, 124, aw * 1.08, aw], [mix(ax, e, .4), 146, aw * mix(.96, .92, arms), aw * mix(.96, 1.02, arms)], [mix(ax, e, .68), 166, aw * mix(.88, .92, arms), aw * mix(.9, 1.02, arms)], [e, 196, fw * .95, fw * .95]]
   const armS = k => { const e = EX(k), x = WX(k), y = WY(k); return bone(k, hold ? [...upper(e), [e, 206, fw * .7, fw * .7]] : [...upper(e), [mix(e, x, .28), 214, fw * 1.16, fw * 1.04], [mix(e, x, .7), mix(196, y, .72), fw * .86, fw * .84], [x, y, wr, wr]]) }
@@ -169,11 +172,12 @@ function Body({ look, s, pose, mood, label, bell, aura }) {
   const bones = [[legX, 262, th * .8], [legX, 300, th], [mix(legX, foot, .7), 362, mix(th, kn, .62)], [foot - 1, 398, kn], [foot, 412, kn * .92], [foot + 1, 436, calf], [foot + 1, 458, calf * .84], [foot, 492, calf * .5 + 1], [foot, 530, calf * .5 + 1]]
   const along = n => y => { const i = Math.max(1, bones.findIndex(b => b[1] >= y)), a = bones[i - 1], b = bones[i]; return mix(a[n], b[n], (y - a[1]) / (b[1] - a[1])) }
 
-  const set = aura && (suit ? { c: suit.suit.glow } : wornSet(look)), topCut = topOf(worn.top), g = { w, f, s, hold, sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, ax, X, EX, WX, WY, bone, pocket, legX, foot, lx: along(0), lw: along(2) }
+  const set = aura && (suit ? { c: suit.suit.glow } : full), topCut = topOf(worn.top), g = { w, f, s, hold, sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, ax, X, EX, WX, WY, bone, pocket, legX, foot, lx: along(0), lw: along(2) }
   const shoes = (k, over) => culprit ? over && <Cel w={3.5} d={outline([[-10, 496], [-12, 516], [-10, 528]].map(([x, y]) => [k * (foot + x), y]), [[-10, 528], [26, 528]].map(([x, y]) => [k * (foot + x), y]), [[26, 528], [25, 518], [13, 509], [10, 496]].map(([x, y]) => [k * (foot + x), y]))} /> : (tallShoe(worn.shoes) && !covers(worn.bottom)) === over && <Shoe g={g} w={worn.shoes} k={k} white={look.bottom === 'whiteshorts' || look.bottom === 'joggers'} />
   const legwear = over => worn.extra && covers(worn.bottom) !== over && <Legwear g={g} w={worn.extra} />
   const pec = mix(3, 9, tone(s.chest)), H = HAIR[look.hair], HT = 'translate(1 -3) scale(-.88 .88) translate(-54 0)', hat = isHat(worn.extra)
-  return <>{set && <Aura c={set.c} />}<Skin.Provider value={culprit ? SHADE : PRINT}><g className="lf-body">
+  // Shorter only where the whole of him is seen: the closer crops are cut for one height.
+  return <>{set && <Aura c={set.c} />}<g transform={as && aura ? `translate(0 ${r1(528 * (1 - as.tall))}) scale(${as.tall})` : undefined}><Skin.Provider value={culprit ? SHADE : PRINT}><g className="lf-body">
     {H.back && !culprit && !(hat && HIGH.includes(look.hair)) && worn.extra?.cut !== 'mask' && <g className="lf-head"><g transform={HT}>{H.back}</g></g>}
     {worn.extra && <Backgear g={g} w={worn.extra} />}{topCut?.coat && <CoatBack g={g} w={worn.top} />}
     {topCut?.hood && <HoodBack nk={nk} w={worn.top} />}
@@ -202,7 +206,7 @@ function Body({ look, s, pose, mood, label, bell, aura }) {
     {worn.extra && <Neckwear g={g} w={worn.extra} />}
     <g className="lf-head"><g transform={HT}><Head look={look} worn={worn.extra} woman={w} f={f} mood={mood} culprit={culprit} />{!hat && !culprit && H.over}</g></g>
     {hold && <>{both(reach)}<Held label={label} bell={bell} />{both(grip)}</>}
-  </g></Skin.Provider><Emote mood={mood} /></>
+  </g></Skin.Provider><Emote mood={mood} /></g></>
 }
 
 const BOX = { full: '-125 -44 250 576', knee: '-125 -44 250 430', bust: '-125 -44 250 320', head: '-62 -32 124 128', face: '-64 -34 192 150', legs: '-125 240 250 292', chest: '-90 84 180 200', feet: '-64 428 128 108', shin: '-75 352 150 184', waist: '-96 176 192 130', hand: '-116 156 116 166', hat: '-76 -46 152 150' }

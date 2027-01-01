@@ -6,17 +6,18 @@ import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { throwPlates } from '../lib/confetti.ts'
+import { gymRanks } from '../lib/gym-rank.ts'
 import { lookOf, shapeOf } from '../lib/lifter.ts'
 import { vibrate } from '../lib/sound.js'
 import { todayISO } from '../lib/format.ts'
-import { ODDS, closedBags, dress, itemOf, openBag, ownedItems, setWith, setsOf } from '../lib/wardrobe.ts'
+import { ODDS, closedBags, dress, itemOf, lockOf, openBag, ownedItems, setWith, setsOf } from '../lib/wardrobe.ts'
 import { tl } from '../lib/local-build.js'
 import { cropOf, tryOn } from './Footwear.jsx'
 import BagArt from './BagArt.jsx'
 import { Beams, Rays, Smoke, dust, still } from './HallOfFame.jsx'
 import Lifter from './Lifter.jsx'
 import { itemFrom, itemLook, itemName } from './item-name.js'
-import { RARITY, SetPips } from './Wardrobe.jsx'
+import { Lock, RARITY, SetPips } from './Wardrobe.jsx'
 import { Button } from './ui.jsx'
 import './HallOfFame.css'
 import './MysteryBag.css'
@@ -39,7 +40,7 @@ export default function MysteryBag() {
   const asked = useUI(s => s.bag)
   const count = S.workouts?.length || 0, active = !!S.active
   const was = useRef({ count, active })
-  const [got, setGot] = useState(null)   // what came out: { item, shape }
+  const [got, setGot] = useState(null)   // what came out: { item, shape, need: the rank it is still locked behind }
   const [step, setStep] = useState(0)    // 0 closed, then the light climbing, OUT the shadow and the piece
   useEffect(() => {
     const before = was.current
@@ -68,7 +69,8 @@ export default function MysteryBag() {
     if (got || !days.length) return
     let id
     update(s => { id = openBag(s, days[0], look.body) })
-    setGot({ item: itemOf(id), shape: shapeOf(S) })
+    const item = itemOf(id)
+    setGot({ item, shape: shapeOf(S), need: lockOf(item, gymRanks(S)?.overall) })
     setStep(still() ? OUT : 1)
   }
   const leave = wear => {
@@ -104,7 +106,8 @@ export default function MysteryBag() {
           <div className="moment-name">{itemName(got.item)}</div>
           {[itemLook(got.item), itemFrom(got.item)].filter(Boolean).map(l => <div key={l} className="small">{l}</div>)}
           {set && <div className="bag-set"><b>{tl(set.name)}</b><SetPips set={set} /></div>}
-          <div className="bag-btns"><Button onClick={() => leave(false)}>{tl('Keep it')}</Button><Button variant="primary" onClick={() => leave(true)}>{set?.full ? tl('Wear the set') : tl('Put it on')}</Button></div>
+          {got.need && <Lock tier={got.need} long />}
+          <div className="bag-btns"><Button variant={got.need ? 'primary' : 'plain'} onClick={() => leave(false)}>{tl('Keep it')}</Button>{!got.need && <Button variant="primary" onClick={() => leave(true)}>{set?.full ? tl('Wear the set') : tl('Put it on')}</Button>}</div>
         </div>
       </div>
       <div className="hof-flash" />

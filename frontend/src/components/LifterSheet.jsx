@@ -8,7 +8,8 @@ import { lengthUnitOf } from '../lib/measurements.js'
 import { BEARDS, BOTTOMS, EXTRAS, FACES, HAIRS, SHOES, TOPS, bodyFatOf, bodyTypeOf, logBody, lookOf, shapeOf } from '../lib/lifter.ts'
 import { MOOD_TEXT, moodOf } from '../lib/mood.ts'
 import { tl } from '../lib/local-build.js'
-import { dress, itemOf, ownedItems } from '../lib/wardrobe.ts'
+import { gymRanks } from '../lib/gym-rank.ts'
+import { dress, itemOf, lockOf, ownedItems } from '../lib/wardrobe.ts'
 import { cropOf, tryOn } from './Footwear.jsx'
 import Lifter from './Lifter.jsx'
 import { Button, Segmented, Stepper } from './ui.jsx'
@@ -53,7 +54,7 @@ function LifterSheet({ close }) {
   const guess = bodyFatOf(draft), shape = shapeOf(draft, undefined, fat ?? guess?.pct ?? null, fat != null || guess?.source !== 'bmi')
   const set = patch => setLook(l => dress(l, patch))
   const anyOf = list => list[Math.floor(Math.random() * list.length)]
-  const mine = ownedItems(S)
+  const rank = gymRanks(S)?.overall, mine = ownedItems(S).filter(i => !lockOf(i, rank))
   // The free ones, what is worn, and the newest from the bags; the rest is in the wardrobe.
   const wearable = (slot, free) => [...new Set([...(itemOf(look[slot], look.body) ? [look[slot]] : []), ...mine.filter(i => i.slot === slot && itemOf(i.id, look.body)).slice(0, 10).map(i => i.id), ...free])]
   const shuffle = () => set({ hair: anyOf(HAIRS), face: anyOf(FACES), beard: anyOf(BEARDS), top: anyOf(wearable('top', TOPS)), bottom: anyOf(wearable('bottom', BOTTOMS)), shoes: anyOf(wearable('shoes', SHOES)), extra: anyOf(wearable('extra', EXTRAS)) })
