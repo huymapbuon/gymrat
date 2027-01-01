@@ -5,14 +5,16 @@ import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { confirmSheet } from '../sheets.jsx'
-import { DAYS as TOTAL, DELOAD_WEEKS, SPLITS, SPLIT_NAME, WEEK, buildRoutines, cells, endHundred, hundredOf, hundredStatus, kcalFor, noCut, proteinFor, rirOf, startHundred, targetWeight } from '../lib/hundred.ts'
+import { DAYS as TOTAL, DELOAD_WEEKS, SPLITS, SPLIT_NAME, buildRoutines, cells, endHundred, hundredOf, hundredStatus, kcalFor, noCut, proteinFor, rirOf, startHundred, swapDays, targetWeight, weekOf } from '../lib/hundred.ts'
 import { bodyNumbers } from '../lib/energy.ts'
 import { bodyFatOf, lookOf, shapeOf } from '../lib/lifter.ts'
+import { moodOf } from '../lib/mood.ts'
 import { currentSchedule } from '../lib/programmes.js'
-import { DAYS, fmtNum } from '../lib/format.ts'
+import { fmtNum } from '../lib/format.ts'
 import { lastBW } from '../lib/history.ts'
 import { t } from '../lib/i18n.js'
 import { tl } from '../lib/local-build.js'
+import { PlanCard, WeekStrip, suggestedDaySheet } from '../components/HundredWeek.jsx'
 import { bodySheet } from '../components/BodyNumbers.jsx'
 import Icon from '../components/Icon.jsx'
 import Lifter from '../components/Lifter.jsx'
@@ -34,7 +36,7 @@ const SOURCES = [
 
 /** Your lifter as the 100 days aim to leave it: a drawing, not a forecast. */
 const later = (shape, mode) => Object.fromEntries(Object.entries(shape).map(([k, v]) =>
-  [k, k === 'fat' ? Math.max(0, v - (mode === 'cut' ? 0.35 : 0)) : Math.min(1, v + (mode === 'bulk' ? 0.28 : 0.04))]))
+  [k, k === 'fat' || k === 'mass' ? Math.max(0, v - (mode === 'cut' ? 0.35 : 0)) : Math.min(1, v + (mode === 'bulk' ? 0.28 : 0.04))]))
 
 /** Calories, protein and the third number, side by side. */
 const Tiles = ({ items }) => <div className="hd-tiles">{items.map(([icon, value, label]) => <div key={label}><Icon name={icon} /><b>{value}</b><span>{label}</span></div>)}</div>
@@ -59,14 +61,6 @@ function Climb({ beginner }) {
   </div>
 }
 
-function Week({ split }) {
-  const on = Object.fromEntries(WEEK[split])
-  const { routines } = buildRoutines('cut', split)
-  const by = Object.fromEntries(WEEK[split].map(([d], i) => [d, routines[i]]))
-  return <div className="hd-week">{[1, 2, 3, 4, 5, 6, 0].map(d => <div key={d} className={on[d] ? 'on' : ''}>
-    <span>{t(DAYS[d])}</span><Icon name={by[d]?.emoji || 'moon'} /><small>{by[d] ? by[d].name.replace('Full Body', 'Full') : tl('Rest')}</small></div>)}</div>
-}
-
 const Why = () => <details className="card hd-why">
   <summary>{tl('Based on these studies')}<Icon name="chevronDown" className="chev" /></summary>
   <ul>{SOURCES.map(([who, what, url]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{who}</a><span className="small muted">{tl(what)}</span></li>)}</ul>
@@ -79,27 +73,32 @@ function Pick({ S }) {
   const mine = currentSchedule(S), days = mine.sequence ? 0 : Object.keys(mine.days || {}).length
   const [picked, setMode] = useState(null)
   const [split, setSplit] = useState(() => Math.max(3, Math.min(6, days || 4)))
+  const [moved, setMoved] = useState(null) // the suggested week with its days moved about
   const [beginner, setBeginner] = useState(false)
   const mode = picked === 'cut' && ban ? null : picked
+  const week = split === 'own' ? null : moved || weekOf(split)
+  const built = mode && week && buildRoutines(mode, split, beginner, week)
+  const by = built && Object.fromEntries(Object.entries(built.days).map(([d, [id]]) => [d, [built.routines.find(r => r.id === id)]]))
+  const choose = v => { setSplit(v); setMoved(null) }
   const look = lookOf(S), shape = shapeOf(S)
   const w = lastBW(S)?.w || null
   const kcal = mode && kcalFor(mode, body), protein = mode && proteinFor(mode, body.weightKg, bodyFatOf(S)?.pct ?? null), target = mode && targetWeight(mode, w, S.unit, body)
   const start = () => {
-    update(s => { startHundred(s, { mode, split, beginner, w, energy: body }) })
+    update(s => { startHundred(s, { mode, split, week, beginner, w, energy: body }) })
     useUI.getState().toast(tl('Day 1. Go!'))
     window.scrollTo(0, 0)
   }
   return <>
     <div className="hd-modes" role="radiogroup" aria-label={tl('Cut or bulk')}>{Object.entries(MODES).map(([id, m]) => <button key={id} type="button" role="radio" aria-checked={mode === id}
       disabled={id === 'cut' && !!ban} className={'hd-mode ' + id} onClick={() => setMode(id)}>
-      <Lifter look={look} shape={later(shape, id)} pose="flex" />
+      <Lifter look={look} shape={later(shape, id)} mood={mode === id ? 'pumped' : undefined} />
       <b>{m.name}</b><span>{id === 'cut' && ban ? tl(ban === 'age' ? 'From 18 on' : 'You are light already') : tl(m.about)}</span></button>)}</div>
     {mode && <>
       <section className="card">
         <h2>{tl('Workouts a week')}</h2>
-        <div className="chips hd-split">{SPLITS.map(n => <button key={n} type="button" className={'chip' + (split === n ? ' on' : '')} aria-pressed={split === n} onClick={() => setSplit(n)}>{n}</button>)}
-          {(days > 0 || mine.sequence) && <button type="button" className={'chip nocap' + (split === 'own' ? ' on' : '')} aria-pressed={split === 'own'} onClick={() => setSplit('own')}>{tl('My plan')}</button>}</div>
-        {split !== 'own' && <><Week split={split} /><p className="small muted hd-name">{SPLIT_NAME[split]}</p></>}
+        <div className="chips hd-split">{SPLITS.map(n => <button key={n} type="button" className={'chip' + (split === n ? ' on' : '')} aria-pressed={split === n} onClick={() => choose(n)}>{n}</button>)}
+          {(days > 0 || mine.sequence) && <button type="button" className={'chip nocap' + (split === 'own' ? ' on' : '')} aria-pressed={split === 'own'} onClick={() => choose('own')}>{tl('My plan')}</button>}</div>
+        {split !== 'own' && <><WeekStrip by={by} restOff onDay={d => suggestedDaySheet(d, by, to => setMoved(swapDays(week, d, to)))} /><p className="small muted hd-name">{SPLIT_NAME[split]} · {tl('Tap a day to change it.')}</p></>}
       </section>
       {split !== 'own' && <section className="card">
         <h2>{tl('How the weight goes up')}</h2>
@@ -136,7 +135,7 @@ function Running({ S, st }) {
   const stop = () => confirmSheet({ title: tl('Stop the 100 days?'), message: tl('Your old plan comes back. Your workouts stay.'), confirmText: tl('Stop'), danger: true, onConfirm: end })
   return <>
     <section className={'hd-stage ' + st.mode}>
-      <Lifter look={look} shape={shapeOf(S)} pose="flex" joy={st.done} />
+      <Lifter look={look} shape={shapeOf(S)} mood={st.done ? 'joy' : moodOf(S)} />
       <div><span>{MODES[st.mode].name}</span><b>{st.done ? tl('Done!') : st.day}</b><span>{st.done ? tl('{0} workouts', trained) : '/ ' + TOTAL}</span></div>
     </section>
     <section className="card">
@@ -150,6 +149,7 @@ function Running({ S, st }) {
       <Road mode={st.mode} weeks={st.weeks} now={st.week} />
       <Button size="sm" variant="ghost" trailingIcon="chevronRight" onClick={() => nav('/meals')}>{tl('What to eat out?')}</Button>
     </section>}
+    {!st.done && <PlanCard S={S} nav={nav} />}
     {h.startW && now && <section className="card">
       <h2>{t('Body weight')}</h2>
       <div className="hd-scale"><span>{fmtNum(h.startW)}</span><b>{fmtNum(now)} {S.unit}{moved ? ` (${moved > 0 ? '+' : '−'}${fmtNum(Math.abs(moved))})` : ''}</b><span>{h.targetW ? '~' + fmtNum(h.targetW) : ''}</span></div>

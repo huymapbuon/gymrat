@@ -1,6 +1,6 @@
 // 100 days of change: a 100 day cut or bulk (views/Hundred.jsx). This fork only.
 //
-//   S.hundred = { mode, startedOn, pid, startW, targetW, own, prev: { targetW, rateGoal } }
+//   S.hundred = { mode, startedOn, pid, startW, targetW, own, prev: { targetW, rateGoal, weekApart } }
 //
 // The training side is an ordinary programme (lib/programmes.js) over the calendar weeks the 100 days
 // touch, 15 or 16 of them, so Home, Plan and the reminders follow it and the plan from before comes
@@ -36,7 +36,7 @@ const LB = 0.45359237
 
 export interface Hundred {
   mode: Mode, startedOn: ISODate, pid: string, startW: number | null, targetW: number | null
-  prev: { targetW: unknown, rateGoal: unknown }
+  prev: { targetW: unknown, rateGoal: unknown, weekApart?: unknown }
 }
 /** What lib/energy.ts knows about this body; null where it cannot tell. */
 export interface Energy { bmr?: number | null, tdee?: number | null, bmi?: number | null }
@@ -86,10 +86,18 @@ function slot([id, cut, bulk, min, max]: Line, mode: Mode, beginner: boolean): R
     : { id, sets, reps: max, repsMin: min, weight: 0, prog: 'double' }
 }
 
+/** The suggested week, weekday to routine key. Moving a day about (swapDays) is the first thing to change in it. */
+export const weekOf = (split: Split): Record<string, string> => Object.fromEntries(WEEK[split])
+/** What is on weekday `a` goes on `b`, and what `b` had goes on `a`. */
+export function swapDays<T>(days: Record<string, T>, a: number, b: number): Record<string, T> {
+  const { [a]: on, [b]: there, ...rest } = days
+  return { ...rest, ...(on !== undefined ? { [b]: on } : {}), ...(there !== undefined ? { [a]: there } : {}) } as Record<string, T>
+}
+
 /** Fresh routines for the split and the weekdays they go on. */
-export function buildRoutines(mode: Mode, split: Split, beginner = false): { routines: Routine[], days: Record<string, string[]> } {
+export function buildRoutines(mode: Mode, split: Split, beginner = false, week = weekOf(split)): { routines: Routine[], days: Record<string, string[]> } {
   const routines: Routine[] = [], days: Record<string, string[]> = {}
-  for (const [weekday, key] of WEEK[split]) {
+  for (const [weekday, key] of Object.entries(week)) {
     const [name, emoji, lines] = ROUTINES[key]!
     const r: Routine = { id: uid(), name, emoji, folder: folderFor(mode), prog: 'double', ex: lines.map(l => slot(l, mode, beginner)) }
     routines.push(r)
@@ -182,16 +190,16 @@ export function noCut(e: Energy | null | undefined, age: number | null): 'age' |
 
 /* ------------------------------------ start and end ------------------------------------ */
 
-export interface StartOptions { mode: Mode, split: Split | 'own', beginner?: boolean, w?: number | null, energy?: Energy | null }
+export interface StartOptions { mode: Mode, split: Split | 'own', week?: Record<string, string>, beginner?: boolean, w?: number | null, energy?: Energy | null }
 
 /** Starts the 100 days (inside store.update). `split: 'own'` keeps the schedule you train by now. */
-export function startHundred(s: State, { mode, split, beginner = false, w = null, energy = null }: StartOptions, today: ISODate = todayISO()): void {
+export function startHundred(s: State, { mode, split, week, beginner = false, w = null, energy = null }: StartOptions, today: ISODate = todayISO()): void {
   if (hundredOf(s)) endHundred(s, today)
   if (s.programme) endProgramme(s, today)
   let schedule: { days?: Record<string, string[]>, sequence?: string[] }
   if (split === 'own') schedule = currentSchedule(s) as typeof schedule
   else {
-    const built = buildRoutines(mode, split, beginner)
+    const built = buildRoutines(mode, split, beginner, week)
     const ids: Record<string, string> = {}
     for (const r of built.routines) {
       // A second round takes the routines of the first one back, with their history, as long as they are as built.
@@ -206,10 +214,16 @@ export function startHundred(s: State, { mode, split, beginner = false, w = null
   saveProgramme(s, { id: pid, name: folderFor(mode), at: Date.now(), weeks, ...schedule })
   startProgramme(s, pid, today)
   const targetW = w ? targetWeight(mode, w, s.unit, energy) : null
-  const h: Hundred = { mode, startedOn: today, pid, startW: w || null, targetW, prev: { targetW: s.targetW ?? null, rateGoal: s.rateGoal ?? null } }
+  const h: Hundred = { mode, startedOn: today, pid, startW: w || null, targetW, prev: { targetW: s.targetW ?? null, rateGoal: s.rateGoal ?? null, weekApart: s.weekApart ?? null } }
   s.hundred = h
   s.rateGoal = rateFor(mode)
   if (targetW) s.targetW = targetW
+}
+
+/** Moves a weekday's sessions to another one while it runs (inside store.update); two busy days trade places. */
+export function moveDay(s: State, a: number, b: number): void {
+  s.week = swapDays(s.week || {}, a, b)
+  s.weekApart = swapDays((s.weekApart || {}) as Record<string, true>, a, b)
 }
 
 /** Ends it: the plan, the goal weight and the weekly rate from before come back, unless you changed them since. */
@@ -219,5 +233,6 @@ export function endHundred(s: State, today: ISODate = todayISO()): void {
   deleteProgramme(s, h.pid, today)
   if (h.targetW && s.targetW === h.targetW) s.targetW = h.prev?.targetW ?? null
   if (JSON.stringify(s.rateGoal) === JSON.stringify(rateFor(h.mode))) s.rateGoal = h.prev?.rateGoal ?? null
+  s.weekApart = h.prev?.weekApart ?? null
   s.hundred = null
 }

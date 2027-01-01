@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { DELOAD_WEEKS, SPLITS, WEEK, buildRoutines, cells, endHundred, hundredStatus, kcalFor, noCut, proteinFor, startHundred, targetWeight, weeksFor, type Mode } from './hundred.ts'
+import { DELOAD_WEEKS, SPLITS, WEEK, buildRoutines, cells, endHundred, hundredStatus, kcalFor, moveDay, noCut, proteinFor, startHundred, swapDays, targetWeight, weekOf, weeksFor, type Mode } from './hundred.ts'
 import { EXIDX } from './exercises.ts'
-import { programmeStatus } from './programmes.js'
+import { programmeSlot, programmeStatus } from './programmes.js'
 import { effectiveRoutineIds } from './history.ts'
 import { buildPlannedEntry } from './session-start.js'
 import type { State } from '../types/model.ts'
@@ -111,6 +111,37 @@ describe('the 100 days', () => {
     const on = (d: string) => (buildPlannedEntry({ ...s, active: { id: 'a', d, entries: [] } } as never, cfg as never, r as never, {}) as { target: { weight: number, reps: number } }).target
     expect(on(plus(MON, 7))).toMatchObject({ weight: 80, reps: 8 })
     expect(on(plus(MON, 35)).weight).toBeLessThan(80)
+  })
+})
+
+describe('a week of your own', () => {
+  it('moves a day to a rest day, and two busy days trade places', () => {
+    expect(swapDays({ 1: 'a', 2: 'b' }, 1, 3)).toEqual({ 3: 'a', 2: 'b' })
+    expect(swapDays({ 1: 'a', 2: 'b' }, 1, 2)).toEqual({ 2: 'a', 1: 'b' })
+    expect(swapDays({ 1: 'a' }, 1, 1)).toEqual({ 1: 'a' })
+  })
+  it('starts on the days as moved', () => {
+    const s = profile()
+    startHundred(s, { mode: 'cut', split: 3, week: swapDays(weekOf(3), 5, 0) }, MON)
+    expect(Object.keys(s.week!)).toEqual(['0', '1', '3'])
+    expect(s.routines.find(r => r.id === [s.week![0]].flat()[0])!.name).toBe('Full Body C')
+  })
+  it('keeps the light weeks for a workout added on the way, and drops them for one taken off', () => {
+    const s = profile(), week6 = plus(MON, 35)
+    startHundred(s, { mode: 'cut', split: 4 }, MON)
+    const off = [s.week![1]].flat()[0]!
+    expect(programmeSlot(s, 'mine', '0025', week6)).toBeNull()
+    s.week![1] = ['mine']
+    expect(programmeSlot(s, 'mine', '0025', week6)).toMatchObject({ deload: true })
+    expect(programmeSlot(s, off, '0025', week6)).toBeNull()
+  })
+  it('gives the old plan back whole after days were moved', () => {
+    const s = profile({ weekApart: { 2: true } })
+    startHundred(s, { mode: 'cut', split: 'own' }, MON)
+    moveDay(s, 2, 4)
+    expect([s.week, s.weekApart]).toEqual([{ 4: ['mine'] }, { 4: true }])
+    endHundred(s)
+    expect([s.week, s.weekApart]).toEqual([{ 2: ['mine'] }, { 2: true }])
   })
 })
 

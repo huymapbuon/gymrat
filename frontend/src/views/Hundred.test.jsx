@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { MemoryRouter } from 'react-router-dom'
 import Hundred from './Hundred.jsx'
 import { useStore } from '../store/useStore.js'
+import { useUI } from '../store/useUI.js'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 let root, box
@@ -44,4 +45,33 @@ it('keeps your own schedule when asked to', async () => {
   await click(button('Start day 1'))
   expect(S().week).toEqual({ 2: ['mine'] })
   expect(S().routines).toHaveLength(1)
+})
+// The sheets live in the app shell, so the top one is drawn on its own here.
+const inSheet = async fn => {
+  const el = document.body.appendChild(document.createElement('div')), r = createRoot(el)
+  await act(async () => r.render(<MemoryRouter>{useUI.getState().sheets.at(-1).render(() => {})}</MemoryRouter>))
+  await fn(el)
+  await act(async () => r.unmount()); el.remove()
+}
+const label = (el, text) => [...el.querySelectorAll('button')].find(b => b.getAttribute('aria-label')?.startsWith(text))
+it('moves a suggested day before the start', async () => {
+  await render()
+  await click(button('CUT'))
+  await click(button('3'))
+  await click(label(box, 'Friday'))
+  await inSheet(el => click(label(el, 'Sunday')))
+  await click(button('Start day 1'))
+  expect(Object.keys(S().week)).toEqual(['0', '1', '3'])
+})
+it('moves a day and adds a workout of your own while it runs', async () => {
+  await render()
+  await click(button('CUT'))
+  await click(button('3'))
+  await click(button('Start day 1'))
+  await click(label(box, 'Monday'))
+  await inSheet(el => click(label(el, 'Tuesday')))
+  expect(Object.keys(S().week)).toEqual(['2', '3', '5'])
+  await click(label(box, 'Sunday'))
+  await inSheet(el => click([...el.querySelectorAll('.menu-item')].find(x => x.textContent.includes('Make a new workout'))))
+  expect(S().routines.find(r => r.id === S().week[0][0])).toMatchObject({ folder: '100 ngày cut', ex: [] })
 })

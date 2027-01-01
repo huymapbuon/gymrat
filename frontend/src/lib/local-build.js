@@ -358,6 +358,15 @@ const VI = {
   'Today': 'Hôm nay',
   'reps left': 'rep chừa lại',
   'Stop the 100 days': 'Dừng 100 ngày',
+  'Move to': 'Chuyển sang',
+  'Change exercises, sets and reps after you start.': 'Bắt đầu rồi vẫn đổi được bài, set và rep.',
+  'Change exercises, sets, reps': 'Sửa bài, set, rep',
+  'Another workout, or rest': 'Đổi buổi khác hoặc nghỉ',
+  'Pick a workout': 'Chọn buổi tập',
+  'Make a new workout': 'Tạo buổi mới',
+  'My week': 'Lịch tập',
+  'Change my loop in Plan': 'Sửa vòng tập',
+  'Tap a day to change it.': 'Chạm vào ngày để chỉnh.',
 }
 
 /** A fork-only string in Vietnamese, English for every other language. */

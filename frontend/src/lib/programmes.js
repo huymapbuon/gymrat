@@ -319,7 +319,9 @@ export function programmeChip(S, today = todayISO()) {
 export function programmeSlot(S, rid, exId, iso = todayISO()) {
   const st = programmeStatus(S, iso)
   if (!st || !st.current || !rid) return null
-  if (!programmeRoutineIds(S, st.programme).includes(rid)) return null
+  // The 100 days (lib/hundred.ts) run on the plan as it is now: you can change its days on the way.
+  const plan = S.hundred?.pid === st.programme.id ? currentSchedule(S) : st.programme
+  if (!programmeRoutineIds(S, plan).includes(rid)) return null
   const w = st.current
   const own = w.t?.[`${rid}:${exId}`] || w.t?.[exId] || {}
   const pct = own.pct != null ? own.pct : null

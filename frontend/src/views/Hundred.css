@@ -13,10 +13,18 @@
 .hd-split{margin-bottom:12px}
 .hd-split .chip{min-width:44px;justify-content:center}
 .hd-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.hd-week div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border-radius:10px;background:var(--surface-2);font-size:var(--fs-caption);opacity:.55}
+.hd-week button{min-width:0;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:10px;background:var(--surface-2);font-size:var(--fs-caption);opacity:.55}
 .hd-week .on{opacity:1;background:var(--acc);color:var(--on-acc);font-weight:800}
 .hd-week .ico,.hd-week svg{width:20px;height:20px}
-.hd-week small{font-size:.6875rem;line-height:1.15;min-height:2.3em;display:flex;align-items:center}
+.hd-week small{font-size:.6875rem;line-height:1.15;height:2.3em;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.hd-move{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.hd-move button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;border-radius:10px;background:var(--surface-2);color:inherit;font:inherit;font-size:var(--fs-footnote);font-weight:700}
+.hd-move button:disabled{background:var(--acc);color:var(--on-acc)}
+.hd-move .ico,.hd-move svg{width:18px;height:18px}
+.hd-ex{list-style:none;margin:8px 0 0;padding:0}
+.hd-ex li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:var(--hair) solid var(--sep)}
+.hd-ex b{font-weight:600}
+.hd-ex span{flex:none;color:var(--label-2)}
 .hd-name,.hd-note{text-align:center}
 .hd-climb{display:flex;align-items:flex-end;gap:6px;height:112px;margin-top:12px}
 .hd-climb div{flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:6px 0;border-radius:10px 10px 4px 4px;background:var(--surface-3);font-weight:800;font-size:var(--fs-footnote)}
