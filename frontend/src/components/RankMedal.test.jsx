@@ -9,7 +9,7 @@ const svg = props => renderToStaticMarkup(<RankMedal tier="gold" division="II" {
 
 describe('a lift medal', () => {
   it('draws every kit, at the lowest tier and the highest', () => {
-    for (const kit of [...KITS, 'tower']) for (const tier of ['wood', 'challenger']) expect(svg({ kit, tier, load: 60 }), kit).not.toMatch(/NaN|undefined/)
+    for (const kit of [...KITS, 'tower', 'tree', 'peak', 'planet']) for (const tier of ['wood', 'challenger']) expect(svg({ kit, tier, load: 60 }), kit).not.toMatch(/NaN|undefined/)
     expect(new Set(KITS.map(kit => svg({ kit }).replace(/id="[^"]*"/g, ''))).size).toBe(KITS.length)
   })
   it('puts the kilos in one place and one size, whatever the kit', () => {

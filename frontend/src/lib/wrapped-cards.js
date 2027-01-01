@@ -12,6 +12,10 @@ import { MUSCLE_NAME, levelsOf } from './muscles.ts'
 import { fmtDate, fmtDur, fmtNum, exerciseNameText, DAYN, MONTHS_LONG, MONTHS } from './format.ts'
 import { shownWeight, exUnitOf } from './ex-unit.js'
 import { t, tn, tnf, dateLocale } from './i18n-core.ts'
+import { LOCAL, tl } from './local-build.js'
+import { walkYear } from './walk-club.ts'
+import { climbLines, fmtHeight } from './walk-words.js'
+import { distLabel, distUnitOf, toDist } from './distance.js'
 import { FORMATS, drawBrand, roundRect, mixColor } from './card-draw.js'
 import { wrapText, fitSize, mapColors, drawView, drawCardBase, drawText, drawIcon, TROPHY, CARD_FONT } from './workout-card.js'
 
@@ -114,6 +118,17 @@ export function wrappedCards(st, S) {
   if (st.volume > 0) {
     const v = volumeParts(st.volume, st.unit)
     cards.push({ id: 'volume', kicker: t('Heavy lifting'), big: v.value, unit: v.unit, bigKind: 'number', title: t('Lifted in total'), lines: [comparisonLine(comparisonFor(st.volumeKg))].filter(Boolean) })
+  }
+
+  const walk = LOCAL && walkYear(S, y)
+  if (walk) {
+    const unit = distUnitOf(S), d = toDist(walk.km, unit), climb = climbLines(walk.up)
+    cards.push({
+      id: 'walk', kicker: tl('Walking'), big: nf(d, d < 10 ? 1 : 0), num: d, unit: distLabel(unit), bigKind: 'number', title: tl('On foot this year'),
+      lines: [tl('{0} minutes of walking', nf(walk.min)),
+        ...(walk.been.length ? [tl('Reached on foot: {0}', walk.been.map(p => tl(p.name)).join(', '))] : []),
+        ...(walk.up >= 1 ? [tl('Climbed {0}!', fmtHeight(walk.up)) + (climb.passed ? ' ' + climb.passed + '.' : '')] : [])],
+    })
   }
 
   if (st.streak.weeks > 0) {

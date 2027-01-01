@@ -1,6 +1,6 @@
 // The last planned set of a lift ticked at its reps, heavier than ever: its medal slides in with the
 // new kilos on and goes by itself, so the rest timer and the next set stay in reach. Rules in
-// lib/weight-notch.ts. A walk ticked gets the same card with what it climbed (lib/walk-club.ts). The full stop of a whole plate is PlateUp.jsx.
+// lib/weight-notch.ts. A walk ticked gets the same card with what it climbed and how far the trip is (lib/walk-club.ts). The full stop of a whole plate is PlateUp.jsx.
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { fmtNum } from '../lib/format.ts'
@@ -10,9 +10,9 @@ import { gymRanks, tierFor } from '../lib/gym-rank.ts'
 import { liftOf } from '../lib/strength-level.js'
 import { bestNotch, entryNotch } from '../lib/weight-notch.ts'
 import { tl } from '../lib/local-build.js'
-import { isWalk, walkOf, walkTier, walkTotals } from '../lib/walk-club.ts'
-import { distUnitOf, fmtDist } from '../lib/distance.js'
-import { climbLines } from './WalkMedals.jsx'
+import { isWalk, landmarksAt, tripAt, walkOf, walkTier, walkTotals } from '../lib/walk-club.ts'
+import { climbLines, fmtKm } from '../lib/walk-words.js'
+import PlaceScene from './PlaceScene.jsx'
 import RankMedal from './RankMedal.jsx'
 import { shortName } from './GymRank.jsx'
 
@@ -26,7 +26,7 @@ export default function NotchUp() {
   useEffect(() => {
     if (!active) { seen.current = null; return }
     const fresh = seen.current?.start !== active.start
-    if (fresh) seen.current = { start: active.start, mark: {}, walked: 0 }
+    if (fresh) seen.current = { start: active.start, mark: {}, walked: 0, km: 0 }
     const mark = seen.current.mark, news = []
     for (const e of active.entries || []) {
       const n = entryNotch(S, e)
@@ -41,8 +41,9 @@ export default function NotchUp() {
     // A walk ticked: what this workout has climbed so far, or how far it went when it was flat.
     const now = { min: 0, km: 0, up: 0 }
     for (const e of active.entries || []) if (isWalk(S, e)) { const w = walkOf(e); now.min += w.min; now.km += w.km; now.up += w.up }
-    if (!fresh && now.min > seen.current.walked) news.push({ id: 'walk', mark: now.min, walk: now, total: walkTotals(S) })
+    if (!fresh && now.min > seen.current.walked) news.push({ id: 'walk', mark: now.min, walk: now, total: walkTotals(S), from: seen.current.km })
     seen.current.walked = Math.max(seen.current.walked, now.min)
+    seen.current.km = Math.max(seen.current.km, now.km)
     if (news.length) setQueue(q => [...q, ...news])
   }, [S, active])
   const n = queue[0]
@@ -60,13 +61,17 @@ export default function NotchUp() {
   </button>
 }
 
-function WalkUp({ S, n: { walk, total }, onClick }) {
-  const up = walk.up > 0, say = climbLines(walk.up, walk.up / walk.min), unit = distUnitOf(S), dist = km => fmtDist(Math.round(km * 10) / 10, unit)
-  const done = `${tl('{0} min', fmtNum(Math.round(walk.min)))} · ${dist(walk.km)}`
+function WalkUp({ S, n: { walk, total, from }, onClick }) {
+  const up = walk.up > 0, say = climbLines(walk.up, walk.up / walk.min), trip = tripAt(S, total.km + walk.km)
+  const there = trip.been.length > tripAt(S, total.km + from).been.length && trip.been.at(-1)
+  const toGo = tl('{0} more to {1}', fmtKm(S, trip.left), tl(trip.to.name))
+  const climb = total.up + walk.up
   return <button type="button" className="notch-up" onClick={onClick}>
-    <RankMedal tier={up ? walkTier('up', total.up + walk.up) : walkTier('min', total.min + walk.min)} kit={up ? 'tower' : 'treadmill'} load={Math.round(up ? walk.up : walk.min)} size={92} show />
-    <span role="status"><b>{up ? tl('Climbed {0}!', fmtNum(Math.round(walk.up)) + ' m') : done}</b>
-      <span>{up ? say.passed || done : tl('{0} on foot so far', dist(total.km + walk.km))}</span>
-      <span className="small">{up ? say.next : tl('Set an incline on the treadmill to start climbing.')}</span></span>
+    {there ? <PlaceScene scene={there.scene} size={92} />
+      : <RankMedal tier={up ? walkTier('up', climb) : walkTier('min', total.min + walk.min)} kit={up ? landmarksAt(walk.up).passed?.kind || 'tree' : 'treadmill'} load={Math.round(up ? walk.up : walk.min)} size={92} show />}
+    <span role="status"><b>{there ? tl('You made it to {0}!', tl(there.name)) : up ? tl('Climbed {0}!', fmtNum(Math.round(walk.up)) + ' m') : `${tl('{0} min', fmtNum(Math.round(walk.min)))} · ${fmtKm(S, walk.km)}`}</b>
+      {up && <span>{say.passed}</span>}
+      {up && !there && <span className="small">{say.next}</span>}
+      <span className="small">{toGo}</span></span>
   </button>
 }

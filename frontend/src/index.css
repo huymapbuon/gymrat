@@ -5027,6 +5027,13 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .notches{display:flex;gap:6px;font-variant-numeric:tabular-nums}
 .notches>*{min-width:52px;padding:3px 8px;border-radius:8px;border:2px solid var(--label);background:var(--label);color:var(--bg);font-style:normal}
 .notches>i{background:none;color:var(--label-2);border-style:dashed;border-color:var(--label-3)}
+.trip{display:block;width:100%;padding:6px 12px 10px;margin-bottom:14px;border:0;border-radius:16px;background:var(--fill-3,rgba(127,127,127,.15));color:inherit;font:inherit;text-align:start}
+.trip .road{display:block;width:100%;height:auto}
+.trip>span{display:flex;justify-content:space-between;gap:10px}
+.trip b+b{white-space:nowrap}
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin:14px 0}
+.places button{display:flex;flex-direction:column;align-items:center;padding:8px 2px;border:3px solid transparent;border-radius:14px;background:var(--fill-3,rgba(127,127,127,.15));color:inherit;font:inherit}
+.places button[aria-pressed=true]{border-color:#ffb02e}
 .climbs{list-style:none;margin:12px 0 8px;padding:0;width:100%;max-width:320px}
 .climbs li{display:flex;justify-content:space-between;padding:5px 10px;border-radius:8px;color:var(--label-3)}
 .climbs li.on{color:var(--label);background:var(--fill-3,rgba(127,127,127,.15))}
