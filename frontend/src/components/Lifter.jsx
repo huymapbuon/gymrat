@@ -105,7 +105,7 @@ function Head({ look: { hair, face: picked, beard: chin, extra }, worn, woman, f
     {woman && <Ink c={RED} d={circles([[64, 70, 2.6]])} />}
     {masked ? null : hat ? <Ink d={outline([[58, 40], [84, 40], [86, 58], [78, 76]], [[78, 76], [72, 58], [58, 40]])} /> : h.front}
     {extra === 'headphones' && <><Line d="M66 44Q71 14 60 0" strokeWidth="11" c={RED} /><Line d="M66 44Q71 14 60 -1" strokeWidth="6" /><Cel c={INK} w={3} d={outline([[56, 44], [66, 39], [76, 46], [76, 66], [66, 73], [56, 66], [56, 44]])}><Ink c={RED} d={circles([[66, 56, 6]])} /></Cel></>}
-    {extra === 'glasses' && <Line d="M24 52L46 49L45 60Q36 66 27 62ZM46 52L62 52" strokeWidth="3.200" />}
+    {(extra === 'glasses' || worn?.cut === 'vlog') && <Line d="M24 52L46 49L45 60Q36 66 27 62ZM46 52L62 52" strokeWidth="3.200" />}
     {worn && <Headgear w={worn} face={<><Eye face={face} /><Mouth face={face} woman={woman} /></>} />}
   </>
 }
@@ -137,7 +137,7 @@ const Emote = ({ mood }) => mood === 'miss' || mood === 'hungry'
   : (EMOTE[mood] || []).map(([d, x, y, k], i) => <g key={i} transform={`translate(${x} ${y}) scale(${k})`}><g className="lf-emo" style={{ animationDelay: i * .45 + 's' }}><path d={d} transform="translate(3 3)" fill={INK} /><path d={d} fill={CREAM} />{d === FLAME && <path d={d} transform="translate(1 6) scale(.5)" fill={RED} />}</g></g>)
 
 function Body({ look: picked, s: shape, pose, mood, label, bell, aura }) {
-  const suit = suitOf(picked), full = !suit && wornSet(picked), as = picked.body === 'male' && suit?.suit.as, look = as?.hair ? { ...picked, hair: as.hair } : picked
+  const suit = suitOf(picked), full = !suit && wornSet(picked), as = (suit?.suit.as?.body || 'male') === picked.body && suit?.suit.as, look = as?.hair ? { ...picked, hair: as.hair } : picked
   // Champions' clothes come with the body of one.
   const s = suit ? CHAMPION[as?.huge ? 'huge' : itemOf(picked.top).rarity] : full && ANIME[picked.top] ? CHAMPION.anime : shape
   const w = look.body === 'female', f = s.fat, { sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, cut } = buildOf(s, look.body)
@@ -177,7 +177,7 @@ function Body({ look: picked, s: shape, pose, mood, label, bell, aura }) {
   const legwear = over => worn.extra && covers(worn.bottom) !== over && <Legwear g={g} w={worn.extra} />
   const pec = mix(3, 9, tone(s.chest)), H = HAIR[look.hair], HT = 'translate(1 -3) scale(-.88 .88) translate(-54 0)', hat = isHat(worn.extra)
   // Shorter only where the whole of him is seen: the closer crops are cut for one height.
-  return <>{set && <Aura c={set.c} />}<g transform={as && aura ? `translate(0 ${r1(528 * (1 - as.tall))}) scale(${as.tall})` : undefined}><Skin.Provider value={culprit ? SHADE : PRINT}>{aura && worn.extra && <Scenery w={worn.extra} />}<g className="lf-body">
+  return <>{set && <Aura c={set.c} />}<g transform={as?.tall && aura ? `translate(0 ${r1(528 * (1 - as.tall))}) scale(${as.tall})` : undefined}><Skin.Provider value={culprit ? SHADE : PRINT}>{aura && worn.extra && <Scenery w={worn.extra} />}<g className="lf-body">
     {H.back && !culprit && !(hat && HIGH.includes(look.hair)) && worn.extra?.cut !== 'mask' && <g className="lf-head"><g transform={HT}>{H.back}</g></g>}
     {worn.extra && <Backgear g={g} w={worn.extra} />}{topCut?.coat && <CoatBack g={g} w={worn.top} />}
     {topCut?.hood && <HoodBack nk={nk} w={worn.top} />}

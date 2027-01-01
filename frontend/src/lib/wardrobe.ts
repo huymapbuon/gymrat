@@ -157,34 +157,39 @@ export const ANIME: Record<string, Heritage> = Object.fromEntries(Object.entries
 })))
 
 /** A whole outfit in one bag: kept and worn as a top, it takes the place of every slot. A slot it leaves out stays bare;
- *  on a woman, a bare chest and posing trunks become a sports bra and bike shorts (Garments.jsx suitOf). `glow` is its aura,
- *  `as` who a man turns into while he wears it: his hair, his height next to everyone else's, and `huge` for more than the body of its rarity (lib/lifter.ts CHAMPION). */
-export interface Suit extends Heritage { glow: string, as?: { tall: number, hair?: string, huge?: boolean }, wears: Partial<Record<Slot, { cut: string, ink: Ink, print?: string }>> }
-const suit = (name: string, era: string, place: string, glow: string, wears: Suit['wears']): Suit => ({ ...old('top', name, era, place, 'suit', 'plain', wears.bottom?.ink || ink(K, W, W)), glow, wears })
+ *  on a woman, a bare chest and posing trunks become a sports bra and bike shorts, and a sports bra becomes a tank on a man (Garments.jsx suitOf). `glow` is its aura,
+ *  `as` who one turns into while wearing it. */
+interface As { hair?: string, body?: Who, tall?: number, huge?: boolean }   // the hair it was drawn from, on a man unless `body` says a woman; the height next to everyone else's; `huge`: more than the body of its rarity (lib/lifter.ts CHAMPION)
+export interface Suit extends Heritage { glow: string, as?: As, wears: Partial<Record<Slot, { cut: string, ink: Ink, print?: string }>> }
+const suit = (name: string, era: string, place: string, glow: string, wears: Suit['wears'], as?: As): Suit => ({ ...old('top', name, era, place, 'suit', 'plain', wears.bottom?.ink || ink(K, W, W)), glow, wears, ...(as ? { as } : {}) })
 const RED = '#a80d1e', GREY = ink('#b9b4ad', K, '#8f8a84'), FEET = { cut: 'feet', ink: ink(W, K, K) }, BELT = { cut: 'liftbelt', ink: ink(BROWN, WHITE, GOLD) }, TEAM = ink(RED, GOLD, GOLD)
 /** S+: the bodybuilders of Vietnam: the pros, a world champion eight times over, a champion who repairs the machines of his own gym;
- *  and two from outdoors: the pull-up bar, and the free class in a park every morning. Board shorts above the knee for physique, black posing shorts for
+ *  two from outdoors: the pull-up bar, and the free class in a park every morning; and the coaches: two silver medals and a judge's
+ *  clipboard after a start at 33, a podcast, a video channel. Board shorts above the knee for physique, black posing shorts for
  *  classic, both barefoot, are the rules of the pro qualifiers. */
 export const PRO: Record<string, Suit> = {
-  proboard: suit('Pro physique stage', '2020s', 'Vietnam', GOLD, { bottom: { cut: 'board', ink: TEAM, print: 'splash' }, shoes: FEET }),
+  proboard: suit('Pro physique stage', '2020s', 'Vietnam', GOLD, { bottom: { cut: 'board', ink: ink(WHITE, '#ff8a1f', K), print: 'halves' }, shoes: FEET }, { hair: 'undercut' }),
   proclassic: suit('Pro classic stage', '2020s', 'Vietnam', '#7cc7f2', { bottom: { cut: 'posingshorts', ink: ink(K, W, GOLD) }, shoes: FEET, extra: { cut: 'medal', ink: TEAM } }),
   proteam: suit('Vietnam team tracksuit', '2020s', 'Vietnam', '#ffb27a', { top: { cut: 'track', ink: TEAM }, bottom: { cut: 'trackpants', ink: TEAM }, shoes: { cut: 'runner', ink: ink(WHITE, RED, RED) }, extra: { cut: 'medal', ink: TEAM } }),
-  world: { ...suit('Eight-time world champion', '2001–2026', 'Vietnam', GOLD, { bottom: { cut: 'posing', ink: ink('#1f3a9a', GOLD, GOLD) }, shoes: FEET, extra: { cut: 'winner', ink: TEAM } }), as: { tall: 0.84 } },
-  mechanic: { ...suit('Gym owner and mechanic', '', 'Vietnam', '#b6ff2e', { top: { cut: 'stringer', ink: ink('#4d4855', W, GOLD) }, bottom: { cut: 'shortshorts', ink: ink('#1f3a7a', W, GOLD) }, shoes: { cut: 'lowtop', ink: ink(BROWN, W, GOLD) }, extra: { cut: 'tools', ink: BELT.ink } }), as: { tall: 0.84, hair: 'bald', huge: true } },
-  pullup: suit('King of the pull-up bar', '2020s', 'Vietnam', '#8fe3c0', { bottom: { cut: 'cuffed', ink: ink(K, W, '#8fe3c0') }, shoes: { cut: 'hightop', ink: ink(WHITE, K, '#e5192f') }, extra: { cut: 'bar', ink: ink(K, W, '#8fe3c0') } }),
-  parkcoach: suit('Morning coach at the park', '2010s', 'Vietnam', '#ffb27a', { top: { cut: 'tank', ink: ink('#1f9e4b', WHITE, GOLD) }, bottom: { cut: 'gymshorts', ink: ink(K, W, GOLD) }, shoes: { cut: 'runner', ink: ink(WHITE, '#1f9e4b', '#1f9e4b') }, extra: { cut: 'morning', ink: ink(WHITE, K, '#1f9e4b') } }),
+  world: suit('Eight-time world champion', '2001–2026', 'Vietnam', GOLD, { bottom: { cut: 'posing', ink: ink('#1f3a9a', GOLD, GOLD) }, shoes: FEET, extra: { cut: 'winner', ink: TEAM } }, { hair: 'buzz', tall: 0.84 }),
+  mechanic: suit('Gym owner and mechanic', '', 'Vietnam', '#b6ff2e', { top: { cut: 'stringer', ink: ink(K, W, W) }, bottom: { cut: 'shortshorts', ink: ink(WHITE, K, '#b9b4ad') }, shoes: { cut: 'lowtop', ink: ink(BROWN, W, GOLD) }, extra: { cut: 'tools', ink: BELT.ink } }, { hair: 'bald', tall: 0.84, huge: true }),
+  pullup: suit('King of the pull-up bar', '2020s', 'Vietnam', '#8fe3c0', { bottom: { cut: 'gymshorts', ink: ink(K, W, '#e5192f') }, shoes: { cut: 'hightop', ink: ink(WHITE, K, '#e5192f') }, extra: { cut: 'bar', ink: ink(K, W, '#8fe3c0') } }, { hair: 'undercut' }),
+  parkcoach: suit('Làng Hoa park coach', '2010s', 'Vietnam', '#ffb27a', { bottom: { cut: 'cuffed', ink: ink('#5e0f2c', WHITE, WHITE) }, shoes: { cut: 'runner', ink: ink(WHITE, '#1f9e4b', '#1f9e4b') }, extra: { cut: 'morning', ink: ink(WHITE, K, '#1f9e4b') } }, { hair: 'bald' }),
+  latestart: suit('Started at thirty-three', '2018', 'Vietnam', '#cfd8e3', { top: { cut: 'stringer', ink: ink(RED, WHITE, WHITE) }, bottom: { cut: 'gymshorts', ink: ink(K, W, RED) }, shoes: { cut: 'lifting', ink: ink(WHITE, K, RED) }, extra: { cut: 'judge', ink: ink(K, WHITE, WHITE) } }, { hair: 'buzz' }),
+  podcast: suit('Coach with a podcast', '2020s', 'Vietnam', '#ffa6c9', { top: { cut: 'bra', ink: ink(WHITE, K, '#ffa6c9') }, bottom: { cut: 'flare', ink: ink(WHITE, K, '#ffa6c9') }, shoes: { cut: 'knit', ink: ink(WHITE, '#a8326e', '#ffa6c9') }, extra: { cut: 'podcast', ink: ink('#ffa6c9', K, WHITE) } }, { hair: 'long', body: 'female' }),
+  vlogger: suit('Workout vlogger', '2020s', 'Vietnam', '#b99cf0', { top: { cut: 'stringer', ink: ink(K, W, W) }, bottom: { cut: 'gymshorts', ink: ink(K, W, W) }, shoes: { cut: 'chunky', ink: ink(WHITE, K, '#b99cf0') }, extra: { cut: 'vlog', ink: ink(K, W, W) } }, { hair: 'twoblock' }),
 }
 /** SS+: the culprit of a detective story before the reveal, all shadow but for two eyes and a grin; what the lifters of
  *  the golden age wore in the gym and on stage; and seven Asian titles in a row. People's names and faces are theirs, so
  *  there is none here: only the clothes and the years. */
 export const SECRET: Record<string, Suit> = {
   shadow: { ...suit('Shadow culprit', '', 'Anime', '#7a5cc4', {}), cut: 'shadow' },
-  venice: suit('Venice Beach legend', '1970s', 'USA', GOLD, { top: { cut: 'tank', ink: ink('#ffcf33', K, K) }, bottom: { cut: 'shortshorts', ink: ink('#2b6fd6', WHITE, WHITE) }, shoes: { cut: 'lowtop', ink: ink(WHITE, K, '#2b6fd6') }, extra: BELT }),
-  redsweats: suit('Torn tank legend', '1970s', 'USA', '#ffb27a', { top: { cut: 'torn', ink: ink(WHITE, K, K) }, bottom: { cut: 'trackpants', ink: ink(RED, WHITE, WHITE) }, shoes: FEET, extra: BELT }),
-  greysweats: suit('Basement gym legend', '1970s', 'USA', '#b6ff2e', { top: { cut: 'cutsweat', ink: GREY }, bottom: { cut: 'cuffed', ink: GREY }, shoes: { cut: 'hightop', ink: ink(K, W, '#e5192f') } }),
-  ironon: suit('Homemade tee legend', '1970s', 'USA', '#7cc7f2', { top: { cut: 'ironon', ink: ink(WHITE, '#1f3a7a', '#1f3a7a') }, bottom: { cut: 'shortshorts', ink: ink('#1f3a7a', WHITE, WHITE) }, shoes: { cut: 'runner', ink: ink('#2b6fd6', WHITE, GOLD) }, extra: { cut: 'tubesocks', ink: ink(WHITE, K, '#1f3a7a') } }),
-  stage: suit('Golden age stage legend', '1975', '', GOLD, { bottom: { cut: 'posing', ink: ink(K, W, '#4d4855') }, shoes: FEET, extra: { cut: 'medal', ink: ink('#1f3a7a', GOLD, GOLD) } }),
-  asia: suit('Seven-time Asian champion', '1997–2003', 'Vietnam', '#ff6a4d', { bottom: { cut: 'posing', ink: TEAM }, shoes: FEET, extra: { cut: 'medals', ink: TEAM } }),
+  venice: suit('Venice Beach legend', '1970s', 'USA', GOLD, { top: { cut: 'tank', ink: ink('#ffcf33', K, K) }, bottom: { cut: 'shortshorts', ink: ink('#2b6fd6', WHITE, WHITE) }, shoes: { cut: 'lowtop', ink: ink(WHITE, K, '#2b6fd6') }, extra: BELT }, { hair: 'curly' }),
+  redsweats: suit('Torn tank legend', '1970s', 'USA', '#ffb27a', { top: { cut: 'torn', ink: ink(WHITE, K, K) }, bottom: { cut: 'trackpants', ink: ink(RED, WHITE, WHITE) }, shoes: FEET, extra: BELT }, { hair: 'mullet' }),
+  greysweats: suit('Basement gym legend', '1970s', 'USA', '#b6ff2e', { top: { cut: 'cutsweat', ink: GREY }, bottom: { cut: 'cuffed', ink: GREY }, shoes: { cut: 'hightop', ink: ink(K, W, '#e5192f') } }, { hair: 'afro' }),
+  ironon: suit('Homemade tee legend', '1970s', 'USA', '#7cc7f2', { top: { cut: 'ironon', ink: ink(WHITE, '#1f3a7a', '#1f3a7a') }, bottom: { cut: 'shortshorts', ink: ink('#1f3a7a', WHITE, WHITE) }, shoes: { cut: 'runner', ink: ink('#2b6fd6', WHITE, GOLD) }, extra: { cut: 'tubesocks', ink: ink(WHITE, K, '#1f3a7a') } }, { hair: 'wavy' }),
+  stage: suit('Golden age stage legend', '1975', '', GOLD, { bottom: { cut: 'posing', ink: ink(K, W, '#4d4855') }, shoes: FEET, extra: { cut: 'medal', ink: ink('#1f3a7a', GOLD, GOLD) } }, { hair: 'sidepart' }),
+  asia: suit('Seven-time Asian champion', '1997–2003', 'Vietnam', '#ff6a4d', { bottom: { cut: 'posing', ink: TEAM }, shoes: FEET, extra: { cut: 'medals', ink: TEAM } }, { hair: 'sidepart' }),
 }
 /** The suit an id stands for, if it is one. */
 export const suitWith = (id: unknown): Suit | undefined => (typeof id !== 'string' ? undefined : Object.hasOwn(SECRET, id) ? SECRET[id] : Object.hasOwn(PRO, id) ? PRO[id] : undefined)

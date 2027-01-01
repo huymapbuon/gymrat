@@ -23,7 +23,7 @@ export function suitOf(look) {
   const suit = suitWith(look.top), woman = look.body === 'female'
   if (!suit) return null
   const wears = woman && suit.cut !== 'shadow' && !suit.wears.top ? { ...suit.wears, top: { cut: 'bra', ink: suit.ink } } : suit.wears
-  return { suit, ...Object.fromEntries(Object.entries(wears).map(([slot, { cut, ink, print = 'plain' }]) => [slot, { cut: woman && cut.startsWith('posing') ? 'bike' : cut, print, ...ink, item: suit, k: dark(ink.c) ? CREAM : INK }])) }
+  return { suit, ...Object.fromEntries(Object.entries(wears).map(([slot, { cut, ink, print = 'plain' }]) => [slot, { cut: woman && cut.startsWith('posing') ? 'bike' : !woman && cut === 'bra' ? 'tank' : cut, print, ...ink, item: suit, k: dark(ink.c) ? CREAM : INK }])) }
 }
 const useCloth = (w, k, base) => cloth('w' + useId().replace(/\W/g, ''), w, k, base)
 const Text = ({ x, y, size, w, c, k, children }) => <text x={sway([x, y])[0]} y={y} textAnchor="middle" fontSize={size} className="medal-div" fill={c} stroke={k} strokeWidth={k ? 5 : 0} paintOrder="stroke" {...(w ? { textLength: w, lengthAdjust: 'spacingAndGlyphs' } : {})}>{children}</text>
