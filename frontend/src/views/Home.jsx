@@ -263,7 +263,7 @@ export default function Home() {
 
     {/* Lean food and drinks out (views/Meals.jsx), this fork only. */}
     {LOCAL && <div className="card tap-host">
-      <CardHead icon="flame" tint="var(--orange)" title={tl('What to eat out?')} sub={tl('Lean Vietnamese food and drinks, and how to order them')}
+      <CardHead icon="flame" tint="var(--orange)" title={tl('What to eat out?')} sub={tl('Lean food and drinks, and how to order them')}
         open={{ onClick: () => nav('/meals') }} action={<Icon name="chevronRight" className="chev" />} />
     </div>}
 

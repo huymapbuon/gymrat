@@ -15,6 +15,9 @@ const OWN = {
   flower: <>{[0, 72, 144, 216, 288].map(a => <ellipse key={a} cx="23" cy="12" rx="7" ry="10" fill="#fff" transform={`rotate(${a} 23 23)`} />)}<circle cx="23" cy="23" r="5" fill="#f7d65a" /></>,
   leaves: <><path d="M4 40Q-1 16 22 8q8 22-18 32Z" fill="#4fae52" /><path d="M10 40q6-20 32-20-2 22-32 20Z" fill="#7cc75a" /><path d="M6 36 17 18M15 37l17-10" strokeWidth="2" /></>,
   dates: <><ellipse cx="15" cy="17" rx="10" ry="13" fill="#b3261e" transform="rotate(-20 15 17)" /><ellipse cx="31" cy="28" rx="10" ry="13" fill="#d23b2c" transform="rotate(25 31 28)" /><path d="m12 10 1 9M30 21l-2 9" stroke="#ff9d8a" strokeWidth="2" /></>,
+  skewer: <><path d="M3 43 43 3" stroke="#160d2b" strokeWidth="6" /><path d="M3 43 43 3" stroke="#e2b06c" strokeWidth="2" /><path d="m6 31 8-8 9 9-8 8Z" fill="#c8743a" /><path d="m15 22 8-8 9 9-8 8Z" fill="#e0934e" /><path d="m24 13 8-8 9 9-8 8Z" fill="#c8743a" /></>,
+  sashimi: <><path d="M4 22Q10 8 22 9l10 22q-10 1-16 8Z" fill="#e5484d" /><path d="M20 15Q26 3 36 5l8 20q-9 1-14 8Z" fill="#f0656a" /><path d="m12 18 8 17M17 13l8 17M28 11l8 17M33 8l7 15" stroke="#ffc2c0" strokeWidth="2" /></>,
+  maki: <>{[[14, 15], [32, 17], [22, 32]].map(([x, y]) => <g key={x}><circle cx={x} cy={y} r="11" fill="#1f4d3a" /><circle cx={x} cy={y} r="7.500" fill="#fffdf4" stroke="none" /><circle cx={x} cy={y} r="3.500" fill="#e5484d" stroke="none" /></g>)}</>,
   halfegg: <><ellipse cx="23" cy="23" rx="19" ry="16" fill="#fff" /><circle cx="24" cy="24" r="8.500" fill="#f7b32b" /></>,
 }
 export const hasPicture = name => name in OWN || `../assets/food/${name}.webp` in files
@@ -45,6 +48,7 @@ const VESSEL = {
     {BOWL_BACK}{put(IN_BOWL, items)}{BOWL}
   </>,
   rice: items => <>{PLATE}<path d="M9 55q1-29 22-29t22 29q-22 11-44 0Z" fill="#fffdf4" /><path d="M20 40l3-2M29 34l3 1M27 45l4-1M38 40l3 2M18 50l3 1" stroke="#cfc6a8" strokeWidth="2" />{put(BY_RICE, items)}</>,
+  pasta: items => <>{PLATE}<path d="M10 55q0-24 24-25t30 20q-4 16-28 15T10 55Z" fill="#f7cf62" /><path d="M16 53q4-16 18-16t20 12M22 57q3-12 13-12t13 9M30 59q3-6 9-3" fill="none" stroke="#c98f22" strokeWidth="2" />{put(BY_RICE, items)}</>,
   plate: items => <>{PLATE}{put(ON_PLATE, items)}</>,
   bread: items => <>
     <path d="M7 55Q15 33 45 25T81 34q1 10-9 18L20 71Q6 70 7 55Z" fill="#c9743a" />

@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { MemoryRouter } from 'react-router-dom'
 import Meals from './Meals.jsx'
 import { DISHES } from '../lib/meals-data.ts'
-import { dishesIn } from '../lib/meals.ts'
+import { dishesIn, mapsUrl } from '../lib/meals.ts'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 let root, box
@@ -57,4 +57,13 @@ it('keeps to drinks once they are chosen', async () => {
   await click([...box.querySelectorAll('.chip')][1])
   for (let i = 0; i < 5; i++) { expect(shown().group).toBe('drink'); await click(box.querySelector('.btn.primary')) }
   expect(box.querySelectorAll('.meal-row').length).toBe(dishesIn('drink').length)
+})
+it('keeps to one cuisine, and opens the map for the dish on screen', async () => {
+  const open = vi.spyOn(window, 'open').mockReturnValue(null)
+  await click([...box.querySelectorAll('.chip')].find(c => c.textContent === 'Japanese'))
+  expect(shown().from).toBe('jp')
+  expect(box.querySelectorAll('.meal-row').length).toBe(dishesIn('jp').length)
+  await act(async () => box.querySelectorAll('.meal-links .btn')[1].click())
+  expect(open.mock.calls[0][0]).toBe(new URL(mapsUrl(shown())).href)
+  open.mockRestore()
 })

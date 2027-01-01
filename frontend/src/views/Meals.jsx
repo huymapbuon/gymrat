@@ -1,18 +1,19 @@
-// One lean Vietnamese dish or drink to get out, and what to say to the cook (lib/meals.ts).
+// One lean dish or drink to get out in Vietnam, and what to say to the cook (lib/meals.ts).
 // Home → What to eat out? This fork only.
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useUI } from '../store/useUI.js'
 import { PARTS, TRAPS } from '../lib/meals-data.ts'
-import { asOrdered, dishTier, dishesIn, isUnsure, kcalText, pickDish, spread } from '../lib/meals.ts'
+import { asOrdered, dishTier, dishesIn, inFilter, isUnsure, kcalText, mapsUrl, pickDish, spread } from '../lib/meals.ts'
 import { t } from '../lib/i18n.js'
 import { tl } from '../lib/local-build.js'
 import Icon from '../components/Icon.jsx'
 import DishArt from '../components/DishArt.jsx'
 import { Button } from '../components/ui.jsx'
+import { openExternal } from '../components/CustomMedia.jsx'
 import './Meals.css'
 
-const FILTERS = [['food', 'All food'], ['drink', 'Drinks'], ['soup', 'Noodle soup, porridge'], ['rice', 'Rice, noodles, rolls'], ['protein', 'Grilled, steamed'], ['light', 'Light bites']]
+const FILTERS = [['food', 'All food'], ['drink', 'Drinks'], ['vn', 'Vietnamese'], ['th', 'Thai'], ['jp', 'Japanese'], ['in', 'Indian'], ['west', 'Western'], ['soup', 'Noodle soup, porridge'], ['rice', 'Rice, noodles, rolls'], ['protein', 'Grilled, steamed'], ['light', 'Light bites']]
 const SPIN_MS = 5000   // Meals.css .reel-strip.run0
 const FROM = 2         // where on the strip the dish shown until now sits, with what stood on either side
 const LAND = 34        // where the answer sits
@@ -30,7 +31,9 @@ function Facts({ dish }) {
 
 const Say = ({ dish }) => <div className="meal-say"><div className="small muted">{tl(isDrink(dish) ? 'How to order' : 'Tell the cook')}</div>“{dish.order}”</div>
 
-const Disclaimer = () => <p className="small muted">{tl('Mostly from the dish table of Vietnam’s National Institute of Nutrition, the rest estimated. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.')}</p>
+const FindPlace = ({ dish, label = 'Places nearby', ...p }) => !isDrink(dish) && <Button icon="mapPin" onClick={() => openExternal(mapsUrl(dish))} {...p}>{tl(label)}</Button>
+
+const Disclaimer = () => <p className="small muted">{tl('Vietnamese dishes mostly from the table of Vietnam’s National Institute of Nutrition, the others worked out from US Department of Agriculture figures. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.')}</p>
 
 function DishSheet({ dish, close }) {
   const after = asOrdered(dish)
@@ -42,6 +45,7 @@ function DishSheet({ dish, close }) {
     <h3>{dish.name}</h3>
     <Facts dish={dish} />
     <Say dish={dish} />
+    <FindPlace dish={dish} className="meal-find" />
     {!isDrink(dish) && <table className="meal-table">
       <thead><tr><td /><th scope="col">{tl('Usual serving')}</th>{changed && <th scope="col">{tl('Ordered this way')}</th>}</tr></thead>
       <tbody>{row('kcal', 0)}{row(tl('Protein'), 1)}{row(tl('Fat'), 2)}{row(tl('Carbs'), 3)}</tbody>
@@ -98,11 +102,11 @@ export default function Meals() {
   const choose = f => { if (f !== filter) { setFilter(f); suggest(f) } }
 
   const list = dishesIn(filter)
-  const traps = TRAPS.filter(d => (filter === 'food' ? !isDrink(d) : d.group === filter))
+  const traps = TRAPS.filter(d => inFilter(d, filter))
 
   return <div className="narrow">
     <div className="hdr"><button className="iconbtn" data-back="/home" onClick={() => nav('/home')} aria-label={t('Home')}><Icon name="chevronLeft" /></button>
-      <div style={{ flex: 1, marginInlineStart: 12 }}><h1>{tl('What to eat out?')}</h1><div className="sub">{tl('Lean Vietnamese food and drinks')}</div></div></div>
+      <div style={{ flex: 1, marginInlineStart: 12 }}><h1>{tl('What to eat out?')}</h1><div className="sub">{tl('Lean food and drinks around Vietnam')}</div></div></div>
 
     <div className="chips meal-chips">{FILTERS.map(([id, name]) => <button key={id} type="button" className={'chip nocap' + (filter === id ? ' on' : '')}
       aria-pressed={filter === id} onClick={() => choose(id)}>{tl(name)}</button>)}</div>
@@ -113,7 +117,8 @@ export default function Meals() {
         <h2 id="meal-now" className="meal-name">{dish.name}</h2>
         <Facts dish={dish} />
         <Say dish={dish} />
-        <Button size="sm" variant="ghost" trailingIcon="chevronRight" onClick={() => openDish(dish)}>{tl('What this changes')}</Button>
+        <div className="meal-links"><Button size="sm" variant="ghost" trailingIcon="chevronRight" onClick={() => openDish(dish)}>{tl('What this changes')}</Button>
+          <FindPlace dish={dish} label="Find a place" size="sm" variant="ghost" /></div>
       </div>
       <Button variant="primary" icon={spinning ? undefined : 'shuffle'} onClick={() => (spinning ? skip() : suggest(filter))}>{tl(spinning ? 'Skip to the dish' : 'Suggest another')}</Button>
     </section>
