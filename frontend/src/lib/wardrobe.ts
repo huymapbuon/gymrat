@@ -162,7 +162,8 @@ export const ANIME: Record<string, Heritage> = Object.fromEntries(Object.entries
 export interface Suit extends Heritage { glow: string, as?: { tall: number, hair?: string, huge?: boolean }, wears: Partial<Record<Slot, { cut: string, ink: Ink, print?: string }>> }
 const suit = (name: string, era: string, place: string, glow: string, wears: Suit['wears']): Suit => ({ ...old('top', name, era, place, 'suit', 'plain', wears.bottom?.ink || ink(K, W, W)), glow, wears })
 const RED = '#a80d1e', GREY = ink('#b9b4ad', K, '#8f8a84'), FEET = { cut: 'feet', ink: ink(W, K, K) }, BELT = { cut: 'liftbelt', ink: ink(BROWN, WHITE, GOLD) }, TEAM = ink(RED, GOLD, GOLD)
-/** S+: the bodybuilders of Vietnam: the pros, a world champion eight times over, a champion who repairs the machines of his own gym. Board shorts above the knee for physique, black posing shorts for
+/** S+: the bodybuilders of Vietnam: the pros, a world champion eight times over, a champion who repairs the machines of his own gym;
+ *  and two from outdoors: the pull-up bar, and the free class in a park every morning. Board shorts above the knee for physique, black posing shorts for
  *  classic, both barefoot, are the rules of the pro qualifiers. */
 export const PRO: Record<string, Suit> = {
   proboard: suit('Pro physique stage', '2020s', 'Vietnam', GOLD, { bottom: { cut: 'board', ink: TEAM, print: 'splash' }, shoes: FEET }),
@@ -170,6 +171,8 @@ export const PRO: Record<string, Suit> = {
   proteam: suit('Vietnam team tracksuit', '2020s', 'Vietnam', '#ffb27a', { top: { cut: 'track', ink: TEAM }, bottom: { cut: 'trackpants', ink: TEAM }, shoes: { cut: 'runner', ink: ink(WHITE, RED, RED) }, extra: { cut: 'medal', ink: TEAM } }),
   world: { ...suit('Eight-time world champion', '2001–2026', 'Vietnam', GOLD, { bottom: { cut: 'posing', ink: ink('#1f3a9a', GOLD, GOLD) }, shoes: FEET, extra: { cut: 'winner', ink: TEAM } }), as: { tall: 0.84 } },
   mechanic: { ...suit('Gym owner and mechanic', '', 'Vietnam', '#b6ff2e', { top: { cut: 'stringer', ink: ink('#4d4855', W, GOLD) }, bottom: { cut: 'shortshorts', ink: ink('#1f3a7a', W, GOLD) }, shoes: { cut: 'lowtop', ink: ink(BROWN, W, GOLD) }, extra: { cut: 'tools', ink: BELT.ink } }), as: { tall: 0.84, hair: 'bald', huge: true } },
+  pullup: suit('King of the pull-up bar', '2020s', 'Vietnam', '#8fe3c0', { bottom: { cut: 'cuffed', ink: ink(K, W, '#8fe3c0') }, shoes: { cut: 'hightop', ink: ink(WHITE, K, '#e5192f') }, extra: { cut: 'bar', ink: ink(K, W, '#8fe3c0') } }),
+  parkcoach: suit('Morning coach at the park', '2010s', 'Vietnam', '#ffb27a', { top: { cut: 'tank', ink: ink('#1f9e4b', WHITE, GOLD) }, bottom: { cut: 'gymshorts', ink: ink(K, W, GOLD) }, shoes: { cut: 'runner', ink: ink(WHITE, '#1f9e4b', '#1f9e4b') }, extra: { cut: 'morning', ink: ink(WHITE, K, '#1f9e4b') } }),
 }
 /** SS+: the culprit of a detective story before the reveal, all shadow but for two eyes and a grin; what the lifters of
  *  the golden age wore in the gym and on stage; and seven Asian titles in a row. People's names and faces are theirs, so

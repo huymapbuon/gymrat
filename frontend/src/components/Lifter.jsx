@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react'
 import { CHAMPION, buildOf } from '../lib/lifter.ts'
 import { brush, limb, lock } from '../lib/ink.ts'
 import { ANIME, itemOf, wornSet } from '../lib/wardrobe.ts'
-import { Armgear, Backgear, Headgear, Legwear, Neckwear, Shoe, Waistgear, isHat, tallShoe } from './Footwear.jsx'
+import { Armgear, Backgear, Scenery, Headgear, Legwear, Neckwear, Shoe, Waistgear, isHat, tallShoe } from './Footwear.jsx'
 import { Bottom, CoatBack, HoodBack, Shoulders, Sleeve, Top, covers, hangOf, topOf, suitOf, wearOf } from './Garments.jsx'
 import { B, CREAM, Cel, INK, Ink, L, Line, O, RED, PRINT, Skin, both, circles, mix, outline, pair, r1, step } from './lifter-pen.jsx'
 
@@ -177,7 +177,7 @@ function Body({ look: picked, s: shape, pose, mood, label, bell, aura }) {
   const legwear = over => worn.extra && covers(worn.bottom) !== over && <Legwear g={g} w={worn.extra} />
   const pec = mix(3, 9, tone(s.chest)), H = HAIR[look.hair], HT = 'translate(1 -3) scale(-.88 .88) translate(-54 0)', hat = isHat(worn.extra)
   // Shorter only where the whole of him is seen: the closer crops are cut for one height.
-  return <>{set && <Aura c={set.c} />}<g transform={as && aura ? `translate(0 ${r1(528 * (1 - as.tall))}) scale(${as.tall})` : undefined}><Skin.Provider value={culprit ? SHADE : PRINT}><g className="lf-body">
+  return <>{set && <Aura c={set.c} />}<g transform={as && aura ? `translate(0 ${r1(528 * (1 - as.tall))}) scale(${as.tall})` : undefined}><Skin.Provider value={culprit ? SHADE : PRINT}>{aura && worn.extra && <Scenery w={worn.extra} />}<g className="lf-body">
     {H.back && !culprit && !(hat && HIGH.includes(look.hair)) && worn.extra?.cut !== 'mask' && <g className="lf-head"><g transform={HT}>{H.back}</g></g>}
     {worn.extra && <Backgear g={g} w={worn.extra} />}{topCut?.coat && <CoatBack g={g} w={worn.top} />}
     {topCut?.hood && <HoodBack nk={nk} w={worn.top} />}
