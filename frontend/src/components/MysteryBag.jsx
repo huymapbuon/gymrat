@@ -9,7 +9,7 @@ import { throwPlates } from '../lib/confetti.ts'
 import { lookOf, shapeOf } from '../lib/lifter.ts'
 import { vibrate } from '../lib/sound.js'
 import { todayISO } from '../lib/format.ts'
-import { ODDS, closedBags, itemOf, openBag, ownedItems, setWith, setsOf } from '../lib/wardrobe.ts'
+import { ODDS, closedBags, dress, itemOf, openBag, ownedItems, setWith, setsOf } from '../lib/wardrobe.ts'
 import { tl } from '../lib/local-build.js'
 import { cropOf, tryOn } from './Footwear.jsx'
 import BagArt from './BagArt.jsx'
@@ -21,7 +21,7 @@ import { Button } from './ui.jsx'
 import './HallOfFame.css'
 import './MysteryBag.css'
 
-const TIERS = Object.keys(ODDS)
+const TIERS = Object.keys(ODDS), OUT = TIERS.length + 1   // the step it comes out on
 const CLIMB = 480, SHADOW = 1050   // ms: one step of the light, the shadow passing
 
 /** The card on Home while a bag waits. */
@@ -40,7 +40,7 @@ export default function MysteryBag() {
   const count = S.workouts?.length || 0, active = !!S.active
   const was = useRef({ count, active })
   const [got, setGot] = useState(null)   // what came out: { item, shape }
-  const [step, setStep] = useState(0)    // 0 closed, 1 to 4 the light climbing, 5 the shadow and the piece
+  const [step, setStep] = useState(0)    // 0 closed, then the light climbing, OUT the shadow and the piece
   useEffect(() => {
     const before = was.current
     was.current = { count, active }
@@ -49,13 +49,13 @@ export default function MysteryBag() {
   }, [S, count, active])
   const top = got ? TIERS.indexOf(got.item.rarity) + 1 : 0
   useEffect(() => {
-    if (!got || step > 4) return
+    if (!got || step >= OUT) return
     if (step) vibrate(20 + step * 15)
-    const id = setTimeout(() => setStep(step >= top ? 5 : step + 1), CLIMB)
+    const id = setTimeout(() => setStep(step >= top ? OUT : step + 1), CLIMB)
     return () => clearTimeout(id)
   }, [got, step, top])
   useEffect(() => {
-    if (step !== 5 || !got) return
+    if (step !== OUT || !got) return
     const id = setTimeout(() => { vibrate([60, 40, 120]); throwPlates([...RARITY[got.item.rarity].light, '#ffffff']).catch(() => {}) }, still() ? 0 : SHADOW)
     return () => clearTimeout(id)
   }, [step, got])
@@ -69,35 +69,35 @@ export default function MysteryBag() {
     let id
     update(s => { id = openBag(s, days[0], look.body) })
     setGot({ item: itemOf(id), shape: shapeOf(S) })
-    setStep(still() ? 5 : 1)
+    setStep(still() ? OUT : 1)
   }
   const leave = wear => {
-    if (wear) update(s => { s.lifter = { ...s.lifter, ...(set?.full ? outfit : { [got.item.slot]: got.item.id }) } })
+    if (wear) update(s => { s.lifter = { ...s.lifter, ...dress(look, set?.full ? outfit : { [got.item.slot]: got.item.id }) } })
     setGot(null); setStep(0)
     if (!got || !days.length) useUI.setState({ bag: false })
   }
   if (!got && !days.length) return null
-  const shown = RARITY[step === 5 ? got.item.rarity : TIERS[Math.max(0, step - 1)]], [m0, m1, m2] = shown.light
-  return <div className={'moment hof bag-moment' + (step === 5 ? ' out' : step ? ' rip' : '')} role="dialog" aria-modal="true" aria-label={tl('Blind bag')}
+  const shown = RARITY[step === OUT ? got.item.rarity : TIERS[Math.max(0, step - 1)]], [m0, m1, m2] = shown.light
+  return <div className={'moment hof bag-moment' + (step === OUT ? ' out' : step ? ' rip' : '')} role="dialog" aria-modal="true" aria-label={tl('Blind bag')}
     style={{ '--m0': m0, '--m1': m1, '--m2': m2, '--card': '0ms', '--hit': SHADOW + 'ms' }}>
-    <div className="hof-far" key={step === 5 ? 'out' : 'in'}>
+    <div className="hof-far" key={step === OUT ? 'out' : 'in'}>
       <div className="hof-stage" />
       {[[-42, -6, 26], [42, 6, -26]].map(([x, a, b], i) => <div key={i} className="hof-beam" style={{ '--x': x + 'vw', '--a': a + 'deg', '--b': b + 'deg' }} />)}
-      {step === 5 && <><div className="hof-rays" /><div className="hof-rays two" /></>}
+      {step === OUT && <><div className="hof-rays" /><div className="hof-rays two" /></>}
       <div className="hof-floor" /><div className="hof-smoke" style={{ left: '-60vmax' }} /><div className="hof-smoke" style={{ left: 0 }} />
       {dust(12, 3, 3)}
     </div>
-    {step < 5 ? <>
+    {step < OUT ? <>
       <button type="button" className="bag-open" key={step} onClick={open} aria-label={tl('Tap to open')}><span className="bag-glow" /><BagArt /></button>
       {step === 0 && <div className="bag-foot"><b>{tl('Tap to open')}</b><Button variant="ghost" onClick={() => leave()}>{tl('Later')}</Button></div>}
     </> : <>
       <div className="bag-torn" aria-hidden="true"><BagArt part="strip" /><BagArt part="body" /></div>
-      <div className="bag-shadow" aria-hidden="true"><Lifter look={tryOn(look, got.item)} shape={got.shape} crop={cropOf(got.item).replace('chest', 'bust')} still /></div>
+      <div className="bag-shadow" aria-hidden="true"><Lifter look={tryOn(look, got.item)} shape={got.shape} crop={got.item.slot === 'top' ? 'bust' : cropOf(got.item).replace('chest', 'bust')} still /></div>
       <div className="hof-ring" /><div className="hof-ring two" />
       <div className="hof-shake bag-prize">
         <div className="impact">{set?.full ? tl('Set complete') : tl(shown.name)}</div>
         <div className="bag-stage">
-          <Lifter look={{ ...look, [got.item.slot]: got.item.id, ...outfit }} shape={got.shape} mood="joy" />
+          <Lifter look={dress(look, { [got.item.slot]: got.item.id, ...outfit })} shape={got.shape} mood="joy" />
           <span className="bag-close"><Lifter look={tryOn(look, got.item)} shape={got.shape} crop={cropOf(got.item)} still /></span>
         </div>
         <div className="moment-box">

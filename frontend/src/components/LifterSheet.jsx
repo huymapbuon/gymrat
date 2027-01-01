@@ -8,7 +8,7 @@ import { lengthUnitOf } from '../lib/measurements.js'
 import { BEARDS, BOTTOMS, EXTRAS, FACES, HAIRS, SHOES, TOPS, bodyFatOf, bodyTypeOf, logBody, lookOf, shapeOf } from '../lib/lifter.ts'
 import { MOOD_TEXT, moodOf } from '../lib/mood.ts'
 import { tl } from '../lib/local-build.js'
-import { itemOf, ownedItems } from '../lib/wardrobe.ts'
+import { dress, itemOf, ownedItems } from '../lib/wardrobe.ts'
 import { cropOf, tryOn } from './Footwear.jsx'
 import Lifter from './Lifter.jsx'
 import { Button, Segmented, Stepper } from './ui.jsx'
@@ -51,7 +51,7 @@ function LifterSheet({ close }) {
   const heightCm = height ? (Number(S.heightCm) > 0 && Math.round(S.heightCm / (inches ? 2.54 : 1)) === height ? S.heightCm : Math.round(height * (inches ? 2.54 : 1) * 10) / 10) : undefined
   const draft = { ...S, lifter: look, heightCm }
   const guess = bodyFatOf(draft), shape = shapeOf(draft, undefined, fat ?? guess?.pct ?? null, fat != null || guess?.source !== 'bmi')
-  const set = patch => setLook(l => ({ ...l, ...patch }))
+  const set = patch => setLook(l => dress(l, patch))
   const anyOf = list => list[Math.floor(Math.random() * list.length)]
   const mine = ownedItems(S)
   // The free ones, what is worn, and the newest from the bags; the rest is in the wardrobe.
@@ -67,7 +67,7 @@ function LifterSheet({ close }) {
   }
   const heads = (key, list, label) => <div className="lf-row"><h4>{label}</h4><div className="lf-opts" role="radiogroup" aria-label={label}>
     {list.map(v => <button key={v} type="button" role="radio" aria-checked={look[key] === v} className="lf-pick" onClick={() => set({ [key]: v })}>
-      <Lifter look={itemOf(v) || key === 'shoes' ? tryOn(look, itemOf(v) || { slot: key, id: v }) : { ...look, [key]: v }} shape={shape} crop={itemOf(v) ? cropOf(itemOf(v)) : key === 'shoes' ? 'feet' : key === 'top' || v === 'towel' || v === 'belt' ? 'bust' : key === 'bottom' ? 'legs' : 'head'} still /><span>{itemOf(v) ? itemName(itemOf(v)) : tl(key === 'top' && v === 'bare' && look.body === 'female' ? 'Sports bra' : LOOK_NAME[v])}</span></button>)}</div></div>
+      <Lifter look={itemOf(v) || key === 'shoes' ? tryOn(look, itemOf(v) || { slot: key, id: v }) : dress(look, { [key]: v })} shape={shape} crop={itemOf(v) ? cropOf(itemOf(v)) : key === 'shoes' ? 'feet' : key === 'top' || v === 'towel' || v === 'belt' ? 'bust' : key === 'bottom' ? 'legs' : 'head'} still /><span>{itemOf(v) ? itemName(itemOf(v)) : tl(key === 'top' && v === 'bare' && look.body === 'female' ? 'Sports bra' : LOOK_NAME[v])}</span></button>)}</div></div>
   return <>
     <h3>{tl('Your lifter')}</h3>
     <div className="lf-stage"><Lifter look={look} shape={shape} /></div>

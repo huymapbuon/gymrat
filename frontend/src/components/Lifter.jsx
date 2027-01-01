@@ -7,7 +7,7 @@ import { brush, limb, lock } from '../lib/ink.ts'
 import { wornSet } from '../lib/wardrobe.ts'
 import { Armgear, Backgear, Headgear, Legwear, Neckwear, Shoe, Waistgear, isHat, tallShoe } from './Footwear.jsx'
 import { Bottom, CoatBack, HoodBack, Shoulders, Sleeve, Top, covers, hangOf, topOf, wearOf } from './Garments.jsx'
-import { B, CREAM, Cel, INK, Ink, L, Line, O, RED, both, circles, mix, outline, pair, step } from './lifter-pen.jsx'
+import { B, CREAM, Cel, INK, Ink, L, Line, O, RED, Skin, both, circles, mix, outline, pair, step } from './lifter-pen.jsx'
 
 /* ---- hair, in the head's own box: it looks to the left, the crown is near 58 6, the ear at 64 56.
    `back` hangs behind the body, `over` falls in front of it. ---- */
@@ -79,13 +79,17 @@ const Mouth = ({ face, woman, beard }) => {
   return woman ? <Ink d={face === 'smile' || face === 'happy' ? 'M20 73.500L25 71.800L36 69Q31 79 24 78Z' : 'M20 73.500L25 71.800L32 73Q29.500 78 24 77.500Z'} c={RED} />
     : <Ink d={brush(face === 'calm' ? [[19, 75], [28, 75], [36, 74]] : face === 'focus' ? [[19, 74], [28, 73.5], [37, 76.5]] : [[18.5, 75], [28, 76.5], [40, 69]], face === 'happy' ? 5.4 : 4.2, .6)} c={c} />
 }
-function Head({ look: { hair, face: picked, beard: chin, extra }, worn, woman, f, mood }) {
+const grin = [[19, 69], [31, 74], [51, 60]]
+/** The culprit nobody has named yet: an eye and a grin in the dark. */
+const Culprit = () => <><g className="lf-eye"><Ink c={CREAM} d={outline([[25, 54], [35, 45], [51, 49]], [[51, 49], [45, 61], [31, 63], [25, 54]])} /><Ink d={circles([[35, 55, 3]])} /></g>
+  <Ink c={CREAM} d={outline(grin, [[51, 60], [47, 78], [32, 87], [22, 81], [19, 69]])} />{[28, 36, 44].map((x, i) => <Line key={x} d={`M${x} ${70 - i * 3}L${x - 1} ${88 - i * 3}`} strokeWidth="2" />)}</>
+function Head({ look: { hair, face: picked, beard: chin, extra }, worn, woman, f, mood, culprit }) {
   const face = FACE[mood] || picked
   const beard = !woman && chin === 'full', h = HAIR[hair], hat = isHat(worn), masked = worn?.cut === 'mask', k = Math.max(0, f - .3) / .7
   return <>
     <Cel w={3.5} dx={-1.6} dy={-1.6} d={outline(...(woman ? [[[35, 22], [27, 36], [27, 47]], [[27, 47], [17.500, 60]], [[17.500, 60], [18, 63], [25, 66]], [[25, 66], [20.500, 72], [24, 77]], [[24, 77], [22 - k, 87 + k], [31, 95 + 2 * k]]] : [[[34, 22], [25, 36], [25, 46]], [[25, 46], [14.500, 61]], [[14.500, 61], [15.500, 64], [22, 67]], [[22, 67], [18.500, 73], [22, 77]], [[22, 77], [19 - k, 88 + k], [28, 97 + 2 * k]]]),
       [[woman ? 31 : 28, (woman ? 95 : 97) + 2 * k], [50 - 2 * k, 93 + 13 * k], [66 + 6 * k, 78 + 16 * k]], [[66 + 6 * k, 78 + 16 * k], [78, 60], [74, 30], [52, 14], [woman ? 35 : 34, 22]])} />
-    {beard ? <Ink d={outline([[66, 50], [64, 66], [50, 72], [38, 68]], [[38, 68], [18, 71]], [[18, 71], [17, 88], [28, 99], [52, 96 + 8 * k], [70, 80 + 10 * k]], [[70, 80 + 10 * k], [74, 60], [66, 50]])} />
+    {culprit ? <Culprit /> : <>{beard ? <Ink d={outline([[66, 50], [64, 66], [50, 72], [38, 68]], [[38, 68], [18, 71]], [[18, 71], [17, 88], [28, 99], [52, 96 + 8 * k], [70, 80 + 10 * k]], [[70, 80 + 10 * k], [74, 60], [66, 50]])} />
       : <Ink d={outline([[72, 62], [66, 76 + 6 * k], [48, 88 + 8 * k], [32, 96 + 2 * k]], [[32, 96 + 2 * k], [50, 96 + 14 * k], [72 + 4 * k, 82 + 14 * k]], [[72 + 4 * k, 82 + 14 * k], [72, 62]])} />}
     {!woman && chin === 'goatee' && <Ink d={outline([[23, 82], [33, 80], [42, 84]], [[42, 84], [40, 96], [29, 104], [20, 96], [23, 82]])} />}
     {!woman && chin === 'stubble' && <Ink d={circles([[26, 84], [33, 82], [40, 80], [47, 76], [30, 90], [37, 88], [44, 85], [51, 82], [57, 76], [26, 70], [34, 67]].map(p => [...p, 1.1]))} />}
@@ -99,7 +103,7 @@ function Head({ look: { hair, face: picked, beard: chin, extra }, worn, woman, f
     {masked ? null : hat ? <Ink d={outline([[58, 40], [84, 40], [86, 58], [78, 76]], [[78, 76], [72, 58], [58, 40]])} /> : h.front}
     {extra === 'headphones' && <><Line d="M66 44Q71 14 60 0" strokeWidth="11" c={RED} /><Line d="M66 44Q71 14 60 -1" strokeWidth="6" /><Cel c={INK} w={3} d={outline([[56, 44], [66, 39], [76, 46], [76, 66], [66, 73], [56, 66], [56, 44]])}><Ink c={RED} d={circles([[66, 56, 6]])} /></Cel></>}
     {extra === 'glasses' && <Line d="M24 52L46 49L45 60Q36 66 27 62ZM46 52L62 52" strokeWidth="3.200" />}
-    {worn && <Headgear w={worn} face={<><Eye face={face} /><Mouth face={face} woman={woman} /></>} />}
+    {worn && <Headgear w={worn} face={<><Eye face={face} /><Mouth face={face} woman={woman} /></>} />}</>}
   </>
 }
 
@@ -132,7 +136,7 @@ const Emote = ({ mood }) => mood === 'miss' || mood === 'hungry'
 function Body({ look, s, pose, mood, label, bell, aura }) {
   const w = look.body === 'female', f = s.fat, { sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, cut } = buildOf(s, look.body)
   const tone = m => cut * step(.02, .75, m), arms = (s.biceps + s.triceps) / 2, abs = tone((s.chest + s.back) / 2)
-  const hold = pose === 'hold', worn = { top: wearOf(look.top, look.body), bottom: wearOf(look.bottom, look.body), shoes: wearOf(look.shoes, look.body), extra: wearOf(look.extra, look.body) }
+  const hold = pose === 'hold', culprit = look.top === 'shadow', worn = culprit ? {} : { top: wearOf(look.top, look.body), bottom: wearOf(look.bottom, look.body), shoes: wearOf(look.shoes, look.body), extra: wearOf(look.extra, look.body) }
   const torso = [[nk, 62], [nk + 1, 92 - trap], [mix(nk, sh, .5), 101 - trap * .55], [sh - aw * .7, 106], [ch + 1, 140], [ch, 156], [mix(ch, wa, .7), 188], [wa, 212], [be, 240], [hi, 268], [hi + 1, 292]]
   const X = y => { const i = torso.findIndex(p => p[1] >= y), a = torso[i - 1], b = torso[i]; return mix(a[0], b[0], (y - a[1]) / (b[1] - a[1])) }
 
@@ -162,12 +166,12 @@ function Body({ look, s, pose, mood, label, bell, aura }) {
   const bones = [[legX, 262, th * .8], [legX, 300, th], [mix(legX, foot, .7), 362, mix(th, kn, .62)], [foot - 1, 398, kn], [foot, 412, kn * .92], [foot + 1, 436, calf], [foot + 1, 458, calf * .84], [foot, 492, calf * .5 + 1], [foot, 530, calf * .5 + 1]]
   const along = n => y => { const i = Math.max(1, bones.findIndex(b => b[1] >= y)), a = bones[i - 1], b = bones[i]; return mix(a[n], b[n], (y - a[1]) / (b[1] - a[1])) }
 
-  const set = aura && wornSet(look), topCut = topOf(worn.top), g = { w, f, s, hold, sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, ax, X, EX, WX, WY, bone, pocket, legX, foot, lx: along(0), lw: along(2) }
-  const shoes = (k, over) => (tallShoe(worn.shoes) && !covers(worn.bottom)) === over && <Shoe g={g} w={worn.shoes} k={k} white={look.bottom === 'whiteshorts' || look.bottom === 'joggers'} />
+  const set = aura && (culprit ? { c: '#7a5cc4' } : wornSet(look)), topCut = topOf(worn.top), g = { w, f, s, hold, sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, ax, X, EX, WX, WY, bone, pocket, legX, foot, lx: along(0), lw: along(2) }
+  const shoes = (k, over) => culprit ? over && <Cel w={3.5} d={outline([[-10, 496], [-12, 516], [-10, 528]].map(([x, y]) => [k * (foot + x), y]), [[-10, 528], [26, 528]].map(([x, y]) => [k * (foot + x), y]), [[26, 528], [25, 518], [13, 509], [10, 496]].map(([x, y]) => [k * (foot + x), y]))} /> : (tallShoe(worn.shoes) && !covers(worn.bottom)) === over && <Shoe g={g} w={worn.shoes} k={k} white={look.bottom === 'whiteshorts' || look.bottom === 'joggers'} />
   const legwear = over => worn.extra && covers(worn.bottom) !== over && <Legwear g={g} w={worn.extra} />
   const pec = mix(3, 9, tone(s.chest)), H = HAIR[look.hair], HT = 'translate(1 -3) scale(-.88 .88) translate(-54 0)', hat = isHat(worn.extra)
-  return <>{set && <Aura c={set.c} />}<g className="lf-body">
-    {H.back && !(hat && HIGH.includes(look.hair)) && worn.extra?.cut !== 'mask' && <g className="lf-head"><g transform={HT}>{H.back}</g></g>}
+  return <>{set && <Aura c={set.c} />}<Skin.Provider value={culprit ? INK : CREAM}><g className="lf-body">
+    {H.back && !culprit && !(hat && HIGH.includes(look.hair)) && worn.extra?.cut !== 'mask' && <g className="lf-head"><g transform={HT}>{H.back}</g></g>}
     {worn.extra && <Backgear g={g} w={worn.extra} />}{topCut?.coat && <CoatBack g={g} w={worn.top} />}
     {topCut?.hood && <HoodBack nk={nk} w={worn.top} />}
     {pocket(1) && arm(1)}
@@ -186,16 +190,16 @@ function Body({ look, s, pose, mood, label, bell, aura }) {
       <B p={[[1, 230], [2.5, 235], [0, 239]]} w={4} />
       {f > .5 && <><B p={[[-be * .98, 244], [-be * .5, 257], [0, 260], [be * .5, 257], [be * .98, 244]]} w={7 * f} /><B p={[[-wa * 1.02, 206], [-wa * .84, 211], [-wa * .7, 209]]} w={4.5 * f} /></>}
     </Cel>
-    <Bottom g={g} w={worn.bottom} />
+    {culprit ? <Ink d={O([[-hi + 3, 278], [hi - 3, 278]], [[hi - 3, 304], [-hi + 3, 304]])} /> : <Bottom g={g} w={worn.bottom} />}
     {legwear(true)}{both(k => shoes(k, true))}
     {worn.top && <Top g={g} w={worn.top} />}
     {worn.extra && <Waistgear g={g} w={worn.extra} hang={worn.top ? hangOf(g, topCut) : y => X(y) + 2} />}
     {both(k => <g className={hold || k > 0 ? undefined : 'lf-arm'} style={{ transformOrigin: `${k * ax}px 108px` }}>{!pocket(k) && <>{!hold && hand(k)}{arm(k)}{!hold && worn.extra && <Armgear g={g} w={worn.extra} k={k} />}</>}{topCut?.sleeve && <Sleeve g={g} w={worn.top} k={k} />}</g>)}
-    <Shoulders g={g} w={worn.top} />
+    {worn.top && <Shoulders g={g} w={worn.top} />}
     {worn.extra && <Neckwear g={g} w={worn.extra} />}
-    <g className="lf-head"><g transform={HT}><Head look={look} worn={worn.extra} woman={w} f={f} mood={mood} />{!hat && H.over}</g></g>
+    <g className="lf-head"><g transform={HT}><Head look={look} worn={worn.extra} woman={w} f={f} mood={mood} culprit={culprit} />{!hat && !culprit && H.over}</g></g>
     {hold && <>{both(reach)}<Held label={label} bell={bell} />{both(grip)}</>}
-  </g><Emote mood={mood} /></>
+  </g></Skin.Provider><Emote mood={mood} /></>
 }
 
 const BOX = { full: '-125 -44 250 576', knee: '-125 -44 250 430', bust: '-125 -44 250 320', head: '-62 -32 124 128', face: '-64 -34 192 150', legs: '-125 240 250 292', chest: '-90 84 180 200', feet: '-64 428 128 108', shin: '-75 352 150 184', waist: '-96 176 192 130', hand: '-116 156 116 166', hat: '-76 -46 152 150' }

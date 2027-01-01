@@ -1,6 +1,6 @@
 // The pen the lifter and its clothes are drawn with (Lifter.jsx, Garments.jsx): three inks, hard black
 // shadows, and a red gap between the parts.
-import { useId } from 'react'
+import { createContext, useContext, useId } from 'react'
 import { brush } from '../lib/ink.ts'
 
 const RED = '#e5192f', CREAM = '#fff1dc', INK = '#17131f'
@@ -14,9 +14,11 @@ const run = p => p.slice(0, -1).map((b, i) => {
 const outline = (...runs) => runs.map((r, i) => (i ? 'L' : 'M') + at(r[0]) + run(r)).join('') + 'Z'
 const circles = l => l.map(([x, y, r]) => `M${x - r} ${y}A${r} ${r} 0 1 1 ${x + r} ${y}A${r} ${r} 0 1 1 ${x - r} ${y}Z`).join('')
 
+/** What a shape is filled with when it names no colour: the skin. Black for the culprit of a detective story (Lifter.jsx). */
+const Skin = createContext(CREAM)
 /** A cut-out shape: a red gap round it, black where the light does not reach. `p` is a print laid over its colour. */
-function Cel({ d, c = CREAM, p, dx = -3, dy = -2, w = 4, children }) {
-  const id = 'l' + useId().replace(/\W/g, ''), ds = Array.isArray(d) ? d : [d]
+function Cel({ d, c: picked, p, dx = -3, dy = -2, w = 4, children }) {
+  const skin = useContext(Skin), c = picked ?? skin, id = 'l' + useId().replace(/\W/g, ''), ds = Array.isArray(d) ? d : [d]
   return <>
     {ds.map((p, i) => <path key={i} d={p} fill={RED} stroke={RED} strokeWidth={w * 0.78} strokeLinejoin="round" />)}
     <clipPath id={id}>{ds.map((p, i) => <path key={i} d={p} />)}</clipPath>
@@ -41,4 +43,4 @@ const B = ({ p, ...o }) => <L p={p.map(sway)} {...o} />
 const pair = r => O(r, mir(r).reverse())
 const both = f => [-1, 1].map(s => <g key={s}>{f(s)}</g>)
 
-export { RED, CREAM, INK, r1, at, outline, circles, Cel, L, Ink, Line, mix, step, mir, sway, O, B, pair, both }
+export { RED, CREAM, INK, r1, at, outline, circles, Skin, Cel, L, Ink, Line, mix, step, mir, sway, O, B, pair, both }

@@ -5,7 +5,7 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { fmtNum, todayISO } from '../lib/format.ts'
 import { BOTTOMS, EXTRAS, SHOES, TOPS, lookOf, shapeOf } from '../lib/lifter.ts'
-import { CUTS, SLOTS, bagProgress, closedBags, ownedItems, setsOf, sizeOf } from '../lib/wardrobe.ts'
+import { CUTS, SLOTS, bagProgress, closedBags, dress, ownedItems, setsOf, sizeOf } from '../lib/wardrobe.ts'
 import { tl } from '../lib/local-build.js'
 import { cropOf, tryOn } from './Footwear.jsx'
 import Lifter from './Lifter.jsx'
@@ -19,6 +19,7 @@ import './Wardrobe.css'
 export const RARITY = {
   common: { name: 'Common', light: ['#fff1dc', '#c9b79a', '#5c5146'] }, rare: { name: 'Rare', light: ['#9fe4ff', '#2f9bf0', '#123f8c'] },
   epic: { name: 'Epic', light: ['#f0b8ff', '#a63cf0', '#3f1180'] }, legend: { name: 'Legendary', light: ['#fff0a0', '#ffb61f', '#a33d00'] },
+  secret: { name: 'SS+', light: ['#ffffff', '#d5d0e2', '#08060d'] },
 }
 const FREE = { top: TOPS, bottom: BOTTOMS, shoes: SHOES, extra: EXTRAS }
 const SLOT_NAME = { top: 'Top', bottom: 'Bottoms', shoes: 'Shoes', extra: 'Extras' }
@@ -50,12 +51,12 @@ function WardrobeSheet({ close }) {
   const look = lookOf(S), all = ownedItems(S).filter(i => !i.who || i.who === look.body)
   const sets = setsOf(all, look.body), [slot, setSlot] = useState(all[0]?.slot || 'top'), [shown, setShown] = useState(PAGE)
   const shape = useMemo(() => shapeOf(S), [S]), own = all.filter(i => i.slot === slot), free = FREE[slot] || [], inSets = slot === 'sets'
-  const wear = v => update(s => { s.lifter = { ...s.lifter, [slot]: v } })
+  const wear = v => update(s => { s.lifter = { ...s.lifter, ...dress(look, { [slot]: v }) } })
   const cell = (v, item) => <button key={v} type="button" role="radio" aria-checked={look[slot] === v} className={'wd-item' + (item ? ' ' + item.rarity : '')} style={item && { '--m': RARITY[item.rarity].light[1] }} onClick={() => wear(v)}>
     <Lifter look={tryOn(look, item || { slot, id: v })} shape={shape} crop={item ? cropOf(item) : cropOf({ slot, cut: v === 'towel' ? 'gymtowel' : v === 'belt' ? '' : 'sweatband' })} still />
     <b>{item ? itemName(item) : tl(LOOK_NAME[v] || 'Classic')}</b>{item && <span>{itemLook(item)}</span>}</button>
   const outfit = s => <button key={s.id} type="button" className={'wd-item wd-set' + (s.n ? '' : ' none')} style={s.full ? { '--m': s.c } : undefined} disabled={!s.n}
-    onClick={() => update(d => { d.lifter = { ...d.lifter, ...Object.fromEntries(s.pieces.filter(p => p.have).map(p => [p.slot, p.have.id])) } })}>
+    onClick={() => update(d => { d.lifter = { ...d.lifter, ...dress(look, Object.fromEntries(s.pieces.filter(p => p.have).map(p => [p.slot, p.have.id]))) } })}>
     <Lifter look={setLook(look, s)} shape={shape} still /><b>{tl(s.name)}</b><SetPips set={s} /></button>
   return <>
     <h3>{tl('Wardrobe')}</h3>

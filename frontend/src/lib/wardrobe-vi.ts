@@ -34,6 +34,7 @@ export const WARDROBE_VI: Record<string, string> = {
   'Pirate vest': 'Áo ghi lê hải tặc', 'Rolled pirate shorts': 'Quần xắn hải tặc', 'Deck sandals': 'Dép hải tặc', 'Straw hat': 'Nón rơm', 'Long school coat': 'Áo khoác dài học đường', 'Bontan trousers': 'Quần bontan', 'Iron geta': 'Guốc sắt', 'Torn school cap': 'Mũ học sinh rách',
   'Battle armour': 'Áo giáp chiến binh', 'Armoured tights': 'Quần giáp', 'Armour boots': 'Ủng giáp', 'Power scanner': 'Kính đo sức mạnh', 'Ring robe': 'Áo choàng lên đài', 'Boxing trunks': 'Quần boxing', 'Ring boots': 'Giày lên đài', 'Boxing gloves': 'Găng boxing',
   'Pilot suit': 'Áo phi công robot', 'Pilot suit legs': 'Quần phi công robot', 'Pilot boots': 'Ủng phi công', 'Pilot headset': 'Tai nghe phi công', 'Ribbon top': 'Áo nơ', 'Ribbon skirt': 'Váy xếp ly', 'Ribbon boots': 'Ủng nơ', 'Star tiara': 'Vương miện ngôi sao',
+  'Shadow culprit': 'Hung thủ bóng đen',
   'Sets': 'Bộ', 'Set complete': 'Đủ bộ', 'Wear the set': 'Mặc cả bộ', 'Dojo fighter': 'Võ đường', 'Caped hero': 'Siêu anh hùng', 'Swordsman': 'Kiếm khách', 'Pirate': 'Hải tặc', 'School gang boss': 'Đại ca học đường', 'Space warrior': 'Chiến binh vũ trụ', 'Boxer': 'Võ sĩ boxing', 'Robot pilot': 'Phi công robot', 'Magical girl': 'Cô gái phép thuật',
   'Eighties aerobics': 'Aerobic 1980', 'Seventies gym': 'Gym 1970',
 

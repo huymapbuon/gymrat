@@ -16,7 +16,7 @@ import type { State } from '../types/model.ts'
 
 export const SLOTS = ['top', 'bottom', 'shoes', 'extra'] as const
 export type Slot = typeof SLOTS[number]
-export type Rarity = 'common' | 'rare' | 'epic' | 'legend'
+export type Rarity = 'common' | 'rare' | 'epic' | 'legend' | 'secret'
 export type Who = 'male' | 'female'
 /** `who`: cut for one body only. `rare`: never common, whatever its print. `era` and `place` are where the cut comes from, left out when unsure. */
 export interface Cut { slot: Slot, name: string, era?: string, place?: string, who?: Who, rare?: boolean }
@@ -154,6 +154,13 @@ export const ANIME: Record<string, Heritage> = Object.fromEntries(Object.entries
   return [`${set}-${slot}`, old(slot, name, '', 'Anime', cutId, print, colours, who)]
 })))
 
+/** The one above legendary: the culprit of a detective story before the reveal, all shadow but for an eye and a grin.
+ *  It is worn as a top and covers everything else. */
+export const SECRET: Record<string, Heritage> = { shadow: old('top', 'Shadow culprit', '', 'Anime', 'shadow', 'plain', ink(K, W, W)) }
+/** `look` with `pieces` put on. The shadow comes off for anything but another body, since nothing shows over it. */
+export const dress = <T extends { top: string }, P extends object>(look: T, pieces: P): T & P =>
+  ({ ...look, ...(look.top === 'shadow' && !('body' in pieces) ? { top: 'tank' } : {}), ...pieces })
+
 /** `c` the light of the aura; what counts for each slot: one-look ids, or a cut in any print and colour. */
 export interface Outfit { name: string, c: string, slots: Partial<Record<Slot, string[]>> }
 const anime = (set: string, name: string, c: string): [string, Outfit] => [set, { name, c, slots: Object.fromEntries(SLOTS.map(s => [s, [`${set}-${s}`]])) }]
@@ -173,11 +180,11 @@ export interface Item extends Cut { id: string, cut: string, print: string, ink:
 /** What an id draws, or null for one that is not an item (or is for the other body). */
 export function itemOf(id: unknown, body?: Who): Item | null {
   if (typeof id !== 'string') return null
-  const anime = Object.hasOwn(ANIME, id), h = anime ? ANIME[id]! : Object.hasOwn(HERITAGE, id) ? HERITAGE[id]! : null
+  const anime = Object.hasOwn(ANIME, id), secret = Object.hasOwn(SECRET, id), h = secret ? SECRET[id]! : anime ? ANIME[id]! : Object.hasOwn(HERITAGE, id) ? HERITAGE[id]! : null
   const [c = '', print = '', i = '', more] = id.split('.')
   const base = h || (more == null && Object.hasOwn(CUTS, c) && Object.hasOwn(PRINTS, print) && Object.hasOwn(INKS, i) ? CUTS[c]! : null)
   if (!base || (body && base.who && base.who !== body)) return null
-  if (h) return { ...h, id, rarity: anime ? 'epic' : 'legend' }
+  if (h) return { ...h, id, rarity: secret ? 'secret' : anime ? 'epic' : 'legend' }
   return { ...base, id, cut: c, print, ink: INKS[i]!, rarity: INKS[i]!.to ? 'epic' : base.rare || FANCY.includes(print) ? 'rare' : 'common' }
 }
 
@@ -185,7 +192,7 @@ const fits = (o: Cut, slot: Slot, body: Who) => o.slot === slot && (!o.who || o.
 const cutsFor = (slot: Slot, body: Who) => Object.keys(CUTS).filter(c => fits(CUTS[c]!, slot, body))
 const oneLook = (all: Record<string, Heritage>, body: Who, slot?: Slot) => Object.keys(all).filter(h => fits(all[h]!, slot || all[h]!.slot, body))
 /** How many different items a body can find in a slot. */
-export const sizeOf = (slot: Slot, body: Who): number => cutsFor(slot, body).length * PRINT_IDS.length * INK_IDS.length + oneLook(HERITAGE, body, slot).length + oneLook(ANIME, body, slot).length
+export const sizeOf = (slot: Slot, body: Who): number => cutsFor(slot, body).length * PRINT_IDS.length * INK_IDS.length + oneLook(HERITAGE, body, slot).length + oneLook(ANIME, body, slot).length + oneLook(SECRET, body, slot).length
 
 /* ---- outfits ---- */
 const keyOf = (id: unknown) => String(id).split('.')[0]!
@@ -239,7 +246,7 @@ function random(seed: string): () => number {
   for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
   return () => { h = (h + 0x6d2b79f5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 }
-export const ODDS: Record<Rarity, number> = { common: 0.5, rare: 0.26, epic: 0.2, legend: 0.04 }
+export const ODDS: Record<Rarity, number> = { common: 0.49, rare: 0.26, epic: 0.2, legend: 0.04, secret: 0.01 }
 /** Of the epic bags, how many hold anime; and how often a one-look piece goes with an outfit already begun, or nobody would ever finish one. */
 const ANIME_SHARE = 0.75, GO_ON = 0.7
 /** Of the rare bags, how many hold a cut that is rare itself. */
@@ -251,9 +258,9 @@ export function drawItem(seed: string, body: Who, owned: Iterable<string> = []):
   const begun = setsOf([...have].flatMap(id => itemOf(id, body) || []), body).filter(s => s.n && !s.full).flatMap(s => s.pieces.filter(p => !p.have).flatMap(p => p.ids))
   const oneOf = (all: Record<string, Heritage>) => { const left = oneLook(all, body).filter(h => !have.has(h)), next = left.filter(h => begun.includes(h)); return left.length ? any(next.length && r() < GO_ON ? next : left) : null }
   for (let tries = 0; ; tries++) {
-    const roll = r(), { common: c, epic: e, legend: l } = ODDS
+    const roll = r(), { common: c, epic: e, secret: s } = ODDS, l = s + ODDS.legend
     const rare = roll >= l + e && roll < 1 - c, cuts = rare && r() < RARE_CUTS ? Object.keys(CUTS).filter(k => CUTS[k]!.rare) : cutsFor(any(SLOTS), body).filter(k => roll < l + e || !CUTS[k]!.rare)
-    const id = (roll < l ? oneOf(HERITAGE) : roll < l + e && r() < ANIME_SHARE ? oneOf(ANIME) : null)
+    const id = (roll < s ? oneOf(SECRET) : null) || (roll < l ? oneOf(HERITAGE) : roll < l + e && r() < ANIME_SHARE ? oneOf(ANIME) : null)
       || [any(cuts), ...(roll < l + e ? [any(PRINT_IDS), any(SPECIAL)] : rare ? [any(CUTS[cuts[0]!]!.rare ? PRINT_IDS : FANCY), any(NORMAL)] : [any(PLAIN), any(NORMAL)])].join('.')
     if (!have.has(id) || tries > 200) return id
   }

@@ -2,6 +2,7 @@
 // clothes (Garments.jsx). Shoe points are [out from the foot's middle, height], the ground is at 528.
 import { useId } from 'react'
 import { B, CREAM, Cel, INK, Ink, L, Line, O, RED, at, both, circles, mix, outline, pair, sway } from './lifter-pen.jsx'
+import { dress } from '../lib/wardrobe.ts'
 import { cloth } from './Prints.jsx'
 
 const useCloth = (w, k, base) => cloth('k' + useId().replace(/\W/g, ''), w, k, base)
@@ -77,9 +78,9 @@ const HATS = ['bucket', 'nonla', 'helmet', 'mask', 'bandana', 'strawhat', 'gangc
 const HEAD = [...HATS, 'sweatband', 'visor', 'wreath', 'mongkhon', 'hachimaki', 'plated', 'scanner', 'headset', 'tiara']
 export const isHat = w => !!w && HATS.includes(w.cut)
 /** The part of the picture that shows an item best: one of Lifter.jsx's crops. */
-export const cropOf = item => ({ top: 'chest', bottom: 'legs', shoes: tallShoe(item) ? 'shin' : 'feet' }[item.slot] || (HEAD.includes(item.cut) ? 'hat' : { gymtowel: 'chest', scarf: 'chest', collar: 'chest', neckerchief: 'chest', cape: 'full', bokken: 'bust', weights: 'hand', boxgloves: 'hand', wraps: 'hand', gloves: 'hand', straps: 'hand', palms: 'hand', elbows: 'hand', anklecuff: 'shin', hipband: 'legs', armsleeve: 'hand', knees: 'shin', tubesocks: 'shin', crewsocks: 'shin', legwarmers: 'shin' }[item.cut] || 'waist'))
+export const cropOf = item => (item.cut === 'shadow' ? 'hat' : { top: 'chest', bottom: 'legs', shoes: tallShoe(item) ? 'shin' : 'feet' }[item.slot] || (HEAD.includes(item.cut) ? 'hat' : { gymtowel: 'chest', scarf: 'chest', collar: 'chest', neckerchief: 'chest', cape: 'full', bokken: 'bust', weights: 'hand', boxgloves: 'hand', wraps: 'hand', gloves: 'hand', straps: 'hand', palms: 'hand', elbows: 'hand', anklecuff: 'shin', hipband: 'legs', armsleeve: 'hand', knees: 'shin', tubesocks: 'shin', crewsocks: 'shin', legwarmers: 'shin' }[item.cut] || 'waist'))
 /** The look with an item on, for that close picture: nothing long over what sits on the legs or feet. */
-export const tryOn = (look, item) => ({ ...look, ...(['feet', 'shin'].includes(cropOf(item)) ? { bottom: 'shorts', extra: 'none' } : {}), [item.slot]: item.id })
+export const tryOn = (look, item) => dress(look, { ...(['feet', 'shin'].includes(cropOf(item)) ? { bottom: 'shorts', extra: 'none' } : {}), [item.slot]: item.id })
 
 /** On the head, in the head's own box (see the hair in Lifter.jsx). `face` draws the eye and mouth again over a mask. */
 export function Headgear({ w, face }) {

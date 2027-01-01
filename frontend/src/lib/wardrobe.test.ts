@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ANIME, CUTS, HERITAGE, INKS, PRINTS, SLOTS, bagProgress, closedBags, drawItem, itemOf, openBag, ownedItems, setWith, setsOf, sizeOf, wornSet, SETS } from './wardrobe.ts'
+import { ANIME, SECRET, dress, CUTS, HERITAGE, INKS, PRINTS, SLOTS, bagProgress, closedBags, drawItem, itemOf, openBag, ownedItems, setWith, setsOf, sizeOf, wornSet, SETS } from './wardrobe.ts'
 import { WARDROBE_VI } from './wardrobe-vi.ts'
 import { lookOf } from './lifter.ts'
 import { mergeStates } from './sync-merge.ts'
@@ -43,10 +43,25 @@ describe('drawing', () => {
       seen[item!.rarity] = (seen[item!.rarity] || 0) + 1
     }
     expect(skate / 2000).toBeGreaterThan(0.025)
-    expect(seen.common! / 2000).toBeCloseTo(0.5, 1)
+    expect(seen.common! / 2000).toBeCloseTo(0.49, 1)
     expect(seen.epic! / 2000).toBeCloseTo(0.2, 1)
+    expect(seen.secret! / 2000).toBeLessThan(0.02)
+    expect(seen.secret).toBeGreaterThan(5)
     expect(seen.legend! / 2000).toBeGreaterThan(0.025)
     expect(seen.legend! / 2000).toBeLessThan(0.055)
+  })
+  it('has one piece above legendary, for either body, and only once', () => {
+    expect(itemOf('shadow')).toMatchObject({ slot: 'top', rarity: 'secret' })
+    expect(Object.keys(SECRET)).toEqual(['shadow'])
+    const seed = Array.from({ length: 2000 }, (_, i) => 's' + i).find(s => drawItem(s, 'male') === 'shadow')!
+    expect(drawItem(seed, 'male', ['shadow'])).not.toBe('shadow')
+  })
+  it('takes the shadow off for clothes that it would hide', () => {
+    const look = { top: 'shadow', bottom: 'shorts' }
+    expect(dress(look, { bottom: 'kho' })).toEqual({ top: 'tank', bottom: 'kho' })
+    expect(dress(look, { top: 'gi' }).top).toBe('gi')
+    expect(dress(look, { body: 'female' }).top).toBe('shadow')
+    expect(dress({ top: 'gi' }, { bottom: 'kho' }).top).toBe('gi')
   })
   it('never draws something owned, and keeps going once every heritage piece is', () => {
     const own = new Set(Object.keys(HERITAGE))
