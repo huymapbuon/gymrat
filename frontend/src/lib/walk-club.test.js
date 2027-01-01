@@ -75,6 +75,7 @@ describe('the trip', () => {
   })
   it('landmarks and places go up, and a height reads in its own unit', () => {
     for (const l of [LANDMARKS.map(x => x.m), PLACES.map(x => x.km)]) expect(l).toEqual([...l].sort((a, b) => a - b))
-    expect(['Everest', 'The Moon', 'Mars', 'The Andromeda galaxy'].map(n => heightOf(LANDMARKS.find(l => l.name === n).m))).toEqual([[8849, 'm'], [384400, 'km'], [56, 'Mkm'], [2.5, 'Mly']])
+    expect(['Everest', 'The Moon', 'Mars', 'The Andromeda galaxy'].map(n => heightOf(LANDMARKS.find(l => l.name === n).m))).toEqual([[8849, 'm'], [384400, 'km'], [78, 'Mkm'], [2.5, 'Mly']])
+    expect(['Saturn', 'Proxima Centauri', 'The heart of the Milky Way'].map(n => heightOf(LANDMARKS.find(l => l.name === n).m))).toEqual([[1.3, 'Bkm'], [4.2, 'ly'], [26000, 'ly']])
   })
 })

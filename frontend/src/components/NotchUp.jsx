@@ -10,8 +10,9 @@ import { gymRanks, tierFor } from '../lib/gym-rank.ts'
 import { liftOf } from '../lib/strength-level.js'
 import { bestNotch, entryNotch } from '../lib/weight-notch.ts'
 import { tl } from '../lib/local-build.js'
-import { isWalk, landmarksAt, tripAt, walkOf, walkTier, walkTotals } from '../lib/walk-club.ts'
+import { LANDMARKS, isWalk, landmarksAt, tripAt, walkOf, walkTier, walkTotals } from '../lib/walk-club.ts'
 import { climbLines, fmtKm } from '../lib/walk-words.js'
+import { ClimbArt } from './ClimbArt.jsx'
 import PlaceScene from './PlaceScene.jsx'
 import RankMedal from './RankMedal.jsx'
 import { shortName } from './GymRank.jsx'
@@ -68,7 +69,7 @@ function WalkUp({ S, n: { walk, total, from }, onClick }) {
   const climb = total.up + walk.up
   return <button type="button" className="notch-up" onClick={onClick}>
     {there ? <PlaceScene scene={there.scene} size={92} />
-      : <RankMedal tier={up ? walkTier('up', climb) : walkTier('min', total.min + walk.min)} kit={up ? landmarksAt(walk.up).passed?.kind || 'tree' : 'treadmill'} load={Math.round(up ? walk.up : walk.min)} size={92} show />}
+      : <RankMedal tier={up ? walkTier('up', climb) : walkTier('min', total.min + walk.min)} kit="treadmill" art={up && <ClimbArt name={(landmarksAt(walk.up).passed || LANDMARKS[0]).name} />} load={Math.round(up ? walk.up : walk.min)} size={92} show />}
     <span role="status"><b>{there ? tl('You made it to {0}!', tl(there.name)) : up ? tl('Climbed {0}!', fmtNum(Math.round(walk.up)) + ' m') : `${tl('{0} min', fmtNum(Math.round(walk.min)))} · ${fmtKm(S, walk.km)}`}</b>
       {up && <span>{say.passed}</span>}
       {up && !there && <span className="small">{say.next}</span>}

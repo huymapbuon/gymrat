@@ -12,25 +12,29 @@ import type { Entry, State } from '../types/model.ts'
 type S = Partial<State> | null | undefined
 export interface Walk { min: number, km: number, up: number }
 
-export type LandmarkKind = 'tower' | 'tree' | 'peak' | 'planet'
-export interface Landmark { name: string, m: number, kind: LandmarkKind }
+export interface Landmark { name: string, m: number }
 const LIGHT_YEAR = 9.4607e15
 /** What a climb passes, lowest first, in metres. The Eiffel Tower and Skytree as in the MIT
  *  tatemono-towers package, the other buildings from Wikipedia. Trees are the tallest their kind grows, the redwood the
- *  tallest living tree; Mars is at its closest. */
+ *  tallest living tree. Planets are as far as their orbit is from ours, the nearest they come on average. */
 export const LANDMARKS: Landmark[] = [
-  { name: 'Coconut palm', m: 30, kind: 'tree' }, { name: 'Eiffel Tower, first floor', m: 57, kind: 'tower' },
-  { name: 'The tallest tree alive', m: 116, kind: 'tree' }, { name: 'Bitexco tower', m: 262, kind: 'tower' },
-  { name: 'Top of the Eiffel Tower', m: 330, kind: 'tower' }, { name: 'Landmark 81', m: 461, kind: 'tower' },
-  { name: 'Tokyo Skytree', m: 634, kind: 'tower' }, { name: 'Burj Khalifa', m: 828, kind: 'tower' },
-  { name: 'Ba Den mountain', m: 986, kind: 'peak' }, { name: 'Langbiang', m: 2167, kind: 'peak' }, { name: 'Fansipan', m: 3147, kind: 'peak' },
-  { name: 'Mount Fuji', m: 3776, kind: 'peak' }, { name: 'Everest', m: 8849, kind: 'peak' },
-  { name: 'The edge of space', m: 1e5, kind: 'planet' }, { name: 'The space station', m: 4e5, kind: 'planet' },
-  { name: 'The Moon', m: 3.844e8, kind: 'planet' }, { name: 'Mars', m: 5.6e10, kind: 'planet' }, { name: 'The Andromeda galaxy', m: 2.5e6 * LIGHT_YEAR, kind: 'planet' },
+  { name: 'Coconut palm', m: 30 }, { name: 'Eiffel Tower, first floor', m: 57 },
+  { name: 'The tallest tree alive', m: 116 }, { name: 'Bitexco tower', m: 262 },
+  { name: 'Top of the Eiffel Tower', m: 330 }, { name: 'Landmark 81', m: 461 },
+  { name: 'Tokyo Skytree', m: 634 }, { name: 'Burj Khalifa', m: 828 },
+  { name: 'Ba Den mountain', m: 986 }, { name: 'Langbiang', m: 2167 }, { name: 'Fansipan', m: 3147 },
+  { name: 'Mount Fuji', m: 3776 }, { name: 'Everest', m: 8849 },
+  { name: 'The edge of space', m: 1e5 }, { name: 'The space station', m: 4e5 },
+  { name: 'The Moon', m: 3.844e8 }, { name: 'Venus', m: 4.14e10 }, { name: 'Mars', m: 7.83e10 }, { name: 'The Sun', m: 1.496e11 },
+  { name: 'Jupiter', m: 6.287e11 }, { name: 'Saturn', m: 1.275e12 }, { name: 'Neptune', m: 4.351e12 },
+  { name: 'Proxima Centauri', m: 4.2 * LIGHT_YEAR }, { name: 'The heart of the Milky Way', m: 26000 * LIGHT_YEAR }, { name: 'The Andromeda galaxy', m: 2.5e6 * LIGHT_YEAR },
 ]
 /** A height as its number and the unit it reads best in. */
-export const heightOf = (m: number): [number, 'm' | 'km' | 'Mkm' | 'Mly'] =>
-  m < 1e4 ? [Math.round(m), 'm'] : m < 1e9 ? [Math.round(m / 1000), 'km'] : m < LIGHT_YEAR ? [Math.round(m / 1e8) / 10, 'Mkm'] : [Math.round(m / LIGHT_YEAR / 1e5) / 10, 'Mly']
+export function heightOf(m: number): [number, 'm' | 'km' | 'Mkm' | 'Bkm' | 'ly' | 'Mly'] {
+  const ly = m / LIGHT_YEAR, tenth = (v: number) => Math.round(v * 10) / 10
+  if (ly >= 1) return ly >= 1e6 ? [tenth(ly / 1e6), 'Mly'] : [ly < 100 ? tenth(ly) : Math.round(ly), 'ly']
+  return m >= 1e12 ? [tenth(m / 1e12), 'Bkm'] : m >= 1e9 ? [Math.round(m / 1e9), 'Mkm'] : m >= 1e4 ? [Math.round(m / 1000), 'km'] : [Math.round(m), 'm']
+}
 
 /** The highest one a climb reaches and the one after it. */
 export function landmarksAt(up: number): { passed: Landmark | null, next: Landmark | null } {

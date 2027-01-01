@@ -8,6 +8,7 @@ import { LANDMARKS, PLACES, headTo, landmarksAt, tripAt, walkTier, walkTotals } 
 import { climbLines, fmtHeight, fmtKm } from '../lib/walk-words.js'
 import { tl } from '../lib/local-build.js'
 import RankMedal from './RankMedal.jsx'
+import ClimbPicture, { ClimbArt } from './ClimbArt.jsx'
 import PlaceScene, { Road } from './PlaceScene.jsx'
 import { Button } from './ui.jsx'
 
@@ -16,7 +17,7 @@ function medalsOf(S, w) {
   return [
     { what: 'min', kit: 'treadmill', load: Math.round(w.min), name: tl('Minutes walked') },
     { what: 'km', kit: 'shoe', load: km >= 100 ? Math.round(km) : Math.round(km * 10) / 10, name: unit === 'mi' ? tl('Miles walked') : tl('Kilometres walked') },
-    { what: 'up', kit: landmarksAt(w.up).passed?.kind || 'tree', load: Math.round(w.up), name: tl('Metres climbed') },
+    { what: 'up', art: <ClimbArt name={(landmarksAt(w.up).passed || LANDMARKS[0]).name} />, load: Math.round(w.up), name: tl('Metres climbed') },
   ].map(m => ({ ...m, tier: walkTier(m.what, w[m.what]) }))
 }
 
@@ -30,7 +31,7 @@ export default function WalkMedals({ S }) {
       <span className="small muted"><span>{tl('{0} to go', fmtKm(S, trip.left))}{w.n > 0 && ' · ' + tl('about {0} more walks', fmtNum(Math.ceil(trip.left / (w.km / w.n))))}</span><span>{tl('Change')}</span></span>
     </button>
     {w.min > 0 && <div className="medal-grid">{medalsOf(S, w).map(m => <button key={m.what} type="button" className="medal-cell" onClick={() => useUI.getState().openSheet(close => <WalkSheet what={m.what} close={close} />)}>
-      <RankMedal tier={m.tier} kit={m.kit} load={m.load} locked={!m.load} size={108} /><span className="medal-name">{m.name}</span></button>)}</div>}
+      <RankMedal tier={m.tier} kit={m.kit} art={m.art} load={m.load} locked={!m.load} size={108} /><span className="medal-name">{m.name}</span></button>)}</div>}
   </>
 }
 
@@ -49,15 +50,15 @@ function WalkSheet({ what, close }) {
   const S = useStore(s => s.S), w = walkTotals(S), been = tripAt(S, w.km).been
   const m = medalsOf(S, w).find(x => x.what === what), say = climbLines(w.up)
   return <div className="medal-hero">
-    <RankMedal tier={m.tier} kit={m.kit} load={m.load} locked={!m.load} size={280} show />
+    <RankMedal tier={m.tier} kit={m.kit} art={m.art} load={m.load} locked={!m.load} size={280} show />
     <div className="rank-name">{m.name}</div>
     <div className="small muted">{[tl('{0} min', fmtNum(Math.round(w.min))), fmtKm(S, w.km), tl('climbed {0}', fmtHeight(w.up))].join(' · ')}</div>
     {been.length > 0 && <div className="small muted">{tl('Reached on foot: {0}', been.map(p => tl(p.name)).join(', '))}</div>}
     {w.up > 0
       ? <div className="small muted">{tl('Highest climb in one workout: {0}', fmtHeight(w.best))}</div>
       : <div className="small muted">{tl('Set an incline on the treadmill to start climbing.')}</div>}
-    <ul className="climbs">{LANDMARKS.map(l => <li key={l.name} className={w.up >= l.m ? 'on' : ''}><span>{tl(l.name)}</span><b>{fmtHeight(l.m)}</b></li>)}</ul>
     {w.up > 0 && say.next && <div className="small muted">{say.next}</div>}
+    {what === 'up' && <ul className="climbs">{LANDMARKS.map(l => <li key={l.name} className={w.up >= l.m ? 'on' : ''}><ClimbPicture name={l.name} /><b>{tl(l.name)}</b><span className="small muted">{fmtHeight(l.m)}</span></li>)}</ul>}
     <div style={{ height: 16 }} />
     <Button variant="ghost" className="dim" onClick={close}>{tl('Close')}</Button>
   </div>

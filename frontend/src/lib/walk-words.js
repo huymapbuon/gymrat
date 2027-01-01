@@ -4,9 +4,10 @@ import { distUnitOf, fmtDist } from './distance.js'
 import { tl } from './local-build.js'
 import { heightOf, landmarksAt } from './walk-club.ts'
 
+const BIG = { Mkm: '{0} million km', Bkm: '{0} billion km', ly: '{0} light years', Mly: '{0} million light years' }
 export function fmtHeight(m) {
   const [n, unit] = heightOf(m)
-  return unit === 'Mkm' ? tl('{0} million km', fmtNum(n)) : unit === 'Mly' ? tl('{0} million light years', fmtNum(n)) : `${fmtNum(n)} ${unit}`
+  return BIG[unit] ? tl(BIG[unit], fmtNum(n)) : `${fmtNum(n)} ${unit}`
 }
 /** A distance to a tenth, whole from a hundred on. */
 export const fmtKm = (S, km) => fmtDist(km >= 100 ? Math.round(km) : Math.round(km * 10) / 10, distUnitOf(S))
