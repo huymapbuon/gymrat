@@ -30,13 +30,20 @@
 <link rel="stylesheet" href="trang.css">
 </head>
 <body>
+<!-- intro: the app's boot screen, put here by the build (introPage in vite.config.js) -->
 <header class="hero">
-  <div class="wrap">
-    <img class="logo" src="logo.svg" width="1560" height="1160" alt="GYMRAT">
+  <div class="stage">
+    <img class="chu" src="chu.svg" width="1020" height="230" alt="GYMRAT">
+    <div class="man a" aria-hidden="true"><i></i><img src="dang-a1.svg" width="430" height="704" alt=""></div>
     <div class="pitch">
-      <h1>Ghi buổi tập, leo hạng gym</h1>
-      <p>Sổ tập trên điện thoại cho anh em phòng gym. Miễn phí, không cần tài khoản, số liệu nằm ngay trên máy của bạn.</p>
-      <p class="cta"><a class="btn" href="#cai-dat">Thêm vào màn hình chính</a><a class="plain" href="../">Mở app xem thử</a></p>
+      <h1>Đẩy bao nhiêu<br>ghi bấy nhiêu.<br>Cấm nổ.</h1>
+      <p>App ghi buổi tập cho dân phòng gym. Miễn phí, khỏi tài khoản.</p>
+      <p class="cta"><a class="btn" href="#cai-dat">Thêm vào màn hình chính</a><a class="plain" href="../">Mở app tập luôn</a></p>
+    </div>
+    <div class="man b" aria-hidden="true"><i></i><img src="dang-b1.svg" width="430" height="704" alt=""></div>
+    <div class="call">
+      <p id="call"><b>Front double biceps</b> <span>Chuột đâu? Đưa đây coi.</span></p>
+      <div class="pips" id="pips" role="group" aria-label="Bảy dáng bắt buộc khi thi đấu thể hình"></div>
     </div>
   </div>
 </header>
@@ -45,23 +52,24 @@
 <section class="ranks">
   <div class="wrap">
     <div class="ranks-text">
-      <h2>Mười hạng, từ Iron tới Challenger</h2>
-      <p>Hạng tính theo mức tạ bạn đẩy được so với cân nặng, giới tính và tuổi. Mỗi bài chính và mỗi nhóm cơ có huy hiệu riêng, nên nhìn vào là biết chỗ nào đang yếu.</p>
+      <h2>Khoe mồm không lên hạng</h2>
+      <p>Hạng tính từ mức tạ so với cân nặng, giới tính và tuổi. Mỗi hạng năm cấp, riêng Thách đấu đua điểm. Trốn tập chân là hình tô màu tố cáo liền.</p>
       <ol class="ladder">
-        <li><img src="hang-iron.svg" width="280" height="308" alt="">Iron</li>
-        <li><img src="hang-bronze.svg" width="280" height="308" alt="">Bronze</li>
-        <li><img src="hang-silver.svg" width="280" height="308" alt="">Silver</li>
-        <li><img src="hang-gold.svg" width="280" height="308" alt="">Gold</li>
-        <li><img src="hang-platinum.svg" width="280" height="308" alt="">Platinum</li>
-        <li><img src="hang-emerald.svg" width="280" height="308" alt="">Emerald</li>
-        <li><img src="hang-diamond.svg" width="280" height="308" alt="">Diamond</li>
-        <li><img src="hang-master.svg" width="280" height="308" alt="">Master</li>
-        <li><img src="hang-grandmaster.svg" width="280" height="308" alt="">Grandmaster</li>
-        <li><img src="hang-challenger.svg" width="280" height="308" alt="">Challenger</li>
+        <li><img src="hang-wood.svg" width="312" height="338" alt="">Gỗ</li>
+        <li><img src="hang-iron.svg" width="312" height="338" alt="">Sắt</li>
+        <li><img src="hang-bronze.svg" width="312" height="338" alt="">Đồng</li>
+        <li><img src="hang-silver.svg" width="312" height="338" alt="">Bạc</li>
+        <li><img src="hang-gold.svg" width="312" height="338" alt="">Vàng</li>
+        <li><img src="hang-platinum.svg" width="312" height="338" alt="">Bạch kim</li>
+        <li><img src="hang-emerald.svg" width="312" height="338" alt="">Lục bảo</li>
+        <li><img src="hang-sapphire.svg" width="312" height="338" alt="">Lam ngọc</li>
+        <li><img src="hang-ruby.svg" width="312" height="338" alt="">Hồng ngọc</li>
+        <li><img src="hang-diamond.svg" width="312" height="338" alt="">Kim cương</li>
+        <li><img src="hang-challenger.svg" width="312" height="338" alt="">Thách đấu</li>
       </ol>
     </div>
     <figure class="screen">
-      <img src="man-hang.webp" width="704" height="1326" loading="lazy" alt="Màn Hạng gym trong app: hạng chung Platinum II và hình cơ thể tô màu theo hạng từng nhóm cơ">
+      <img src="man-hang.webp" width="704" height="1326" loading="lazy" alt="Màn Hạng gym trong app: hạng chung Bạch kim V và hình cơ thể tô màu theo hạng từng nhóm cơ">
       <figcaption>Màn Hạng gym trong app, số liệu mẫu</figcaption>
     </figure>
   </div>
@@ -70,28 +78,40 @@
 <section class="grow">
   <div class="wrap">
     <div>
-      <h2>Bạn lên cơ, nhân vật cũng lên cơ</h2>
-      <p>Tự chọn tóc, màu áo, râu, kính cho nhân vật. Nhóm cơ nào lên hạng thì cơ đó to ra, còn cái bụng đi theo tỷ lệ mỡ bạn ghi.</p>
-      <div class="three" role="img" aria-label="Cùng một nhân vật lúc mới tập, lúc tập được một thời gian và lúc cơ đã to">
-        <img src="nguoi-1.svg" width="170" height="554" loading="lazy" alt=""><img src="nguoi-2.svg" width="210" height="556" loading="lazy" alt=""><img src="nguoi-3.svg" width="340" height="556" loading="lazy" alt="">
+      <h2>Cơ lên nó lên.<br>Bụng lên nó cũng lên.</h2>
+      <p>Nhân vật này là bạn đó. Nhóm cơ nào lên hạng thì to ra, bụng thì theo tỷ lệ mỡ bạn ghi. Tóc tai râu ria tự chọn.</p>
+      <div class="crew" role="img" aria-label="Một nam, một nữ, mỗi người hai hình: lúc mới tập còn bụng mỡ và lúc đã có cơ">
+        <img src="nguoi-1.svg" width="250" height="576" loading="lazy" alt=""><img src="nguoi-2.svg" width="250" height="576" loading="lazy" alt=""><img src="nguoi-3.svg" width="250" height="576" loading="lazy" alt=""><img src="nguoi-4.svg" width="250" height="576" loading="lazy" alt="">
       </div>
     </div>
     <div class="comic">
       <img src="meme-cho.svg" width="420" height="236" loading="lazy" alt="Chó cơ bắp chống hông đứng cạnh cún con cầm cặp tạ nhỏ">
-      <p>Lên mốc bánh tạ mới là có đứa ra chúc mừng. Đứa nào thì bạn tập rồi biết.</p>
+      <p>Lên mốc bánh tạ mới có đứa ra chúc mừng. Đứa nào thì tập đi rồi biết.</p>
     </div>
+  </div>
+</section>
+
+<section class="rest">
+  <div class="wrap">
+    <h2>Tập một tiếng. Còn 23 tiếng kia?</h2>
+    <ul class="screens">
+      <li><img src="man-100-ngay.webp" width="600" height="1231" loading="lazy" alt="Màn 100 ngày: chọn cut hoặc bulk, số buổi mỗi tuần và cách lên tạ"><h3>100 ngày cut hoặc bulk</h3>Lịch tập, calo, đạm có sẵn hết. Việc của bạn là đừng bỏ ngang.</li>
+      <li><img src="man-an-ngoai.webp" width="600" height="1231" loading="lazy" alt="Màn Ăn ngoài món gì: món được chọn, calo, đạm và câu nói với quán"><h3>Ăn ngoài món gì?</h3>Bấm là quay ra món, kèm luôn câu dặn quán.</li>
+      <li><img src="man-chi-so.webp" width="600" height="1231" loading="lazy" alt="Màn Chỉ số của bạn: calo đốt mỗi ngày, BMI và dáng người"><h3>Mỗi ngày đốt bao nhiêu?</h3>Tuổi, chiều cao, cân nặng, ra calo và BMI. Cấm khai gian.</li>
+      <li><img src="man-di-bo.webp" width="600" height="1231" loading="lazy" alt="Màn Mét đã leo: huy hiệu 5.110 m và các địa danh đã mở"><h3>Đi bộ cũng lên hạng</h3>Đủ km là tới Vũng Tàu. Leo dốc 50 m là mở một địa danh.</li>
+    </ul>
   </div>
 </section>
 
 <section class="more">
   <div class="wrap">
-    <h2>App còn làm được</h2>
+    <h2>Hết đường kiếm cớ</h2>
     <ul class="works">
-      <li><img src="viec-giao-an.svg" width="320" height="220" loading="lazy" alt="">Gửi giáo án cho bạn tập</li>
-      <li><img src="viec-ai.svg" width="320" height="220" loading="lazy" alt="">Hỏi AI về buổi tập</li>
-      <li><img src="viec-bao-cao.svg" width="320" height="220" loading="lazy" alt="">Báo cáo PDF một trang</li>
-      <li><img src="viec-mat-mang.svg" width="320" height="220" loading="lazy" alt="">Mất mạng vẫn ghi được</li>
-      <li><img src="viec-doi-may.svg" width="320" height="220" loading="lazy" alt="">Đổi máy không mất dữ liệu</li>
+      <li><img src="viec-giao-an.svg" width="320" height="220" loading="lazy" alt="">Gửi giáo án, rủ bạn tập khổ chung</li>
+      <li><img src="viec-ai.svg" width="320" height="220" loading="lazy" alt="">Bí thì hỏi AI về buổi tập</li>
+      <li><img src="viec-bao-cao.svg" width="320" height="220" loading="lazy" alt="">Báo cáo PDF một trang, khỏi chối</li>
+      <li><img src="viec-mat-mang.svg" width="320" height="220" loading="lazy" alt="">Mất mạng vẫn ghi được, tìm cớ khác đi</li>
+      <li><img src="viec-doi-may.svg" width="320" height="220" loading="lazy" alt="">Đổi máy, số tập vẫn còn nguyên</li>
       <li><img src="viec-ai-doc.svg" width="320" height="220" loading="lazy" alt="">Sắp tới: AI tự đọc nhật ký <small>Gemini cần Google One có gói AI, gói nào cũng được</small></li>
     </ul>
   </div>
@@ -99,11 +119,11 @@
 
 <section class="install" id="cai-dat">
   <div class="wrap">
-    <h2>Thêm GYMRAT vào màn hình chính</h2>
-    <p class="lead">App không nằm trên App Store hay CH Play. Bạn thêm thẳng từ trang này, sau đó bấm icon là mở như mọi app khác. Nên làm bước này trước khi ghi buổi tập đầu tiên.</p>
+    <h2>Thêm vào màn hình chính. Bốn bước, ngắn hơn một set.</h2>
+    <p class="lead">App Store với CH Play không có đâu, khỏi tìm. Thêm từ trang này xong rồi hãy ghi buổi đầu tiên, đừng làm ngược.</p>
 
     <div class="inapp" id="inapp" hidden>
-      <p><strong>Bạn đang mở trang trong <span id="inapp-name">một app khác</span>.</strong> Ở đây không thêm được. Bấm menu của app đó rồi chọn mở bằng trình duyệt, hoặc sao chép link và dán vào <span id="inapp-browser">Safari hay Chrome</span>.</p>
+      <p><strong>Bạn đang mở trang trong <span id="inapp-name">một app khác</span>.</strong> Ở đây bấm gãy tay cũng không thêm được. Bấm menu của app đó, chọn mở bằng trình duyệt, hoặc sao chép link rồi dán vào <span id="inapp-browser">Safari hay Chrome</span>.</p>
       <button type="button" class="btn small" data-copy>Sao chép link</button>
     </div>
 
@@ -117,32 +137,32 @@
       <ol class="steps">
         <li>
           <div class="pic" aria-hidden="true"><div class="bar bottom"><i class="round">‹</i><span class="url">huymapbuon.github.io</span><i class="round hit">•••</i></div></div>
-          <div><h4>Bấm nút •••, chọn Chia sẻ</h4><p>Nút nằm cạnh thanh địa chỉ. Trên iOS 27 nó là ba gạch ngang. Nếu máy bạn hiện sẵn nút Chia sẻ (ô vuông có mũi tên lên) thì bấm thẳng nút đó.</p></div>
+          <div><h4>Bấm nút •••, chọn Chia sẻ</h4><p>Nút nằm cạnh thanh địa chỉ, trên iOS 27 là ba gạch ngang. Máy hiện sẵn nút Chia sẻ (ô vuông có mũi tên lên) thì bấm thẳng nút đó.</p></div>
         </li>
         <li>
           <div class="pic" aria-hidden="true"><div class="menu"><span>Sao chép</span><span class="hit">Thêm vào Màn hình chính <b class="plus"></b></span><span>Tìm trên trang</span></div></div>
-          <div><h4>Chọn Thêm vào Màn hình chính</h4><p>Kéo bảng chia sẻ xuống để tìm. Chưa thấy thì bấm Xem thêm ở cuối hàng nút. Có máy ghi là “Thêm vào MH chính”.</p></div>
+          <div><h4>Chọn Thêm vào Màn hình chính</h4><p>Kéo xuống mà tìm. Chưa thấy thì bấm Xem thêm ở cuối hàng nút. Có máy ghi “Thêm vào MH chính”.</p></div>
         </li>
         <li>
           <div class="pic" aria-hidden="true"><div class="sheet"><div class="sheet-h"><span>Hủy</span><b class="hit">Thêm</b></div><div class="sheet-app"><img src="../icon-180.png" width="180" height="180" alt=""><span>GYMRAT</span></div><div class="sheet-sw"><span>Mở dưới dạng ứng dụng web</span><i></i></div></div></div>
-          <div><h4>Bấm Thêm ở góc trên bên phải</h4><p>Nếu có công tắc “Mở dưới dạng ứng dụng web” thì để bật, tắt đi là icon chỉ mở lại Safari.</p></div>
+          <div><h4>Bấm Thêm ở góc trên bên phải</h4><p>Thấy công tắc “Mở dưới dạng ứng dụng web” thì để bật. Tắt đi là icon chỉ mở lại Safari.</p></div>
         </li>
         <li>
           <div class="pic" aria-hidden="true"><div class="home"><i></i><i></i><i></i><i></i><i></i><span><img src="../icon-180.png" width="180" height="180" alt="">GYMRAT</span><i></i><i></i></div></div>
-          <div><h4>Mở GYMRAT từ icon mới</h4><p>Từ giờ luôn vào bằng icon này để số liệu nằm một chỗ.</p></div>
+          <div><h4>Mở GYMRAT từ icon mới</h4><p>Từ giờ cứ icon này mà vào, số tập mới nằm một chỗ.</p></div>
         </li>
       </ol>
       <div class="note">
         <h4>Vì sao phải mở bằng icon?</h4>
-        <p>iPhone giữ dữ liệu của icon tách riêng với Safari. Dữ liệu trong Safari còn có thể bị máy tự xóa sau 7 ngày bạn không ghé trang, app trên màn hình chính thì không bị vậy.</p>
-        <p>Đã lỡ ghi buổi tập trong Safari? Mở app trong Safari, vào Cài đặt, Dữ liệu và sao lưu, bấm “Chuyển sang thiết bị khác” để lấy file. Rồi mở app từ icon, vào đúng mục đó và bấm “Nhận dữ liệu từ thiết bị cũ”.</p>
+        <p>iPhone cất dữ liệu của icon riêng với Safari. Bỏ Safari 7 ngày không ghé là máy có thể tự xóa sạch, còn icon thì không bị.</p>
+        <p>Lỡ ghi trong Safari rồi? Mở app trong Safari, vào Cài đặt, Dữ liệu và sao lưu, bấm “Chuyển sang thiết bị khác” để lấy file. Rồi mở app từ icon, vào đúng mục đó và bấm “Nhận dữ liệu từ thiết bị cũ”.</p>
       </div>
     </div>
 
     <div class="guide" id="android" role="tabpanel" aria-labelledby="tab-android">
       <h3>Android, dùng Chrome</h3>
       <div class="direct" id="direct" hidden>
-        <p>Máy bạn cài được ngay từ đây, không cần làm các bước bên dưới.</p>
+        <p>Máy này cài thẳng được luôn, khỏi làm bốn bước bên dưới.</p>
         <button type="button" class="btn small" id="direct-btn">Cài GYMRAT</button>
       </div>
       <ol class="steps">
@@ -156,31 +176,32 @@
         </li>
         <li>
           <div class="pic" aria-hidden="true"><div class="dialog"><div class="sheet-app"><img src="../icon-180.png" width="180" height="180" alt=""><span>GYMRAT</span></div><p><span>Hủy</span><b class="hit">Cài đặt</b></p></div></div>
-          <div><h4>Bấm Cài đặt để xác nhận</h4><p>Đợi vài giây cho máy tạo icon.</p></div>
+          <div><h4>Bấm Cài đặt để xác nhận</h4><p>Đợi vài giây cho máy tạo icon. Nghỉ giữa set còn lâu hơn.</p></div>
         </li>
         <li>
           <div class="pic" aria-hidden="true"><div class="home"><i></i><i></i><i></i><i></i><i></i><span><img src="../icon-180.png" width="180" height="180" alt="">GYMRAT</span><i></i><i></i></div></div>
-          <div><h4>Mở GYMRAT từ icon mới</h4><p>Không thấy trên màn hình chính thì vuốt lên tìm trong danh sách ứng dụng, giữ icon rồi kéo ra ngoài.</p></div>
+          <div><h4>Mở GYMRAT từ icon mới</h4><p>Không thấy thì vuốt lên tìm trong danh sách ứng dụng, giữ icon rồi kéo ra ngoài.</p></div>
         </li>
       </ol>
       <div class="note">
         <h4>Máy Samsung dùng trình duyệt có sẵn</h4>
         <p>Nếu thanh địa chỉ có biểu tượng dấu cộng hoặc mũi tên tải xuống thì bấm vào đó và chọn Màn hình chính. Không có thì mở menu của trình duyệt và tìm mục thêm trang vào Màn hình chính.</p>
-        <p>Nên chọn một trình duyệt rồi dùng luôn, vì Chrome và trình duyệt Samsung lưu dữ liệu riêng.</p>
+        <p>Chọn một trình duyệt rồi dùng luôn, vì Chrome và trình duyệt Samsung lưu dữ liệu riêng.</p>
       </div>
     </div>
 
     <div class="keep">
-      <h3>Giữ buổi tập khỏi mất</h3>
-      <p>Số liệu chỉ nằm trên điện thoại của bạn, không có bản nào trên mạng. Xóa icon hoặc xóa dữ liệu trình duyệt là có thể mất hết, nên thỉnh thoảng vào Cài đặt, Dữ liệu và sao lưu để xuất một file cất đi.</p>
+      <h3>Mất số tập là ráng chịu</h3>
+      <p>Chưa bật Đồng bộ thì số tập chỉ nằm trong điện thoại của bạn. Xóa icon hay xóa dữ liệu trình duyệt là có thể bay sạch, nên lâu lâu vào Cài đặt, Dữ liệu và sao lưu, xuất một file cất đi.</p>
     </div>
-    <p class="share"><button type="button" class="btn small" data-copy>Sao chép link gửi bạn tập</button></p>
+    <p class="share"><button type="button" class="btn small" data-copy>Sao chép link gửi đứa hay trốn tập</button></p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
+    <p class="end">Hết trang rồi. <a href="../">Đi tập đi.</a></p>
     <p>GYMRAT làm từ <a href="https://github.com/DuarteSantos8/openGym">openGym</a>, phần mềm mã nguồn mở theo giấy phép AGPL v3. <a href="https://github.com/huymapbuon/gymrat">Mã nguồn GYMRAT</a></p>
   </div>
 </footer>
