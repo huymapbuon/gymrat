@@ -65,6 +65,7 @@ import Toast from './components/Toast.jsx'
 import SyncBanner from './components/SyncBanner.jsx'
 import RestTimer from './components/RestTimer.jsx'
 import { LOCAL, SYNC_URL } from './lib/local-build.js'
+import { keepCardSent } from './store/useFriends.ts'
 import { firstOpen, markWelcomed } from './lib/welcome.ts'
 import { bodyNumbers } from './lib/energy.ts'
 import Welcome from './components/Welcome.jsx'
@@ -114,6 +115,8 @@ const Trainer = lazyView(() => import('./views/Trainer.jsx'))
 const CheckIn = lazyView(() => import('./views/CheckIn.jsx'))
 const Meals = lazyView(() => import('./views/Meals.jsx'))
 const Hundred = lazyView(() => import('./views/Hundred.jsx'))
+const Friends = lazyView(() => import('./views/Friends.jsx'))
+const FriendPage = lazyView(() => import('./views/Friends.jsx').then(m => ({ default: m.FriendPage })))
 const RoutineEdit = lazyView(() => import('./views/RoutineEdit.jsx'))
 const Programmes = lazyView(() => import('./views/Programmes.jsx'))
 const ProgrammeEdit = lazyView(() => import('./views/Programmes.jsx').then(m => ({ default: m.ProgrammeEdit })))
@@ -382,8 +385,12 @@ function Shell() {
   }, [inWorkout])
   // This fork's first open (components/Welcome.jsx): start at once or turn sync on, then the body
   // numbers, unless the account that was signed in to brought them along.
-  const [hello, setHello] = useState(() => (SYNC_URL && firstOpen(useStore.getState().S, readTour()) ? 'start' : null))
+  // Someone who came by a friend's invite (views/Friends.jsx) gets that first, not the welcome or the tour.
+  const invited = loc.pathname === '/friends' && loc.search.includes('add=')
+  const [hello, setHello] = useState(() => (SYNC_URL && !invited && firstOpen(useStore.getState().S, readTour()) ? 'start' : null))
   const endHello = () => { markWelcomed(); setHello(null) }
+  // What friends see of this profile follows each sync (store/useFriends.ts).
+  useEffect(() => (SYNC_URL ? keepCardSent() : undefined), [])
   const joined = useStore(s => !!s.user && s.sync.status === 'ok' && s.sync.lastSynced > 0)
   useEffect(() => { if (hello === 'start' && joined) { if (bodyNumbers(S).missing.length) setHello('body'); else endHello() } }, [hello, joined])
   // The chat owns the bottom of the screen as well: its composer sits where the tabs would be.
@@ -404,7 +411,7 @@ function Shell() {
   useNfcTagLinks(setupDone)
   // A friend's routine link (components/RoutineShare.jsx): the same wait for the setup.
   useRoutineLinks(setupDone)
-  useTourOffer(setupDone, loadTour)
+  useTourOffer(setupDone && !invited, loadTour)
   // The boot screen in index.html covers the start; it goes once there is something to show.
   useEffect(() => { if (ready || authed) hideBoot() }, [ready, authed])
   if (!ready && !authed) return (
@@ -423,6 +430,8 @@ function Shell() {
       {isOn(S, 'checkin') && <Route path="/checkin" element={<CheckIn />} />}
       {LOCAL && <Route path="/meals" element={<Meals />} />}
       {LOCAL && <Route path="/hundred" element={<Hundred />} />}
+      {SYNC_URL && <Route path="/friends" element={<Friends />} />}
+      {SYNC_URL && <Route path="/friends/:id" element={<FriendPage />} />}
       <Route path="/plan" element={<Plan />} />
       <Route path="/plan/r/:id" element={<RoutineEdit />} />
       <Route path="/plan/programmes" element={<Programmes />} />

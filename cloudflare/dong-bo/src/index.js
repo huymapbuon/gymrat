@@ -19,6 +19,9 @@ const SNAPSHOTS = 8                  // four weeks of Tuesdays and Fridays
 const SIGNUPS_PER_DAY = 30
 const STORE_FULL = 800 * 1024 * 1024 // the Free plan stops one object at 1 GB
 const WID_KEEP = 50
+const MAX_CARD = 200 * 1024          // what friends see of someone, as JSON
+const MAX_FRIENDS = 100
+const INVITE_DAYS = 7
 
 // The addresses the app is served from. ORIGINS (dashboard → Variables) adds more, comma separated.
 const originsOf = env => [...APP_ORIGINS, ...String(env.ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)]
@@ -98,6 +101,9 @@ export class Store extends DurableObject {
       CREATE TABLE IF NOT EXISTS challenges (id TEXT PRIMARY KEY, data TEXT NOT NULL, expires INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS docs (uid TEXT PRIMARY KEY, rev INTEGER NOT NULL, wid TEXT NOT NULL, state TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS snapshots (id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL, at INTEGER NOT NULL, rev INTEGER NOT NULL, workouts INTEGER NOT NULL, state TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS cards (uid TEXT PRIMARY KEY, at INTEGER NOT NULL, card TEXT NOT NULL, log TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS invites (code TEXT PRIMARY KEY, uid TEXT NOT NULL UNIQUE, expires INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS friends (a TEXT NOT NULL, b TEXT NOT NULL, since INTEGER NOT NULL, PRIMARY KEY (a, b));
       CREATE INDEX IF NOT EXISTS passkeys_uid ON passkeys (uid);
       CREATE INDEX IF NOT EXISTS sessions_uid ON sessions (uid);
       CREATE INDEX IF NOT EXISTS snapshots_uid ON snapshots (uid, id);
@@ -192,6 +198,17 @@ export class Store extends DurableObject {
     }
     this.sql.exec('DELETE FROM sessions WHERE used < ?', Date.now() - SESSION_DAYS * DAY)
     return due.length
+  }
+
+  // Friends: each pair is two rows, one from either side. An invite is good for a week, and the
+  // friendship starts when somebody with an account accepts it.
+  inviteFrom(code) {
+    const row = this.one('SELECT u.id, u.name FROM invites i JOIN users u ON u.id = i.uid WHERE i.code = ? AND i.expires > ?', readCode(code), Date.now())
+    return row || refuse(404, 'this invite has ended', 'invite-ended')
+  }
+  areFriends(a, b) { return !!this.one('SELECT 1 AS yes FROM friends WHERE a = ? AND b = ?', a, b) }
+  roomForFriend(uid) {
+    if (this.one('SELECT count(*) AS n FROM friends WHERE a = ?', uid).n >= MAX_FRIENDS) refuse(409, 'too many friends', 'friends-full')
   }
 
   docOf(uid) { const d = this.one('SELECT state FROM docs WHERE uid = ?', uid); return d ? JSON.parse(d.state) : null }
@@ -293,7 +310,8 @@ const ROUTES = {
   }),
   'POST /api/account/delete': signedIn(function ({ user, body }) {
     if (body.name !== user.name) refuse(400, 'name does not match')
-    for (const t of ['passkeys', 'sessions', 'docs', 'snapshots']) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, user.id)
+    for (const t of ['passkeys', 'sessions', 'docs', 'snapshots', 'cards', 'invites']) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, user.id)
+    this.sql.exec('DELETE FROM friends WHERE a = ? OR b = ?', user.id, user.id)
     this.sql.exec('DELETE FROM users WHERE id = ?', user.id)
     return { ok: true }
   }),
@@ -308,5 +326,55 @@ const ROUTES = {
   'GET /api/snapshot': signedIn(function ({ user, request }) {
     const row = this.one('SELECT state FROM snapshots WHERE uid = ? AND id = ?', user.id, Number(new URL(request.url).searchParams.get('id')) || 0)
     return row ? { state: forClient(JSON.parse(row.state)) } : refuse(404, 'not found')
+  }),
+
+  // What friends may see is made on the device (frontend/src/lib/friends.ts) and kept apart from
+  // the log: nothing here reads a friend's `docs`, so weight, measurements and meals stay there.
+  'PUT /api/friends/card': signedIn(function ({ user, body }) {
+    const { card, log } = body
+    if (!card || typeof card !== 'object' || Array.isArray(card) || !Array.isArray(log)) refuse(400, 'invalid card')
+    const a = JSON.stringify(card), b = JSON.stringify(log)
+    if (a.length + b.length > MAX_CARD) refuse(413, 'too large')
+    this.sql.exec('INSERT OR REPLACE INTO cards (uid, at, card, log) VALUES (?, ?, ?, ?)', user.id, Date.now(), a, b)
+    return { ok: true }
+  }),
+  'GET /api/friends': signedIn(function ({ user }) {
+    const rows = this.sql.exec('SELECT u.id, u.name, f.since, c.at, c.card FROM friends f JOIN users u ON u.id = f.b LEFT JOIN cards c ON c.uid = f.b WHERE f.a = ? ORDER BY f.since', user.id).toArray()
+    return { friends: rows.map(r => ({ ...r, card: r.card ? JSON.parse(r.card) : null })) }
+  }),
+  'GET /api/friends/log': signedIn(function ({ user, request }) {
+    const id = new URL(request.url).searchParams.get('id') || ''
+    if (!this.areFriends(user.id, id)) refuse(404, 'not found')
+    const row = this.one('SELECT log FROM cards WHERE uid = ?', id)
+    return { log: row ? JSON.parse(row.log) : [] }
+  }),
+  // The invite in force, or a new one once it has less than a day left.
+  'POST /api/friends/invite': signedIn(function ({ user }) {
+    const now = Date.now(), old = this.one('SELECT code, expires FROM invites WHERE uid = ?', user.id)
+    if (old && old.expires > now + DAY) return old
+    const made = { code: newCode().slice(0, 12), expires: now + INVITE_DAYS * DAY }
+    this.sql.exec('INSERT OR REPLACE INTO invites (code, uid, expires) VALUES (?, ?, ?)', made.code, user.id, made.expires)
+    return made
+  }),
+  // Who is asking, before there is an account to accept with.
+  'GET /api/friends/invite': open(function ({ request, user }) {
+    const from = this.inviteFrom(new URL(request.url).searchParams.get('code'))
+    return { name: from.name, self: from.id === user?.id, friends: !!user && this.areFriends(user.id, from.id) }
+  }),
+  'POST /api/friends/accept': signedIn(function ({ user, body }) {
+    const from = this.inviteFrom(body.code)
+    if (from.id === user.id) refuse(400, 'this is your own invite', 'invite-own')
+    if (!this.areFriends(user.id, from.id)) {
+      this.roomForFriend(user.id); this.roomForFriend(from.id)
+      this.sql.exec('INSERT INTO friends (a, b, since) VALUES (?, ?, ?), (?, ?, ?)', user.id, from.id, Date.now(), from.id, user.id, Date.now())
+    }
+    return { id: from.id, name: from.name }
+  }),
+  // Ends it on both sides, and the remover's invite too, so the same link does not lead back in.
+  'POST /api/friends/remove': signedIn(function ({ user, body }) {
+    const id = String(body.id ?? '')
+    this.sql.exec('DELETE FROM friends WHERE (a = ? AND b = ?) OR (a = ? AND b = ?)', user.id, id, id, user.id)
+    this.sql.exec('DELETE FROM invites WHERE uid = ?', user.id)
+    return { ok: true }
   }),
 }

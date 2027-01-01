@@ -13,7 +13,7 @@ export const LOCAL_CONFIG = { allow_guest: true, default_lang: 'vi', gzip_body: 
 export const SYNC_URL = LOCAL ? (import.meta.env.VITE_SYNC_URL || '').replace(/\/$/, '') : ''
 
 /** The routes that server has. Every other one is openGym's own and has nobody to answer it here. */
-export const syncRoute = path => !!SYNC_URL && /^\/api\/(data|register|login|logout|account|snapshots?)\b/.test(path)
+export const syncRoute = path => !!SYNC_URL && /^\/api\/(data|register|login|logout|account|snapshots?|friends)\b/.test(path)
 
 // Strings only this fork has. Kept out of locales/, where a key has to exist in all 29 packs.
 const VI = {
@@ -465,6 +465,50 @@ const VI = {
   'Make a new workout': 'Tạo buổi mới',
   'My week': 'Lịch tập',
   'Change my loop in Plan': 'Sửa vòng tập',
+  'Friends': 'Bạn bè',
+  'This week: #{0} of {1}': 'Tuần này: hạng {0}/{1}',
+  'Train together, see who shows up most': 'Rủ bạn tập chung, xem ai chăm hơn',
+  'Friends see': 'Bạn bè thấy',
+  'They never see': 'Luôn được giấu',
+  'Lifter': 'Nhân vật',
+  'Rank': 'Hạng',
+  'Workouts': 'Buổi tập',
+  'Measurements': 'Số đo',
+  'Meals': 'Bữa ăn',
+  'Invite a friend': 'Mời bạn',
+  'Scan it with a phone camera, or send the link. Good for 7 days.': 'Bạn mình quét bằng camera, hoặc bấm vào link. Dùng được 7 ngày.',
+  'Send the link': 'Gửi link',
+  'Train with me on GYMRAT': 'Vào GYMRAT tập chung với mình nè',
+  'Enter an invite': 'Nhập mã mời',
+  'Invite link or code': 'Link hoặc mã mời',
+  'That is not a GYMRAT invite.': 'Đây không phải mã mời của GYMRAT.',
+  'Scan a code': 'Quét mã',
+  'Enter a code': 'Nhập mã',
+  'This invite has ended. Ask for a new one.': 'Mã mời này hết hạn rồi. Xin bạn mình mã mới nhé.',
+  'That is your own invite. Send it to a friend.': 'Đây là mã của chính bạn. Gửi cho bạn mình nhé.',
+  'One of you has 100 friends already.': 'Một trong hai người đã đủ 100 bạn.',
+  'This browser cannot make an account. Open the link in Safari or Chrome.': 'Trình duyệt này không tạo tài khoản được. Mở link bằng Safari hoặc Chrome nhé.',
+  'You and {0} are friends now!': 'Bạn và {0} đã là bạn!',
+  'You and {0} are friends already.': 'Bạn và {0} đã là bạn rồi.',
+  'Invite': 'Lời mời',
+  '{0} wants to train with you': '{0} rủ bạn tập chung',
+  'Be friends': 'Kết bạn',
+  'GYMRAT already on your home screen? Copy the code, open it there, then Friends, Enter a code.': 'Đã có GYMRAT ở màn hình chính? Chép mã, mở app đó, vào Bạn bè, bấm Nhập mã.',
+  'Workouts this week': 'Số buổi tập tuần này',
+  'You': 'Bạn',
+  '{0} weeks in a row': '{0} tuần liên tiếp',
+  'weeks in a row': 'tuần liên tiếp',
+  'No workout yet': 'Chưa có buổi tập nào',
+  'Friends find you through sync, so turn it on first.': 'Cần bật Đồng bộ để bạn bè tìm thấy bạn.',
+  'Try again': 'Thử lại',
+  'Exercise': 'Bài tập',
+  'Workout': 'Buổi tập',
+  '{0} exercises': '{0} bài',
+  'New record': 'Kỷ lục mới',
+  'Remove {0}?': 'Hủy kết bạn với {0}?',
+  'You stop seeing each other’s workouts. {0} is not told.': 'Hai người sẽ không thấy buổi tập của nhau nữa. {0} không nhận thông báo.',
+  'Remove': 'Hủy kết bạn',
+  'Remove friend': 'Hủy kết bạn',
 }
 
 /** A fork-only string in Vietnamese, English for every other language. */
