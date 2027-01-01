@@ -1,7 +1,7 @@
 // Your lifter, in the print of the logo (assets/gymrat): three inks, hard black shadows and a red gap
 // between the parts. It stands at ease; lib/lifter.ts turns ranks and body fat into its widths, and
 // muscle lines are only there on someone lean enough to show them.
-import { useId } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { buildOf } from '../lib/lifter.ts'
 import { brush, limb, lock } from '../lib/ink.ts'
 
@@ -80,7 +80,31 @@ const HAIR = {
 
 
 /* ---- the head ---- */
-function Head({ look: { hair, face, beard: chin, extra }, woman, f, joy }) {
+// The face a mood pulls; the others keep the picked one.
+const FACE = { train: 'focus', sleep: 'sleep', proud: 'joy', pumped: 'happy', sore: 'grit', miss: 'sad', hungry: 'wow', joy: 'joy', love: 'happy', wow: 'wow' }
+const BROW = {
+  focus: ['M25 50.500L46 41L47 47L27 54.500Z', 'M27 48L46 40L47 43.500L28 51.500Z'], sad: ['M25 39L47 46L47 51L27 45Z', 'M27 39L47 45.500L46 48.500L28 43Z'],
+  wow: ['M25 39L36 34L47 37L46 42L36 40L27 44Z', 'M27 37L37 33L47 36L46 38.500L37 37L28 40.500Z'], rest: ['M25 45L36 40.500L47 42.500L46 47.500L36 46L27 50Z', 'M27 43L37 39.500L47 41.500L46 44L37 43L28 46.500Z'],
+}
+const SHUT = { happy: [[28, 58.5], [35, 52], [45, 57]], sleep: [[27, 54.5], [36, 60.5], [46, 54.5]] }
+const Eye = ({ face }) => {
+  const shut = SHUT[face === 'joy' ? 'happy' : face]
+  if (shut) return <L p={shut} w={4.6} />
+  if (face === 'grit') return <><L p={[[27, 52.5], [36, 55], [46, 58]]} w={4.4} /><L p={[[28, 62], [36, 60], [46, 57]]} w={4.4} /></>
+  if (face === 'wow') return <><Ink d={circles([[36, 55.5, 7.4]])} /><Ink c={CREAM} d={circles([[35.5, 55.5, 4.8]])} /><Ink d={circles([[33.5, 55.5, 2.6]])} /></>
+  return <><Ink d={face === 'calm' ? 'M27 55L45 52L43 59L31 60Z' : 'M28 55.500L43 51L41 58.500L31 60.500Z'} /><Ink c={CREAM} d="M37 55L41 53.500L39.600 57.500L36.500 58.200Z" /></>
+}
+const Mouth = ({ face, woman, beard }) => {
+  const c = beard ? CREAM : INK, inside = beard ? INK : CREAM
+  if (face === 'joy') return <><Ink d={outline([[19, 71], [28, 72.5], [42, 67]], [[42, 67], [39, 79], [30, 85], [23, 83], [19, 71]])} c={c} /><Ink d={outline([[20.5, 73], [28, 74.5], [40, 70]], [[40, 70], [38.500, 74.500], [29, 78], [21.500, 76.500], [20.500, 73]])} c={inside} /></>
+  if (face === 'grit') return <><Ink d={outline([[18, 71], [29, 71.5], [43, 67]], [[43, 67], [41, 78], [30, 83], [20, 81], [18, 71]])} c={c} /><Ink d={outline([[20.5, 73.5], [29, 74], [40, 70.5]], [[40, 70.5], [38.5, 76], [30, 80], [22, 78.5], [20.5, 73.5]])} c={inside} />{[26, 32].map(x => <Line key={x} d={`M${x} 72V81`} strokeWidth="1.8" c={c} />)}<Line d="M20 76.5L39 74" strokeWidth="1.8" c={c} /></>
+  if (face === 'wow' || face === 'sleep') return <ellipse cx="25" cy="76" rx={face === 'wow' ? 5 : 3.6} ry={face === 'wow' ? 6.6 : 3.8} fill={woman ? RED : c} />
+  if (face === 'sad') return <L p={[[19.5, 79], [28, 73.5], [38, 78]]} w={4.4} c={woman ? RED : c} />
+  return woman ? <Ink d={face === 'smile' || face === 'happy' ? 'M20 73.500L25 71.800L36 69Q31 79 24 78Z' : 'M20 73.500L25 71.800L32 73Q29.500 78 24 77.500Z'} c={RED} />
+    : <Ink d={brush(face === 'calm' ? [[19, 75], [28, 75], [36, 74]] : face === 'focus' ? [[19, 74], [28, 73.5], [37, 76.5]] : [[18.5, 75], [28, 76.5], [40, 69]], face === 'happy' ? 5.4 : 4.2, .6)} c={c} />
+}
+function Head({ look: { hair, face: picked, beard: chin, extra }, woman, f, mood }) {
+  const face = FACE[mood] || picked
   const beard = !woman && chin === 'full', h = HAIR[hair], k = Math.max(0, f - .3) / .7
   return <>
     <Cel w={3.5} dx={-1.6} dy={-1.6} d={outline(...(woman ? [[[35, 22], [27, 36], [27, 47]], [[27, 47], [17.500, 60]], [[17.500, 60], [18, 63], [25, 66]], [[25, 66], [20.500, 72], [24, 77]], [[24, 77], [22 - k, 87 + k], [31, 95 + 2 * k]]] : [[[34, 22], [25, 36], [25, 46]], [[25, 46], [14.500, 61]], [[14.500, 61], [15.500, 64], [22, 67]], [[22, 67], [18.500, 73], [22, 77]], [[22, 77], [19 - k, 88 + k], [28, 97 + 2 * k]]]),
@@ -89,13 +113,11 @@ function Head({ look: { hair, face, beard: chin, extra }, woman, f, joy }) {
       : <Ink d={outline([[72, 62], [66, 76 + 6 * k], [48, 88 + 8 * k], [32, 96 + 2 * k]], [[32, 96 + 2 * k], [50, 96 + 14 * k], [72 + 4 * k, 82 + 14 * k]], [[72 + 4 * k, 82 + 14 * k], [72, 62]])} />}
     {!woman && chin === 'goatee' && <Ink d={outline([[23, 82], [33, 80], [42, 84]], [[42, 84], [40, 96], [29, 104], [20, 96], [23, 82]])} />}
     {!woman && chin === 'stubble' && <Ink d={circles([[26, 84], [33, 82], [40, 80], [47, 76], [30, 90], [37, 88], [44, 85], [51, 82], [57, 76], [26, 70], [34, 67]].map(p => [...p, 1.1]))} />}
-    {face === 'focus' ? <Ink d={woman ? 'M27 48L46 40L47 43.500L28 51.500Z' : 'M25 50.500L46 41L47 47L27 54.500Z'} /> : <Ink d={woman ? 'M27 43L37 39.500L47 41.500L46 44L37 43L28 46.500Z' : 'M25 45L36 40.500L47 42.500L46 47.500L36 46L27 50Z'} />}
-    {face === 'happy' || joy ? <L p={[[28, 58.5], [35, 52], [45, 57]]} w={4.6} /> : <><Ink d={face === 'calm' ? 'M27 55L45 52L43 59L31 60Z' : 'M28 55.500L43 51L41 58.500L31 60.500Z'} /><Ink c={CREAM} d="M37 55L41 53.500L39.600 57.500L36.500 58.200Z" /></>}
+    <Ink d={(BROW[face === 'grit' ? 'focus' : face] || BROW.rest)[woman ? 1 : 0]} />
+    <g className="lf-eye"><Eye face={face} /></g>
     {woman && <Ink d="M42 52L49 47L44 55Z" />}
     <Ink d="M21 65.500L26.500 62.500L26 66.500Z" c={INK} />
-    {joy ? <><Ink d={outline([[19, 71], [28, 72.5], [42, 67]], [[42, 67], [39, 79], [30, 85], [23, 83], [19, 71]])} c={beard ? CREAM : INK} /><Ink d={outline([[20.5, 73], [28, 74.5], [40, 70]], [[40, 70], [38.500, 74.500], [29, 78], [21.500, 76.500], [20.500, 73]])} c={beard ? INK : CREAM} /></>
-      : woman ? <Ink d={face === 'smile' || face === 'happy' ? 'M20 73.500L25 71.800L36 69Q31 79 24 78Z' : 'M20 73.500L25 71.800L32 73Q29.500 78 24 77.500Z'} c={RED} />
-        : <Ink d={brush(face === 'calm' ? [[19, 75], [28, 75], [36, 74]] : face === 'focus' ? [[19, 74], [28, 73.5], [37, 76.5]] : [[18.5, 75], [28, 76.5], [40, 69]], face === 'happy' ? 5.4 : 4.2, .6)} c={beard ? CREAM : INK} />}
+    <Mouth face={face} woman={woman} beard={beard} />
     <Cel d={outline([[58, 50], [66, 46], [71, 54], [66, 66], [60, 64], [58, 50]])} dx={-.8} dy={-.8} w={3} /><Ink d="M62 52L67 53L63 61Z" c={INK} />
     {woman && <Ink c={RED} d={circles([[64, 70, 2.6]])} />}
     {h.front}
@@ -119,7 +141,20 @@ const Held = ({ label, bell }) => bell
   : <g transform="translate(0 212)"><circle r="51" fill={INK} /><Cel d={circles([[0, 0, 47]])} c={RED} dx={-1.8} dy={-1.4} w={0} /><circle r="35" fill="none" stroke={CREAM} strokeWidth="3" /><circle r="8" fill={CREAM} stroke={INK} strokeWidth="3" />
     <text y="-14" textAnchor="middle" fontSize="20" className="medal-div" fill={CREAM}>{label}</text><text y="26" textAnchor="middle" fontSize="9" className="medal-div" fill={CREAM}>GYMRAT</text></g>
 
-function Body({ look, s, pose, joy, label, bell }) {
+// What floats beside the head: [path, x, y, size]. Cream with a black shadow, like everything else.
+const Z = 'M-8 -9H8V-5L-2 5H8V9H-8V5L2 -5H-8Z', STAR = 'M0 -14Q2 -2 14 0Q2 2 0 14Q-2 2 -14 0Q-2 -2 0 -14Z', HEART = 'M0 11C-18 -2 -11 -16 0 -6C11 -16 18 -2 0 11Z', DROP = 'M0 -11Q8 1 7 5A7 7 0 1 1 -7 5Q-8 1 0 -11Z'
+const NOTE = 'M-10 9a5 4.500 0 1 1 10 0a5 4.500 0 1 1 -10 0ZM-3.600 9V-14L10 -10V-3.500L0 -6.500V9Z', FLAME = 'M0 14C-14 12 -13 -2 -6 -8C-5 -3 -2 -3 -1 -6C0 -12 -2 -15 -4 -19C8 -15 14 -2 11 6C9 12 5 14 0 14Z', BOLT = 'M-2 -13L7 -3L1 -1L7 11L-7 0L-1 -2Z', BANG = 'M-4 -14H4L2.500 4H-2.500ZM-3.500 8H3.500V14H-3.500Z'
+const EMOTE = {
+  train: [[DROP, 52, 22, .8], [DROP, 62, 44, .6]], sleep: [[Z, 50, 34, .7], [Z, 66, 14, 1], [Z, 88, -12, 1.35]], proud: [[STAR, 60, 0, 1.1], [STAR, 86, 26, .7], [STAR, -62, 4, .8]], pumped: [[FLAME, 68, 18, 1.5]],
+  sore: [[DROP, 54, 24, .8], [BOLT, 64, 372, 1.1], [BOLT, -64, 388, 1.1]], music: [[NOTE, 62, 26, 1], [NOTE, 88, 0, 1.25]], love: [[HEART, 60, 18, 1], [HEART, 86, -8, 1.3]], wow: [[BANG, 66, 8, 1.5]], joy: [[STAR, 62, 4, 1], [STAR, 88, 34, .7], [STAR, -64, 8, .8]],
+}
+const Emote = ({ mood }) => mood === 'miss' || mood === 'hungry'
+  ? <g className="lf-emo" style={{ transformOrigin: '52px 46px' }}><path d={circles([[50, 50, 3.5], [58, 38, 5.5]])} fill={CREAM} /><Cel d="M62 -26H114Q122 -26 122 -18V16Q122 24 114 24H62Q54 24 54 16V-18Q54 -26 62 -26Z" dx={-.8} dy={-.8} w={0}>
+    {mood === 'miss' ? <g className="lf-dots">{[72, 87, 102].map(x => <circle key={x} cx={x} cy="-2" r="4.600" fill={INK} />)}</g>
+      : <><Ink d="M66 0H110Q108 18 94 18H82Q68 18 66 0Z" /><Ink c={RED} d="M68 4H108V8H69Z" />{[78, 88, 98].map(x => <Line key={x} d={`M${x} -5q-4 -4 0 -8t0 -7`} strokeWidth="2.600" />)}</>}</Cel></g>
+  : (EMOTE[mood] || []).map(([d, x, y, k], i) => <g key={i} transform={`translate(${x} ${y}) scale(${k})`}><g className="lf-emo" style={{ animationDelay: i * .45 + 's' }}><path d={d} transform="translate(3 3)" fill={INK} /><path d={d} fill={CREAM} />{d === FLAME && <path d={d} transform="translate(1 6) scale(.5)" fill={RED} />}</g></g>)
+
+function Body({ look, s, pose, mood, label, bell }) {
   const w = look.body === 'female', f = s.fat, { sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, cut } = buildOf(s, look.body)
   const tone = m => cut * step(.02, .75, m), arms = (s.biceps + s.triceps) / 2, abs = tone((s.chest + s.back) / 2)
   const top = look.top === 'bare' && w ? 'crop' : look.top, white = look.bottom === 'whiteshorts' || look.bottom === 'joggers', bottom = look.bottom.replace(/white|black/, ''), hold = pose === 'hold'
@@ -168,8 +203,8 @@ function Body({ look, s, pose, joy, label, bell }) {
   const longSleeve = k => { const e = EX(k), x = WX(k), y = WY(k), g = 4; return <Cel w={3.5} c={INK} d={O(bone(k, [[ax - aw * .85, 96, aw * .4, aw * .6], [ax - aw * .1, 104, aw + g, aw + g], [mix(ax, e, .4), 146, aw + g + 1, aw + g], [e, 196, fw + g + 2, fw + g], ...(hold ? [[e, 206, fw + g, fw + g]] : [[mix(e, x, .4), 222, fw + g + 2, fw + g], [mix(e, x, .8), mix(196, y, .8), wr + g + 2, wr + g + 2], [x, y - 2, wr + 1.5, wr + 1.5]])]))}>
     <B p={[[k * (e - fw), 190], [k * e, 196], [k * (e + fw), 192]]} w={3.4} c={CREAM} /><B p={[[k * (ax + aw * .2), 126], [k * (mix(ax, e, .4) + aw * .3), 150], [k * mix(ax, e, .6), 168]]} w={3} c={CREAM} />{!hold && <Ink d={O([[k * (x - 20), y - 10], [k * (x + 20), y - 10]], [[k * (x + 20), y - 7.5], [k * (x - 20), y - 7.5]])} c={CREAM} />}</Cel> }
   const pec = mix(3, 9, tone(s.chest)), H = HAIR[look.hair], HT = 'translate(1 -3) scale(-.88 .88) translate(-54 0)'
-  return <>
-    {H.back && <g transform={HT}>{H.back}</g>}
+  return <><g className="lf-body">
+    {H.back && <g className="lf-head"><g transform={HT}>{H.back}</g></g>}
     {hood && <Cel c={INK} w={3.5} d={O([[-nk - 20, 98], [-nk - 14, 74], [0, 66], [nk + 14, 74], [nk + 20, 98]], [[nk + 20, 98], [0, 112], [-nk - 20, 98]])} />}
     {pocket(1) && arm(1)}
     {both(k => <><Cel w={3.5} dx={-2} dy={0} d={O(leg(k))}>
@@ -204,21 +239,40 @@ function Body({ look, s, pose, joy, label, bell }) {
           : <><B p={[[-hang(205), 206], [-hang(205) * .5, 216], [-6, 214]]} w={3.6} c={fold} /><B p={[[hang(230), 226], [hang(230) * .5, 240], [hang(230) * .15, 240]]} w={3.6} c={fold} /></>}
     </Cel>}
     {look.extra === 'belt' && <Cel w={3.5} dx={-2} dy={0} d={pair([[hang(218) + 1.5, 218], [hang(232) + 2, 232], [hang(244) + 2, 244]])}><Ink d={O([[-11, 214], [11, 214]], [[11, 250], [-11, 250]])} /><Ink c={RED} d={O([[-6, 222], [6, 222]], [[6, 240], [-6, 240]])} /><B p={[[-be, 222], [-be * .5, 224], [-16, 223]]} w={2} /><B p={[[16, 223], [be * .5, 224], [be, 222]]} w={2} /></Cel>}
-    {both(k => <>{!pocket(k) && <>{!hold && hand(k)}{arm(k)}</>}{hood ? longSleeve(k) : sleeved && sleeve(k)}</>)}
+    {both(k => <g className={hold || k > 0 ? undefined : 'lf-arm'} style={{ transformOrigin: `${k * ax}px 108px` }}>{!pocket(k) && <>{!hold && hand(k)}{arm(k)}</>}{hood ? longSleeve(k) : sleeved && sleeve(k)}</g>)}
     {look.extra === 'towel' && both(k => <Cel w={3.5} dx={-1.6} dy={-.6} d={O([[k * (nk - 1), 84], [k * (nk + 12), 92 - trap * .5], [k * (nk + 15), 120], [k * (nk + 13), k > 0 ? 176 : 190]], [[k * (nk + 13), k > 0 ? 176 : 190], [k * (nk - 9), k > 0 ? 178 : 192]], [[k * (nk - 9), k > 0 ? 178 : 192], [k * (nk - 7), 120], [k * (nk - 1), 84]])}><Ink c={RED} d={O([[-90, k > 0 ? 162 : 176], [90, k > 0 ? 162 : 176]], [[90, k > 0 ? 167 : 181], [-90, k > 0 ? 167 : 181]])} /></Cel>)}
-    <g transform={HT}><Head look={look} woman={w} f={f} joy={joy} />{H.over}</g>
+    <g className="lf-head"><g transform={HT}><Head look={look} woman={w} f={f} mood={mood} />{H.over}</g></g>
     {hold && <>{both(reach)}<Held label={label} bell={bell} />{both(grip)}</>}
-  </>
+  </g><Emote mood={mood} /></>
 }
 
-const BOX = { full: '-125 -34 250 566', knee: '-125 -34 250 420', bust: '-125 -34 250 310', head: '-62 -32 124 128', legs: '-125 240 250 292' }
+const BOX = { full: '-125 -44 250 576', knee: '-125 -44 250 430', bust: '-125 -44 250 320', head: '-62 -32 124 128', face: '-64 -34 192 150', legs: '-125 240 250 292' }
+
+// Twelve drawings a second, like the cartoons, and none off screen: left to run at full rate the loop
+// kept a third of a slow phone's main thread busy for as long as Home was open.
+const FRAME = 1000 / 12
+function useLoop(still) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const svg = ref.current
+    if (still || !svg?.getAnimations || !window.IntersectionObserver) return
+    let id, t = 0
+    const draw = () => { t += FRAME; for (const a of svg.getAnimations({ subtree: true })) if (a.effect.target !== svg) { a.pause(); a.currentTime = t } }
+    const seen = new IntersectionObserver(([e]) => { clearInterval(id); if (e.isIntersecting) id = setInterval(() => document.hidden || draw(), FRAME) })
+    draw(); seen.observe(svg)
+    return () => { clearInterval(id); seen.disconnect() }
+  }, [still])
+  return ref
+}
 
 /**
  * `look` from lookOf(), `shape` from shapeOf(). Drawn for a red ground: the gaps between the parts are
- * red. `pose`: stand, or hold with a plate marked `label` (a dumbbell with `bell`). `joy`: laughing.
+ * red. `pose`: stand, or hold with a plate marked `label` (a dumbbell with `bell`). `mood`: one of
+ * lib/mood.ts, or joy, love, wow. It breathes and blinks (index.css .lf-live) unless it is `still`.
  */
-export default function Lifter({ look, shape, pose = 'stand', crop = 'full', joy = false, label, bell, className = '', title }) {
-  return <svg className={('lifter ' + className).trim()} viewBox={BOX[crop]} {...(title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true })}>
-    <Body look={look} s={shape} pose={pose} joy={joy} label={label} bell={bell} />
+export default function Lifter({ look, shape, pose = 'stand', crop = 'full', mood, still, label, bell, className = '', title }) {
+  const ref = useLoop(still)
+  return <svg ref={ref} className={['lifter', !still && 'lf-live', mood && 'lf-' + mood, className].filter(Boolean).join(' ')} viewBox={BOX[crop]} {...(title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true })}>
+    <Body look={look} s={shape} pose={pose} mood={mood} label={label} bell={bell} />
   </svg>
 }

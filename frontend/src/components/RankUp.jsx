@@ -43,7 +43,7 @@ export default function RankUp() {
     <Burst color="#1d1440" line={look.metal[2]} />
     <div className="impact">{tl('Rank up!')}</div>
     <div className="rank-stage">
-      <Lifter key={String(grown)} look={lookOf(S)} shape={grown ? body.to : body.from} crop="knee" joy={grown} className={grown ? 'bump' : ''} />
+      <Lifter key={String(grown)} look={lookOf(S)} shape={grown ? body.to : body.from} crop="knee" mood={grown ? 'joy' : undefined} className={grown ? 'bump' : ''} />
       <div className="moment-medal"><RankMedal tier={top.rank.tier} division={top.rank.division} lift={top.lift} size={168} show /></div>
     </div>
     <div className="moment-box">

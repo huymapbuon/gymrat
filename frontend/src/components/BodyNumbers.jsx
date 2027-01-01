@@ -1,6 +1,6 @@
 // Sex, age, height, weight and training: what the app needs to work out a day's calories
 // (lib/energy.ts). Asked once after the first-open screen, and always there on Home.
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { ACTIVITY, bodyNumbers } from '../lib/energy.ts'
@@ -8,6 +8,7 @@ import { bodyFatOf, bodyTypeOf, logBody, lookOf, newest, shapeOf } from '../lib/
 import { logWeighIn } from '../lib/bodyweight.js'
 import { lengthUnitOf } from '../lib/measurements.js'
 import { fmtNum } from '../lib/format.ts'
+import { MOOD_TEXT, moodOf } from '../lib/mood.ts'
 import { tl } from '../lib/local-build.js'
 import CardHead from './CardHead.jsx'
 import Icon from './Icon.jsx'
@@ -59,7 +60,7 @@ export function BodyForm({ onDone, later }) {
       onStep={(v, by, dir) => (v ? v + dir * by : usual)} onChange={v => set(v || null)} /></div>
   return <div className="body-form">
     <div className="body-top">
-      <Lifter look={lookOf(me)} shape={shapeOf(me)} crop="knee" />
+      <Lifter look={lookOf(me)} shape={shapeOf(me)} crop="knee" mood={now.tdee ? 'hungry' : undefined} />
       <div className="body-now" aria-live="polite">
         <span>{tl('You burn a day')}</span>
         <b>{now.tdee ? '~' + fmtNum(now.tdee) : '?'}<i>kcal</i></b>
@@ -88,9 +89,10 @@ export const bodySheet = () => useUI.getState().openSheet(close => <><h3>{tl('Yo
 
 export function BodyCard({ S }) {
   const { tdee, bmi, missing } = bodyNumbers(S)
+  const mood = moodOf(S), shape = useMemo(() => shapeOf(S), [S])
   const title = tdee ? tl('You burn ~{0} kcal a day', fmtNum(tdee)) : missing.length ? tl('How much do you burn a day?') : tl('Your numbers')
   return <div className="card tap-host">
-    <CardHead icon="figureStrength" tint="var(--red)" title={title} sub={missing.length ? tl('Age, height, weight') : 'BMI ' + fmtNum(bmi)}
+    <CardHead className="body-card" glyph={<Lifter look={lookOf(S)} shape={shape} crop="face" mood={mood} />} title={title} sub={missing.length ? tl('Age, height, weight') : mood ? tl(MOOD_TEXT[mood]) : 'BMI ' + fmtNum(bmi)}
       open={{ onClick: bodySheet, haspopup: 'dialog' }} action={<Icon name="chevronRight" className="chev" />} />
   </div>
 }

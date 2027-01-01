@@ -25,7 +25,7 @@ function Cel({ d, c, dark = tone(c, -0.24), dx = -5, dy = -4, w = 4.6, line = tr
 
 const ink = (w = 5) => ({ stroke: INK, strokeWidth: w, strokeLinejoin: 'round', strokeLinecap: 'round' })
 const Line = ({ p, w = 4, c = INK }) => <path d={brush(p, w)} fill={c} />
-const Me = ({ x, y, w, h, me, ...o }) => <svg x={x} y={y} width={w} height={h} overflow="visible"><Lifter look={me.look} shape={me.shape} crop="bust" joy {...o} /></svg>
+const Me = ({ x, y, w, h, me, ...o }) => <svg x={x} y={y} width={w} height={h} overflow="visible"><Lifter look={me.look} shape={me.shape} crop="bust" mood="joy" {...o} /></svg>
 const Bg = ({ a, b, y = 160 }) => <><rect width="420" height="236" fill={a} /><path d={`M0 ${y}H420V236H0Z`} fill={b} /></>
 /** `children` and its mirror image about `x`. */
 const Both = ({ x, children }) => <>{children}<g transform={`translate(${2 * x} 0) scale(-1 1)`}>{children}</g></>
@@ -214,7 +214,7 @@ export default function MemeScene({ meme, look, shape, label, unit, bell = false
   return <div className="panels">
     <svg className="panel shot meme-in" viewBox="0 0 420 236" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><Meme me={{ look, shape, label, unit, bell }} /></svg>
     <div className="panel you">
-      <Lifter look={look} shape={shape} pose="hold" crop="bust" joy label={label} bell={bell} className="lifter-in" />
+      <Lifter look={look} shape={shape} pose="hold" crop="bust" mood="joy" label={label} bell={bell} className="lifter-in" />
       <p className="coach-says">{says}</p>
     </div>
   </div>

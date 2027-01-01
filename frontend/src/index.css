@@ -5018,7 +5018,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 
 /* ---------- your lifter (components/LifterSheet.jsx) ---------- */
 .lifter-card{display:flex;align-items:center;gap:14px}
-.lifter-card .lifter{flex:none;width:42%;max-width:170px;padding:8px 0;border:3px solid #160d2b;border-radius:16px;background:#e5192f}
+.lf-poke{flex:none;width:42%;max-width:170px;padding:0;border:0;background:none}
+.lifter-card .lifter{padding:8px 0;border:3px solid #160d2b;border-radius:16px;background:#e5192f}
 .lifter-card h2{margin:0 0 6px}
 .lifter-card p{margin:0 0 8px}
 .lf-stage{position:sticky;top:0;z-index:2;display:flex;justify-content:center;margin:0 -4px 12px;border:3px solid #160d2b;border-radius:16px;background:#e5192f}
@@ -5054,6 +5055,36 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .rank-stage .lifter{width:auto;height:min(42vh,320px);margin:0 auto;border:4px solid #160d2b;border-radius:20px;background:#e5192f}
 .rank-stage .moment-medal{position:absolute;right:-14px;bottom:-14px;margin:0}
 .lifter.bump{transform-origin:50% 100%;animation:bump .6s cubic-bezier(.2,1.7,.4,1) both}
+/* alive: breathing with the weight shifting, a nod, a free arm, a blink; the emote floats beside the head */
+.lf-live .lf-body{transform-origin:0 528px;animation:lf-breathe 2.6s ease-in-out infinite alternate}
+.lf-live .lf-head{transform-origin:0 84px;animation:lf-nod 7.800s ease-in-out infinite}
+.lf-live .lf-arm{animation:lf-arm 2.6s ease-in-out infinite alternate}
+.lf-live .lf-eye{transform-origin:36px 56px;animation:lf-blink 4.700s linear infinite}
+.lf-live .lf-emo{animation:lf-float 1.8s ease-in-out infinite}
+.lf-live .lf-dots circle{animation:lf-dot 1.5s infinite}.lf-dots circle:nth-child(2){animation-delay:.25s}.lf-dots circle:nth-child(3){animation-delay:.5s}
+.lf-train .lf-body{animation-duration:.8s}.lf-train .lf-emo{animation-name:lf-drip;animation-duration:1.5s}
+.lf-sleep .lf-body{animation-duration:3.600s}.lf-sleep .lf-head{animation:lf-doze 7.200s ease-in-out infinite}.lf-sleep .lf-emo{animation:lf-rise 2.7s ease-out infinite}
+.lf-sore .lf-body{animation:lf-shake .16s linear infinite alternate}.lf-sore .lf-emo{animation:lf-drip 1.2s infinite}
+.lf-miss .lf-head{animation:lf-droop 5s ease-in-out infinite}
+.lf-music .lf-head{animation:lf-beat .55s ease-in-out infinite alternate}
+.lf-pumped .lf-emo{animation:lf-flame .32s ease-in-out infinite alternate}
+.lf-proud .lf-emo,.lf-joy .lf-emo{animation:lf-twinkle 1.3s ease-in-out infinite}
+.lf-joy .lf-body,.lf-wow .lf-body,.lf-love .lf-body{animation:lf-hop .8s ease-in-out infinite}
+@keyframes lf-breathe{from{transform:scale(1.004,.997) skewX(-.35deg)}to{transform:scale(1,1.008) skewX(.35deg)}}
+@keyframes lf-nod{0%,100%{transform:rotate(-1deg)}30%,42%{transform:rotate(1.600deg)}60%,80%{transform:none}}
+@keyframes lf-arm{from{transform:rotate(-.8deg)}to{transform:rotate(1.800deg)}}
+@keyframes lf-blink{0%,92%,96%,100%{transform:none}94%{transform:scaleY(.08)}}
+@keyframes lf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes lf-dot{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
+@keyframes lf-drip{0%{transform:translateY(-7px);opacity:0}25%,70%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+@keyframes lf-doze{0%{transform:none}60%{transform:rotate(9deg)}66%{transform:rotate(9deg)}72%,100%{transform:none}}
+@keyframes lf-rise{0%{transform:translate(-8px,12px) scale(.5);opacity:0}30%,70%{opacity:1}100%{transform:translate(6px,-10px) scale(1.100);opacity:0}}
+@keyframes lf-shake{from{transform:skewX(-.5deg)}to{transform:skewX(.5deg)}}
+@keyframes lf-droop{0%,100%{transform:rotate(5deg)}50%{transform:rotate(8deg) translateY(2px)}}
+@keyframes lf-beat{from{transform:rotate(-3deg)}to{transform:rotate(5deg) translateY(2px)}}
+@keyframes lf-flame{from{transform:scale(1,.92) skewX(-4deg)}to{transform:scale(.94,1.100) skewX(4deg)}}
+@keyframes lf-twinkle{0%,100%{transform:none}50%{transform:scale(.35) rotate(45deg)}}
+@keyframes lf-hop{0%,100%{transform:scale(1.020,.970)}45%{transform:translateY(-10px) scale(.995,1.008)}80%{transform:none}}
 @keyframes bump{0%{transform:scale(.94,1.04)}35%{transform:scale(1.16,1.1)}100%{transform:none}}
 .meme-in{animation:from-left .45s .1s cubic-bezier(.2,1.2,.4,1) both}
 .lifter-in{animation:from-right .45s .1s cubic-bezier(.2,1.2,.4,1) both}
