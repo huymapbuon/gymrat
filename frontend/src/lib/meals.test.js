@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { DISHES, TRAPS } from './meals-data.ts'
 import { hasPicture } from '../components/DishArt.jsx'
-import { asOrdered, dishTier, dishesIn, kcalText, pickDish, spread, tierOf } from './meals.ts'
+import { asOrdered, dishTier, dishesIn, kcalText, mapsUrl, pickDish, spread, tierOf } from './meals.ts'
 
 const by = id => DISHES.find(d => d.id === id)
 
@@ -47,7 +47,7 @@ describe('tiers', () => {
 })
 
 it('keeps to the filter and does not come back to a dish just shown', () => {
-  for (const f of ['food', 'soup', 'rice', 'protein', 'light', 'drink']) {
+  for (const f of ['food', 'vn', 'th', 'jp', 'in', 'west', 'soup', 'rice', 'protein', 'light', 'drink']) {
     const seen = []
     for (let i = 0; i < 60; i++) {
       const d = pickDish(f, seen)
@@ -56,6 +56,18 @@ it('keeps to the filter and does not come back to a dish just shown', () => {
       seen.push(d.id)
     }
   }
+})
+it('splits the food by cuisine, drinks apart', () => {
+  const cuisines = ['vn', 'th', 'jp', 'in', 'west'].map(dishesIn)
+  for (const c of cuisines) expect(c.length).toBeGreaterThanOrEqual(7)
+  expect(cuisines.flat().length).toBe(dishesIn('food').length)
+  expect(cuisines.flat().some(d => d.group === 'drink')).toBe(false)
+})
+it('looks for a place by the dish, or by what to look for, and sends no position', () => {
+  const query = id => new URL(mapsUrl(by(id))).searchParams.get('query')
+  expect(['goi-cuon', 'bo-luc-lac', 'com-bo-nam', 'tom-hap', 'sushi-tom', 'dal'].map(query))
+    .toEqual(['Gỏi cuốn tôm thịt', 'Bò lúc lắc', 'quán cơm', 'Tôm hấp', 'sushi', 'nhà hàng Ấn Độ'])
+  for (const d of dishesIn('food')) expect([...new URL(mapsUrl(d)).searchParams.keys()]).toEqual(['api', 'query'])
 })
 it('shows a range, or a bound for next to nothing', () => {
   expect(spread(389, 50)).toEqual([300, 450])
