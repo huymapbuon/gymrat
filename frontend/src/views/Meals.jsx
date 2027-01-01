@@ -10,7 +10,6 @@ import { tl } from '../lib/local-build.js'
 import Icon from '../components/Icon.jsx'
 import DishArt from '../components/DishArt.jsx'
 import { Button } from '../components/ui.jsx'
-import { openExternal } from '../components/CustomMedia.jsx'
 import './Meals.css'
 
 const FILTERS = [['food', 'All food'], ['drink', 'Drinks'], ['vn', 'Vietnamese'], ['th', 'Thai'], ['jp', 'Japanese'], ['in', 'Indian'], ['west', 'Western'], ['soup', 'Noodle soup, porridge'], ['rice', 'Rice, noodles, rolls'], ['protein', 'Grilled, steamed'], ['light', 'Light bites']]
@@ -31,7 +30,8 @@ function Facts({ dish }) {
 
 const Say = ({ dish }) => <div className="meal-say"><div className="small muted">{tl(isDrink(dish) ? 'How to order' : 'Tell the cook')}</div>“{dish.order}”</div>
 
-const FindPlace = ({ dish, label = 'Places nearby', ...p }) => !isDrink(dish) && <Button icon="mapPin" onClick={() => openExternal(mapsUrl(dish))} {...p}>{tl(label)}</Button>
+const FindPlace = ({ dish, label = 'Places nearby', className }) => !isDrink(dish) && <a className={'btn ' + className} href={mapsUrl(dish)}
+  target="_blank" rel="noopener noreferrer"><Icon name="mapPin" /><span>{tl(label)}</span></a>
 
 const Disclaimer = () => <p className="small muted">{tl('Vietnamese dishes mostly from the table of Vietnam’s National Institute of Nutrition, the others worked out from US Department of Agriculture figures. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.')}</p>
 
@@ -45,7 +45,7 @@ function DishSheet({ dish, close }) {
     <h3>{dish.name}</h3>
     <Facts dish={dish} />
     <Say dish={dish} />
-    <FindPlace dish={dish} className="meal-find" />
+    <FindPlace dish={dish} className="plain meal-find" />
     {!isDrink(dish) && <table className="meal-table">
       <thead><tr><td /><th scope="col">{tl('Usual serving')}</th>{changed && <th scope="col">{tl('Ordered this way')}</th>}</tr></thead>
       <tbody>{row('kcal', 0)}{row(tl('Protein'), 1)}{row(tl('Fat'), 2)}{row(tl('Carbs'), 3)}</tbody>
@@ -118,7 +118,7 @@ export default function Meals() {
         <Facts dish={dish} />
         <Say dish={dish} />
         <div className="meal-links"><Button size="sm" variant="ghost" trailingIcon="chevronRight" onClick={() => openDish(dish)}>{tl('What this changes')}</Button>
-          <FindPlace dish={dish} label="Find a place" size="sm" variant="ghost" /></div>
+          <FindPlace dish={dish} label="Find a place" className="ghost sm" /></div>
       </div>
       <Button variant="primary" icon={spinning ? undefined : 'shuffle'} onClick={() => (spinning ? skip() : suggest(filter))}>{tl(spinning ? 'Skip to the dish' : 'Suggest another')}</Button>
     </section>
