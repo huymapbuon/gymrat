@@ -22,7 +22,7 @@ describe('your lifter', () => {
     const kg = bodyFatOf({ sex: 'male', heightCm: 175, unit: 'kg', bodyweight: [{ d: '2026-12-01', w: 80, t: 1 }] })
     const lb = bodyFatOf({ sex: 'male', heightCm: 175, unit: 'lb', bodyweight: [{ d: '2026-12-01', w: 176.4, t: 1 }] })
     expect(kg.source).toBe('bmi')
-    expect(kg.pct).toBeCloseTo(1.2 * 26.12 + 0.23 * 25 - 16.2, 0)
+    expect(kg.pct).toBeCloseTo(27.2, 0) // Ho-Pham 2015, table 5: 26.9 at BMI 25 and age 40
     expect(lb.pct).toBeCloseTo(kg.pct, 1)
     expect(bodyFatOf({ bodyweight: [{ d: '2026-12-01', w: 80, t: 1 }] })).toBeNull()
   })
@@ -36,12 +36,20 @@ describe('your lifter', () => {
   it('reads a belly from the waist, and calls it only when measured', () => {
     const S = { sex: 'male', heightCm: 170, unit: 'kg', bodyweight: [{ d: '2026-12-01', w: 62, t: 1 }] }
     expect(bodyTypeOf(S)).toBeNull()
-    const waist = { ...S, measurements: [{ d: '2026-12-01', waist: 87 }] }
-    expect(bodyFatOf(waist)).toEqual({ pct: 24.9, source: 'waist' })
+    const waist = { ...S, measurements: [{ d: '2026-12-01', waist: 90 }] }
+    expect(bodyFatOf(waist)).toEqual({ pct: 25.4, source: 'waist' })
     expect(bodyTypeOf(waist)).toBe('skinnyfat')
-    expect(bodyTypeOf({ ...S, measurements: [{ d: '2026-12-01', bodyFat: 13 }] })).toBe('slim')
+    expect(bodyTypeOf({ ...S, measurements: [{ d: '2026-12-01', bodyFat: 13 }] })).toBe('fit')
     expect(bodyTypeOf({ ...S, bodyweight: [{ d: '2026-12-01', w: 80, t: 1 }], measurements: [{ d: '2026-12-01', bodyFat: 9 }] })).toBe('shredded')
     expect(bodyTypeOf({ ...S, sex: 'female', measurements: [{ d: '2026-12-01', bodyFat: 36 }] })).toBe('skinnyfat')
+    expect(bodyTypeOf({ ...S, sex: 'female', bodyweight: [{ d: '2026-12-01', w: 98, t: 1 }], measurements: [{ d: '2026-12-01', bodyFat: 43 }] })).toBe('heavy')
+  })
+  it('gives the Vietnamese averages it is fitted on', () => {
+    const at = (sex, heightCm, w, more = {}) => bodyFatOf({ sex, heightCm, birthYear: new Date().getFullYear() - 40, unit: 'kg', bodyweight: [{ d: '2026-12-01', w, t: 1 }], ...more }).pct
+    expect(at('male', 165.1, 25 * 1.651 ** 2)).toBeCloseTo(26.9, 0)
+    expect(at('female', 153.3, 25 * 1.533 ** 2)).toBeCloseTo(37.7, 0)
+    expect(at('male', 170, 160)).toBeGreaterThan(at('male', 170, 85))
+    for (const [sex, h, w, waist] of [['male', 167.1, 68.2, 90.2], ['female', 154.3, 53.6, 80.7]]) expect(Math.abs(at(sex, h, w) - at(sex, h, w, { measurements: [{ d: '2026-12-01', waist }] }))).toBeLessThan(1)
   })
   it('puts the same share of fat on the belly of the light, and all over the heavy', () => {
     const b = w => buildOf(shapeOf({ sex: 'male', heightCm: 170, unit: 'kg', bodyweight: [{ d: '2026-12-01', w, t: 1 }] }, null, 26, false), 'male')

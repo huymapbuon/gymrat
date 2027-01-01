@@ -42,8 +42,10 @@ function bmiOf(S: Profile): number {
   const w = num(bodyweightAt((S.bodyweight || []) as never, Date.now(), Infinity)), h = num(S.heightCm)
   return w && h ? w * (S.unit === 'lb' ? 0.45359237 : 1) / (h / 100) ** 2 : 0
 }
-/** Body fat in percent and where it is from: logged, the tape (US Navy), the waist alone (Relative Fat Mass, Woolcott
- *  and Bergman 2018), or height, weight and age (Deurenberg 1991), which cannot tell a belly from muscle. */
+/** Body fat in percent and where it is from: logged, the tape (US Navy), the waist alone, or height, weight and age,
+ *  which cannot tell a belly from muscle. The last is fitted on 1,217 people in Ho Chi Minh City (Ho-Pham 2015, DXA).
+ *  The waist is Relative Fat Mass (Woolcott and Bergman 2018: 64 and 76) brought onto that same scale: it reads 0.8
+ *  (men) and 2.6 (women) higher at the average size of 248 Vietnamese adults (Vo 2025), much as it does in Koreans. */
 export function bodyFatOf(S: Profile): { pct: number, source: FatSource } | null {
   const logged = newest(S, 'bodyFat')
   if (logged) return { pct: logged, source: 'logged' }
@@ -52,10 +54,11 @@ export function bodyFatOf(S: Profile): { pct: number, source: FatSource } | null
   const tape = navyBodyFat({ sex: female ? 'female' : 'male', heightCm, neckCm: newest(S, 'neck'), waistCm: newest(S, 'waist'), hipCm: newest(S, 'hips') } as object) as number | null
   if (tape && tape > 0) return { pct: Math.round(tape * 10) / 10, source: 'tape' }
   const waist = newest(S, 'waist')
-  if (waist) return { pct: Math.round(Math.min(60, Math.max(4, (female ? 76 : 64) - 20 * heightCm / waist)) * 10) / 10, source: 'waist' }
+  if (waist) return { pct: Math.round(Math.min(60, Math.max(4, (female ? 73.4 : 63.2) - 20 * heightCm / waist)) * 10) / 10, source: 'waist' }
   const bmi = bmiOf(S)
   if (!bmi) return null
-  const pct = 1.2 * bmi + 0.23 * (ageOf(S) ?? 25) - (female ? 0 : 10.8) - 5.4
+  const b = Math.min(34, bmi)   // the curve tops out there
+  const pct = 3.473 * b - 0.051 * b * b + 0.044 * (ageOf(S) ?? 25) - (female ? 0 : 10.9) - 18.9
   return { pct: Math.round(Math.min(60, Math.max(4, pct)) * 10) / 10, source: 'bmi' }
 }
 
@@ -76,17 +79,18 @@ export function logBody(s: { measurements?: Record<string, unknown>[], customMea
 /** Which build the numbers describe. Null while body fat is only a guess from the weight. */
 export type BodyType = 'thin' | 'skinnyfat' | 'slim' | 'even' | 'fit' | 'muscular' | 'shredded' | 'big' | 'heavy'
 /**
- * From body fat and the lean mass for the height (FFMI: median 18.9 in young men and 15.4 in young women,
- * Schutz 2002; about 25 is the most men reach without steroids, Kouri 1995). `high` is the body fat
- * called obese on a DXA scan, 22.8% in men and 33.9% in women (Woolcott 2018).
+ * From body fat and the lean mass for the height, against the Vietnamese average (Ho-Pham 2015): 24.2% fat and
+ * 17.2 kg/m² lean in men, 34.7% and 14.6 in women. Skinny fat is more fat and less lean than that, trim is a
+ * standard deviation less fat, heavy from 30% and 40%, where that study puts obesity. The other lean steps are
+ * 0.5, 2 and 3 standard deviations up (1.7 and 1.4, Singapore Chinese, Wang 2026).
  */
 export function bodyTypeOf(S: Profile, fat = bodyFatOf(S)): BodyType | null {
   const bmi = bmiOf(S)
   if (!fat || fat.source === 'bmi' || !bmi) return null
   const p = fat.pct, lean = bmi * (1 - p / 100), w = lookOf(S).body === 'female'
-  const [low, mid, high] = w ? [18, 25, 33.9] as const : [10, 18, 22.8] as const
-  const [little, some, lots, huge] = w ? [15.5, 16, 18, 20] as const : [18, 19, 21.5, 23] as const
-  if (p >= high) return lean < little && bmi < 25 ? 'skinnyfat' : lean >= huge ? 'big' : bmi >= 25 ? 'heavy' : 'even'
+  const [low, mid, high, obese] = w ? [18, 29.5, 34.7, 40] as const : [10, 18.4, 24.2, 30] as const
+  const [little, some, lots, huge] = w ? [14.6, 15.3, 17.4, 18.8] as const : [17.2, 18, 20.6, 22.3] as const
+  if (p >= high) return lean < little && bmi < 25 ? 'skinnyfat' : p < obese && lean >= huge ? 'big' : bmi >= 25 ? 'heavy' : 'even'
   if (lean >= lots) return p < low ? 'shredded' : p < mid ? 'muscular' : 'big'
   if (bmi < 18.5) return 'thin'
   return p >= mid ? 'even' : lean >= some ? 'fit' : 'slim'
@@ -100,7 +104,7 @@ export function shapeOf(S: Profile, ranks: GymRanks | null = gymRanks(S), fatPct
   const rest = got.length ? got.reduce((a, b) => a + b, 0) / got.length * 0.8 : 0
   const w = lookOf(S).body === 'female', [lean, heavy] = w ? [16, 43] : [8, 35]
   const fat = fatPct == null ? 0.35 : unit((fatPct - lean) / (heavy - lean)), bmi = bmiOf(S), [few, many] = w ? [3, 13] : [1.5, 10.5]
-  const built = bmi && fatPct != null && measured ? unit((bmi * (1 - fatPct / 100) - (w ? 13.5 : 16.5)) / 8.5) : null
+  const built = bmi && fatPct != null && measured ? unit((bmi * (1 - fatPct / 100) - (w ? 12.7 : 14.8)) / 8.5) : null
   const size = (score: number) => (built == null ? muscleOf(score) : got.length ? (muscleOf(score) + built) / 2 : built)
   return {
     ...Object.fromEntries(MUSCLES.map(m => [m, size(ranks?.groups.find(g => g.group === m)?.best?.score ?? rest)])),
