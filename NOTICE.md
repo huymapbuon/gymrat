@@ -49,9 +49,9 @@ SOFTWARE.
 ## Confetti and fonts (this fork)
 
 - The confetti is [canvas-confetti](https://github.com/catdad/canvas-confetti) by Kiril Vatev, ISC License.
-- The fonts in `frontend/src/anime/` are **Dela Gothic One** (Copyright 2020 The Dela Gothic Project
-  Authors, https://github.com/syakuzen/DelaGothic) and **M PLUS Rounded 1c** (Copyright 2021 The M+
-  FONTS Project Authors, https://github.com/coz-m/MPLUS_FONTS), both under the
+- The fonts in `frontend/src/anime/` are **Be Vietnam Pro** (Copyright 2021 The Be Vietnam Pro
+  Project Authors, https://github.com/bettergui/BeVietnamPro) and **Nunito** (Copyright 2014 The Nunito
+  Project Authors, https://github.com/googlefonts/nunito), both under the
   [SIL Open Font License 1.1](frontend/src/anime/OFL.txt).
 
 ## Food pictures (this fork)

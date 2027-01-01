@@ -3856,8 +3856,8 @@ function DayAssign({ day, close }) {
   })
   const rest = () => { update(s => { delete s.week[day] }); close() }
   return <>
-    <h3 style={{ marginBottom: 2 }}>{t(DAYN[day])}</h3>
-    <div className="muted small" style={{ marginBottom: 10 }}>{t('Pick one routine, or more to train them together.')}</div>
+    <h3 style={{ marginBottom: LOCAL ? 12 : 2 }}>{t(DAYN[day])}</h3>
+    {!LOCAL && <div className="muted small" style={{ marginBottom: 10 }}>{t('Pick one routine, or more to train them together.')}</div>}
     <div className="list menu-list">
       <div className="item menu-item" {...tappable(rest)}><span className="lrow-i" style={{ background: 'var(--surface-3)' }}><Icon name="moon" /></span><div className="grow"><div className="tt">{t('Rest day')}</div></div><span className={'menu-on' + (!cur.length ? ' is-on' : '')}><Icon name="check" /></span></div>
       {st.routines.map(r => {

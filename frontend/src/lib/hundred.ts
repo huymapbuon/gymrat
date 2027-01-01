@@ -75,7 +75,6 @@ export const WEEK: Record<Split, [weekday: number, key: string][]> = {
   5: [[1, 'ua'], [2, 'la'], [4, 'pb'], [5, 'ka'], [6, 'lb2']],
   6: [[1, 'pa'], [2, 'ka'], [3, 'la2'], [4, 'pb'], [5, 'kb'], [6, 'lb2']],
 }
-export const SPLIT_NAME: Record<Split, string> = { 3: 'Full body', 4: 'Upper / Lower', 5: 'Upper / Lower + PPL', 6: 'Push / Pull / Legs' }
 export const folderFor = (mode: Mode) => `100 ngày ${mode}`
 
 /** One line as a routine slot. A bulking beginner's big lifts go up by weight, everything else by reps first. */

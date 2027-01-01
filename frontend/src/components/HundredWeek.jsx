@@ -41,7 +41,6 @@ function MoveTo({ day, by, onMove }) {
 export const suggestedDaySheet = (day, by, onMove) => sheet(close => <>
   <h3>{t(DAYN[day])} · {by[day][0].name}</h3>
   <ul className="hd-ex">{by[day][0].ex.map(c => <li key={c.id}><b>{exerciseNameFor(exOr(c.id))}</b><span>{exLine(c, useStore.getState().S.unit)}</span></li>)}</ul>
-  <p className="small muted">{tl('Change exercises, sets and reps after you start.')}</p>
   <MoveTo day={day} by={by} onMove={d => { onMove(d); close() }} />
 </>)
 
@@ -58,14 +57,14 @@ function PlanDay({ day, close, nav }) {
     })
     edit(id)
   }
-  const row = (key, icon, title, sub, onClick) => <div key={key} className="item menu-item" {...tappable(onClick)}>
-    <span className="lrow-i"><Icon name={icon} /></span><div className="grow"><div className="tt">{title}</div>{sub && <div className="ss">{sub}</div>}</div><Icon name="chevronRight" className="chev" /></div>
+  const row = (key, icon, title, onClick) => <div key={key} className="item menu-item" {...tappable(onClick)}>
+    <span className="lrow-i"><Icon name={icon} /></span><div className="grow"><div className="tt">{title}</div></div><Icon name="chevronRight" className="chev" /></div>
   return <>
     <h3>{t(DAYN[day])}</h3>
     <div className="list menu-list">
-      {rs.map(r => row(r.id, glyphOf(r.emoji), r.name, tl('Change exercises, sets, reps'), () => edit(r.id)))}
-      {row('pick', 'repeat', tl(rs.length ? 'Another workout, or rest' : 'Pick a workout'), null, () => { close(); dayAssignSheet(day) })}
-      {row('new', 'plus', tl('Make a new workout'), null, fresh)}
+      {rs.map(r => row(r.id, glyphOf(r.emoji), r.name, () => edit(r.id)))}
+      {row('pick', 'repeat', tl(rs.length ? 'Another workout, or rest' : 'Pick a workout'), () => { close(); dayAssignSheet(day) })}
+      {row('new', 'plus', tl('Make a new workout'), fresh)}
     </div>
     {rs.length > 0 && <MoveTo day={day} by={by} onMove={d => { update(s => { moveDay(s, day, d) }); close() }} />}
   </>
@@ -80,7 +79,6 @@ export function PlanCard({ S, nav }) {
   return <section className="card">
     <h2>{tl('My week')}</h2>
     {loop ? <Button variant="tinted" icon="repeat" onClick={() => nav('/plan')}>{tl('Change my loop in Plan')}</Button>
-      : <><WeekStrip by={plannedDays(S)} onDay={d => sheet(close => <PlanDay day={d} close={close} nav={nav} />)} />
-        <p className="small muted">{tl('Tap a day to change it.')}</p></>}
+      : <WeekStrip by={plannedDays(S)} onDay={d => sheet(close => <PlanDay day={d} close={close} nav={nav} />)} />}
   </section>
 }

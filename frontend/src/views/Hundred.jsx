@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { confirmSheet } from '../sheets.jsx'
-import { DAYS as TOTAL, DELOAD_WEEKS, SPLITS, SPLIT_NAME, buildRoutines, cells, endHundred, hundredOf, hundredStatus, kcalFor, noCut, proteinFor, rirOf, startHundred, swapDays, targetWeight, weekOf } from '../lib/hundred.ts'
+import { DAYS as TOTAL, DELOAD_WEEKS, SPLITS, buildRoutines, cells, endHundred, hundredOf, hundredStatus, kcalFor, noCut, proteinFor, rirOf, startHundred, swapDays, targetWeight, weekOf } from '../lib/hundred.ts'
 import { bodyNumbers } from '../lib/energy.ts'
 import { bodyFatOf, lookOf, shapeOf } from '../lib/lifter.ts'
 import { moodOf } from '../lib/mood.ts'
@@ -41,13 +41,16 @@ const later = (shape, mode) => Object.fromEntries(Object.entries(shape).map(([k,
 /** Calories, protein and the third number, side by side. */
 const Tiles = ({ items }) => <div className="hd-tiles">{items.map(([icon, value, label]) => <div key={label}><Icon name={icon} /><b>{value}</b><span>{label}</span></div>)}</div>
 
+/** A set as dots, the last ones left undone. */
+const Left = ({ n }) => <span className="hd-left" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i key={i} className={i < 8 - n ? 'did' : ''} />)}</span>
+
 /** The whole stretch on one line: three blocks of work, a light week between them. */
 function Road({ mode, weeks, now = 0 }) {
   const [a, b] = DELOAD_WEEKS
   const parts = [[1, a - 1, 0], [a, a], [a + 1, b - 1, 1], [b, b], [b + 1, weeks, 2]]
   return <ol className="hd-road">{parts.map(([from, to, block]) => <li key={from} style={{ flexGrow: to - from + 1 }}
     className={(block == null ? 'light' : '') + (now >= from && now <= to ? ' now' : '')} aria-current={now >= from && now <= to ? 'step' : undefined}>
-    {block == null ? <Icon name="battery" /> : <b>{tl('Leave {0}', rirOf(mode, block))}</b>}
+    {block == null ? <Icon name="battery" /> : <><Left n={rirOf(mode, block)} /><b>{tl('{0} reps', rirOf(mode, block))}</b></>}
     <span className={block == null ? 'hd-sr' : ''}>{block == null ? tl('Light week') : tl('Weeks {0}', `${from}–${to}`)}</span></li>)}</ol>
 }
 
@@ -98,18 +101,17 @@ function Pick({ S }) {
         <h2>{tl('Workouts a week')}</h2>
         <div className="chips hd-split">{SPLITS.map(n => <button key={n} type="button" className={'chip' + (split === n ? ' on' : '')} aria-pressed={split === n} onClick={() => choose(n)}>{n}</button>)}
           {(days > 0 || mine.sequence) && <button type="button" className={'chip nocap' + (split === 'own' ? ' on' : '')} aria-pressed={split === 'own'} onClick={() => choose('own')}>{tl('My plan')}</button>}</div>
-        {split !== 'own' && <><WeekStrip by={by} restOff onDay={d => suggestedDaySheet(d, by, to => setMoved(swapDays(week, d, to)))} /><p className="small muted hd-name">{SPLIT_NAME[split]} · {tl('Tap a day to change it.')}</p></>}
+        {split !== 'own' && <WeekStrip by={by} restOff onDay={d => suggestedDaySheet(d, by, to => setMoved(swapDays(week, d, to)))} />}
       </section>
       {split !== 'own' && <section className="card">
         <h2>{tl('How the weight goes up')}</h2>
         {mode === 'bulk' && <Segmented value={beginner ? 'new' : 'old'} onChange={v => setBeginner(v === 'new')} options={[{ value: 'new', label: tl('Under a year') }, { value: 'old', label: tl('Over a year') }]} />}
         <Climb beginner={mode === 'bulk' && beginner} />
-        <p className="small muted">{tl(mode === 'bulk' && beginner ? 'Big lifts: all reps done, add weight next time.' : 'Fill the reps, then add weight.')}</p>
       </section>}
       <section className="card">
-        <h2>{tl('Reps left in the tank')}</h2>
+        <h2>{tl('Stop a set when you could still do')}</h2>
         <Road mode={mode} weeks={15} />
-        <p className="small muted hd-key"><Icon name="battery" />{tl(mode === 'cut' ? 'Light week: 10% off the weight, eat at maintenance' : 'Light week: 10% off the weight')}</p>
+        <p className="small muted hd-key"><Icon name="battery" />{tl('Light week')}</p>
       </section>
       <section className="card">
         <h2>{tl('Every day')}</h2>
@@ -118,7 +120,6 @@ function Pick({ S }) {
             : <Button variant="tinted" icon="calculator" onClick={bodySheet}>{tl('Enter your numbers')}</Button>}
       </section>
       <Button variant="primary" icon="flag" onClick={start}>{tl('Start day 1')}</Button>
-      {split !== 'own' && (days > 0 || mine.sequence) && <p className="small dim hd-note">{tl('Your plan is kept and comes back at the end.')}</p>}
     </>}
     <Why />
   </>
@@ -144,8 +145,8 @@ function Running({ S, st }) {
     </section>
     {st.done ? <Button variant="primary" icon="check" onClick={end}>{tl('Finish, back to my plan')}</Button> : <section className="card">
       <h2>{st.deload ? tl('Light week') : tl('Today')}</h2>
-      {kcal ? <Tiles items={[['flame', fmtNum(kcal), 'kcal'], ['arm', protein + ' g', tl('Protein')], ['battery', st.rir, tl('reps left')]]} />
-        : <><Tiles items={[['battery', st.rir, tl('reps left')]]} />{!body.minor && <Button variant="tinted" icon="calculator" onClick={bodySheet}>{tl('Enter your numbers')}</Button>}</>}
+      {kcal ? <Tiles items={[['flame', fmtNum(kcal), 'kcal'], ['arm', protein + ' g', tl('Protein')], ['battery', tl('{0} reps', st.rir), tl('left, then stop')]]} />
+        : <><Tiles items={[['battery', tl('{0} reps', st.rir), tl('left, then stop')]]} />{!body.minor && <Button variant="tinted" icon="calculator" onClick={bodySheet}>{tl('Enter your numbers')}</Button>}</>}
       <Road mode={st.mode} weeks={st.weeks} now={st.week} />
       <Button size="sm" variant="ghost" trailingIcon="chevronRight" onClick={() => nav('/meals')}>{tl('What to eat out?')}</Button>
     </section>}
