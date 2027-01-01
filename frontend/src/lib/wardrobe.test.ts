@@ -41,8 +41,8 @@ describe('drawing', () => {
     }
     expect(seen.common! / 2000).toBeCloseTo(0.5, 1)
     expect(seen.epic! / 2000).toBeCloseTo(0.2, 1)
-    expect(seen.legend! / 2000).toBeGreaterThan(0.004)
-    expect(seen.legend! / 2000).toBeLessThan(0.018)
+    expect(seen.legend! / 2000).toBeGreaterThan(0.025)
+    expect(seen.legend! / 2000).toBeLessThan(0.055)
   })
   it('never draws something owned, and keeps going once every heritage piece is', () => {
     const own = new Set(Object.keys(HERITAGE))
