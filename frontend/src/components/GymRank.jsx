@@ -16,6 +16,7 @@ import { bestNotch, bestNotches, notchStep } from '../lib/weight-notch.ts'
 import { tl } from '../lib/local-build.js'
 import RankMedal, { LOOK } from './RankMedal.jsx'
 import RankBody from './RankBody.jsx'
+import WalkMedals from './WalkMedals.jsx'
 import { plateTitle } from './PlateUp.jsx'
 import { bestMark } from '../lib/plate-club.ts'
 import { Button, SelectRow, Stepper } from './ui.jsx'
@@ -56,6 +57,7 @@ export function GymRankCard({ S }) {
       <PlateMedals S={S} lifts={r.lifts} />
     </>}
     <NotchMedals S={S} ranks={r} />
+    <WalkMedals S={S} />
   </div>
 }
 

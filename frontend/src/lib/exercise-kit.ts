@@ -5,7 +5,7 @@ export const KITS = [
   'bell', 'bells', 'hand', 'kettle', 'plate', 'bottle', 'sandbag', 'tire', 'mace',
   'latbar', 'straight', 'rope', 'grip', 'handle', 'cuff', 'stack', 'sled', 'prowler',
   'band', 'straps', 'battle', 'jump', 'pullup', 'dip', 'mat',
-  'medball', 'swissball', 'bosu', 'roller', 'massage', 'abwheel', 'cardio',
+  'medball', 'swissball', 'bosu', 'roller', 'massage', 'abwheel', 'cardio', 'treadmill', 'shoe',
 ] as const
 export type Kit = typeof KITS[number]
 
@@ -42,12 +42,13 @@ const BY_EQ: Record<string, Kit | ((n: string, bp: string) => Kit)> = {
   'rope': n => (/battl/.test(n) ? 'battle' : /jump|under/.test(n) ? 'jump' : 'battle'),
   'medicine ball': 'medball', 'stability ball': 'swissball', 'bosu ball': 'bosu',
   'roller': 'roller', 'massage ball': 'massage', 'wheel roller': 'abwheel',
-  'body weight': n => pick(n, HANG, 'mat'), 'assisted': n => pick(n, [[/band/, 'band'], ...HANG], 'mat'),
+  'body weight': (n, bp) => (bp === 'cardio' && /\bwalk|\brun/.test(n) ? 'shoe' : pick(n, HANG, 'mat')), 'assisted': n => pick(n, [[/band/, 'band'], ...HANG], 'mat'),
   'elliptical machine': 'cardio', 'stationary bike': 'cardio', 'stepmill machine': 'cardio', 'skierg machine': 'cardio', 'upper body ergometer': 'cardio',
 }
 
 /** The kit on an exercise's medal; a plain plate for equipment the catalogue does not know. */
 export function kitFor(ex: Ex): Kit {
+  if (/treadmill/i.test(ex?.n || '')) return 'treadmill'
   const of = Object.hasOwn(BY_EQ, ex?.eq || '') ? BY_EQ[ex!.eq!]! : 'plate'
   return typeof of === 'string' ? of : of((ex?.n || '').toLowerCase(), ex?.bp || '')
 }

@@ -207,6 +207,14 @@ const ART = {
     <ellipse cx="62" rx="20" ry="38" fill={mid} {...ink(6)} /><ellipse cx="62" rx="10" ry="20" fill={INK} /></g>,
   massage: ({ metal }) => <g>{ball(60, metal)}{[[-24, -18], [4, -34], [30, -14], [-34, 14], [-6, 0], [20, 18], [-12, 34], [38, 14]].map(([x, y]) => <circle key={x + ' ' + y} cx={x} cy={y} r="8" fill={metal[0]} {...ink(4)} />)}</g>,
   abwheel: ({ metal: [light, mid, dark] }) => <g><Steel d="M-96 0H96" w={11} />{line('M-94 0H-62M62 0H94', dark, 20)}<circle r="58" fill={dark} {...ink(7)} /><circle r="44" fill={mid} {...ink(5)} /><path d="M-32 -8A33 33 0 0 1 -6 -32" fill="none" stroke={light} strokeWidth="6" strokeLinecap="round" /><circle r="15" fill={STEEL} {...ink(6)} /></g>,
+  treadmill: ({ metal: [light, mid, dark] }) => <g>{line('M-88 78H88M-70 66V78M64 44V78', dark, 11)}{line('M56 34L74 -48', STEEL, 11)}{line('M70 -30L22 -20', STEEL, 9)}
+    <path d="M-92 50L60 22L84 30V46L64 52L-88 72Q-98 62 -92 50Z" fill={mid} {...ink(7)} /><path d="M-82 55L52 31" stroke={INK} strokeWidth="9" strokeLinecap="round" /><path d="M-66 52L44 32" stroke={light} strokeWidth="3.5" strokeDasharray="12 10" strokeLinecap="round" />
+    <g transform="rotate(14 72 -58)"><rect x="42" y="-78" width="56" height="34" rx="7" fill={dark} {...ink(6)} /><path d="M52 -62H74M52 -54H66" stroke={light} strokeWidth="5" strokeLinecap="round" /><circle cx="86" cy="-61" r="5" fill="#ff3b4e" /></g></g>,
+  shoe: ({ metal: [light, mid, dark] }) => <g transform="rotate(-10) translate(0 6)"><path d="M-74 -46Q-54 -30 -30 -50L-10 -54Q4 -18 42 -6Q82 2 86 32H-82Q-90 -6 -74 -46Z" fill={mid} {...ink(7)} /><path d="M-76 -28Q-50 -18 -46 30H-80Q-86 0 -76 -28Z" fill={dark} /><path d="M44 2Q72 8 78 28H48Q34 18 44 2Z" fill={dark} />
+    <path d="M-88 30H88Q92 54 72 56H-74Q-92 54 -88 30Z" fill={light} {...ink(7)} /><path d="M-78 46H78" stroke={dark} strokeWidth="5" strokeLinecap="round" />{line('M-14 -28L8 -38M-2 -14L18 -24M12 -2L30 -14', STEEL, 6, 7)}</g>,
+  // The Eiffel Tower, for the metres climbed (lib/walk-club.ts); no exercise's kit.
+  tower: ({ metal: [light, mid, dark] }) => <g>{line('M0 -62V-84', light, 5)}<path d="M-7 -66H7Q14 -8 62 80H30Q22 46 0 46T-30 80H-62Q-14 -8 -7 -66Z" fill={mid} {...ink(7)} /><path d="M3 -62H5Q14 -6 56 76H46Q12 14 3 -62Z" fill={dark} />
+    <path d="M-16 -8L14 20M16 -8L-14 20M-5 -46L8 -24M5 -46L-8 -24" stroke={INK} strokeWidth="4" strokeLinecap="round" />{line('M-22 -12H22M-38 30H38', light, 8, 8)}{line('M-12 -62H12', light, 6, 7)}</g>,
   cardio: ({ metal: [light, mid, dark] }) => <g>{line('M-52 80H68M-38 80L-18 20L38 20L52 80M-18 20L-30 -34M38 20L50 -54', dark, 11)}{line('M-54 -38H-10', mid, 15)}{line('M50 -54H76L84 -38', STEEL, 9)}<circle cx="34" cy="36" r="36" fill={mid} {...ink(7)} /><circle cx="34" cy="36" r="23" fill="none" stroke={light} strokeWidth="5" /><circle cx="34" cy="36" r="7" fill={STEEL} {...ink(5)} /></g>,
 }
 

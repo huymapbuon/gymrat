@@ -5027,6 +5027,10 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .notches{display:flex;gap:6px;font-variant-numeric:tabular-nums}
 .notches>*{min-width:52px;padding:3px 8px;border-radius:8px;border:2px solid var(--label);background:var(--label);color:var(--bg);font-style:normal}
 .notches>i{background:none;color:var(--label-2);border-style:dashed;border-color:var(--label-3)}
+.climbs{list-style:none;margin:12px 0 8px;padding:0;width:100%;max-width:320px}
+.climbs li{display:flex;justify-content:space-between;padding:5px 10px;border-radius:8px;color:var(--label-3)}
+.climbs li.on{color:var(--label);background:var(--fill-3,rgba(127,127,127,.15))}
+.climbs li span::first-letter{text-transform:uppercase}.climbs li span{display:inline-block}
 .notch-up{position:fixed;z-index:9000;top:calc(var(--sat) + 10px);left:50%;width:min(calc(100% - 24px),400px);translate:-50% 0;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 8px;border:4px solid #160d2b;border-radius:20px;background:#fff;color:#160d2b;font:inherit;text-align:start;box-shadow:0 6px 0 #160d2b;animation:notch-in .45s cubic-bezier(.2,1.5,.4,1) both}
 .notch-up>span{display:flex;flex-direction:column;min-width:0}
 .notch-up b{font-family:var(--f-display,inherit);font-size:22px;line-height:1.3}

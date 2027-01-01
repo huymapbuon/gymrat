@@ -23,6 +23,9 @@ describe('the kit an exercise is done with', () => {
     expect(cable('cable standing hip abduction v. 3')).toBe('cuff')
     expect(cable('cable curl')).toBe('straight')
   })
+  it('walking has a treadmill or a shoe', () => {
+    expect(['3666', '2197', '2258'].map(kit)).toEqual(['treadmill', 'treadmill', 'shoe'])
+  })
   it("an exercise of one's own without known equipment gets a plate", () => {
     expect(kitFor({ n: 'my lift', eq: 'constructor' })).toBe('plate')
     expect(kitFor(null)).toBe('plate')
