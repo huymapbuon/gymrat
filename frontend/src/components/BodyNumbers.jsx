@@ -5,6 +5,7 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { ACTIVITY, bodyNumbers } from '../lib/energy.ts'
 import { bodyFatOf, bodyTypeOf, logBody, lookOf, newest, shapeOf } from '../lib/lifter.ts'
+import { ownBody } from '../lib/wardrobe.ts'
 import { logWeighIn } from '../lib/bodyweight.js'
 import { lengthUnitOf } from '../lib/measurements.js'
 import { fmtNum } from '../lib/format.ts'
@@ -60,7 +61,7 @@ export function BodyForm({ onDone, later }) {
       onStep={(v, by, dir) => (v ? v + dir * by : usual)} onChange={v => set(v || null)} /></div>
   return <div className="body-form">
     <div className="body-top">
-      <Lifter look={lookOf(me)} shape={shapeOf(me)} crop="knee" mood={now.tdee ? 'hungry' : undefined} />
+      <Lifter look={ownBody(lookOf(me))} shape={shapeOf(me)} crop="knee" mood={now.tdee ? 'hungry' : undefined} />
       <div className="body-now" aria-live="polite">
         <span>{tl('You burn a day')}</span>
         <b>{now.tdee ? '~' + fmtNum(now.tdee) : '?'}<i>kcal</i></b>

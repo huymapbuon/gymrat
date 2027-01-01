@@ -12,11 +12,13 @@ import { effectiveRoutines } from './history.ts'
 import { coveredOn } from './today-done.js'
 import { isoOf } from './format.ts'
 import { queueOf } from './queue.ts'
+import { TIERS } from './gym-rank.ts'
+import type { Rank, Tier } from './gym-rank.ts'
 import type { State } from '../types/model.ts'
 
 export const SLOTS = ['top', 'bottom', 'shoes', 'extra'] as const
 export type Slot = typeof SLOTS[number]
-export type Rarity = 'common' | 'rare' | 'epic' | 'legend'
+export type Rarity = 'common' | 'rare' | 'epic' | 'legend' | 'pro' | 'secret'
 export type Who = 'male' | 'female'
 /** `who`: cut for one body only. `rare`: never common, whatever its print. `era` and `place` are where the cut comes from, left out when unsure. */
 export interface Cut { slot: Slot, name: string, era?: string, place?: string, who?: Who, rare?: boolean }
@@ -154,6 +156,54 @@ export const ANIME: Record<string, Heritage> = Object.fromEntries(Object.entries
   return [`${set}-${slot}`, old(slot, name, '', 'Anime', cutId, print, colours, who)]
 })))
 
+/** A whole outfit in one bag: kept and worn as a top, it takes the place of every slot. A slot it leaves out stays bare;
+ *  on a woman, a bare chest and posing trunks become a sports bra and bike shorts, and a sports bra becomes a tank on a man (Garments.jsx suitOf). `glow` is its aura,
+ *  `as` who one turns into while wearing it. */
+interface As { hair?: string, beard?: string, body?: Who, tall?: number, huge?: boolean }   // the hair and beard it was drawn from, on a man unless `body` says a woman; the height next to everyone else's; `huge`: more than the body of its rarity (lib/lifter.ts CHAMPION)
+export interface Suit extends Heritage { glow: string, as?: As, wears: Partial<Record<Slot, { cut: string, ink: Ink, print?: string }>> }
+const suit = (name: string, era: string, place: string, glow: string, wears: Suit['wears'], as?: As): Suit => ({ ...old('top', name, era, place, 'suit', 'plain', wears.bottom?.ink || ink(K, W, W)), glow, wears, ...(as ? { as } : {}) })
+const RED = '#a80d1e', GREY = ink('#b9b4ad', K, '#8f8a84'), FEET = { cut: 'feet', ink: ink(W, K, K) }, BELT = { cut: 'liftbelt', ink: ink(BROWN, WHITE, GOLD) }, TEAM = ink(RED, GOLD, GOLD)
+/** S+: first the bodybuilders of Vietnam: the pros, a world champion eight times over, a champion who repairs the machines of his own gym;
+ *  two from outdoors: the pull-up bar, and the free class in a park every morning; and the coaches: two silver medals and a judge's
+ *  clipboard after a start at 33, a podcast, a video channel. Then six known
+ *  all over the world: a classic champion, and people who made training fun to watch. Board shorts above the knee for physique, black posing shorts for
+ *  classic, both barefoot, are the rules of the pro qualifiers. */
+export const PRO: Record<string, Suit> = {
+  proboard: suit('Pro physique stage', '2020s', 'Vietnam', GOLD, { bottom: { cut: 'board', ink: ink(WHITE, '#ff8a1f', K), print: 'halves' }, shoes: FEET }, { hair: 'undercut' }),
+  proclassic: suit('Pro classic stage', '2020s', 'Vietnam', '#7cc7f2', { bottom: { cut: 'posingshorts', ink: ink(K, W, GOLD) }, shoes: FEET, extra: { cut: 'medal', ink: TEAM } }, { hair: 'buzz', beard: 'goatee' }),
+  proteam: suit('Vietnam team tracksuit', '2020s', 'Vietnam', '#ffb27a', { top: { cut: 'track', ink: ink(RED, '#1b2350', WHITE) }, bottom: { cut: 'trackpants', ink: ink('#1b2350', WHITE, WHITE) }, shoes: { cut: 'runner', ink: ink(WHITE, RED, RED) }, extra: { cut: 'medal', ink: TEAM } }),
+  world: suit('Eight-time world champion', '2001–2026', 'Vietnam', GOLD, { bottom: { cut: 'posing', ink: ink('#1f3a9a', GOLD, GOLD) }, shoes: FEET, extra: { cut: 'winner', ink: TEAM } }, { hair: 'buzz', tall: 0.84 }),
+  mechanic: suit('Gym owner and mechanic', '', 'Vietnam', '#b6ff2e', { top: { cut: 'stringer', ink: ink(K, W, W) }, bottom: { cut: 'shortshorts', ink: ink(WHITE, K, '#b9b4ad') }, shoes: { cut: 'lowtop', ink: ink(BROWN, W, GOLD) }, extra: { cut: 'tools', ink: BELT.ink } }, { hair: 'bald', tall: 0.84, huge: true }),
+  pullup: suit('King of the pull-up bar', '2020s', 'Vietnam', '#8fe3c0', { bottom: { cut: 'gymshorts', ink: ink(K, W, '#e5192f') }, shoes: { cut: 'hightop', ink: ink(WHITE, K, '#e5192f') }, extra: { cut: 'bar', ink: ink(K, W, '#8fe3c0') } }, { hair: 'undercut' }),
+  parkcoach: suit('Làng Hoa park coach', '2010s', 'Vietnam', '#ffb27a', { bottom: { cut: 'cuffed', ink: ink('#5e0f2c', WHITE, WHITE) }, shoes: { cut: 'runner', ink: ink(WHITE, '#1f9e4b', '#1f9e4b') }, extra: { cut: 'morning', ink: ink(WHITE, K, '#1f9e4b') } }, { hair: 'buzz' }),
+  latestart: suit('Started at thirty-three', '2018', 'Vietnam', '#cfd8e3', { top: { cut: 'stringer', ink: ink(RED, WHITE, WHITE) }, bottom: { cut: 'gymshorts', ink: ink(K, W, RED) }, shoes: { cut: 'lifting', ink: ink(WHITE, K, RED) }, extra: { cut: 'judge', ink: ink(K, WHITE, WHITE) } }, { hair: 'buzz' }),
+  podcast: suit('Coach with a podcast', '2020s', 'Vietnam', '#ffa6c9', { top: { cut: 'bra', ink: ink(WHITE, K, '#ffa6c9') }, bottom: { cut: 'flare', ink: ink(WHITE, K, '#ffa6c9') }, shoes: { cut: 'knit', ink: ink(WHITE, '#a8326e', '#ffa6c9') }, extra: { cut: 'podcast', ink: ink('#ffa6c9', K, WHITE) } }, { hair: 'long', body: 'female' }),
+  vlogger: suit('Workout vlogger', '2020s', 'Vietnam', '#b99cf0', { top: { cut: 'stringer', ink: ink(K, W, W) }, bottom: { cut: 'gymshorts', ink: ink(K, W, W) }, shoes: { cut: 'chunky', ink: ink(WHITE, K, '#b99cf0') }, extra: { cut: 'vlog', ink: ink(K, W, W) } }, { hair: 'twoblock' }),
+  classicking: suit('Six-time classic champion', '2019–2024', 'Canada', GOLD, { bottom: { cut: 'posing', ink: ink(K, W, '#4d4855') }, shoes: FEET, extra: { cut: 'sixer', ink: ink(RED, WHITE, WHITE) } }, { hair: 'undercut', beard: 'moustache' }),
+  aesthetic: suit('King of aesthetics', '2010s', 'USA', '#7cc7f2', { top: { cut: 'stringer', ink: ink('#c9a9a6', K, K) }, bottom: { cut: 'cargo', ink: ink(K, W, W) }, shoes: { cut: 'runner', ink: ink(K, W, W) }, extra: { cut: 'phones', ink: ink(K, WHITE, '#7cc7f2') } }, { hair: 'twoblock' }),
+  bulk: suit('King of the bulk', '2020s', 'USA', '#ffb27a', { top: { cut: 'tee', ink: ink('#3d5470', WHITE, WHITE) }, bottom: { cut: 'shortshorts', ink: ink(K, W, W) }, shoes: { cut: 'crossflat', ink: ink(K, W, W) }, extra: { cut: 'milk', ink: ink('#2b4a86', WHITE, WHITE) } }, { hair: 'wavy' }),
+  cleaner: suit('Gym cleaner', '2020s', 'Ukraine', '#8fe3c0', { top: { cut: 'coverall', ink: ink('#2f6fd0', WHITE, '#1f3a7a') }, bottom: { cut: 'coverlegs', ink: ink('#2f6fd0', WHITE, '#1f3a7a') }, shoes: { cut: 'lowtop', ink: ink(K, W, W) }, extra: { cut: 'mop', ink: ink('#f4ead2', K, K) } }, { hair: 'mullet', beard: 'full' }),
+  strongwoman: suit('Strong girl in glasses', '2020s', 'USA', '#ff6a4d', { top: { cut: 'bra', ink: ink(RED, WHITE, WHITE) }, bottom: { cut: 'bike', ink: ink(RED, WHITE, WHITE) }, shoes: { cut: 'crossflat', ink: ink(K, W, W) }, extra: { cut: 'glasses', ink: ink(K, WHITE, '#4d4855') } }, { hair: 'feathered', body: 'female' }),
+  mirror: suit('Mirror check', '2020s', 'USA', '#ffa6c9', { top: { cut: 'tank', ink: ink('#6b1730', WHITE, WHITE) }, bottom: { cut: 'bike', ink: ink('#e77fae', K, WHITE) }, shoes: { cut: 'knit', ink: ink(WHITE, K, '#ffa6c9') }, extra: { cut: 'selfie', ink: ink('#ffa6c9', K, K) } }, { hair: 'longblond', body: 'female' }),
+}
+/** SS+: the culprit of a detective story before the reveal, all shadow but for two eyes and a grin; what the lifters of
+ *  the golden age wore in the gym and on stage; and seven Asian titles in a row. People's names and faces are theirs, so
+ *  there is none here: only the clothes and the years. */
+export const SECRET: Record<string, Suit> = {
+  shadow: { ...suit('Shadow culprit', '', 'Anime', '#7a5cc4', {}), cut: 'shadow' },
+  venice: suit('Venice Beach legend', '1970s', 'USA', GOLD, { top: { cut: 'tank', ink: ink('#ffcf33', K, K) }, bottom: { cut: 'posing', ink: ink(K, W, '#4d4855') }, shoes: { cut: 'lowtop', ink: ink(WHITE, K, '#2b6fd6') }, extra: BELT }, { hair: 'feathered' }),
+  redsweats: suit('Torn tank legend', '1970s', 'USA', '#ffb27a', { top: { cut: 'torn', ink: ink(WHITE, K, K) }, bottom: { cut: 'tights', ink: ink(K, W, W) }, shoes: FEET, extra: BELT }, { hair: 'afro', beard: 'moustache' }),
+  greysweats: suit('Basement gym legend', '1970s', 'USA', '#b6ff2e', { top: { cut: 'cutsweat', ink: ink('#1b2350', W, '#3b4780') }, bottom: { cut: 'cuffed', ink: GREY }, shoes: { cut: 'hightop', ink: ink(K, W, '#e5192f') } }, { hair: 'curly' }),
+  ironon: suit('Homemade tee legend', '1970s', 'USA', '#7cc7f2', { top: { cut: 'ironon', ink: ink(WHITE, K, K) }, bottom: { cut: 'shortshorts', ink: ink('#1f3a7a', WHITE, WHITE) }, shoes: { cut: 'runner', ink: ink('#2b6fd6', WHITE, GOLD) }, extra: { cut: 'tubesocks', ink: ink(WHITE, K, '#1f3a7a') } }, { hair: 'feathered' }),
+  stage: suit('Golden age stage legend', '1975', '', GOLD, { bottom: { cut: 'posing', ink: ink(K, W, '#4d4855') }, shoes: FEET, extra: { cut: 'medal', ink: ink('#1f3a7a', GOLD, GOLD) } }, { hair: 'feathered', tall: 0.88 }),
+  asia: suit('Seven-time Asian champion', '1997–2003', 'Vietnam', '#ff6a4d', { bottom: { cut: 'posing', ink: TEAM }, shoes: FEET, extra: { cut: 'medals', ink: TEAM } }, { hair: 'sidepart' }),
+}
+/** The suit an id stands for, if it is one. */
+export const suitWith = (id: unknown): Suit | undefined => (typeof id !== 'string' ? undefined : Object.hasOwn(SECRET, id) ? SECRET[id] : Object.hasOwn(PRO, id) ? PRO[id] : undefined)
+/** `look` with `pieces` put on. A suit comes off for any other clothes, since nothing shows over it. */
+export const dress = <T extends { top: string }, P extends object>(look: T, pieces: P): T & P =>
+  ({ ...look, ...(suitWith(look.top) && SLOTS.some(s => s in pieces) ? { top: 'tank' } : {}), ...pieces })
+
 /** `c` the light of the aura; what counts for each slot: one-look ids, or a cut in any print and colour. */
 export interface Outfit { name: string, c: string, slots: Partial<Record<Slot, string[]>> }
 const anime = (set: string, name: string, c: string): [string, Outfit] => [set, { name, c, slots: Object.fromEntries(SLOTS.map(s => [s, [`${set}-${s}`]])) }]
@@ -173,19 +223,29 @@ export interface Item extends Cut { id: string, cut: string, print: string, ink:
 /** What an id draws, or null for one that is not an item (or is for the other body). */
 export function itemOf(id: unknown, body?: Who): Item | null {
   if (typeof id !== 'string') return null
-  const anime = Object.hasOwn(ANIME, id), h = anime ? ANIME[id]! : Object.hasOwn(HERITAGE, id) ? HERITAGE[id]! : null
+  const anime = Object.hasOwn(ANIME, id), suit = suitWith(id), h = suit || (anime ? ANIME[id]! : Object.hasOwn(HERITAGE, id) ? HERITAGE[id]! : null)
   const [c = '', print = '', i = '', more] = id.split('.')
   const base = h || (more == null && Object.hasOwn(CUTS, c) && Object.hasOwn(PRINTS, print) && Object.hasOwn(INKS, i) ? CUTS[c]! : null)
   if (!base || (body && base.who && base.who !== body)) return null
-  if (h) return { ...h, id, rarity: anime ? 'epic' : 'legend' }
+  if (h) return { ...h, id, rarity: suit ? (Object.hasOwn(PRO, id) ? 'pro' : 'secret') : anime ? 'epic' : 'legend' }
   return { ...base, id, cut: c, print, ink: INKS[i]!, rarity: INKS[i]!.to ? 'epic' : base.rare || FANCY.includes(print) ? 'rare' : 'common' }
+}
+
+/** The overall gym rank that anime, S+ and SS+ clothes ask for before they go on. They can be drawn and kept without it. */
+const NEEDS = { anime: 'gold', pro: 'ruby', secret: 'diamond' } as const
+export const needOf = (i: Pick<Item, 'id' | 'rarity'>): Tier | null =>
+  i.rarity === 'pro' || i.rarity === 'secret' ? NEEDS[i.rarity] : Object.hasOwn(ANIME, i.id) ? NEEDS.anime : null
+/** The rank still missing to put an item on, or null when it can be worn. */
+export const lockOf = (i: Pick<Item, 'id' | 'rarity'>, rank: Rank | undefined): Tier | null => {
+  const need = needOf(i)
+  return need && (rank?.index ?? 0) < TIERS.indexOf(need) ? need : null
 }
 
 const fits = (o: Cut, slot: Slot, body: Who) => o.slot === slot && (!o.who || o.who === body)
 const cutsFor = (slot: Slot, body: Who) => Object.keys(CUTS).filter(c => fits(CUTS[c]!, slot, body))
 const oneLook = (all: Record<string, Heritage>, body: Who, slot?: Slot) => Object.keys(all).filter(h => fits(all[h]!, slot || all[h]!.slot, body))
 /** How many different items a body can find in a slot. */
-export const sizeOf = (slot: Slot, body: Who): number => cutsFor(slot, body).length * PRINT_IDS.length * INK_IDS.length + oneLook(HERITAGE, body, slot).length + oneLook(ANIME, body, slot).length
+export const sizeOf = (slot: Slot, body: Who): number => cutsFor(slot, body).length * PRINT_IDS.length * INK_IDS.length + oneLook(HERITAGE, body, slot).length + oneLook(ANIME, body, slot).length + oneLook(PRO, body, slot).length + oneLook(SECRET, body, slot).length
 
 /* ---- outfits ---- */
 const keyOf = (id: unknown) => String(id).split('.')[0]!
@@ -207,6 +267,9 @@ export const setWith = (id: string, sets: Collected[]): Collected | undefined =>
 /** The outfit worn from head to toe, or undefined. */
 export const wornSet = (look: Record<Slot, string> & { body: Who }): Outfit | undefined =>
   Object.entries(SETS).find(([id]) => { const all = needs(id, look.body); return all.length > 2 && all.every(p => p.ids.includes(keyOf(look[p.slot]))) })?.[1]
+/** `look` in a tank instead of clothes that come with a body of their own, for a screen that is about the body underneath. */
+export const ownBody = <T extends Record<Slot, string> & { body: Who }>(look: T): T =>
+  (suitWith(look.top) || (Object.hasOwn(ANIME, look.top) && wornSet(look)) ? { ...look, top: 'tank' } : look)
 
 /* ---- bags ---- */
 type Bags = Record<string, { v?: string, _ts?: number }>
@@ -239,7 +302,7 @@ function random(seed: string): () => number {
   for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
   return () => { h = (h + 0x6d2b79f5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 }
-export const ODDS: Record<Rarity, number> = { common: 0.5, rare: 0.26, epic: 0.2, legend: 0.04 }
+export const ODDS: Record<Rarity, number> = { common: 0.45, rare: 0.26, epic: 0.2, legend: 0.04, pro: 0.04, secret: 0.01 }
 /** Of the epic bags, how many hold anime; and how often a one-look piece goes with an outfit already begun, or nobody would ever finish one. */
 const ANIME_SHARE = 0.75, GO_ON = 0.7
 /** Of the rare bags, how many hold a cut that is rare itself. */
@@ -251,9 +314,9 @@ export function drawItem(seed: string, body: Who, owned: Iterable<string> = []):
   const begun = setsOf([...have].flatMap(id => itemOf(id, body) || []), body).filter(s => s.n && !s.full).flatMap(s => s.pieces.filter(p => !p.have).flatMap(p => p.ids))
   const oneOf = (all: Record<string, Heritage>) => { const left = oneLook(all, body).filter(h => !have.has(h)), next = left.filter(h => begun.includes(h)); return left.length ? any(next.length && r() < GO_ON ? next : left) : null }
   for (let tries = 0; ; tries++) {
-    const roll = r(), { common: c, epic: e, legend: l } = ODDS
+    const roll = r(), { common: c, epic: e, secret: s } = ODDS, p = s + ODDS.pro, l = p + ODDS.legend
     const rare = roll >= l + e && roll < 1 - c, cuts = rare && r() < RARE_CUTS ? Object.keys(CUTS).filter(k => CUTS[k]!.rare) : cutsFor(any(SLOTS), body).filter(k => roll < l + e || !CUTS[k]!.rare)
-    const id = (roll < l ? oneOf(HERITAGE) : roll < l + e && r() < ANIME_SHARE ? oneOf(ANIME) : null)
+    const id = (roll < s ? oneOf(SECRET) : null) || (roll < p ? oneOf(PRO) : null) || (roll < l ? oneOf(HERITAGE) : roll < l + e && r() < ANIME_SHARE ? oneOf(ANIME) : null)
       || [any(cuts), ...(roll < l + e ? [any(PRINT_IDS), any(SPECIAL)] : rare ? [any(CUTS[cuts[0]!]!.rare ? PRINT_IDS : FANCY), any(NORMAL)] : [any(PLAIN), any(NORMAL)])].join('.')
     if (!have.has(id) || tries > 200) return id
   }

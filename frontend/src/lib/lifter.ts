@@ -9,9 +9,9 @@ import { emptyMeasurement } from './measurements.js'
 import { todayISO } from './format.ts'
 import { itemOf, type Slot } from './wardrobe.ts'
 
-export const HAIRS = ['spiky', 'quiff', 'twoblock', 'undercut', 'buzz', 'bald', 'curly', 'sidepart', 'mullet', 'dreads', 'cap', 'beanie', 'manbun', 'ponytail', 'long', 'wavy', 'bob', 'bun', 'lowbun', 'braid', 'pigtails', 'pixie', 'twobuns', 'afro'] as const
+export const HAIRS = ['spiky', 'quiff', 'twoblock', 'undercut', 'buzz', 'bald', 'curly', 'sidepart', 'mullet', 'dreads', 'cap', 'beanie', 'manbun', 'ponytail', 'long', 'wavy', 'bob', 'bun', 'lowbun', 'braid', 'pigtails', 'pixie', 'twobuns', 'afro', 'feathered', 'longblond'] as const
 export const FACES = ['smile', 'calm', 'happy', 'focus'] as const
-export const BEARDS = ['none', 'stubble', 'goatee', 'full'] as const
+export const BEARDS = ['none', 'stubble', 'goatee', 'moustache', 'full'] as const
 export const TOPS = ['tank', 'vest', 'stringer', 'tee', 'blacktee', 'striped', 'hoodie', 'bare'] as const
 export const BOTTOMS = ['shorts', 'whiteshorts', 'joggers', 'blackjoggers', 'leggings'] as const
 export const SHOES = ['classic'] as const
@@ -66,7 +66,8 @@ export function bodyFatOf(S: Profile): { pct: number, source: FatSource } | null
 }
 
 const MUSCLES = ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'quads', 'hamstrings', 'glutes', 'calves'] as const
-export type Shape = Record<typeof MUSCLES[number] | 'fat' | 'mass', number>
+/** `taper`: a V that no training here gives: 0 or left out is the plain body, about 2 the widest back on the smallest waist. */
+export type Shape = Record<typeof MUSCLES[number] | 'fat' | 'mass', number> & { taper?: number }
 const unit = (n: number) => Math.min(1, Math.max(0, n))
 /** A rank score (0 Wood to 10 and up Challenger) as muscle size, 0 to 1. The first ranks show the most. */
 export const muscleOf = (score: number): number => unit(score / 10) ** 0.8
@@ -115,6 +116,11 @@ export function shapeOf(S: Profile, ranks: GymRanks | null = gymRanks(S), fatPct
   } as Shape
 }
 
+const champion = (muscle: number, taper: number, more: Partial<Shape> = {}): Shape =>
+  ({ ...Object.fromEntries(MUSCLES.map(m => [m, muscle])), glutes: 1, fat: 0.05, mass: 0.05, taper, ...more }) as Shape
+/** The body of whoever wears a whole outfit of these, past what ranks build (1): a full anime set, S+ and SS+. */
+export const CHAMPION = { anime: champion(1.1, 0.8), pro: champion(1.3, 1.2), secret: champion(1.25, 1.8), huge: champion(1.6, 1.1, { fat: 0.08, mass: 0.1 }) }
+
 export interface Build {
   sh: number, aw: number, fw: number, wr: number, ch: number, wa: number, be: number, hi: number, nk: number, trap: number, th: number, kn: number, calf: number, cut: number
 }
@@ -126,12 +132,12 @@ export interface Build {
  */
 export function buildOf(s: Shape, body: Look['body']): Build {
   const w = body === 'female', f = s.fat, v = s.mass, soft = Math.max(0, f - v), arm = (s.biceps + s.triceps) / 2
-  const fade = unit(w ? (f - 0.06) / 0.3 : (f - 0.14) / 0.32), hips = (s.glutes + s.quads) / 2
+  const fade = unit(w ? (f - 0.06) / 0.3 : (f - 0.14) / 0.32), hips = (s.glutes + s.quads) / 2, t = s.taper || 0
   return {
-    sh: (w ? 46 : 52) + (w ? 17 : 24) * (0.75 * s.shoulders + 0.25 * s.back) + 14 * v - 10 * soft, aw: (w ? 7.5 : 9) + (w ? 7 : 10) * arm + (w ? 9.5 : 8.5) * v,
+    sh: (w ? 46 : 52) + (w ? 17 : 24) * (0.75 * s.shoulders + 0.25 * s.back) + 14 * v - 10 * soft + 9 * t, aw: (w ? 7.5 : 9) + (w ? 7 : 10) * arm + (w ? 9.5 : 8.5) * v,
     fw: (w ? 6.2 : 7.6) + (w ? 2.6 : 5) * arm + 4.5 * v, wr: (w ? 4.8 : 6) + 1.2 * arm + 2 * v,
-    ch: (w ? 33 : 38) + (w ? 8 : 15) * (s.chest + s.back) / 2 + (w ? 13 : 15) * v, wa: (w ? 27 : 33) + (w ? 2 : 4) * s.back + (w ? 32 : 37) * v + (w ? 18 : 24) * soft,
-    be: 35 + (w ? 1 : 3) * s.back + (w ? 33 : 42) * v + (w ? 42 : 62) * soft, hi: (w ? 43 : 38) + (w ? 6 : 5) * s.glutes + (w ? 32 : 25) * v + (w ? 22 : 16) * soft,
+    ch: (w ? 33 : 38) + (w ? 8 : 15) * (s.chest + s.back) / 2 + (w ? 13 : 15) * v + 9 * t, wa: (w ? 27 : 33) + (w ? 2 : 4) * s.back + (w ? 32 : 37) * v + (w ? 18 : 24) * soft - (w ? 3 : 9) * t,
+    be: 35 + (w ? 1 : 3) * s.back + (w ? 33 : 42) * v + (w ? 42 : 62) * soft - (w ? 6 : 8) * t, hi: (w ? 43 : 38) + (w ? 6 : 5) * s.glutes + (w ? 32 : 25) * v + (w ? 22 : 16) * soft - 4 * t,
     nk: (w ? 10 : 13) + (w ? 2 : 8) * s.back + 6 * v, trap: (w ? 1 : 3) + (w ? 4 : 11) * s.back + 3 * v,
     th: (w ? 22 : 20) + (w ? 7 : 9) * (0.6 * hips + 0.4 * s.hamstrings) + (w ? 17 : 12) * v, kn: 13 + 2.5 * s.quads + 5 * v, calf: (w ? 12 : 12.5) + (w ? 4 : 6) * s.calves + 5 * v,
     cut: 1 - fade * fade * (3 - 2 * fade),

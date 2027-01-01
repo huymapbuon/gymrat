@@ -35,6 +35,7 @@
 .bag-close .lifter{width:100%;height:100%}
 .bag-btns .btn:not(.primary){color:#160d2b}
 .bag-set{display:flex;align-items:center;gap:10px;align-self:stretch}
+.bag-btns .btn:only-child{grid-column:1/-1}
 .bag-set .wd-pips i{background:#fff8}
 .bag-set .wd-pips i.on{background:var(--on)}
 .bag-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:stretch}

@@ -1,25 +1,24 @@
 /* The way into the trophies (HallOfFame.jsx), opened like a pack of player cards. Back to front: the
    beams, the turning rays, the smoke, far dust, the floor, the clues, the card, near dust, the flash.
    --card is when the card starts to spin, --hit when it lands, --end when it all leaves. Only transform
-   and opacity move, so a phone keeps up; nothing of this is drawn with reduced motion. */
+   and opacity move, and the big lights are small pictures, so a phone keeps up; nothing of this is drawn with reduced motion. */
 .hof{--hit:calc(var(--card) + .7s);background:#07040f;overflow:hidden;perspective:900px;gap:10px;animation:hof-out .35s var(--end) ease-in both}
 @keyframes hof-out{to{opacity:0;transform:scale(1.6)}}
 .hof>*{pointer-events:none}
 .hof-far{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hof-far img{max-width:none}
 .hof-stage{position:absolute;inset:0;background:radial-gradient(75% 55% at 50% 46%,var(--m2),transparent 72%);animation:hof-on .5s var(--card) both}
 @keyframes hof-on{from{opacity:.25}}
 
-.hof-beam{position:absolute;left:50%;top:-8%;width:46vmax;height:125vmax;margin-left:-23vmax;transform-origin:50% 0;clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);
-  background:linear-gradient(var(--m0),transparent 75%);opacity:.3;animation:hof-beam 1.5s ease-in-out infinite alternate both}
+.hof-beam{position:absolute;left:50%;top:-8%;width:46vmax;height:125vmax;margin-left:-23vmax;transform-origin:50% 0;opacity:.3;animation:hof-beam 1.5s ease-in-out infinite alternate both}
 @keyframes hof-beam{from{transform:translateX(var(--x)) rotate(var(--a))}to{transform:translateX(var(--x)) rotate(var(--b))}}
-.hof-rays{position:absolute;left:50%;top:46%;width:170vmax;height:170vmax;margin:-85vmax;border-radius:50%;
-  background:repeating-conic-gradient(var(--m1) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(#000 12%,transparent 62%);mask:radial-gradient(#000 12%,transparent 62%);
+.hof-rays{position:absolute;left:50%;top:46%;width:126vmax;height:126vmax;margin:-63vmax;
   animation:hof-turn 16s linear infinite,hof-rays .35s var(--hit) both}
-.hof-rays.two{background:repeating-conic-gradient(var(--m0) 0 3deg,transparent 3deg 30deg);animation-direction:reverse,normal;animation-duration:22s,.35s}
+.hof-rays.two{animation-direction:reverse,normal;animation-duration:22s,.35s}
 @keyframes hof-turn{to{transform:rotate(360deg)}}
 @keyframes hof-rays{from{opacity:0}to{opacity:.5}}
-.hof-smoke{position:absolute;bottom:-16%;width:110vmax;height:52vmax;border-radius:50%;background:radial-gradient(closest-side,var(--m1),transparent);opacity:.34;animation:hof-smoke 4s ease-in-out infinite alternate}
-.hof-smoke:nth-of-type(odd){opacity:.24;animation-direction:alternate-reverse;animation-duration:5.500s}
+.hof-smoke{position:absolute;left:-60vmax;bottom:-16%;width:110vmax;height:52vmax;opacity:.34;animation:hof-smoke 4s ease-in-out infinite alternate}
+.hof-smoke.two{left:0;opacity:.24;animation-direction:alternate-reverse;animation-duration:5.500s}
 @keyframes hof-smoke{from{transform:translateX(-18%) scale(1,.85)}to{transform:translateX(12%) scale(1.150,1.1)}}
 .hof-floor{position:absolute;left:50%;bottom:0;width:220vw;height:34%;margin-left:-110vw;transform:perspective(300px) rotateX(62deg);transform-origin:50% 100%;
   background:repeating-linear-gradient(90deg,var(--m1) 0 2px,transparent 2px 9vw),repeating-linear-gradient(var(--m1) 0 2px,transparent 2px 9vw);
@@ -29,14 +28,15 @@
 
 /* the clues: each comes up out of the dark, holds, and flies past the camera */
 .hof-clue{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;animation:hof-clue var(--for) var(--at) both}
-@keyframes hof-clue{0%{opacity:0;transform:translateZ(-1400px) rotateY(-50deg);animation-timing-function:cubic-bezier(.1,.9,.3,1)}40%{opacity:1;transform:none}72%{opacity:1;transform:translateZ(60px);animation-timing-function:ease-in}100%{opacity:0;transform:translateZ(820px)}}
+@keyframes hof-clue{0%{opacity:0;transform:translateZ(-1400px) rotateY(-50deg);animation-timing-function:cubic-bezier(.1,.9,.3,1)}40%{opacity:1;transform:none}72%{opacity:1;transform:translateZ(60px);animation-timing-function:ease-in}99%{visibility:visible}100%{opacity:0;visibility:hidden;transform:translateZ(450px)}}
 .hof-clue b{font-family:var(--f-display,inherit);font-size:30px;font-weight:800;line-height:1.25;color:#fff;text-shadow:0 3px 0 #160d2b}
 .hof-clue span{font-weight:800;color:var(--m0)}
 .hof-clue .hof-big{font-size:84px;line-height:1.1}
 
-/* the card: two faces on one body, the body spins and lands */
+/* the card: two faces on one body, the body spins and lands. Its depth stays inside .hof-shake (perspective, no
+   preserve-3d): shared with the stage, Safari let the lights cut through the half of the card that leans back. */
 .hof .impact{position:relative;z-index:1;margin:0;white-space:nowrap;font-size:clamp(30px,11vw,60px);animation-delay:calc(var(--hit) + .05s)}
-.hof-shake{display:flex;flex-direction:column;align-items:center;gap:14px;transform-style:preserve-3d;animation:hof-shake .5s var(--hit) linear both}
+.hof-shake{display:flex;flex-direction:column;align-items:center;gap:14px;perspective:900px;animation:hof-shake .5s var(--hit) linear both}
 @keyframes hof-shake{0%,100%{transform:none}10%{transform:translate(-14px,10px) rotate(-1.500deg)}25%{transform:translate(12px,-10px) rotate(1.300deg)}40%{transform:translate(-9px,-7px) rotate(-.9deg)}60%{transform:translate(7px,5px)}80%{transform:translate(-3px,2px)}}
 .hof-card{--w:min(66vw,37vh,290px);position:relative;width:var(--w);height:calc(var(--w)*1.480);transform-style:preserve-3d;animation:hof-spin .7s var(--card) cubic-bezier(.2,.6,.3,1) both,hof-sway 1.6s var(--hit) ease-in-out infinite alternate}
 @keyframes hof-spin{from{opacity:0;transform:translateY(60vh) scale(.15) rotateY(-900deg)}12%{opacity:1}88%{transform:scale(1.220) rotateY(-10deg)}to{transform:none}}
