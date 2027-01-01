@@ -5018,21 +5018,20 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 
 /* ---------- your lifter (components/LifterSheet.jsx) ---------- */
 .lifter-card{display:flex;align-items:center;gap:14px}
-.lifter-card .lifter{flex:none;width:42%;max-width:190px}
+.lf-poke{flex:none;width:42%;max-width:170px;padding:0;border:0;background:none}
+.lifter-card .lifter{padding:8px 0;border:3px solid #160d2b;border-radius:16px;background:#e5192f}
 .lifter-card h2{margin:0 0 6px}
 .lifter-card p{margin:0 0 8px}
-.lf-stage{position:sticky;top:0;z-index:2;display:flex;justify-content:center;margin:0 -4px 12px;border:3px solid #160d2b;border-radius:16px;background:#8fd0ff radial-gradient(circle,rgba(255,255,255,.55) 2px,transparent 2.500px) 0 0/14px 14px}
+.lf-stage{position:sticky;top:0;z-index:2;display:flex;justify-content:center;margin:0 -4px 12px;border:3px solid #160d2b;border-radius:16px;background:#e5192f}
 .lf-stage .lifter{width:auto;height:min(34vh,290px)}
 .lf-row{margin-top:14px}
 .lf-row h4{margin:0 0 6px;font-size:var(--fs-subhead)}
 .lf-opts{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:4px 16px 6px;scrollbar-width:none}
 .lf-opts::-webkit-scrollbar{display:none}
-.lf-swatch{flex:none;width:44px;height:44px;padding:5px;border-radius:50%;background:none;border:3px solid transparent}
-.lf-swatch i{display:block;width:100%;height:100%;border-radius:50%;border:2.500px solid #160d2b}
 .lf-pick{flex:none;width:84px;padding:6px 4px;border-radius:14px;background:var(--surface-2);border:3px solid transparent;color:var(--label);font-size:var(--fs-caption);font-weight:700;overflow:hidden}
-.lf-pick .lifter{height:76px;width:100%;overflow:hidden}
+.lf-pick .lifter{height:76px;width:100%;border-radius:9px;background:#e5192f}
 .lf-pick span{display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lf-swatch[aria-checked=true],.lf-pick[aria-checked=true]{border-color:var(--acc)}
+.lf-pick[aria-checked=true]{border-color:var(--acc)}
 
 /* ---------- the big moments (components/RankUp.jsx, PlateUp.jsx, Burst.jsx, MemeScene.jsx, Lifter.jsx) ---------- */
 .moment{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:calc(var(--sat) + 12px) 16px calc(var(--sab) + 16px);color:#160d2b;text-align:center;overflow:hidden auto}
@@ -5047,15 +5046,45 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .panels{width:min(100%,430px);display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .panel{display:block;width:100%;overflow:hidden;border:4px solid #160d2b;background:#fff}
 .panel.shot{height:min(52vw,27vh,236px);clip-path:polygon(0 0,100% 0,100% 94%,0 100%)}
-.panel.you{position:relative;display:flex;align-items:flex-end;gap:4px;padding:0 12px 0 0;margin-top:-10px;clip-path:polygon(0 6%,100% 0,100% 100%,0 100%);background:#fff3c4}
+.panel.you{position:relative;display:flex;align-items:flex-end;gap:4px;padding:0 12px 0 0;margin-top:-10px;clip-path:polygon(0 6%,100% 0,100% 100%,0 100%);background:#e5192f}
 .panel.you .lifter{flex:none;width:auto;height:min(50vw,26vh,220px)}
 .panel.you .coach-says{align-self:center;flex:1;padding:10px 12px;background:#fff;border:3px solid #160d2b;border-radius:18px 18px 18px 4px}
 .lifter{display:block;width:100%;height:auto}
 @media (max-height:640px){.moment .impact{font-size:30px;margin-bottom:4px}.panel.shot{height:22vh}.panel.you .lifter{height:21vh}.panel.you .coach-says{padding:6px 8px;font-size:var(--fs-footnote);line-height:1.3}.panels{margin-bottom:4px}.moment-box{padding:8px 12px 12px;gap:2px}.moment-name{font-size:19px}}
 .rank-stage{position:relative;width:min(100%,340px);margin-bottom:-8px}
-.rank-stage .lifter{width:auto;height:min(42vh,320px);margin:0 auto}
+.rank-stage .lifter{width:auto;height:min(42vh,320px);margin:0 auto;border:4px solid #160d2b;border-radius:20px;background:#e5192f}
 .rank-stage .moment-medal{position:absolute;right:-14px;bottom:-14px;margin:0}
 .lifter.bump{transform-origin:50% 100%;animation:bump .6s cubic-bezier(.2,1.7,.4,1) both}
+/* alive: breathing with the weight shifting, a nod, a free arm, a blink; the emote floats beside the head */
+.lf-live .lf-body{transform-origin:0 528px;animation:lf-breathe 2.6s ease-in-out infinite alternate}
+.lf-live .lf-head{transform-origin:0 84px;animation:lf-nod 7.800s ease-in-out infinite}
+.lf-live .lf-arm{animation:lf-arm 2.6s ease-in-out infinite alternate}
+.lf-live .lf-eye{transform-origin:36px 56px;animation:lf-blink 4.700s linear infinite}
+.lf-live .lf-emo{animation:lf-float 1.8s ease-in-out infinite}
+.lf-live .lf-dots circle{animation:lf-dot 1.5s infinite}.lf-dots circle:nth-child(2){animation-delay:.25s}.lf-dots circle:nth-child(3){animation-delay:.5s}
+.lf-train .lf-body{animation-duration:.8s}.lf-train .lf-emo{animation-name:lf-drip;animation-duration:1.5s}
+.lf-sleep .lf-body{animation-duration:3.600s}.lf-sleep .lf-head{animation:lf-doze 7.200s ease-in-out infinite}.lf-sleep .lf-emo{animation:lf-rise 2.7s ease-out infinite}
+.lf-sore .lf-body{animation:lf-shake .16s linear infinite alternate}.lf-sore .lf-emo{animation:lf-drip 1.2s infinite}
+.lf-miss .lf-head{animation:lf-droop 5s ease-in-out infinite}
+.lf-music .lf-head{animation:lf-beat .55s ease-in-out infinite alternate}
+.lf-pumped .lf-emo{animation:lf-flame .32s ease-in-out infinite alternate}
+.lf-proud .lf-emo,.lf-joy .lf-emo{animation:lf-twinkle 1.3s ease-in-out infinite}
+.lf-joy .lf-body,.lf-wow .lf-body,.lf-love .lf-body{animation:lf-hop .8s ease-in-out infinite}
+@keyframes lf-breathe{from{transform:scale(1.004,.997) skewX(-.35deg)}to{transform:scale(1,1.008) skewX(.35deg)}}
+@keyframes lf-nod{0%,100%{transform:rotate(-1deg)}30%,42%{transform:rotate(1.600deg)}60%,80%{transform:none}}
+@keyframes lf-arm{from{transform:rotate(-.8deg)}to{transform:rotate(1.800deg)}}
+@keyframes lf-blink{0%,92%,96%,100%{transform:none}94%{transform:scaleY(.08)}}
+@keyframes lf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes lf-dot{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
+@keyframes lf-drip{0%{transform:translateY(-7px);opacity:0}25%,70%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+@keyframes lf-doze{0%{transform:none}60%{transform:rotate(9deg)}66%{transform:rotate(9deg)}72%,100%{transform:none}}
+@keyframes lf-rise{0%{transform:translate(-8px,12px) scale(.5);opacity:0}30%,70%{opacity:1}100%{transform:translate(6px,-10px) scale(1.100);opacity:0}}
+@keyframes lf-shake{from{transform:skewX(-.5deg)}to{transform:skewX(.5deg)}}
+@keyframes lf-droop{0%,100%{transform:rotate(5deg)}50%{transform:rotate(8deg) translateY(2px)}}
+@keyframes lf-beat{from{transform:rotate(-3deg)}to{transform:rotate(5deg) translateY(2px)}}
+@keyframes lf-flame{from{transform:scale(1,.92) skewX(-4deg)}to{transform:scale(.94,1.100) skewX(4deg)}}
+@keyframes lf-twinkle{0%,100%{transform:none}50%{transform:scale(.35) rotate(45deg)}}
+@keyframes lf-hop{0%,100%{transform:scale(1.020,.970)}45%{transform:translateY(-10px) scale(.995,1.008)}80%{transform:none}}
 @keyframes bump{0%{transform:scale(.94,1.04)}35%{transform:scale(1.16,1.1)}100%{transform:none}}
 .meme-in{animation:from-left .45s .1s cubic-bezier(.2,1.2,.4,1) both}
 .lifter-in{animation:from-right .45s .1s cubic-bezier(.2,1.2,.4,1) both}
