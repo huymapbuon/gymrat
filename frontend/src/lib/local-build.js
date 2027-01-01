@@ -107,6 +107,7 @@ const VI = {
   'Plate milestones': 'Mốc bánh tạ',
   '{0}s in hand': 'Cặp tạ {0}',
   'Your lifter': 'Nhân vật của bạn',
+  'Lifter': 'Nhân vật',
   'Rank a muscle group up and that muscle grows here too.': 'Nhóm cơ nào lên hạng thì cơ đó của nhân vật cũng to lên.',
   'Body fat {0}%, {1}.': 'Mỡ {0}%, {1}.',
   'logged': 'số bạn đã ghi',

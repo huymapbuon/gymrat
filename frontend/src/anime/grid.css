@@ -19,6 +19,8 @@
 [data-look="anime"] .sect-t{padding:0 0 8px}
 [data-look="anime"] .sect-f{padding:8px 0 0}
 [data-look="anime"] .stats-sect-h{margin-inline:0}
+/* five tabs over Stats, their words on one line down to a 320px phone */
+[data-look="anime"] .stats-index-seg button{padding-inline:0;font-size:clamp(.7rem,3.5vw,.875rem)}
 [data-look="anime"] .chips:not(.key-lifts,.wchips){margin-inline:-4px}
 
 /* the title on the line of its buttons, its words under it */
