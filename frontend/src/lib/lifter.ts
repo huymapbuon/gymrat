@@ -9,7 +9,7 @@ import { emptyMeasurement } from './measurements.js'
 import { todayISO } from './format.ts'
 import { itemOf, type Slot } from './wardrobe.ts'
 
-export const HAIRS = ['spiky', 'quiff', 'twoblock', 'undercut', 'buzz', 'bald', 'curly', 'sidepart', 'mullet', 'dreads', 'cap', 'beanie', 'manbun', 'ponytail', 'long', 'wavy', 'bob', 'bun', 'lowbun', 'braid', 'pigtails', 'pixie', 'twobuns', 'afro', 'feathered'] as const
+export const HAIRS = ['spiky', 'quiff', 'twoblock', 'undercut', 'buzz', 'bald', 'curly', 'sidepart', 'mullet', 'dreads', 'cap', 'beanie', 'manbun', 'ponytail', 'long', 'wavy', 'bob', 'bun', 'lowbun', 'braid', 'pigtails', 'pixie', 'twobuns', 'afro', 'feathered', 'longblond'] as const
 export const FACES = ['smile', 'calm', 'happy', 'focus'] as const
 export const BEARDS = ['none', 'stubble', 'goatee', 'moustache', 'full'] as const
 export const TOPS = ['tank', 'vest', 'stringer', 'tee', 'blacktee', 'striped', 'hoodie', 'bare'] as const

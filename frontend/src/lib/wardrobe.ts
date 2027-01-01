@@ -163,9 +163,10 @@ interface As { hair?: string, beard?: string, body?: Who, tall?: number, huge?: 
 export interface Suit extends Heritage { glow: string, as?: As, wears: Partial<Record<Slot, { cut: string, ink: Ink, print?: string }>> }
 const suit = (name: string, era: string, place: string, glow: string, wears: Suit['wears'], as?: As): Suit => ({ ...old('top', name, era, place, 'suit', 'plain', wears.bottom?.ink || ink(K, W, W)), glow, wears, ...(as ? { as } : {}) })
 const RED = '#a80d1e', GREY = ink('#b9b4ad', K, '#8f8a84'), FEET = { cut: 'feet', ink: ink(W, K, K) }, BELT = { cut: 'liftbelt', ink: ink(BROWN, WHITE, GOLD) }, TEAM = ink(RED, GOLD, GOLD)
-/** S+: the bodybuilders of Vietnam: the pros, a world champion eight times over, a champion who repairs the machines of his own gym;
+/** S+: first the bodybuilders of Vietnam: the pros, a world champion eight times over, a champion who repairs the machines of his own gym;
  *  two from outdoors: the pull-up bar, and the free class in a park every morning; and the coaches: two silver medals and a judge's
- *  clipboard after a start at 33, a podcast, a video channel. Board shorts above the knee for physique, black posing shorts for
+ *  clipboard after a start at 33, a podcast, a video channel. Then six known
+ *  all over the world: a classic champion, and people who made training fun to watch. Board shorts above the knee for physique, black posing shorts for
  *  classic, both barefoot, are the rules of the pro qualifiers. */
 export const PRO: Record<string, Suit> = {
   proboard: suit('Pro physique stage', '2020s', 'Vietnam', GOLD, { bottom: { cut: 'board', ink: ink(WHITE, '#ff8a1f', K), print: 'halves' }, shoes: FEET }, { hair: 'undercut' }),
@@ -178,6 +179,12 @@ export const PRO: Record<string, Suit> = {
   latestart: suit('Started at thirty-three', '2018', 'Vietnam', '#cfd8e3', { top: { cut: 'stringer', ink: ink(RED, WHITE, WHITE) }, bottom: { cut: 'gymshorts', ink: ink(K, W, RED) }, shoes: { cut: 'lifting', ink: ink(WHITE, K, RED) }, extra: { cut: 'judge', ink: ink(K, WHITE, WHITE) } }, { hair: 'buzz' }),
   podcast: suit('Coach with a podcast', '2020s', 'Vietnam', '#ffa6c9', { top: { cut: 'bra', ink: ink(WHITE, K, '#ffa6c9') }, bottom: { cut: 'flare', ink: ink(WHITE, K, '#ffa6c9') }, shoes: { cut: 'knit', ink: ink(WHITE, '#a8326e', '#ffa6c9') }, extra: { cut: 'podcast', ink: ink('#ffa6c9', K, WHITE) } }, { hair: 'long', body: 'female' }),
   vlogger: suit('Workout vlogger', '2020s', 'Vietnam', '#b99cf0', { top: { cut: 'stringer', ink: ink(K, W, W) }, bottom: { cut: 'gymshorts', ink: ink(K, W, W) }, shoes: { cut: 'chunky', ink: ink(WHITE, K, '#b99cf0') }, extra: { cut: 'vlog', ink: ink(K, W, W) } }, { hair: 'twoblock' }),
+  classicking: suit('Six-time classic champion', '2019–2024', 'Canada', GOLD, { bottom: { cut: 'posing', ink: ink(K, W, '#4d4855') }, shoes: FEET, extra: { cut: 'sixer', ink: ink(RED, WHITE, WHITE) } }, { hair: 'undercut', beard: 'moustache' }),
+  aesthetic: suit('King of aesthetics', '2010s', 'USA', '#7cc7f2', { top: { cut: 'stringer', ink: ink('#c9a9a6', K, K) }, bottom: { cut: 'cargo', ink: ink(K, W, W) }, shoes: { cut: 'runner', ink: ink(K, W, W) }, extra: { cut: 'phones', ink: ink(K, WHITE, '#7cc7f2') } }, { hair: 'twoblock' }),
+  bulk: suit('King of the bulk', '2020s', 'USA', '#ffb27a', { top: { cut: 'tee', ink: ink('#3d5470', WHITE, WHITE) }, bottom: { cut: 'shortshorts', ink: ink(K, W, W) }, shoes: { cut: 'crossflat', ink: ink(K, W, W) }, extra: { cut: 'milk', ink: ink('#2b4a86', WHITE, WHITE) } }, { hair: 'wavy' }),
+  cleaner: suit('Gym cleaner', '2020s', 'Ukraine', '#8fe3c0', { top: { cut: 'coverall', ink: ink('#2f6fd0', WHITE, '#1f3a7a') }, bottom: { cut: 'coverlegs', ink: ink('#2f6fd0', WHITE, '#1f3a7a') }, shoes: { cut: 'lowtop', ink: ink(K, W, W) }, extra: { cut: 'mop', ink: ink('#f4ead2', K, K) } }, { hair: 'mullet', beard: 'full' }),
+  strongwoman: suit('Strong girl in glasses', '2020s', 'USA', '#ff6a4d', { top: { cut: 'bra', ink: ink(RED, WHITE, WHITE) }, bottom: { cut: 'bike', ink: ink(RED, WHITE, WHITE) }, shoes: { cut: 'crossflat', ink: ink(K, W, W) }, extra: { cut: 'glasses', ink: ink(K, WHITE, '#4d4855') } }, { hair: 'feathered', body: 'female' }),
+  mirror: suit('Mirror check', '2020s', 'USA', '#ffa6c9', { top: { cut: 'tank', ink: ink('#6b1730', WHITE, WHITE) }, bottom: { cut: 'bike', ink: ink('#e77fae', K, WHITE) }, shoes: { cut: 'knit', ink: ink(WHITE, K, '#ffa6c9') }, extra: { cut: 'selfie', ink: ink('#ffa6c9', K, K) } }, { hair: 'longblond', body: 'female' }),
 }
 /** SS+: the culprit of a detective story before the reveal, all shadow but for two eyes and a grin; what the lifters of
  *  the golden age wore in the gym and on stage; and seven Asian titles in a row. People's names and faces are theirs, so

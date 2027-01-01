@@ -42,7 +42,7 @@ const TOPS = {
   mixcrop: { sleeve: 'short', hem: 208, contrast: 1, edge: 1 }, bra: { hem: 176 }, highneck: { hem: 188, high: 1 }, longline: { hem: 208 }, leotard: { leotard: 1 },
   gi: { sleeve: 'three', loose: 1, cross: 1, hem: 300, wide: 6 }, baba: { sleeve: 'long', loose: 1, buttons: 1, wide: 5, hem: 288 }, kungfu: { sleeve: 'long', loose: 1, stand: 1, frogs: 1, wide: 4, hem: 290 }, middy: { sleeve: 'long', loose: 1, sailor: 1, vee: 1 },
   tunic: { one: 1, hem: 338 }, pelt: { one: 1, hem: 284 }, bandeau: { hem: 176, bandeau: 1 }, zodog: { sleeve: 'long', open: 1 },
-  torn: { deep: 1, rips: 1 }, cutsweat: { sleeve: 'cap', rib: 1, wide: 3 }, ironon: { sleeve: 'short', edge: 1, says: 1 },   // the golden age, out of SS+
+  torn: { deep: 1, rips: 1 }, cutsweat: { sleeve: 'cap', rib: 1, wide: 3 }, ironon: { sleeve: 'short', edge: 1, says: 1 }, coverall: { sleeve: 'long', stand: 1, zip: 276 },   // out of S+ and SS+
   // anime
   dogi: { sleeve: 'cap', loose: 1, cross: 1, hem: 298, wide: 5 }, hero: { sleeve: 'long', tight: 1, stand: 1, crest: 1 }, haori: { sleeve: 'long', loose: 1, coat: 1, hem: 372, wide: 8 }, shinobi: { sleeve: 'cap', cross: 1, mesh: 1, hem: 292, wide: 3 },
   openvest: { sleeve: 'cap', coat: 1, hem: 254, wide: 4 }, gakuran: { sleeve: 'long', loose: 1, coat: 1, stand: 1, studs: 1, hem: 404, wide: 8 }, armour: { sleeve: 'long', tight: 1, contrast: 1, plates: 1, hem: 250 },
@@ -175,7 +175,7 @@ const num = w => { const n = [...(w.item?.id || w.item?.name || '')].reduce((a, 
 // `end` is the hem, `ease` how loose each leg hangs at a height, [y, px] pairs.
 const LOOSE = {
   shortshorts: { end: 318, ease: [[300, 6], [318, 9]], slit: 1 }, basket: { end: 388, ease: [[300, 7], [388, 17]], sides: 1 }, bike: { end: 352, ease: [[300, 1.2], [352, 1.5]], cuff: 1, side: 1 }, capri: { end: 444, ease: [[300, 1.2], [444, 1.2]], side: 1, cuff: 1 },
-  twoinone: { end: 326, ease: [[300, 7], [326, 12]], slit: 1, under: 350, liner: 1 }, layered: { end: 330, ease: [[300, 6], [330, 9]], under: 446 }, trackpants: { end: 502, ease: [[300, 5], [396, 8], [440, 9], [502, 11]], sides: 1 }, baggy: { end: 496, ease: [[300, 8], [350, 16], [400, 21], [450, 20], [484, 8], [496, 4]], rib: 1 },
+  twoinone: { end: 326, ease: [[300, 7], [326, 12]], slit: 1, under: 350, liner: 1 }, layered: { end: 330, ease: [[300, 6], [330, 9]], under: 446 }, trackpants: { end: 502, ease: [[300, 5], [396, 8], [440, 9], [502, 11]], sides: 1 }, coverlegs: { end: 502, ease: [[300, 6], [396, 9], [440, 10], [502, 11]] }, baggy: { end: 496, ease: [[300, 8], [350, 16], [400, 21], [450, 20], [484, 8], [496, 4]], rib: 1 },
   parachute: { end: 498, ease: [[300, 9], [360, 15], [430, 18], [480, 15], [498, 7]], rib: 1, pocket: 1, kneeseam: 1 }, cargo: { end: 504, ease: [[300, 6], [380, 11], [440, 14], [504, 14]], pocket: 1 },
   breeches: { end: 406, ease: [[300, 4], [360, 5], [406, 2]], rib: 1, studs: 1 }, kneepants: { end: 416, ease: [[300, 4], [416, 3]], rib: 1 }, flare: { end: 506, ease: [[300, 1.2], [396, 2], [440, 8], [506, 19]] }, bloomers: { end: 412, ease: [[300, 14], [350, 22], [390, 20], [412, 3]], rib: 1, folds: 1 },
   thai: { end: 336, ease: [[300, 9], [336, 16]], band: 1, hem: 10, slit: 1 }, abada: { end: 502, ease: [[300, 5], [400, 7], [502, 9]], cord: 1 }, satba: { end: 322, ease: [[300, 5], [322, 6]], sash: 1 },

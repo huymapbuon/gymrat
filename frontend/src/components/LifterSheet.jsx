@@ -19,7 +19,7 @@ export const LOOK_NAME = {
   spiky: 'Spiky', quiff: 'Blond quiff', twoblock: 'Two-block', undercut: 'Undercut', buzz: 'Buzz cut', bald: 'Bald', curly: 'Curly', cap: 'Cap', manbun: 'Top knot', ponytail: 'Ponytail',
   sidepart: 'Side part', mullet: 'Mullet', dreads: 'Dreads', beanie: 'Beanie', wavy: 'Wavy', lowbun: 'Low bun', pigtails: 'Pigtails',
   classic: 'Classic', smile: 'Smiling', calm: 'Calm', happy: 'Beaming', focus: 'Focused',
-  long: 'Long hair', bob: 'Bob', bun: 'Bun', braid: 'Braid', pixie: 'Pixie', twobuns: 'Two buns', afro: 'Big curls', feathered: 'Seventies sweep',
+  long: 'Long hair', bob: 'Bob', bun: 'Bun', braid: 'Braid', pixie: 'Pixie', twobuns: 'Two buns', afro: 'Big curls', feathered: 'Seventies sweep', longblond: 'Long blond',
   none: 'None', stubble: 'Stubble', goatee: 'Goatee', moustache: 'Moustache', full: 'Full beard', headband: 'Headband', glasses: 'Glasses', headphones: 'Headphones', towel: 'Towel', belt: 'Lifting belt',
   tank: 'Black tank', vest: 'White tank', stringer: 'Stringer', tee: 'White tee', blacktee: 'Black tee', striped: 'Striped tee', hoodie: 'Hoodie', bare: 'Bare', shorts: 'Black shorts', whiteshorts: 'White shorts', joggers: 'White joggers', blackjoggers: 'Black joggers', leggings: 'Leggings',
 }

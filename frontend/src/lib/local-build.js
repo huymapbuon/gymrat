@@ -138,6 +138,7 @@ const VI = {
   'Two-block': 'Two block',
   'Seventies sweep': 'Tóc 70s',
   'Blond quiff': 'Vuốt vàng',
+  'Long blond': 'Dài vàng',
   'Cap': 'Nón',
   'Top knot': 'Búi nam',
   'Braid': 'Tóc bím',
