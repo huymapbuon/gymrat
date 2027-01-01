@@ -70,6 +70,7 @@ import { bodyNumbers } from './lib/energy.ts'
 import Welcome from './components/Welcome.jsx'
 import RankUp from './components/RankUp.jsx'
 import PlateUp from './components/PlateUp.jsx'
+import NotchUp from './components/NotchUp.jsx'
 import TimerFlash from './components/TimerFlash.jsx'
 import { SeasonalLayer } from './components/Seasonal.jsx'
 import { WrappedLayer } from './components/WrappedEntry.jsx'
@@ -483,7 +484,7 @@ function Shell() {
       <Modals />
       <Toast />
       <TimerFlash />
-      {LOCAL && <><RankUp /><PlateUp /></>}
+      {LOCAL && <><NotchUp /><RankUp /><PlateUp /></>}
       {tour && authed && <Suspense fallback={null}><Tour /></Suspense>}
       {/* Seasonal decoration (lib/seasonal.js): nothing, and nothing loaded, out of season. Never
           over a running workout or the first-launch screens. */}

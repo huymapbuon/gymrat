@@ -65,8 +65,8 @@ export function bodyFatOf(S: Profile): { pct: number, source: FatSource } | null
 const MUSCLES = ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'quads', 'hamstrings', 'glutes', 'calves'] as const
 export type Shape = Record<typeof MUSCLES[number] | 'fat' | 'mass', number>
 const unit = (n: number) => Math.min(1, Math.max(0, n))
-/** A rank score (0 Iron to 9 and up Challenger) as muscle size, 0 to 1. The first ranks show the most. */
-export const muscleOf = (score: number): number => unit(score / 9) ** 0.8
+/** A rank score (0 Wood to 10 and up Challenger) as muscle size, 0 to 1. The first ranks show the most. */
+export const muscleOf = (score: number): number => unit(score / 10) ** 0.8
 
 /** Puts a waist (cm) or a body fat (%) into today's check-in. */
 export function logBody(s: { measurements?: Record<string, unknown>[], customMeasurements?: unknown[] }, patch: { waist?: number, bodyFat?: number }): void {

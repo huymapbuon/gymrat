@@ -9,6 +9,9 @@ import Burst from './Burst.jsx'
 import { lookOf, shapeOf } from '../lib/lifter.ts'
 import Lifter from './Lifter.jsx'
 import RankMedal, { LOOK } from './RankMedal.jsx'
+import { EXIDX } from '../lib/exercises.ts'
+import { kitFor } from '../lib/exercise-kit.ts'
+import { bestNotch } from '../lib/weight-notch.ts'
 import { shortName } from './GymRank.jsx'
 import { Button } from './ui.jsx'
 
@@ -44,13 +47,13 @@ export default function RankUp() {
     <div className="impact">{tl('Rank up!')}</div>
     <div className="rank-stage">
       <Lifter key={String(grown)} look={lookOf(S)} shape={grown ? body.to : body.from} crop="knee" mood={grown ? 'joy' : undefined} className={grown ? 'bump' : ''} />
-      <div className="moment-medal"><RankMedal tier={top.rank.tier} division={top.rank.division} lift={top.lift} size={168} show /></div>
+      <div className="moment-medal"><RankMedal tier={top.rank.tier} division={top.rank.division} kit={kitFor(EXIDX[top.id])} load={bestNotch(S, top.id)?.mark} size={168} show /></div>
     </div>
     <div className="moment-box">
       <div className="moment-name">{rankName(top.rank)}</div>
       <div>{shortName(top)}</div>
       {rest.length > 0 && <div className="rank-up-rest">{rest.slice(0, 4).map(l => <div key={l.lift}>
-        <RankMedal tier={l.rank.tier} division={l.rank.division} lift={l.lift} size={76} /><span className="small">{shortName(l)}</span></div>)}</div>}
+        <RankMedal tier={l.rank.tier} division={l.rank.division} kit={kitFor(EXIDX[l.id])} load={bestNotch(S, l.id)?.mark} size={76} /><span className="small">{shortName(l)}</span></div>)}</div>}
       <Button variant="primary" onClick={() => setUps([])}>{tl('Continue')}</Button>
     </div>
   </div>
