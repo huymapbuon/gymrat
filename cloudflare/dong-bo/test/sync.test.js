@@ -122,3 +122,55 @@ test('the app may read the answers, other sites may not', async () => {
   assert.equal((await call('OPTIONS', '/api/data', { origin: 'https://evil.example' })).status, 403)
   assert.equal((await call('GET', '/api/health')).headers.get('Access-Control-Allow-Origin'), APP)
 })
+
+test('an invite makes two friends, who see each other and nobody else', async () => {
+  const an = await register('An'), binh = await register('Bình'), la = await register('Người lạ')
+  await call('PUT', '/api/data', { token: an.token, body: { state: { workouts: [], bodyweight: [{ d: '2027-01-01', w: 81.4 }] } } })
+  const card = { days: ['2027-01-01'] }, log = [{ d: '2027-01-01', ex: [] }]
+  assert.equal((await call('PUT', '/api/friends/card', { token: an.token, body: { card, log } })).status, 200)
+  const { code } = await call('POST', '/api/friends/invite', { token: an.token, body: {} })
+  assert.match(code, /^[2-9A-Z]{12}$/)
+  assert.equal((await call('POST', '/api/friends/invite', { token: an.token, body: {} })).code, code, 'the same link until it runs out')
+
+  const ask = await call('GET', '/api/friends/invite?code=' + code.toLowerCase())
+  assert.deepEqual([ask.name, ask.self, ask.friends], ['An', false, false])
+  assert.equal((await call('POST', '/api/friends/accept', { body: { code } })).status, 401)
+  assert.equal((await call('POST', '/api/friends/accept', { token: an.token, body: { code } })).code, 'invite-own')
+  assert.equal((await call('POST', '/api/friends/accept', { token: la.token, body: { code: 'NOPE' } })).code, 'invite-ended')
+  assert.equal((await call('GET', '/api/friends/log?id=' + an.user.id, { token: binh.token })).status, 404, 'not before the invite is accepted')
+  for (let i = 0; i < 2; i++) assert.equal((await call('POST', '/api/friends/accept', { token: binh.token, body: { code } })).name, 'An')
+
+  const seen = (await call('GET', '/api/friends', { token: binh.token })).friends
+  assert.deepEqual(seen.map(f => [f.name, f.card]), [['An', card]])
+  assert.ok(!JSON.stringify(seen).includes('81.4'))
+  assert.deepEqual((await call('GET', '/api/friends/log?id=' + an.user.id, { token: binh.token })).log, log)
+  assert.deepEqual((await call('GET', '/api/friends', { token: an.token })).friends.map(f => [f.name, f.card]), [['Bình', null]])
+  assert.deepEqual((await call('GET', '/api/friends', { token: la.token })).friends, [])
+  assert.equal((await call('GET', '/api/friends/log?id=' + an.user.id, { token: la.token })).status, 404)
+})
+
+test('removing a friend ends it on both sides, and the old link with it', async () => {
+  const an = await register('An'), binh = await register('Bình')
+  const pair = async () => {
+    const { code } = await call('POST', '/api/friends/invite', { token: an.token, body: {} })
+    await call('POST', '/api/friends/accept', { token: binh.token, body: { code } })
+    return code
+  }
+  const count = async who => (await call('GET', '/api/friends', { token: who.token })).friends.length
+  const code = await pair()
+  assert.deepEqual([await count(an), await count(binh)], [1, 1])
+  await call('POST', '/api/friends/remove', { token: an.token, body: { id: binh.user.id } })
+  assert.deepEqual([await count(an), await count(binh)], [0, 0])
+  assert.equal((await call('GET', '/api/friends/log?id=' + an.user.id, { token: binh.token })).status, 404)
+  assert.equal((await call('POST', '/api/friends/accept', { token: binh.token, body: { code } })).code, 'invite-ended')
+
+  await pair()
+  await call('POST', '/api/account/delete', { token: an.token, body: { name: 'An' } })
+  assert.equal(await count(binh), 0)
+})
+
+test('a card that is not one, or too big, is refused', async () => {
+  const { token } = await register('Thẻ hỏng')
+  for (const body of [{}, { card: [], log: [] }, { card: {}, log: {} }]) assert.equal((await call('PUT', '/api/friends/card', { token, body })).status, 400)
+  assert.equal((await call('PUT', '/api/friends/card', { token, body: { card: {}, log: ['x'.repeat(201 * 1024)] } })).status, 413)
+})

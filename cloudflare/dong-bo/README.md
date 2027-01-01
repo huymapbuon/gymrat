@@ -7,6 +7,7 @@ Giữ một nhật ký tập giống nhau trên điện thoại và máy tính. 
 - 23:30 thứ Ba và thứ Sáu (giờ Việt Nam) giữ lại một bản sao lưu, tối đa 8 bản mỗi tài khoản.
 - Dữ liệu nằm trong tài khoản Cloudflare của người cài, không mã hóa đầu cuối: người giữ tài khoản Cloudflare đó đọc được.
 - Ảnh và video tự thêm không đồng bộ.
+- Kết bạn: link mời dùng được 7 ngày, ai có link và tài khoản đều nhận được. Bạn bè thấy nhân vật, hạng, chuỗi tuần, số huy chương và 30 buổi tập gần nhất. Thẻ này do app soạn (`frontend/src/lib/friends.ts`), không có cân nặng, số đo, ghi chú hay bữa ăn.
 
 Gồm một Worker và một Durable Object dùng SQLite, nằm trong gói miễn phí của Cloudflare.
 

@@ -31,7 +31,7 @@ const toast = m => ui().toast(m)
 const isDismissed = e => e?.name === 'AbortError' || /cancel/i.test(String(e?.message || e?.errorMessage || ''))
 
 // The phone's own share sheet in the app, the browser's where it has one, else the clipboard.
-async function shareLink(url, text, title) {
+export async function shareLink(url, text, title) {
   if (MOBILE) {
     try {
       const { Share } = await import('@capacitor/share')
