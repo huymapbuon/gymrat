@@ -31,6 +31,19 @@ it('suggests another dish, and the strip stops on it', async () => {
   expect(box.querySelectorAll('.reel-tile')[14].textContent).toBe(shown().name)
   expect(box.querySelector('.meal').className).not.toContain('spin')
 })
+it('spins from the dish on screen and names the next one only when it stops', async () => {
+  const names = () => [...box.querySelectorAll('.reel-tile')].map(e => e.textContent)
+  for (let i = 0; i < 4; i++) {
+    const before = shown(), was = names()
+    await act(async () => box.querySelector('.btn.primary').click())
+    expect(names().slice(0, 5)).toEqual(was.slice(12))
+    expect(names()[2]).toBe(before.name)
+    expect(shown()).toBe(before)
+    await act(async () => vi.advanceTimersByTime(2000))
+    expect(shown().name).toBe(names()[14])
+    names().forEach((n, k, all) => k && expect(n).not.toBe(all[k - 1]))
+  }
+})
 it('keeps to drinks once they are chosen', async () => {
   await click([...box.querySelectorAll('.chip')][1])
   for (let i = 0; i < 5; i++) { expect(shown().group).toBe('drink'); await click(box.querySelector('.btn.primary')) }

@@ -13,8 +13,9 @@ import { Button } from '../components/ui.jsx'
 import './Meals.css'
 
 const FILTERS = [['food', 'All food'], ['drink', 'Drinks'], ['soup', 'Noodle soup, porridge'], ['rice', 'Rice, noodles, rolls'], ['protein', 'Grilled, steamed'], ['light', 'Light bites']]
-const SPIN_MS = 1300   // Meals.css .reel-strip.run
-const LAND = 14        // where on the strip the answer sits
+const SPIN_MS = 1900   // Meals.css .reel-strip.run0
+const FROM = 2         // where on the strip the dish shown until now sits, with what stood on either side
+const LAND = 14        // where the answer sits
 const still = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion')
 
 const isDrink = d => d.group === 'drink'
@@ -57,10 +58,13 @@ function DishSheet({ dish, close }) {
 }
 const openDish = dish => useUI.getState().openSheet(close => <DishSheet dish={dish} close={close} />)
 
-function Reel({ strip, run }) {
+// The tiles around the last answer open the next strip and keep their keys, so a spin leaves from what
+// is on screen. Two names for one animation: another name is what starts it again.
+function Reel({ strip, spins, spinning }) {
   return <div className="reel" aria-hidden="true">
-    <div key={run} className={'reel-strip' + (run ? ' run' : '')} style={{ '--land': LAND }}>
-      {strip.map((d, i) => <div key={i} className="reel-tile"><DishArt art={d.art} tint={d.tint} /><span>{d.name}</span></div>)}
+    <div className={'reel-strip' + (spinning ? ' run' + spins % 2 : '')} style={{ '--from': FROM, '--land': LAND }}>
+      {strip.map((d, i) => <div key={spins * (LAND - FROM) + i} className={'reel-tile' + (spins && !spinning && i === LAND ? ' hit' : '')}>
+        <DishArt art={d.art} tint={d.tint} /><span>{d.name}</span></div>)}
     </div>
   </div>
 }
@@ -70,21 +74,22 @@ export default function Meals() {
   const seen = useRef([])
   const timer = useRef(0)
   const [filter, setFilter] = useState('food')
-  const draw = f => {
+  const draw = (f, last) => {
     const dish = pickDish(f, seen.current)
     seen.current = [...seen.current, dish.id].slice(-100)
-    return { dish, strip: Array.from({ length: LAND + 3 }, (_, i) => (i === LAND ? dish : pickDish(f, [dish.id]))) }
+    const strip = last ? last.strip.slice(LAND - FROM) : []
+    while (strip.length < LAND + 3) strip.push(strip.length === LAND ? dish : pickDish(f, [...strip.map(d => d.id), dish.id]))
+    return { dish, strip, before: last?.dish, spins: last ? last.spins + 1 : 0 }
   }
-  const [{ dish, strip }, setDrawn] = useState(() => draw('food'))
-  const [run, setRun] = useState(0)          // how many spins so far; 0 shows the first dish at rest
+  const [drawn, setDrawn] = useState(() => draw('food'))
   const [spinning, setSpinning] = useState(false)
+  const dish = spinning ? drawn.before : drawn.dish   // the answer stays secret until the reel stops
   useEffect(() => () => clearTimeout(timer.current), [])
 
   const suggest = f => {
-    setDrawn(draw(f))
+    setDrawn(draw(f, drawn))
     clearTimeout(timer.current)
     if (still()) return
-    setRun(n => n + 1)
     setSpinning(true)
     timer.current = setTimeout(() => setSpinning(false), SPIN_MS)
   }
@@ -101,7 +106,7 @@ export default function Meals() {
       aria-pressed={filter === id} onClick={() => choose(id)}>{tl(name)}</button>)}</div>
 
     <section className={'card meal' + (spinning ? ' spin' : '')} aria-labelledby="meal-now" aria-busy={spinning}>
-      <Reel strip={strip} run={run} />
+      <Reel strip={drawn.strip} spins={drawn.spins} spinning={spinning} />
       <div className="meal-result" aria-live="polite">
         <h2 id="meal-now" className="meal-name">{dish.name}</h2>
         <Facts dish={dish} />
