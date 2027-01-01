@@ -1,0 +1,48 @@
+// @vitest-environment happy-dom
+// The gymrat build keeps the lifter and the medals in a tab of their own, out of the long scroll.
+import React, { act } from 'react'
+import { createRoot } from 'react-dom/client'
+import { afterEach, expect, it, vi } from 'vitest'
+import Stats from './Stats.jsx'
+
+const mocks = vi.hoisted(() => ({ S: null }))
+vi.mock('../lib/local-build.js', async orig => ({ ...await orig(), LOCAL: true }))
+vi.mock('../store/useStore.js', () => ({ useStore: selector => selector({ S: mocks.S }) }))
+vi.mock('react-router-dom', () => ({ useNavigate: () => () => {} }))
+vi.mock('../components/HallOfFame.jsx', () => ({ default: ({ grand }) => <div data-hall={String(grand)} /> }))
+
+globalThis.IS_REACT_ACT_ENVIRONMENT = true
+let root, host
+afterEach(() => { act(() => root.unmount()); host.remove(); window.history.replaceState(null, '', '#/') })
+function mount(hash, extra) {
+  window.history.replaceState(null, '', hash)
+  mocks.S = { body: 'male', effort: 'none', unit: 'kg', targetW: null, bodyweight: [], routines: [], exWeights: {}, workouts: [], ...extra }
+  host = document.createElement('div'); document.body.appendChild(host)
+  root = createRoot(host)
+  act(() => root.render(<Stats />))
+}
+const tab = name => [...host.querySelectorAll('.stats-index .seg button')].find(b => b.textContent === name)
+const has = sel => !!host.querySelector(sel)
+
+it('shows the lifter and the medals alone, and goes back to a part of the scroll', () => {
+  mount('#/stats')
+  expect(has('[data-hall]')).toBe(false)
+  act(() => tab('Trophies').click())
+  expect(has('[data-hall="true"]')).toBe(true)
+  expect(has('.stats-sect')).toBe(false)
+  expect(window.location.hash).toBe('#/stats?section=trophies')
+  act(() => tab('Body').click())
+  expect(has('[data-hall]')).toBe(false)
+  expect(tab('Body').getAttribute('aria-pressed')).toBe('true')
+  expect(window.location.hash).toBe('#/stats?section=body')
+})
+it('opens on it from the address', () => {
+  mount('#/stats?section=trophies')
+  expect(has('[data-hall="false"]')).toBe(true)
+  expect(tab('Trophies').getAttribute('aria-pressed')).toBe('true')
+})
+it('is not there with the strength module off', () => {
+  mount('#/stats?section=trophies', { modules: { strength: false } })
+  expect(tab('Trophies')).toBeUndefined()
+  expect(has('#stats-overview')).toBe(true)
+})
