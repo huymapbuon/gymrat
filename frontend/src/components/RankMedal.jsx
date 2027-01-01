@@ -185,6 +185,12 @@ const ART = {
     <path d="M-46 -40V50M46 -40V50" stroke={dark} strokeWidth="13" /><path d="M-76 -22Q-68 -26 -60 -26M-28 -29H20" stroke={light} strokeWidth="6" strokeLinecap="round" /></g>,
   tire: ({ metal: [light, mid, dark] }) => <g><circle r="82" fill={dark} {...ink(7)} strokeDasharray="17 4" /><circle r="70" fill={mid} {...ink(5)} /><path d="M-56 -14A58 58 0 0 1 -8 -57" fill="none" stroke={light} strokeWidth="7" strokeLinecap="round" /><circle r="42" fill={INK} /><circle r="33" fill="none" stroke={dark} strokeWidth="7" /></g>,
   mace: ({ metal: [light, mid, dark] }) => <g transform="rotate(38)"><Steel d="M0 -40V92" w={10} />{line('M0 60V90', dark, 13)}<rect x="-50" y="-82" width="100" height="50" rx="8" fill={mid} {...ink(7)} /><path d="M-40 -72H22" stroke={light} strokeWidth="6" strokeLinecap="round" /><path d="M-28 -79V-35M28 -79V-35" stroke={dark} strokeWidth="6" /></g>,
+  // A 45 degree leg press from the side: a seat laid back, the rail, and the footplate sliding on it with its plates.
+  sled: ({ rank, n, metal: [light, mid, dark] }) => { const r = 29 + rank * 0.8; return <g transform="translate(0 -9) scale(1.14)">{line('M-84 78H86M72 78V-36M-52 78V44', dark, 11)}<Steel d="M-22 70L88 -54" w={11} />
+    {line('M-80 -12L-46 46', mid, 21)}{line('M-44 50L-14 60', mid, 19)}<path d="M-82 -20L-54 28" stroke={light} strokeWidth="5" strokeLinecap="round" />
+    {Array.from({ length: Math.min(4, n) }, (_, i) => Math.min(4, n) - 1 - i).map(i => <circle key={i} cx={34 + i * 6} cy={-20 - i * 3} r={r} fill={i % 2 ? dark : mid} {...ink(5)} />)}
+    <circle cx="34" cy="-20" r={r - 9} fill="none" stroke={light} strokeWidth="4" /><circle cx="34" cy="-20" r="9" fill={STEEL} {...ink(5)} />
+    {line('M29 26L-26 -24', light, 15, 9)}</g> },
   prowler: ({ look, n, metal: [light, mid, dark] }) => <g>{line('M-88 58Q-96 58 -96 46M-88 58H92', mid, 13)}{line('M-52 52V-66M52 52V-66', STEEL, 9)}{line('M-52 -42V-64M52 -42V-64', dark, 12)}
     {Array.from({ length: Math.min(5, n) }, (_, i) => <g key={i} transform={`translate(0 ${38 - i * 15})`}><rect x="-36" y="-7" width="72" height="15" rx="3" fill={i % 2 ? dark : mid} {...ink(4.5)} /><path d="M-29 -2H20" stroke={i % 2 ? mid : light} strokeWidth="3" /></g>)}<Clamp x={0} y={60 - Math.min(5, n) * 15 - 28} look={look} /></g>,
   band: ({ metal: [light, mid, dark] }) => <g transform="rotate(-32)"><rect x="-84" y="-34" width="168" height="68" rx="34" fill="none" stroke={INK} strokeWidth="30" /><rect x="-84" y="-34" width="168" height="68" rx="34" fill="none" stroke={mid} strokeWidth="20" /><path d="M-50 40H50A34 34 0 0 0 88 6" fill="none" stroke={dark} strokeWidth="7" strokeLinecap="round" /><path d="M-88 -4A34 34 0 0 1 -50 -40H40" fill="none" stroke={light} strokeWidth="5" strokeLinecap="round" /></g>,
@@ -237,16 +243,13 @@ function LiftKit({ kit, rank, look, load }) {
     <path d={`M${CX - 70} 178L${CX - 58} 188L${CX - 66} 199M${CX + 66} 178L${CX + 54} 187L${CX + 64} 199M${CX - 4} 178L${CX + 6} 188L${CX - 2} 199`} fill="none" {...ink(4)} />
     <Bar rank={rank} look={look} y={118} from={54} w={13} big={112} />
     <g fill="#fff" opacity=".9">{[[52, 168, 7], [70, 160, 5], [228, 168, 7], [210, 160, 5]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} />)}</g></g>
-  const under = (el, z = .76) => (load ? <g transform={`translate(140 ${178 - z * 50}) scale(${z}) translate(-140 -106)`}>{el}</g> : el)
+  const under = el => (load ? <g transform="translate(140 140) scale(.76) translate(-140 -106)">{el}</g> : el)
   if (kit === 'bar') return under(<SlantBar rank={rank} look={look} />)
   if (kit === 'ez') return under(<SlantBar rank={rank} look={look} ez />)
   if (kit === 'bell') return under(<Bell rank={rank} look={look} />)
   if (kit === 'hand') return under(<Bell rank={rank} look={look} round />)
   if (kit === 'bells') return under(<g><g transform="translate(140 106) scale(.88) translate(-140 -106)"><Bell rank={rank} look={{ metal: [mid, dark, INK] }} turn={34} /><Bell rank={rank} look={look} turn={-34} /></g></g>)
-  if (kit === 'sled') return under(<g><path d={`M${CX - 88} 196L${CX + 74} 34`} {...ink(24)} /><path d={`M${CX - 88} 196L${CX + 74} 34`} stroke="#dfe3f2" strokeWidth="13" strokeLinecap="round" />
-    <g transform={`rotate(45 ${CX + 6} 96)`}><rect x={CX - 66} y="84" width="144" height="26" rx="6" fill={mid} {...ink(7)} /><path d={`M${CX - 56} 91H${CX + 20}`} stroke={light} strokeWidth="5" strokeLinecap="round" />
-      {[-1, 1].map(s => Array.from({ length: Math.min(4, PLATES_BY_TIER[rank]) }, (_, i) => <Plate key={s + '-' + i} x={CX + 6 + s * (34 + i * 13)} y={56} h={58 - (i % 2) * 8} w={13} look={look} alt={i % 2 === 1} />))}</g></g>, .66)
-  if (ART[kit]) return under(<g transform={`translate(${CX} 106)`}>{ART[kit]({ look, metal: look.metal, n: PLATES_BY_TIER[rank] })}</g>)
+  if (ART[kit]) return under(<g transform={`translate(${CX} 106)`}>{ART[kit]({ look, metal: look.metal, rank, n: PLATES_BY_TIER[rank] })}</g>)
   // Cables and machines: the stack on its steel rope, and under it what is pulled on.
   return <g><path d={`M${CX} -22V2`} {...ink(12)} /><path d={`M${CX} -22V2`} stroke={STEEL} strokeWidth="5" />
     <g transform={`translate(${CX} 128)`}>{ATTACHMENT[kit](look.metal)}<circle r="7" fill={light} {...ink(5)} /></g><Slabs look={look} /></g>
