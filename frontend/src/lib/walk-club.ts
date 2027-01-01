@@ -1,5 +1,5 @@
 // Kilometres on foot, minutes and metres climbed, from the walks and treadmill sessions in the log,
-// what that climb is worth, from a palm to Andromeda, and the trip from Saigon the kilometres make
+// what that climb is worth, from a palm to Andromeda, and the trip the kilometres make, from Saigon or round a park
 // (components/WalkMedals.jsx, NotchUp.jsx, the year in lib/wrapped-cards.js).
 import { kindOfEntry } from './cardio-goals.js'
 import { distanceKmOf } from './distance.js'
@@ -7,6 +7,7 @@ import { exerciseOf } from './exercises.ts'
 import { doneUnits, entryExcluded, workoutDay } from './history.ts'
 import { isWarmupRow } from './workout-model.ts'
 import { TIERS, type Tier } from './gym-rank.ts'
+import { PARKS } from './parks.ts'
 import type { Entry, State } from '../types/model.ts'
 
 type S = Partial<State> | null | undefined
@@ -15,12 +16,13 @@ export interface Walk { min: number, km: number, up: number }
 export interface Landmark { name: string, m: number }
 const LIGHT_YEAR = 9.4607e15
 /** What a climb passes, lowest first, in metres. The Eiffel Tower and Skytree as in the MIT
- *  tatemono-towers package, the other buildings from Wikipedia. Trees are the tallest their kind grows, the redwood the
+ *  tatemono-towers package, the other buildings from Wikipedia, Lapen Center from thodiavungtau.com. Trees are the tallest their kind grows, the redwood the
  *  tallest living tree. Planets are as far as their orbit is from ours, the nearest they come on average. */
 export const LANDMARKS: Landmark[] = [
   { name: 'Coconut palm', m: 30 }, { name: 'Eiffel Tower, first floor', m: 57 },
-  { name: 'The tallest tree alive', m: 116 }, { name: 'Bitexco tower', m: 262 },
-  { name: 'Top of the Eiffel Tower', m: 330 }, { name: 'Landmark 81', m: 461 },
+  { name: 'The tallest tree alive', m: 116 }, { name: 'Sheraton Can Tho', m: 123 }, { name: 'Lapen Center', m: 143 },
+  { name: 'Da Nang Administrative Center', m: 167 }, { name: 'Vietcombank Tower', m: 206 }, { name: 'Bitexco tower', m: 262 },
+  { name: 'Lotte Center Hanoi', m: 272 }, { name: 'Top of the Eiffel Tower', m: 330 }, { name: 'Landmark 72', m: 336 }, { name: 'Landmark 81', m: 461 },
   { name: 'Tokyo Skytree', m: 634 }, { name: 'Burj Khalifa', m: 828 },
   { name: 'Ba Den mountain', m: 986 }, { name: 'Langbiang', m: 2167 }, { name: 'Fansipan', m: 3147 },
   { name: 'Mount Fuji', m: 3776 }, { name: 'Everest', m: 8849 },
@@ -88,30 +90,47 @@ const STARTS = {
 export const walkTier = (what: keyof Walk, v: number): Tier => TIERS[STARTS[what].filter(from => v >= from).length]!
 
 export type Scene = 'city' | 'river' | 'sea' | 'bridge' | 'peak' | 'pine' | 'gate'
-export interface Place { id: string, name: string, km: number, scene: Scene }
+/** A city has its scene and is as far as the road there; a park has its map (lib/park-maps.json) and is one lap long. */
+export interface Place { id: string, name: string, km: number, scene?: Scene, group: 'city' | 'fun' | 'park', at?: string }
 /** Where a walk can go, by road from Saigon, nearest first: the order the app suggests them in. National Route 1's
  *  km posts for the cities on it, each place's own tourism pages for the others. */
-export const PLACES: Place[] = [
+const CITIES: Omit<Place, 'group'>[] = [
   { id: 'binh-duong', name: 'Binh Duong', km: 30, scene: 'city' }, { id: 'my-tho', name: 'My Tho', km: 65, scene: 'river' },
   { id: 'vung-tau', name: 'Vung Tau', km: 100, scene: 'sea' }, { id: 'tay-ninh', name: 'Tay Ninh', km: 100, scene: 'peak' },
   { id: 'can-tho', name: 'Can Tho', km: 179, scene: 'river' }, { id: 'phan-thiet', name: 'Phan Thiet', km: 183, scene: 'sea' },
   { id: 'da-lat', name: 'Da Lat', km: 300, scene: 'pine' }, { id: 'nha-trang', name: 'Nha Trang', km: 439, scene: 'sea' },
   { id: 'da-nang', name: 'Da Nang', km: 960, scene: 'bridge' }, { id: 'hue', name: 'Hue', km: 1064, scene: 'gate' }, { id: 'ha-noi', name: 'Hanoi', km: 1719, scene: 'gate' },
 ]
+export const PLACES: Place[] = [...CITIES.map(p => ({ ...p, group: 'city' as const })), ...PARKS.map(([group, id, name, at, km]) => ({ id, name, km, group, at }))]
 /** The trip `km` on foot have come to: the places reached, the one ahead and how far along it is. What is left over on
- *  arrival goes to the next place: the ones picked (S.walkTo) in their order, then the suggested ones, round again at the end. */
-export function tripAt(s: S, km: number): { been: Place[], to: Place, gone: number, left: number } {
-  const picks = ((s?.walkTo as string[] | undefined) || []).map(id => PLACES.find(p => p.id === id)).filter(p => !!p)
-  const route = [...picks, ...PLACES.filter(p => !picks.includes(p))], been: Place[] = []
-  for (let gone = km + 1e-6; ;) {
-    const to = route[been.length] || PLACES[(been.length - route.length) % PLACES.length]!
-    if (gone < to.km) return { been, to, gone: Math.max(0, gone - 1e-6), left: to.km - gone }
+ *  arrival goes to the next place: the ones picked (S.walkTo) in their order, then the others of the last one's kind
+ *  (cities without one), round again at the end. A number in S.walkTo is km put aside there, or taken back if negative.
+ *  `path` is the part of S.walkTo, and of what followed it, that lies behind. */
+export function tripAt(s: S, km: number): { been: Place[], to: Place, gone: number, left: number, path: (string | number)[] } {
+  const picks = ((s?.walkTo as (string | number)[] | undefined) || []).map(x => (typeof x === 'number' ? x : PLACES.find(p => p.id === x))).filter(p => p !== undefined)
+  const last = picks.findLast(p => typeof p === 'object'), own = PLACES.filter(p => p.group === (last?.group ?? 'city'))
+  const route = [...picks, ...own.filter(p => !picks.includes(p))], been: Place[] = [], path: (string | number)[] = []
+  for (let gone = km + 1e-6, i = 0; ; i++) {
+    const to = i < route.length ? route[i]! : own[(i - route.length) % own.length]!
+    if (typeof to === 'number') {
+      gone = Math.max(1e-6, gone - to)
+      path.push(to)
+      continue
+    }
+    if (gone < to.km) return { been, to, gone: Math.max(0, gone - 1e-6), left: to.km - gone, path }
     gone -= to.km
     been.push(to)
+    path.push(to.id)
   }
 }
-/** S.walkTo with `id` as the place ahead; the kilometres of the trip under way go with it. */
-export const headTo = (s: S, id: string): string[] => [...tripAt(s, walkTotals(s).km).been.map(p => p.id), id]
+/** S.walkTo with `id` as the place ahead. A city takes the kilometres under way and those put aside, if it is further
+ *  than that; a lap of a park starts from nothing, and the road already walked waits for the next city. */
+export function headTo(s: S, id: string): (string | number)[] {
+  const { path, gone } = tripAt(s, walkTotals(s).km), to = PLACES.find(p => p.id === id)!
+  const all = gone + path.reduce<number>((n, x) => n + (typeof x === 'number' ? x : 0), 0)
+  const aside = gone - (to.group === 'city' && all < to.km ? all : 0)
+  return [...path, ...(aside ? [aside] : []), id]
+}
 
 /** One calendar year on foot: its totals, and the places reached in it. Null without a walk. */
 export function walkYear(s: S, year: number): (ReturnType<typeof walkTotals> & { been: Place[] }) | null {

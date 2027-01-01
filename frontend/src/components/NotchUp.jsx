@@ -10,9 +10,11 @@ import { gymRanks, tierFor } from '../lib/gym-rank.ts'
 import { liftOf } from '../lib/strength-level.js'
 import { bestNotch, entryNotch } from '../lib/weight-notch.ts'
 import { tl } from '../lib/local-build.js'
-import { LANDMARKS, isWalk, landmarksAt, tripAt, walkOf, walkTier, walkTotals } from '../lib/walk-club.ts'
-import { climbLines, fmtKm } from '../lib/walk-words.js'
+import { isWalk, tripAt, walkOf, walkTier, walkTotals } from '../lib/walk-club.ts'
+import { SIGHTS, marksAt } from '../lib/sights.ts'
+import { arrivedAt, climbLines, climbPicture, fmtKm, markLine, tripLeft } from '../lib/walk-words.js'
 import { ClimbArt } from './ClimbArt.jsx'
+import ParkMap from './ParkMap.jsx'
 import PlaceScene from './PlaceScene.jsx'
 import RankMedal from './RankMedal.jsx'
 import { shortName } from './GymRank.jsx'
@@ -27,7 +29,7 @@ export default function NotchUp() {
   useEffect(() => {
     if (!active) { seen.current = null; return }
     const fresh = seen.current?.start !== active.start
-    if (fresh) seen.current = { start: active.start, mark: {}, walked: 0, km: 0 }
+    if (fresh) seen.current = { start: active.start, mark: {}, walked: 0, km: 0, up: 0 }
     const mark = seen.current.mark, news = []
     for (const e of active.entries || []) {
       const n = entryNotch(S, e)
@@ -42,9 +44,10 @@ export default function NotchUp() {
     // A walk ticked: what this workout has climbed so far, or how far it went when it was flat.
     const now = { min: 0, km: 0, up: 0 }
     for (const e of active.entries || []) if (isWalk(S, e)) { const w = walkOf(e); now.min += w.min; now.km += w.km; now.up += w.up }
-    if (!fresh && now.min > seen.current.walked) news.push({ id: 'walk', mark: now.min, walk: now, total: walkTotals(S), from: seen.current.km })
+    if (!fresh && now.min > seen.current.walked) news.push({ id: 'walk', mark: now.min, walk: now, total: walkTotals(S), from: { ...seen.current } })
     seen.current.walked = Math.max(seen.current.walked, now.min)
     seen.current.km = Math.max(seen.current.km, now.km)
+    seen.current.up = Math.max(seen.current.up, now.up)
     if (news.length) setQueue(q => [...q, ...news])
   }, [S, active])
   const n = queue[0]
@@ -63,16 +66,17 @@ export default function NotchUp() {
 }
 
 function WalkUp({ S, n: { walk, total, from }, onClick }) {
-  const up = walk.up > 0, say = climbLines(walk.up, walk.up / walk.min), trip = tripAt(S, total.km + walk.km)
-  const there = trip.been.length > tripAt(S, total.km + from).been.length && trip.been.at(-1)
-  const toGo = tl('{0} more to {1}', fmtKm(S, trip.left), tl(trip.to.name))
-  const climb = total.up + walk.up
+  const up = walk.up > 0, climb = total.up + walk.up, trip = tripAt(S, total.km + walk.km)
+  const there = trip.been.length > tripAt(S, total.km + from.km).been.length && trip.been.at(-1)
+  const opened = SIGHTS.slice(marksAt(total.up + from.up).open, marksAt(climb).open)
+  const sight = opened.length > 0 && tl('{0} opened', opened.at(-1).name) + (opened.length > 1 ? ' ' + tl('and {0} more', opened.length - 1) : '')
   return <button type="button" className="notch-up" onClick={onClick}>
-    {there ? <PlaceScene scene={there.scene} size={92} />
-      : <RankMedal tier={up ? walkTier('up', climb) : walkTier('min', total.min + walk.min)} kit="treadmill" art={up && <ClimbArt name={(landmarksAt(walk.up).passed || LANDMARKS[0]).name} />} load={Math.round(up ? walk.up : walk.min)} size={92} show />}
-    <span role="status"><b>{there ? tl('You made it to {0}!', tl(there.name)) : up ? tl('Climbed {0}!', fmtNum(Math.round(walk.up)) + ' m') : `${tl('{0} min', fmtNum(Math.round(walk.min)))} · ${fmtKm(S, walk.km)}`}</b>
-      {up && <span>{say.passed}</span>}
-      {up && !there && <span className="small">{say.next}</span>}
-      <span className="small">{toGo}</span></span>
+    {there ? there.scene ? <PlaceScene scene={there.scene} size={92} /> : <ParkMap mini className="park" id={there.id} done={1} />
+      : <RankMedal tier={up ? walkTier('up', climb) : walkTier('min', total.min + walk.min)} kit="treadmill" art={up && <ClimbArt name={climbPicture(climb)} />} load={Math.round(up ? walk.up : walk.min)} size={92} show />}
+    <span role="status"><b>{there ? arrivedAt(there) : up ? tl('Climbed {0}!', fmtNum(Math.round(walk.up)) + ' m') : `${tl('{0} min', fmtNum(Math.round(walk.min)))} · ${fmtKm(S, walk.km)}`}</b>
+      {sight && <span>{sight}</span>}
+      {up && <span className="small">{climbLines(walk.up).passed}</span>}
+      {up && !there && <span className="small">{markLine(climb, walk.up / walk.min)}</span>}
+      {(!up || there) && <span className="small">{tripLeft(S, trip)}</span>}</span>
   </button>
 }

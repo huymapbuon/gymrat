@@ -61,6 +61,13 @@ by Google, under the [Apache License 2.0](frontend/src/assets/food/LICENSE.txt).
 to WebP with a dark outline added. The bowls, plates, glasses and the other ingredients
 (`frontend/src/components/DishArt.jsx`) are our own.
 
+## Park maps (this fork)
+
+The maps in `frontend/src/lib/park-maps.json` and the laps in `frontend/src/lib/parks.ts` are made from
+[Overture Maps](https://overturemaps.org) data (release 2026-12-16.0), which comes from OpenStreetMap:
+© OpenStreetMap contributors, https://www.openstreetmap.org/copyright. Both files are available under the
+[Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
 ## Exercise media (stills and animations)
 
 The exercise stills and animations in `catalogue/media/` (and inside the published container

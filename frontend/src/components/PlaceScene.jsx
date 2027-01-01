@@ -18,6 +18,8 @@ export default function PlaceScene({ scene, size = 72 }) {
   return <svg width={size} height={size * .85} viewBox="-42 -64 84 71" aria-hidden="true">{SCENES[scene]}</svg>
 }
 
+export const Shoe = () => <g><path d="M-15 -9Q-10 -5 -6 -10L-2 -11Q1 -4 9 -1Q17 1 17 6H-16Q-18 -2 -15 -9Z" fill="#fff" {...ink} /><path d="M-17 6H17Q18 11 14 11H-14Q-18 11 -17 6Z" fill="#ff4d5e" {...ink} /></g>
+
 const roadY = x => 78 + 9 * Math.sin(x / 26)
 const FROM = 22, TO = 246, ROAD = Array.from({ length: 57 }, (_, i) => FROM + i * 4).map((x, i) => `${i ? 'L' : 'M'}${x} ${roadY(x).toFixed(1)}`).join('')
 /** The road to a place, lit as far as it has been walked (`done`, 0 to 1), with a shoe where that is. */
@@ -29,6 +31,6 @@ export function Road({ scene, done }) {
     {lane(INK, 20)}{lane('#6b6390', 14)}<g clipPath="url(#road-done)">{lane('#ffb02e', 14)}</g>{lane('#fff', 2, { strokeDasharray: '7 8' })}
     <g transform={`translate(${FROM} ${roadY(FROM)})`}><path d="M0 0V-34" {...ink} strokeWidth="4" /><path d="M0 -34H24L17 -26L24 -18H0Z" fill="#ff4d5e" {...ink} /></g>
     <g transform="translate(276 84) scale(1.02)">{SCENES[scene]}</g>
-    <g transform={`translate(${at} ${roadY(at) - 15}) rotate(-8)`}><path d="M-15 -9Q-10 -5 -6 -10L-2 -11Q1 -4 9 -1Q17 1 17 6H-16Q-18 -2 -15 -9Z" fill="#fff" {...ink} /><path d="M-17 6H17Q18 11 14 11H-14Q-18 11 -17 6Z" fill="#ff4d5e" {...ink} /></g>
+    <g transform={`translate(${at} ${roadY(at) - 15}) rotate(-8)`}><Shoe /></g>
   </svg>
 }

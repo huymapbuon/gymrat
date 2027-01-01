@@ -1,6 +1,8 @@
-// Every place of lib/walk-club.ts LANDMARKS as a round picture, from a palm on the beach to Andromeda:
-// the window of the climbing medal (RankMedal's `art`) and of the collection in WalkMedals.jsx.
+// Every place of lib/walk-club.ts LANDMARKS and lib/sights.ts as a round picture, from a palm on the beach to
+// Andromeda: the window of the climbing medal (RankMedal's `art`) and of the collection in WalkMedals.jsx.
+// Those in Viet Nam are in sight-art.js, a big file that is only fetched when one is shown.
 import { useId } from 'react'
+import { lazyData } from './lazy-data.js'
 import { INK } from './RankMedal.jsx'
 
 const R = 80
@@ -40,25 +42,12 @@ const ART = {
     <path d="M-20 64Q-11 50 -9 -10L-5 -76H5L9 -10Q11 50 20 64Q0 56 -20 64Z" fill="#b5532c" {...ink(5)} /><path d="M3 -40L7 -6Q9 44 14 58Q6 56 4 56Z" fill="#7c3119" /><path d="M-4 46Q-3 10 -2 -8" stroke="#f0935e" strokeWidth="3" strokeLinecap="round" />
     {[[-62, 16], [-42, 26], [-20, 32], [2, 30]].map(([y, w], i) => <path key={y} d={`M0 ${y - 16}Q${w * .7} ${y - 10} ${w} ${y + 6}Q${w * .5} ${y + 2} ${w * .4} ${y + 9}Q0 ${y} ${-w * .4} ${y + 9}Q${-w * .5} ${y + 2} ${-w} ${y + 6}Q${-w * .7} ${y - 10} 0 ${y - 16}Z`} fill={i % 2 ? '#2fae5e' : '#45cf74'} {...ink(4)} />)}
     <circle cx="36" cy="49" r="4" fill="#ffd9b0" {...ink(2.5)} /><path d="M36 54V64" stroke="#ff4d5e" strokeWidth="6" strokeLinecap="round" /></g>,
-  'Bitexco tower': <g><Sky c={['#1b1550', '#3a2a86', '#8a4fb5']} /><circle cx="-44" cy="-42" r="12" fill="#fff3a6" />{[[10, -66], [54, -50], [-16, -56], [62, -12]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.8" fill="#fff" />)}{city('#241a5e', '#ffd84d')}
-    <path d="M-20 70Q-24 0 2 -66Q20 -10 20 70Z" fill="#4fb8f0" {...ink(5)} /><path d="M2 -60Q16 -8 16 66H4Q8 0 2 -60Z" fill="#2470c0" /><path d="M-17 40H2M-17 24H3M-15 8H4M-12 -8H4M-8 -24H4" stroke="#c9f2ff" strokeWidth="3" />
-    <path d="M10 -18L46 -24" {...ink(4)} /><ellipse cx="32" cy="-26" rx="26" ry="8" fill="#dfe6f5" {...ink(5)} /><path d="M26 -29V-23M38 -29V-23M26 -26H38" stroke="#ef3340" strokeWidth="2.5" /><path d="M-80 66H80V80H-80Z" fill="#170f40" /></g>,
   'Top of the Eiffel Tower': <g><Sky c={['#ff7a59', '#ffa65c', '#ffe08a']} /><circle cx="30" cy="4" r="26" fill="#fff3c0" /><Cloud x={-48} y={-30} c="#ffd0a8" /><Cloud x={54} y={-46} k={.7} c="#ffd0a8" /><path d="M-80 56H80V80H-80Z" fill="#3f9a55" {...ink(4)} />{eiffel}<path d="M0 -84L3 -77L10 -76L4 -71L6 -64L0 -68L-6 -64L-4 -71L-10 -76L-3 -77Z" fill="#ffe14a" {...ink(3)} /></g>,
-  'Landmark 81': <g><Sky c={['#2b6ed8', '#58a6f2', '#ffc78a']} /><Cloud x={-50} y={-30} k={.9} />{city('#4a6bb0', '#ffe9a0')}
-    {[[-30, 8, 14, '#5b86c4'], [-20, -22, 14, '#79a7de'], [16, -8, 14, '#5b86c4'], [8, -40, 12, '#79a7de'], [-9, -62, 18, '#9fc9f5']].map(([x, y, w, c]) => <g key={x}><rect x={x} y={y} width={w} height={72 - y} fill={c} {...ink(4)} /><path d={`M${x + w - 4} ${y + 5}V68`} stroke="#2f5a9c" strokeWidth="4" /><path d={`M${x + 5} ${y + 7}V66`} stroke="#e8f6ff" strokeWidth="2" strokeDasharray="5 4" /></g>)}
-    <path d="M0 -62V-76" {...ink(4)} /><path d="M-80 62Q-40 54 0 62T80 62V80H-80Z" fill="#2aa7d8" {...ink(4)} /></g>,
   'Tokyo Skytree': <g><Sky c={['#ff9fc0', '#ffc2d6', '#ffe6ee']} /><path d="M-64 60L-18 4L-8 14L4 2L50 60Z" fill="#b48fd8" opacity=".6" /><path d="M-20 62L-5 -24H5L20 62Z" fill="#e8eefb" {...ink(5)} /><path d="M2 -20L15 60H6Z" fill="#9db0d8" /><path d="M-13 50L8 30M13 50L-9 30M-9 24L7 6M9 24L-7 6" stroke="#6f86b8" strokeWidth="3" />
     <path d="M-15 -30H15L10 -18H-10Z" fill="#7fd0ff" {...ink(4)} /><path d="M-4 -30V-46H4V-30Z" fill="#e8eefb" {...ink(4)} /><path d="M-11 -54H11L7 -45H-7Z" fill="#7fd0ff" {...ink(4)} />{line('M0 -56V-78', '#e8eefb', 3)}<path d="M-80 60H80V80H-80Z" fill="#7a5fb0" {...ink(4)} />
     {[[-62, 46, 17], [-42, 56, 12], [60, 48, 16], [40, 58, 11]].map(([x, y, r]) => <g key={x}><circle cx={x} cy={y} r={r} fill="#ff6fa3" {...ink(4)} /><circle cx={x - 4} cy={y - 4} r={r * .5} fill="#ffb3cf" /></g>)}{[[-30, -40], [34, -10], [-52, -4], [50, -52], [28, 24]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="4" ry="2.5" fill="#fff" transform={`rotate(30 ${x} ${y})`} />)}</g>,
   'Burj Khalifa': <g><Sky c={['#ff8a3c', '#ffb454', '#ffe09a']} /><circle cx="-40" cy="-24" r="18" fill="#fff3c0" /><path d="M-80 52Q-40 30 0 52T80 46V80H-80Z" fill="#e0a050" {...ink(4)} />{[[-60, 40], [-44, 32], [34, 36], [52, 28]].map(([x, y]) => <rect key={x} x={x} y={y} width="13" height="40" fill="#b8763a" {...ink(3)} />)}
     <path d="M0 -80L3 -52L8 -50V-26L14 -24V2L21 4V32L28 34V70H-28V44L-21 42V14L-14 12V-14L-8 -16V-40L-3 -42Z" fill="#d6e2f2" {...ink(4.5)} /><path d="M1 -60L5 -48V-24L11 -22V4L18 6V34L25 36V66H4Z" fill="#8ba3c8" /><path d="M-22 50V66M-15 20V66M-8 -8V66" stroke="#fff" strokeWidth="2.5" /><path d="M-80 66H80V80H-80Z" fill="#35b6d8" {...ink(4)} /></g>,
-  'Ba Den mountain': <g><Sky c={['#48b4ee', '#8fd6f8', '#dff6d8']} /><Cloud x={-50} y={-42} /><Cloud x={52} y={-22} k={.8} /><path d="M-80 52Q-44 40 -24 -4Q-10 -38 4 -38Q20 -36 34 -4Q50 34 80 50V80H-80Z" fill="#2f8f52" {...ink(5)} /><path d="M6 -34Q20 -30 32 0Q46 36 78 54V78H30Q34 20 6 -34Z" fill="#1f6b42" /><path d="M-30 22Q-20 14 -14 20M-44 42Q-34 34 -26 40M-4 4Q4 -2 10 4" fill="none" stroke="#7fd68a" strokeWidth="4" strokeLinecap="round" />
-    <path d="M-5 -38V-50H13V-38Z" fill="#fff3d0" {...ink(3.5)} /><path d="M-12 -48Q-4 -50 4 -60Q12 -50 20 -48Z" fill="#ff5a4e" {...ink(3.5)} /><path d="M4 -60V-68" {...ink(3)} /><path d="M-74 26L2 -40" stroke={INK} strokeWidth="2.5" /><path d="M-48 10h16v13h-16Z" fill="#ffd84d" {...ink(3.5)} /><path d="M-40 10V-4" {...ink(3)} /><path d="M-80 64H80V80H-80Z" fill="#b8dc5a" {...ink(4)} /></g>,
-  Langbiang: <g><Sky c={['#5a5fd0', '#9a86e8', '#ffc4d8']} /><Cloud x={40} y={-46} k={.8} c="#ffe3ee" /><path d="M-80 54L-34 -36Q-26 -46 -18 -34L4 6L24 -20Q32 -28 40 -18L80 50V80H-80Z" fill="#4a6fc0" {...ink(5)} /><path d="M-26 -40L-18 -34L4 6L-2 50Q-10 0 -26 -40ZM32 -23L40 -18L78 50H46Q46 10 32 -23Z" fill="#2f4a94" /><path d="M-80 36Q-40 24 0 38T80 32V50H-80Z" fill="#fff" opacity=".45" /><path d="M-80 54Q0 38 80 56V80H-80Z" fill="#79c25a" {...ink(4)} />{trees('#1f8a52', 66)}
-    {[[-14, 64], [0, 68], [14, 63]].map(([x, y]) => <g key={x}><path d={`M${x} ${y}V${y - 8}`} stroke="#2c7a3e" strokeWidth="3" /><circle cx={x} cy={y - 10} r="5" fill="#b06cf0" {...ink(2.5)} /></g>)}</g>,
-  Fansipan: <g><Sky c={['#1f78d8', '#5ab0f5', '#ffd9a0']} /><path d="M-80 34L-50 2L-36 14L-6 -34L8 -22L18 -30L44 10L56 0L80 30V80H-80Z" fill="#5c6f9a" {...ink(5)} /><path d="M-6 -30L8 -22L2 10L14 40H-4Q-8 4 -6 -30ZM18 -28L44 10L40 46H28Q30 8 18 -28Z" fill="#3a4a72" />
-    <path d="M-2 -32L8 -50L18 -32Z" fill="#dfe6f5" {...ink(4)} /><path d="M8 -50L10 -34H16Z" fill="#9fb0cf" /><path d="M-10 -32V-74" {...ink(4)} /><path d="M-10 -74Q6 -80 20 -73V-54Q6 -60 -10 -54Z" fill="#ef2b2d" {...ink(3.5)} /><path d="M5 -73L7 -67.500H12.500L8 -64L10 -58.500L5 -62L0 -58.500L2 -64L-2.5 -67.500H3Z" fill="#ffe14a" />
-    {[[-62, 52, 1.1], [-26, 62, 1.2], [14, 58, 1], [52, 54, 1.2], [-50, 74, 1.5], [0, 76, 1.5], [44, 74, 1.5]].map(([x, y, k]) => <g key={x}><Cloud x={x} y={y} k={k} c="#fff" /></g>)}<path d="M-80 74H80V80H-80Z" fill="#fff" /></g>,
   'Mount Fuji': <g><Sky c={['#ff8fa0', '#ffb9b0', '#ffe3c8']} /><circle cx="0" cy="-22" r="34" fill="#f2384a" /><path d="M-80 56Q-38 30 -16 -24Q0 -30 16 -24Q38 30 80 56V80H-80Z" fill="#4a5fc0" {...ink(5)} /><path d="M10 -24L16 -24Q38 30 78 56H40Q20 20 10 -24Z" fill="#32429a" /><path d="M-29 3Q-21 -10 -16 -24Q0 -30 16 -24Q21 -10 29 3L18 -2L10 12L0 0L-10 13L-17 -1Z" fill="#fff" {...ink(4)} />
     <Cloud x={-52} y={18} k={.8} /><Cloud x={54} y={10} k={.7} /><path d="M-80 58H80V80H-80Z" fill="#39b6d8" {...ink(4)} /><path d="M-50 68H-20M0 72H36M44 66H62" stroke="#c8f2ff" strokeWidth="3" strokeLinecap="round" /><path d="M-80 -40Q-50 -48 -30 -62" fill="none" {...ink(4)} />{[[-66, -44], [-52, -50], [-36, -60], [-70, -56], [-48, -66]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="7" fill="#ffc2d8" {...ink(2.5)} />)}</g>,
   Everest: <g><Sky c={['#0f2f80', '#2a62c8', '#8cc8f8']} />{[[-50, -56], [44, -60], [62, -30], [-66, -24]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.8" fill="#fff" />)}<path d="M-80 44L-52 10L-34 26L-4 -52L10 -34L30 6L48 -10L80 40V80H-80Z" fill="#e8f2ff" {...ink(5)} /><path d="M-4 -48L10 -34L30 6L20 30L34 74H10L2 20L-8 4Z" fill="#8ea8d8" /><path d="M-52 14L-46 34L-56 50M48 -6L44 16L56 34M-16 0L-22 24L-12 40" fill="none" stroke="#5a78b8" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
@@ -84,10 +73,12 @@ const ART = {
       <path d="M-30 30Q-60 14 -55 -18M-36 -52Q-8 -72 30 -66" stroke="#ff7ac0" strokeWidth="5" strokeDasharray="1 11" /></g>)}<circle r="26" fill="#ffb86a" /><circle r="17" fill="#fff3d0" /></g><ellipse cx="44" cy="40" rx="9" ry="6" fill="#d8c0ff" /><ellipse cx="44" cy="40" rx="4" ry="2.5" fill="#fff" /><circle cx="-34" cy="-34" r="5" fill="#d8c0ff" /><circle cx="-34" cy="-34" r="2" fill="#fff" /></g>,
 }
 
-/** The picture of one landmark, by its name, in a circle of 80 around (0, 0). */
+const useSights = lazyData(() => import('./sight-art.js').then(m => m.SIGHT_ART))
+/** The picture of one place, by its name, in a circle of 80 around (0, 0). */
 export function ClimbArt({ name }) {
-  const id = useId().replace(/[^\w-]/g, '')
-  return <g><clipPath id={id}><circle r={R} /></clipPath><g clipPath={`url(#${id})`}>{ART[name]}</g></g>
+  const id = useId().replace(/[^\w-]/g, ''), sights = useSights(!ART[name])
+  return <g><clipPath id={id}><circle r={R} /></clipPath><g clipPath={`url(#${id})`}>{ART[name]
+    || <g strokeLinejoin="round" strokeLinecap="round" dangerouslySetInnerHTML={{ __html: (sights?.[name] || '').replaceAll('@', id + 's') }} />}</g></g>
 }
 export default function ClimbPicture({ name, size = 92 }) {
   return <svg width={size} height={size} viewBox="-86 -86 172 172" aria-hidden="true"><ClimbArt name={name} /><circle r={R} fill="none" {...ink(9)} /><circle r={R} fill="none" stroke="#fff" strokeWidth="3" /></svg>

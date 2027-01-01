@@ -46,7 +46,7 @@ describe('a new notch', () => {
     set([], walk(12, false))
     act(() => root.render(<NotchUp />))
     set([], walk(12, true))
-    expect(host.querySelector('[role=status]').textContent).toMatch(/238 m.*116 m.*24 m.*28 km.*Binh Duong/)
+    expect(host.querySelector('[role=status]').textContent).toMatch(/238 m.*Bạc Liêu.*206 m.*12 m.*250 m mark/)
     act(() => vi.advanceTimersByTime(5000))
     expect(host.textContent).toBe('')
     set([], null)

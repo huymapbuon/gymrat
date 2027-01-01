@@ -14,7 +14,7 @@ import { shownWeight, exUnitOf } from './ex-unit.js'
 import { t, tn, tnf, dateLocale } from './i18n-core.ts'
 import { LOCAL, tl } from './local-build.js'
 import { walkYear } from './walk-club.ts'
-import { climbLines, fmtHeight } from './walk-words.js'
+import { beenNames, climbLines, fmtHeight } from './walk-words.js'
 import { distLabel, distUnitOf, toDist } from './distance.js'
 import { FORMATS, drawBrand, roundRect, mixColor } from './card-draw.js'
 import { wrapText, fitSize, mapColors, drawView, drawCardBase, drawText, drawIcon, TROPHY, CARD_FONT } from './workout-card.js'
@@ -126,7 +126,7 @@ export function wrappedCards(st, S) {
     cards.push({
       id: 'walk', kicker: tl('Walking'), big: nf(d, d < 10 ? 1 : 0), num: d, unit: distLabel(unit), bigKind: 'number', title: tl('On foot this year'),
       lines: [tl('{0} minutes of walking', nf(walk.min)),
-        ...(walk.been.length ? [tl('Reached on foot: {0}', walk.been.map(p => tl(p.name)).join(', '))] : []),
+        ...(walk.been.length ? [tl('Reached on foot: {0}', beenNames(walk.been))] : []),
         ...(walk.up >= 1 ? [tl('Climbed {0}!', fmtHeight(walk.up)) + (climb.passed ? ' ' + climb.passed + '.' : '')] : [])],
     })
   }

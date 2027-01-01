@@ -1,0 +1,77 @@
+// Two sights of each of the 63 provinces there were until 2025, from the cape of Ca Mau up to the flag of Lung Cu.
+// Every 50 m climbed opens the next one. The pictures are components/sight-art.js.
+const PROVINCES: [string, string, string][] = [
+  ['Cà Mau', 'Biểu tượng mũi Cà Mau', 'Cột cờ Hà Nội ở mũi Cà Mau'],
+  ['Bạc Liêu', 'Nhà hát Cao Văn Lầu', 'Điện gió Bạc Liêu'],
+  ['Sóc Trăng', 'Chùa Dơi', 'Chùa Som Rong'],
+  ['Hậu Giang', 'Chợ nổi Ngã Bảy', 'Tượng đài Chiến thắng Chương Thiện'],
+  ['Kiên Giang', 'Cổng tam quan Rạch Giá', 'Cầu Hôn'],
+  ['An Giang', 'Miếu Bà Chúa Xứ núi Sam', 'Tượng Phật Di Lặc núi Cấm'],
+  ['Cần Thơ', 'Cầu Cần Thơ', 'Nhà cổ Bình Thủy'],
+  ['Vĩnh Long', 'Văn Thánh Miếu', 'Chùa Phật Ngọc Xá Lợi'],
+  ['Trà Vinh', 'Ao Bà Om', 'Chùa Vàm Rây'],
+  ['Đồng Tháp', 'Nhà cổ Huỳnh Thủy Lê', 'Đồng sen Tháp Mười'],
+  ['Bến Tre', 'Cầu Rạch Miễu', 'Sân rồng Cồn Phụng'],
+  ['Tiền Giang', 'Chùa Vĩnh Tràng', 'Nhà thờ Cái Bè'],
+  ['Long An', 'Nhà Trăm Cột', 'Làng nổi Tân Lập'],
+  ['TP.HCM', 'Chợ Bến Thành', 'Nhà thờ Đức Bà'],
+  ['Bình Dương', 'Trung tâm hành chính Bình Dương', 'Khu du lịch Đại Nam'],
+  ['Bình Phước', 'Tượng đài Chiến thắng Đồng Xoài', 'Chùa Phật Quốc Vạn Thành'],
+  ['Tây Ninh', 'Tòa Thánh Cao Đài', 'Tượng Phật Bà Tây Bổ Đà Sơn'],
+  ['Đồng Nai', 'Văn miếu Trấn Biên', 'Đá Ba Chồng'],
+  ['Bà Rịa - Vũng Tàu', 'Tượng Chúa Kitô Vũng Tàu', 'Hải đăng Vũng Tàu'],
+  ['Bình Thuận', 'Hải đăng Kê Gà', 'Tháp nước Phan Thiết'],
+  ['Ninh Thuận', 'Tháp Po Klong Garai', 'Quảng trường 16 tháng 4'],
+  ['Lâm Đồng', 'Nhà thờ Con Gà', 'Ga Đà Lạt'],
+  ['Khánh Hòa', 'Tháp Bà Ponagar', 'Tháp Trầm Hương'],
+  ['Đắk Nông', 'Thác Dray Sap', "Tượng đài N'Trang Lơng"],
+  ['Đắk Lắk', 'Bảo tàng Thế giới Cà phê', 'Tượng đài Ngã Sáu Ban Mê'],
+  ['Phú Yên', 'Tháp Nghinh Phong', 'Nhà thờ Mằng Lăng'],
+  ['Gia Lai', 'Chùa Minh Thành', 'Tháp Đức Long'],
+  ['Bình Định', 'Tháp Đôi', 'Tượng Phật chùa Ông Núi'],
+  ['Kon Tum', 'Nhà thờ gỗ Kon Tum', 'Nhà rông Kon Klor'],
+  ['Quảng Ngãi', 'Cổng Tò Vò', 'Chùa Minh Đức'],
+  ['Quảng Nam', 'Chùa Cầu', 'Thánh địa Mỹ Sơn'],
+  ['Đà Nẵng', 'Cầu Rồng', 'Cầu Vàng'],
+  ['Thừa Thiên Huế', 'Ngọ Môn', 'Chùa Thiên Mụ'],
+  ['Quảng Trị', 'Cột cờ Hiền Lương', 'Nhà thờ La Vang'],
+  ['Quảng Bình', 'Quảng Bình Quan', 'Tháp chuông Tam Tòa'],
+  ['Hà Tĩnh', 'Tháp chuông Đồng Lộc', 'Chùa Hương Tích'],
+  ['Nghệ An', 'Nhà Bác ở làng Sen', 'Đền vua Quang Trung'],
+  ['Thanh Hóa', 'Thành nhà Hồ', 'Cầu Hàm Rồng'],
+  ['Ninh Bình', 'Bảo tháp Bái Đính', 'Nhà thờ đá Phát Diệm'],
+  ['Nam Định', 'Tháp Phổ Minh', 'Nhà thờ đổ Hải Lý'],
+  ['Hà Nam', 'Chùa Tam Chúc', 'Nhà Bá Kiến'],
+  ['Thái Bình', 'Gác chuông chùa Keo', 'Nhà thờ chính tòa Thái Bình'],
+  ['Hưng Yên', 'Chùa Chuông', 'Văn miếu Xích Đằng'],
+  ['Hải Dương', 'Đền Kiếp Bạc', 'Chùa Côn Sơn'],
+  ['Hải Phòng', 'Nhà hát lớn Hải Phòng', 'Cầu Hoàng Văn Thụ'],
+  ['Quảng Ninh', 'Hòn Trống Mái', 'Chùa Đồng Yên Tử'],
+  ['Hà Nội', 'Tháp Rùa', 'Khuê Văn Các'],
+  ['Bắc Ninh', 'Thủy đình đền Đô', 'Tháp Hòa Phong chùa Dâu'],
+  ['Bắc Giang', 'Chùa Vĩnh Nghiêm', 'Cổng làng Thổ Hà'],
+  ['Vĩnh Phúc', 'Nhà thờ đá Tam Đảo', 'Tháp Bình Sơn'],
+  ['Phú Thọ', 'Cổng đền Hùng', 'Lăng Hùng Vương'],
+  ['Hòa Bình', 'Thủy điện Hòa Bình', 'Tượng đài Bác Hồ trên đồi Ông Tượng'],
+  ['Thái Nguyên', 'Bảo tàng Văn hóa các dân tộc', 'Đồi chè Tân Cương'],
+  ['Tuyên Quang', 'Cây đa Tân Trào', 'Đình Tân Trào'],
+  ['Yên Bái', 'Ruộng bậc thang Mù Cang Chải', 'Hồ Thác Bà'],
+  ['Bắc Kạn', 'Hồ Ba Bể', 'Đền An Mạ'],
+  ['Lạng Sơn', 'Cửa khẩu Hữu Nghị', 'Nàng Tô Thị'],
+  ['Cao Bằng', 'Thác Bản Giốc', 'Chùa Phật tích Trúc Lâm Bản Giốc'],
+  ['Sơn La', 'Nhà tù Sơn La', 'Cầu kính Bạch Long'],
+  ['Điện Biên', 'Tượng đài Chiến thắng Điện Biên Phủ', 'Bảo tàng Chiến thắng Điện Biên Phủ'],
+  ['Lai Châu', 'Cầu kính Rồng Mây', 'Quảng trường nhân dân Lai Châu'],
+  ['Lào Cai', 'Nhà thờ đá Sa Pa', 'Dinh Hoàng A Tưởng'],
+  ['Hà Giang', 'Dinh thự họ Vương', 'Cột cờ Lũng Cú'],
+]
+export interface Sight { name: string, at: string }
+export const SIGHTS: Sight[] = PROVINCES.flatMap(([at, ...names]) => names.map(name => ({ name, at })))
+
+/** Metres from one mark to the next. */
+export const MARK = 50
+/** The marks a climb has passed: how many, the height of the last and the next, and how many sights are open. */
+export function marksAt(up: number): { n: number, mark: number, next: number, left: number, open: number } {
+  const n = Math.floor((up + 1e-6) / MARK), next = (n + 1) * MARK
+  return { n, mark: n * MARK, next, left: next - up, open: Math.min(n, SIGHTS.length) }
+}
