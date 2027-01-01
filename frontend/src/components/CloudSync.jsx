@@ -58,7 +58,7 @@ function CodeSignIn({ close }) {
     <div style={{ height: 12 }} /><Button variant="primary" disabled={busy || !code.trim()} onClick={go}>{tl('Sign in')}</Button>
   </>
 }
-const codeSignIn = () => useUI.getState().openSheet(close => <CodeSignIn close={close} />)
+export const codeSignIn = () => useUI.getState().openSheet(close => <CodeSignIn close={close} />)
 
 /** Also what "Sign in" does once the server has ended this device's session. */
 export async function cloudSignIn() {
@@ -87,6 +87,17 @@ function TurnOn({ close }) {
     <div style={{ height: 12 }} /><Button variant="primary" disabled={busy || !name.trim()} onClick={go}>{tl('Turn on sync')}</Button>
   </>
 }
+
+export const turnOnSync = () => useUI.getState().openSheet(close => <TurnOn close={close} />)
+
+/** Sync is already on elsewhere: the passkey, or the code where that passkey cannot reach. */
+export const otherDevice = () => useUI.getState().openSheet(close => <>
+  <h3>{tl('Already on, on my other device')}</h3>
+  <div className="sect-b">
+    <Row icon="fingerprint" iconTint="var(--blue)" title={tl('Sign in with {0}', bio())} accessory="chevron" onClick={() => { close(); cloudSignIn() }} />
+    <Row icon="key" iconTint="var(--orange)" title={tl('Enter a sync code')} subtitle={tl('When {0} does not work on this device.', bio())} accessory="chevron" onClick={() => { close(); codeSignIn() }} />
+  </div>
+</>)
 
 function CodeSheet() {
   const [st, setSt] = useState(null)
@@ -140,7 +151,7 @@ export default function CloudSync() {
   const open = Sheet => useUI.getState().openSheet(close => <Sheet close={close} />)
   if (!user) return <Section title={tl('Sync between devices')} footer={tl('Off by default. Turned on, your phone and computer share one training log, and a copy is kept every Tuesday and Friday.')}>
     {webauthnOK() && <>
-      <Row icon="cloud" iconTint="var(--acc)" title={tl('Turn on sync')} subtitle={tl('First device: make an account with {0}.', bio())} accessory="chevron" onClick={() => open(TurnOn)} />
+      <Row icon="cloud" iconTint="var(--acc)" title={tl('Turn on sync')} subtitle={tl('First device: make an account with {0}.', bio())} accessory="chevron" onClick={turnOnSync} />
       <Row icon="fingerprint" iconTint="var(--blue)" title={tl('I already have an account')} subtitle={tl('Second device: sign in with {0}.', bio())} accessory="chevron" onClick={cloudSignIn} />
     </>}
     <Row icon="key" iconTint="var(--orange)" title={tl('Enter a sync code')} subtitle={tl('When {0} does not work on this device.', bio())} accessory="chevron" onClick={codeSignIn} />

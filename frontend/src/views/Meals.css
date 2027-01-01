@@ -1,16 +1,27 @@
 /* Something lean to eat or drink out (views/Meals.jsx). */
 .meal-chips{margin-bottom:14px}
-.reel{--tile:128px;position:relative;overflow:hidden;margin:0 -16px 12px;padding:4px 0}
-.reel::after{content:'';position:absolute;inset:0;left:calc(50% - var(--tile) / 2);width:var(--tile);border:3px solid var(--acc);border-radius:16px;pointer-events:none}
-.reel-strip{display:flex;margin-left:calc(50% - var(--tile) / 2);transform:translateX(calc(var(--land) * var(--tile) * -1))}
-.reel-strip.run{animation:reel 1.3s cubic-bezier(.12,.75,.2,1) both}
-@keyframes reel{from{transform:translateX(0)}}
-.reel-tile{flex:none;width:var(--tile);height:154px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:var(--fs-footnote);line-height:1.25}
+.reel{--tile:128px;position:relative;overflow:hidden;margin:0 -16px 12px;padding:4px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.reel::after{content:'';position:absolute;inset:0;left:calc(50% - var(--tile) / 2);width:var(--tile);border:3px solid var(--acc);border-radius:16px;pointer-events:none;transition:opacity .2s}
+/* While it runs: a line with an arrowhead at either end, in place of the frame. */
+.reel::before{content:'';position:absolute;z-index:1;top:0;bottom:0;left:calc(50% - 7px);width:14px;background:var(--acc);clip-path:polygon(0 0,100% 0,8.5px 10px,8.5px calc(100% - 10px),100% 100%,0 100%,5.5px calc(100% - 10px),5.5px 10px);pointer-events:none;opacity:0;transition:opacity .2s}
+.reel.on::after{opacity:0}
+.reel.on::before{opacity:1}
+.reel-strip{display:flex;will-change:transform;margin-left:calc(50% - var(--tile) / 2);transform:translateX(calc(var(--land) * var(--tile) * -1))}
+/* Fast, then slower and slower; it stops somewhere on the answer and slides to its middle. */
+.reel-strip.run0{animation:reel0 5s both}
+.reel-strip.run1{animation:reel1 5s both}
+@keyframes reel0{from{transform:translateX(calc(var(--from) * var(--tile) * -1));animation-timing-function:cubic-bezier(.2,.55,.35,1)}90%,93%{transform:translateX(calc((var(--land) + var(--off)) * var(--tile) * -1));animation-timing-function:ease-in-out}}
+@keyframes reel1{from{transform:translateX(calc(var(--from) * var(--tile) * -1));animation-timing-function:cubic-bezier(.2,.55,.35,1)}90%,93%{transform:translateX(calc((var(--land) + var(--off)) * var(--tile) * -1));animation-timing-function:ease-in-out}}
+.reel-tile.hit .dish-art{animation:reel-hit .45s ease-out}
+@keyframes reel-hit{40%{transform:scale(1.16)}}
+.reel-tile{flex:none;width:calc(var(--tile) - 10px);height:154px;margin:0 5px;padding:8px 4px 4px;border-radius:12px;border-bottom:4px solid var(--label-3);background:var(--surface-2);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:var(--fs-footnote);line-height:1.25}
+.reel-tile.lean{border-bottom-color:var(--acc)}
 .reel-tile span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .dish-art{flex:none}
-.meal-result{transition:opacity .2s}
-.meal.spin .meal-result{opacity:0;visibility:hidden}
-.meal-result>.btn{margin:2px 0 8px -10px}
+.meal-result{min-height:192px;transition:opacity .2s}
+.meal.spin .meal-result{opacity:.25}
+.meal-links{display:flex;flex-wrap:wrap;justify-content:space-between;margin:2px -10px 8px}
+.meal-find{width:100%;margin-top:12px}
 .card .meal-name{margin:0 0 4px;font-size:var(--fs-title3);font-weight:700;line-height:1.3;color:var(--label)}
 .meal-facts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:var(--fs-subhead)}
 .meal-say{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:var(--fs-body);line-height:1.4}

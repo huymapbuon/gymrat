@@ -1,10 +1,10 @@
-// One lean Vietnamese dish or drink to get out, and what to say to the cook (lib/meals.ts).
+// One lean dish or drink to get out in Vietnam, and what to say to the cook (lib/meals.ts).
 // Home → What to eat out? This fork only.
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useUI } from '../store/useUI.js'
 import { PARTS, TRAPS } from '../lib/meals-data.ts'
-import { asOrdered, dishTier, dishesIn, isUnsure, kcalText, pickDish, spread } from '../lib/meals.ts'
+import { asOrdered, dishTier, dishesIn, inFilter, isUnsure, kcalText, mapsUrl, pickDish, spread } from '../lib/meals.ts'
 import { t } from '../lib/i18n.js'
 import { tl } from '../lib/local-build.js'
 import Icon from '../components/Icon.jsx'
@@ -12,9 +12,10 @@ import DishArt from '../components/DishArt.jsx'
 import { Button } from '../components/ui.jsx'
 import './Meals.css'
 
-const FILTERS = [['food', 'All food'], ['drink', 'Drinks'], ['soup', 'Noodle soup, porridge'], ['rice', 'Rice, noodles, rolls'], ['protein', 'Grilled, steamed'], ['light', 'Light bites']]
-const SPIN_MS = 1300   // Meals.css .reel-strip.run
-const LAND = 14        // where on the strip the answer sits
+const FILTERS = [['food', 'All food'], ['drink', 'Drinks'], ['vn', 'Vietnamese'], ['th', 'Thai'], ['jp', 'Japanese'], ['in', 'Indian'], ['west', 'Western'], ['soup', 'Noodle soup, porridge'], ['rice', 'Rice, noodles, rolls'], ['protein', 'Grilled, steamed'], ['light', 'Light bites']]
+const SPIN_MS = 5000   // Meals.css .reel-strip.run0
+const FROM = 2         // where on the strip the dish shown until now sits, with what stood on either side
+const LAND = 34        // where the answer sits
 const still = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion')
 
 const isDrink = d => d.group === 'drink'
@@ -29,7 +30,10 @@ function Facts({ dish }) {
 
 const Say = ({ dish }) => <div className="meal-say"><div className="small muted">{tl(isDrink(dish) ? 'How to order' : 'Tell the cook')}</div>“{dish.order}”</div>
 
-const Disclaimer = () => <p className="small muted">{tl('Mostly from the dish table of Vietnam’s National Institute of Nutrition, the rest estimated. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.')}</p>
+const FindPlace = ({ dish, label = 'Places nearby', className }) => !isDrink(dish) && <a className={'btn ' + className} href={mapsUrl(dish)}
+  target="_blank" rel="noopener noreferrer"><Icon name="mapPin" /><span>{tl(label)}</span></a>
+
+const Disclaimer = () => <p className="small muted">{tl('Vietnamese dishes mostly from the table of Vietnam’s National Institute of Nutrition, the others worked out from US Department of Agriculture figures. Every place cooks differently. With kidney disease, diabetes or gout, ask your doctor first.')}</p>
 
 function DishSheet({ dish, close }) {
   const after = asOrdered(dish)
@@ -41,6 +45,7 @@ function DishSheet({ dish, close }) {
     <h3>{dish.name}</h3>
     <Facts dish={dish} />
     <Say dish={dish} />
+    <FindPlace dish={dish} className="plain meal-find" />
     {!isDrink(dish) && <table className="meal-table">
       <thead><tr><td /><th scope="col">{tl('Usual serving')}</th>{changed && <th scope="col">{tl('Ordered this way')}</th>}</tr></thead>
       <tbody>{row('kcal', 0)}{row(tl('Protein'), 1)}{row(tl('Fat'), 2)}{row(tl('Carbs'), 3)}</tbody>
@@ -57,10 +62,13 @@ function DishSheet({ dish, close }) {
 }
 const openDish = dish => useUI.getState().openSheet(close => <DishSheet dish={dish} close={close} />)
 
-function Reel({ strip, run }) {
-  return <div className="reel" aria-hidden="true">
-    <div key={run} className={'reel-strip' + (run ? ' run' : '')} style={{ '--land': LAND }}>
-      {strip.map((d, i) => <div key={i} className="reel-tile"><DishArt art={d.art} tint={d.tint} /><span>{d.name}</span></div>)}
+// The tiles around the last answer open the next strip and keep their keys, so a spin leaves from what
+// is on screen. Two names for one animation: another name is what starts it again.
+function Reel({ strip, spins, off, spinning }) {
+  return <div className={'reel' + (spinning ? ' on' : '')} aria-hidden="true">
+    <div className={'reel-strip' + (spinning ? ' run' + spins % 2 : '')} style={{ '--from': FROM, '--land': LAND, '--off': off }}>
+      {strip.map((d, i) => <div key={spins * (LAND - FROM) + i} className={'reel-tile ' + dishTier(d) + (spins && !spinning && i === LAND ? ' hit' : '')}>
+        <DishArt art={d.art} tint={d.tint} /><span>{d.name}</span></div>)}
     </div>
   </div>
 }
@@ -70,45 +78,49 @@ export default function Meals() {
   const seen = useRef([])
   const timer = useRef(0)
   const [filter, setFilter] = useState('food')
-  const draw = f => {
+  const draw = (f, last) => {
     const dish = pickDish(f, seen.current)
     seen.current = [...seen.current, dish.id].slice(-100)
-    return { dish, strip: Array.from({ length: LAND + 3 }, (_, i) => (i === LAND ? dish : pickDish(f, [dish.id]))) }
+    const strip = last ? last.strip.slice(LAND - FROM) : []
+    while (strip.length < LAND + 3) strip.push(strip.length === LAND ? dish : pickDish(f, [...strip.map(d => d.id), dish.id]))
+    // off: how far from the middle of its tile the reel first stops, before it slides over
+    return { dish, strip, before: last?.dish, spins: last ? last.spins + 1 : 0, off: Math.random() * .7 - .35 }
   }
-  const [{ dish, strip }, setDrawn] = useState(() => draw('food'))
-  const [run, setRun] = useState(0)          // how many spins so far; 0 shows the first dish at rest
+  const [drawn, setDrawn] = useState(() => draw('food'))
   const [spinning, setSpinning] = useState(false)
+  const dish = spinning ? drawn.before : drawn.dish   // the answer stays secret until the reel stops
   useEffect(() => () => clearTimeout(timer.current), [])
 
   const suggest = f => {
-    setDrawn(draw(f))
+    setDrawn(draw(f, drawn))
     clearTimeout(timer.current)
     if (still()) return
-    setRun(n => n + 1)
     setSpinning(true)
     timer.current = setTimeout(() => setSpinning(false), SPIN_MS)
   }
+  const skip = () => { clearTimeout(timer.current); setSpinning(false) }
   const choose = f => { if (f !== filter) { setFilter(f); suggest(f) } }
 
   const list = dishesIn(filter)
-  const traps = TRAPS.filter(d => (filter === 'food' ? !isDrink(d) : d.group === filter))
+  const traps = TRAPS.filter(d => inFilter(d, filter))
 
   return <div className="narrow">
     <div className="hdr"><button className="iconbtn" data-back="/home" onClick={() => nav('/home')} aria-label={t('Home')}><Icon name="chevronLeft" /></button>
-      <div style={{ flex: 1, marginInlineStart: 12 }}><h1>{tl('What to eat out?')}</h1><div className="sub">{tl('Lean Vietnamese food and drinks')}</div></div></div>
+      <div style={{ flex: 1, marginInlineStart: 12 }}><h1>{tl('What to eat out?')}</h1><div className="sub">{tl('Lean food and drinks around Vietnam')}</div></div></div>
 
     <div className="chips meal-chips">{FILTERS.map(([id, name]) => <button key={id} type="button" className={'chip nocap' + (filter === id ? ' on' : '')}
       aria-pressed={filter === id} onClick={() => choose(id)}>{tl(name)}</button>)}</div>
 
     <section className={'card meal' + (spinning ? ' spin' : '')} aria-labelledby="meal-now" aria-busy={spinning}>
-      <Reel strip={strip} run={run} />
-      <div className="meal-result" aria-live="polite">
+      <Reel strip={drawn.strip} spins={drawn.spins} off={drawn.off} spinning={spinning} />
+      <div className="meal-result" aria-live="polite" inert={spinning}>
         <h2 id="meal-now" className="meal-name">{dish.name}</h2>
         <Facts dish={dish} />
         <Say dish={dish} />
-        <Button size="sm" variant="ghost" trailingIcon="chevronRight" onClick={() => openDish(dish)}>{tl('What this changes')}</Button>
+        <div className="meal-links"><Button size="sm" variant="ghost" trailingIcon="chevronRight" onClick={() => openDish(dish)}>{tl('What this changes')}</Button>
+          <FindPlace dish={dish} label="Find a place" className="ghost sm" /></div>
       </div>
-      <Button variant="primary" icon="shuffle" disabled={spinning} onClick={() => suggest(filter)}>{tl('Suggest another')}</Button>
+      <Button variant="primary" icon={spinning ? undefined : 'shuffle'} onClick={() => (spinning ? skip() : suggest(filter))}>{tl(spinning ? 'Skip to the dish' : 'Suggest another')}</Button>
     </section>
 
     {traps.length > 0 && <details className="card meal-more">
