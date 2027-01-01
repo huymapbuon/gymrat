@@ -8,8 +8,10 @@ import { distUnitOf, toDist } from '../lib/distance.js'
 import { MARK, SIGHTS, marksAt } from '../lib/sights.ts'
 import { LANDMARKS, PLACES, headTo, tripAt, walkTier, walkTotals } from '../lib/walk-club.ts'
 import { beenNames, climbLines, climbPicture, fmtHeight, fmtKm, markLine, tripTitle } from '../lib/walk-words.js'
+import { TIERS, tierName } from '../lib/gym-rank.ts'
 import { tl } from '../lib/local-build.js'
 import RankMedal from './RankMedal.jsx'
+import MedalSection from './MedalSection.jsx'
 import ClimbPicture, { ClimbArt } from './ClimbArt.jsx'
 import ParkMap from './ParkMap.jsx'
 import PlaceScene, { Road } from './PlaceScene.jsx'
@@ -26,16 +28,16 @@ function medalsOf(S, w) {
 
 export default function WalkMedals({ S }) {
   const w = walkTotals(S), trip = tripAt(S, w.km)
-  return <>
-    <h3 className="medal-h">{tl('Walking')}</h3>
+  const cell = m => <button key={m.what} type="button" className="medal-cell" onClick={() => useUI.getState().openSheet(close => <WalkSheet what={m.what} close={close} />)}>
+    <RankMedal tier={m.tier} kit={m.kit} art={m.art} load={m.load} locked={!w[m.what]} size={108} /><span className="medal-name">{m.name}</span>{w[m.what] > 0 && <span className="small muted">{tierName(m.tier)}<b className="medal-rung">{TIERS.indexOf(m.tier) + 1}/{TIERS.length}</b></span>}</button>
+  const medals = medalsOf(S, w)
+  return <MedalSection title={tl('Walking')} got={medals.filter(m => w[m.what] > 0).map(cell)} locked={medals.filter(m => !w[m.what]).map(cell)}>
     <button type="button" className="trip" onClick={() => useUI.getState().openSheet(close => <PlaceSheet close={close} />)}>
       {trip.to.scene ? <Road scene={trip.to.scene} done={trip.gone / trip.to.km} /> : <><ParkMap className="park" id={trip.to.id} done={trip.gone / trip.to.km} /><span className="osm">© OpenStreetMap</span></>}
       <span><b>{tripTitle(trip.to)}</b><b>{fmtNum(Math.round(toDist(trip.gone, distUnitOf(S)) * 10) / 10)} / {fmtKm(S, trip.to.km)}</b></span>
       <span className="small muted"><span>{tl('{0} to go', fmtKm(S, trip.left))}{w.n > 0 && ' · ' + tl('about {0} more walks', fmtNum(Math.ceil(trip.left / (w.km / w.n))))}</span><span>{tl('Change')}</span></span>
     </button>
-    {w.min > 0 && <div className="medal-grid">{medalsOf(S, w).map(m => <button key={m.what} type="button" className="medal-cell" onClick={() => useUI.getState().openSheet(close => <WalkSheet what={m.what} close={close} />)}>
-      <RankMedal tier={m.tier} kit={m.kit} art={m.art} load={m.load} locked={!m.load} size={108} /><span className="medal-name">{m.name}</span></button>)}</div>}
-  </>
+  </MedalSection>
 }
 
 const GROUPS = [['city', 'Cities'], ['fun', 'Theme parks'], ['park', 'Parks']]

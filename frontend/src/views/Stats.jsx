@@ -35,8 +35,7 @@ import { muscleTargetsSheet } from '../components/WeeklySets.jsx'
 import { TARGET_MUSCLES, targetOf, statusOf } from '../lib/muscle-targets.js'
 import { BarRow, StackBar, ChartLegend } from '../components/StatBars.jsx'
 import { StrengthLevelsCard } from '../components/StrengthLevel.jsx'
-import { GymRankCard } from '../components/GymRank.jsx'
-import { LifterCard } from '../components/LifterSheet.jsx'
+import HallOfFame from '../components/HallOfFame.jsx'
 import { LOCAL, tl } from '../lib/local-build.js'
 import { strengthLevels } from '../lib/strength-level.js'
 import BodyMap, { BodyMapLegend } from '../components/BodyMap.jsx'
@@ -642,8 +641,8 @@ export default function Stats() {
   // Settings → Modules (lib/modules.js): a module switched off takes its parts of Stats with it.
   const on = id => isOn(S, id)
   // The lifter and the medals: a tab of their own, not one more card under Lifts.
-  const lifterTab = LOCAL && on('strength') ? { value: 'lifter', label: tl('Lifter') } : null
-  const [lifterOpen, setLifterOpen] = useState(() => sectionOfHash() === 'lifter')
+  const trophiesTab = LOCAL && on('strength') ? { value: 'trophies', label: tl('Trophies') } : null
+  const [trophiesOpen, setTrophiesOpen] = useState(() => sectionOfHash() === 'trophies')   // 'tap': opened just now, so with its entrance
   const effortOn = on('effort'), bodyOn = on('body'), motivationOn = on('motivation')
 
   const bwPts = S.bodyweight.filter(b => range === 0 || weighInAt(b) > now - range * 86400000)
@@ -1146,10 +1145,10 @@ export default function Stats() {
     </section>,
   }
 
-  const showLifter = lifterTab && lifterOpen
-  const openLifter = () => { setSectionHash('lifter'); setLifterOpen(true); window.scrollTo?.(0, 0) }
+  const showTrophies = trophiesTab && trophiesOpen
+  const openTrophies = () => { setSectionHash('trophies'); setTrophiesOpen('tap'); window.scrollTo?.(0, 0) }
   // Back to the scroll: the index mounts again and jumps to the part the address names.
-  const leaveLifter = v => { setSectionHash(v === sections[0].value ? '' : v); setLifterOpen(false); window.scrollTo?.(0, 0) }
+  const leaveTrophies = v => { setSectionHash(v === sections[0].value ? '' : v); setTrophiesOpen(false); window.scrollTo?.(0, 0) }
 
   return <>
     <div className="hdr"><SeasonDeco spot="stats-hdr" /><div><h1>{t('Stats')}</h1><div className="sub">{t('Progress & history')}</div></div>
@@ -1161,14 +1160,13 @@ export default function Stats() {
     {/* The page in four parts (redesign 1.4.5, P5), each with its own heading, and a sticky index
         that jumps to them and follows the scroll. It is still one page: every card is where a
         scroll finds it. /stats?section=lifts (and body, effort) opens on that part. */}
-    {showLifter ? <>
+    {showTrophies ? <>
       <nav className="stats-index" aria-label={t('Stats')}>
-        <Segmented className="stats-index-seg" value="lifter" onChange={v => { if (v !== 'lifter') leaveLifter(v) }} options={[...sections, lifterTab]} />
+        <Segmented className="stats-index-seg" value="trophies" onChange={v => { if (v !== 'trophies') leaveTrophies(v) }} options={[...sections, trophiesTab]} />
       </nav>
-      <LifterCard S={S} />
-      <GymRankCard S={S} />
+      <HallOfFame S={S} grand={trophiesOpen === 'tap'} />
     </> : <>
-    {(sections.length > 0 || lifterTab) && <StatsIndex sections={sections} aside={lifterTab} onAside={openLifter} />}
+    {(sections.length > 0 || trophiesTab) && <StatsIndex sections={sections} aside={trophiesTab} onAside={openTrophies} />}
 
     {sections.map(x => parts[x.value])}
     {/* A part left out still has its cards report that they draw nothing, so Customize can say so.
