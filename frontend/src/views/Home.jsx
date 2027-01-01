@@ -41,6 +41,7 @@ import { FastingLine } from '../components/SisterApps.jsx'
 import { ChallengesCard } from '../components/Challenges.jsx'
 import { MeasurementsCard } from '../components/MeasurementsCard.jsx'
 import { isOn } from '../lib/modules.js'
+import { BagCard } from '../components/MysteryBag.jsx'
 import { LOCAL, tl } from '../lib/local-build.js'
 import HundredCard from '../components/HundredCard.jsx'
 import { BodyCard } from '../components/BodyNumbers.jsx'
@@ -263,6 +264,7 @@ export default function Home() {
       <SeasonDeco spot="home-hero" />
     </div>
 
+    {LOCAL && <BagCard S={S} />}
     {LOCAL && <HundredCard S={S} />}
 
     {/* What a day burns (components/BodyNumbers.jsx), then lean food and drinks out (views/Meals.jsx): this fork only. */}

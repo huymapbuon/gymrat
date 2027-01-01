@@ -7,17 +7,20 @@ import { bodyweightAt } from './bodyweight.js'
 import { ageOf, sexOf } from './strength-level.js'
 import { emptyMeasurement } from './measurements.js'
 import { todayISO } from './format.ts'
+import { itemOf, type Slot } from './wardrobe.ts'
 
 export const HAIRS = ['spiky', 'quiff', 'twoblock', 'undercut', 'buzz', 'bald', 'curly', 'sidepart', 'mullet', 'dreads', 'cap', 'beanie', 'manbun', 'ponytail', 'long', 'wavy', 'bob', 'bun', 'lowbun', 'braid', 'pigtails', 'pixie', 'twobuns', 'afro'] as const
 export const FACES = ['smile', 'calm', 'happy', 'focus'] as const
 export const BEARDS = ['none', 'stubble', 'goatee', 'full'] as const
 export const TOPS = ['tank', 'vest', 'stringer', 'tee', 'blacktee', 'striped', 'hoodie', 'bare'] as const
 export const BOTTOMS = ['shorts', 'whiteshorts', 'joggers', 'blackjoggers', 'leggings'] as const
+export const SHOES = ['classic'] as const
 export const EXTRAS = ['none', 'headband', 'glasses', 'headphones', 'towel', 'belt'] as const
 
 export interface Look {
   body: 'male' | 'female', hair: typeof HAIRS[number], face: typeof FACES[number], beard: typeof BEARDS[number]
-  top: typeof TOPS[number], bottom: typeof BOTTOMS[number], extra: typeof EXTRAS[number]
+  /** One of the lists above, or the id of an item from a bag (lib/wardrobe.ts). */
+  top: string, bottom: string, shoes: string, extra: string
 }
 interface Profile { lifter?: Partial<Look> | null, sex?: string, body?: string, heightCm?: unknown, unit?: string, bodyweight?: unknown[], measurements?: Record<string, unknown>[] }
 
@@ -25,11 +28,11 @@ const pick = <T>(list: readonly T[], v: unknown, fallback: T): T => (list.includ
 
 /** The picked look, with anything missing or unknown (an older backup, a typo) replaced. */
 export function lookOf(S: Profile): Look {
-  const l = S.lifter || {}
-  const body = pick(['male', 'female'] as const, l.body, (sexOf(S) || S.body) === 'female' ? 'female' : 'male')
+  const l = S.lifter || {}, body = pick(['male', 'female'] as const, l.body, (sexOf(S) || S.body) === 'female' ? 'female' : 'male')
+  const wear = (slot: Slot, free: readonly string[], fallback: string) => (itemOf(l[slot], body)?.slot === slot ? l[slot]! : pick(free, l[slot], fallback))
   return {
     body, hair: pick(HAIRS, l.hair, body === 'female' ? 'ponytail' : 'spiky'), face: pick(FACES, l.face, 'smile'), beard: pick(BEARDS, l.beard, 'none'),
-    top: pick(TOPS, l.top, 'tank'), bottom: pick(BOTTOMS, l.bottom, body === 'female' ? 'leggings' : 'shorts'), extra: pick(EXTRAS, l.extra, 'none'),
+    top: wear('top', TOPS, 'tank'), bottom: wear('bottom', BOTTOMS, body === 'female' ? 'leggings' : 'shorts'), shoes: wear('shoes', SHOES, 'classic'), extra: wear('extra', EXTRAS, 'none'),
   }
 }
 

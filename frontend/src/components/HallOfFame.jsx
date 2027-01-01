@@ -16,12 +16,13 @@ import { GymRankCard, shortName } from './GymRank.jsx'
 import Lifter from './Lifter.jsx'
 import { LifterCard } from './LifterSheet.jsx'
 import RankMedal, { LOOK } from './RankMedal.jsx'
+import { WardrobeCard } from './Wardrobe.jsx'
 import './HallOfFame.css'
 
-const still = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion')
+export const still = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion')
 const FIRST = 350, CLUE = 620, SPIN = 700, HOLD = 2200   // ms: the dark before the first clue, a clue, the card's spin, its time in the light
 const BEAMS = [[-42, -6, 26], [42, 6, -26], [-16, 20, -12], [16, -20, 12]]
-const dust = (n, size, slow) => Array.from({ length: n }, (_, i) => <i key={i} className="hof-dust" style={{ '--x': (i * 61 + 7) % 100 + '%', '--s': size + i % 3 * size / 2 + 'px', '--t': slow + i % 4 * 0.5 + 's', '--d': -(i * 0.7) + 's' }} />)
+export const dust = (n, size, slow) => Array.from({ length: n }, (_, i) => <i key={i} className="hof-dust" style={{ '--x': (i * 61 + 7) % 100 + '%', '--s': size + i % 3 * size / 2 + 'px', '--t': slow + i % 4 * 0.5 + 's', '--d': -(i * 0.7) + 's' }} />)
 
 function Entrance({ S, onDone }) {
   const [{ r, n, look, shape }] = useState(() => { const r = gymRanks(S); return { r, n: trophiesOf(S), look: lookOf(S), shape: shapeOf(S) } })
@@ -76,6 +77,7 @@ export default function HallOfFame({ S, grand }) {
   return <>
     {open && <Entrance S={S} onDone={() => setOpen(false)} />}
     <LifterCard S={S} />
+    <WardrobeCard S={S} />
     <GymRankCard S={S} />
   </>
 }
