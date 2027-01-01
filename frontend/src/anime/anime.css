@@ -1,20 +1,21 @@
 /* The gymrat look: 2D anime. Ink outlines, flat colour with a hard shadow under it, halftone dots on
    the page, a poster face for titles and a rounded one for the rest. All of it hangs off
    [data-look="anime"], which main.jsx sets in this fork's build only, so index.css stays upstream's.
-   Fonts: Dela Gothic One and M PLUS Rounded 1c, SIL Open Font License 1.1, Latin and Vietnamese. */
-@font-face{font-family:'Dela Gothic One';src:url(./dela-gothic-one-vietnamese-400-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;
+   Fonts: Be Vietnam Pro for titles, Nunito for the rest, SIL Open Font License 1.1. Both draw the
+   stacked Vietnamese marks clear of the letter, and Nunito's digits are all one width (the timers). */
+@font-face{font-family:'Be Vietnam Pro';src:url(./be-vietnam-pro-vietnamese-900-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;
   unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
-@font-face{font-family:'Dela Gothic One';src:url(./dela-gothic-one-latin-400-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
-@font-face{font-family:'M PLUS Rounded 1c';src:url(./m-plus-rounded-1c-vietnamese-500-normal.woff2) format('woff2');font-weight:100 500;font-display:swap;
+@font-face{font-family:'Be Vietnam Pro';src:url(./be-vietnam-pro-latin-900-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:'Nunito';src:url(./nunito-vietnamese-600-normal.woff2) format('woff2');font-weight:100 500;font-display:swap;
   unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
-@font-face{font-family:'M PLUS Rounded 1c';src:url(./m-plus-rounded-1c-latin-500-normal.woff2) format('woff2');font-weight:100 500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
-@font-face{font-family:'M PLUS Rounded 1c';src:url(./m-plus-rounded-1c-vietnamese-800-normal.woff2) format('woff2');font-weight:600 900;font-display:swap;
+@font-face{font-family:'Nunito';src:url(./nunito-latin-600-normal.woff2) format('woff2');font-weight:100 500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:'Nunito';src:url(./nunito-vietnamese-800-normal.woff2) format('woff2');font-weight:600 900;font-display:swap;
   unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
-@font-face{font-family:'M PLUS Rounded 1c';src:url(./m-plus-rounded-1c-latin-800-normal.woff2) format('woff2');font-weight:600 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:'Nunito';src:url(./nunito-latin-800-normal.woff2) format('woff2');font-weight:600 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
 
 :root[data-look="anime"]{
-  --f-display:'Dela Gothic One','M PLUS Rounded 1c',system-ui,sans-serif;
-  --f-text:'M PLUS Rounded 1c',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;
+  --f-display:'Be Vietnam Pro','Nunito',system-ui,sans-serif;
+  --f-text:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;
   /* night training: indigo, not black, so the ink still reads as an outline */
   --bg:#15102b; --bg-el:#1d1640; --surface:#271e52; --surface-2:#352a6b; --surface-3:#4a3d8c;
   --surface-raised:#352a6b;
@@ -28,7 +29,7 @@
   --bg:#d9eeff; --bg-el:#f3faff; --surface:#ffffff; --surface-2:#e4f1fc; --surface-3:#c6dff3;
   --surface-raised:#ffffff;
   --ink:#1d1440; --dot:rgba(40,120,220,.13);
-  --label:#1d1440; --label-2:rgba(29,20,64,.78); --label-3:rgba(29,20,64,.45);
+  --label:#1d1440; --label-2:rgba(29,20,64,.78); --label-dim:var(--label-2); --label-3:rgba(29,20,64,.45);
   --sep:rgba(29,20,64,.22); --sep-op:rgba(29,20,64,.18);
 }
 
@@ -83,3 +84,33 @@
 .ai-soon{display:flex;align-items:center;gap:14px;margin-top:20px}
 .ai-soon img{flex:none;width:104px}
 .ai-soon b,.ai-soon span{display:block}
+
+/* First open (components/Welcome.jsx): the logo as a poster, torn off on a slant */
+.hello{max-width:440px;margin:0 auto;text-align:center}
+.hello-art{margin:calc(-1*(var(--sat) + var(--conn) + 8px)) calc(-1*var(--pad)) 14px;filter:drop-shadow(0 5px 0 var(--ink))}
+.hello-art img{display:block;width:100%;height:min(37vh,340px);object-fit:contain;object-position:50% 100%;background:#e5192f;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.hello h1{font-size:min(1.6rem,6.1vw);margin:0 0 14px;text-wrap:balance}
+.hello .card{margin-top:22px;padding-bottom:12px}
+.hello .card h2{margin:0 0 10px}
+.hello .ai-steps{margin:0 0 14px}
+.hello p{margin:4px 0 0;line-height:1.45}
+/* Your numbers (components/BodyNumbers.jsx): the lifter fills out as they are typed */
+.body-top{display:flex;align-items:flex-end;gap:4px;margin-bottom:14px;padding:8px 12px 0 2px;overflow:hidden;border:3px solid #160d2b;border-radius:16px;color:#fff1dc;background:#e5192f}
+.body-top .lifter{flex:none;width:auto;height:min(26vh,210px,52vw)}
+.body-now{flex:1;align-self:center;display:flex;flex-direction:column;gap:2px;text-align:start;font-weight:800}
+.body-now b{font-family:var(--f-display);font-weight:400;font-size:min(1.75rem,6.9vw);line-height:1.2;white-space:nowrap}
+.body-type{align-self:flex-start;margin-top:6px;padding:3px 9px;border-radius:9px;background:#17131f}
+.body-type small{display:block;font-size:.75em;opacity:.85}
+.body-now i{display:block;font:800 1rem var(--f-text)}
+.body-card .card-head-g{width:72px;height:56px;overflow:hidden;border:3px solid #160d2b;border-radius:14px;background:#e5192f}
+.body-card .lifter{width:100%;height:100%}
+.body-form h4{margin:12px 0 8px}
+.body-act{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.body-act button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:56px;padding:8px 2px;border:2px solid var(--ink);border-radius:12px;background:var(--surface-2);color:inherit;font:800 var(--fs-subhead) var(--f-text)}
+.body-act button[aria-checked=true]{background:var(--acc);color:var(--on-acc)}
+.body-act span{display:flex}
+.body-act .ico,.body-act svg{width:18px;height:18px;opacity:.25}
+.body-act .on{opacity:1}
+.hello .body-form{text-align:start}
+.hello .body-form p{text-align:center;margin:0 0 12px}
+.body-form .unset .seg-sel{display:none}

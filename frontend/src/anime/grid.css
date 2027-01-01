@@ -1,0 +1,66 @@
+/* The grid nobody sees. Every screen of this fork hangs on the same upright lines, on both sides:
+
+     A  16px   the page: titles, section names, notes, and the outside of every panel
+     B  34px   inside a panel: 2px of ink and 16px of air
+     C  76px   the words beside a 30px icon on B, and the title beside a back button
+     D  118px  the words beside a second icon, or beside the lifter
+   A 50px exercise picture puts its words on 96px, in every list that has one.
+
+   Down the page: 16px between panels, 12px between the rows of a list, 24px above a section name and 8px
+   under it. A new screen that uses .card, .item, .lrow, CardHead and .sec is on the lines already. */
+:root[data-look="anime"]{--in:16px;--tile-i:30px;--tile-gap:12px}
+
+/* A: nothing on the page steps in by a few pixels of its own */
+[data-look="anime"] h4.sec{padding:0}
+[data-look="anime"] :not(.row)>h4.sec{margin:24px 0 8px}
+[data-look="anime"] :is(.row:has(>h4.sec),.narrow>.small.dim){margin-inline:0!important}
+[data-look="anime"] .list>.card{margin-bottom:0}
+[data-look="anime"] .sect{margin-bottom:24px}
+[data-look="anime"] .sect-t{padding:0 0 8px}
+[data-look="anime"] .sect-f{padding:8px 0 0}
+[data-look="anime"] .stats-sect-h{margin-inline:0}
+[data-look="anime"] .chips:not(.key-lifts,.wchips){margin-inline:-4px}
+
+/* the title on the line of its buttons, its words under it */
+[data-look="anime"] .hdr:not(:has(input),.whdr-bar){align-items:flex-start}
+[data-look="anime"] .hdr.lib-hdr>.lib-count{order:1;margin-top:0}
+[data-look="anime"] .hdr.lib-hdr>.lib-hdr-btns{order:2;flex:1 0 100%;margin-top:12px}
+
+/* B: one inset for every kind of panel */
+[data-look="anime"] .card{padding:var(--in)}
+[data-look="anime"] .item{padding-inline:var(--in)}
+[data-look="anime"] .lrow{padding-inline:var(--in)}
+[data-look="anime"] .lrow+.lrow::before{inset-inline-start:var(--in)}
+[data-look="anime"] .kpis{border:2px solid var(--ink);box-shadow:var(--drop);margin-bottom:16px}
+[data-look="anime"] .kpis .tile{display:flex;flex-direction:column;justify-content:space-between;padding-inline:var(--in)}
+[data-look="anime"] .kpis .tile+.tile:not(.wide){padding-inline:12px 8px}
+[data-look="anime"] .empty-state:not(.in-sect){border:2px solid var(--ink);box-shadow:var(--drop)}
+[data-look="anime"] .reptable :is(th,td):first-child{padding-inline-start:0}
+[data-look="anime"] .reptable :is(th,td):last-child{padding-inline-end:0;text-align:end}
+[data-look="anime"] .ex-day{margin-inline:0;padding-inline:0;border-radius:0}
+[data-look="anime"] .ex-day:not(:has(.ex-day-e:not(:empty))){grid-template-columns:auto minmax(0,1fr)}
+[data-look="anime"] .bw-rate{padding-inline:0}
+
+/* C: the icon's column, then the words */
+[data-look="anime"] .lrow-i,[data-look="anime"] .item>.lrow-i,[data-look="anime"] .ch-ic{width:var(--tile-i)!important;height:var(--tile-i)!important;font-size:1.125rem!important}
+[data-look="anime"] .lrow:has(.lrow-i,.re-act-i,.wk-end-i)+.lrow:has(.lrow-i,.re-act-i,.wk-end-i)::before{inset-inline-start:calc(var(--in) + var(--tile-i) + var(--tile-gap))}
+[data-look="anime"] :is(.re-act-i,.wk-end-i){display:flex;justify-content:center;width:var(--tile-i)}
+[data-look="anime"] .card-head-main{gap:var(--tile-gap)}
+[data-look="anime"] .card-head-g:not(.body-card *){width:var(--tile-i);height:var(--tile-i)}
+[data-look="anime"] .card-head-indent{padding-inline-start:calc(var(--tile-i) + var(--tile-gap))}
+[data-look="anime"] .level-bar{padding-inline:0}
+[data-look="anime"] .level-n{min-width:var(--tile-i)}
+
+/* A button without a box is only its words: those end, or start, on the line */
+[data-look="anime"] :is(.row.between,.mus-key,.mus-ctl,.card-head)>.btn.sm:is(.plain,.ghost):last-child:not(:first-child){margin-inline-end:-16px}
+[data-look="anime"] :is(.row.between,.mus-key)>.btn.sm:is(.plain,.ghost):first-child,[data-look="anime"] .mrow .btn.sm.ghost{margin-inline-start:-16px}
+[data-look="anime"] .plan-textbtn{margin-inline-start:-4px}
+[data-look="anime"] .mus-ctl>.menu-btn{margin-inline-end:-16px}
+[data-look="anime"] .row[style*="flex-end"]>.btn.sm.ghost:last-child{margin-inline-end:-16px}
+[data-look="anime"] .card-head>.iconbtn:last-child{margin-inline-end:-7px}
+
+[data-look="anime"] .row.between>.row:last-child>.btn.sm:is(.plain,.ghost):last-child{margin-inline-end:-16px}
+
+/* the log: what a session weighed has a column of its own, so every row is two lines */
+[data-look="anime"] .tt:has(>.wrow-vol){display:flex;justify-content:space-between;gap:12px}
+[data-look="anime"] .wrow-vol{flex:none;color:var(--label-2);font-variant-numeric:tabular-nums}

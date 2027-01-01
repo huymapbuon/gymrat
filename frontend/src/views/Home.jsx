@@ -42,6 +42,8 @@ import { ChallengesCard } from '../components/Challenges.jsx'
 import { MeasurementsCard } from '../components/MeasurementsCard.jsx'
 import { isOn } from '../lib/modules.js'
 import { LOCAL, tl } from '../lib/local-build.js'
+import HundredCard from '../components/HundredCard.jsx'
+import { BodyCard } from '../components/BodyNumbers.jsx'
 import { Arranged, CustomizeLink } from '../components/PageLayout.jsx'
 
 // Home = what to do now + a quick glance. Deep charts & history live in Stats.
@@ -261,9 +263,12 @@ export default function Home() {
       <SeasonDeco spot="home-hero" />
     </div>
 
-    {/* Lean food and drinks out (views/Meals.jsx), this fork only. */}
+    {LOCAL && <HundredCard S={S} />}
+
+    {/* What a day burns (components/BodyNumbers.jsx), then lean food and drinks out (views/Meals.jsx): this fork only. */}
+    {LOCAL && <BodyCard S={S} />}
     {LOCAL && <div className="card tap-host">
-      <CardHead icon="flame" tint="var(--orange)" title={tl('What to eat out?')} sub={tl('Lean Vietnamese food and drinks, and how to order them')}
+      <CardHead icon="flame" tint="var(--orange)" title={tl('What to eat out?')} sub={tl('Lean food and drinks, and how to order them')}
         open={{ onClick: () => nav('/meals') }} action={<Icon name="chevronRight" className="chev" />} />
     </div>}
 

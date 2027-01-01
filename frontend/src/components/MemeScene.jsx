@@ -1,13 +1,31 @@
 // The plate moment as two manga panels (PlateUp.jsx): on top one of the internet's memes, redrawn here
 // as an animal of this app's own, a different one each time (lib/plate-club.ts nextMeme). Then you, with
 // the iron. Every scene fills a 420 by 236 box; `me` is what the lifter in it needs to be drawn.
+import { useId } from 'react'
 import { INK } from './RankMedal.jsx'
 import { brush } from '../lib/ink.ts'
-import Lifter, { Cel } from './Lifter.jsx'
+import { tone } from '../lib/lifter.ts'
+import Lifter from './Lifter.jsx'
+
+const list = d => (Array.isArray(d) ? d : [d])
+/** The two flat tones: the shape in shadow, and itself again in light, moved towards the sun and cut to
+ *  the shape. The light covers the inner half of the line, so the line is heavier on the shadow side. */
+function Cel({ d, c, dark = tone(c, -0.24), dx = -5, dy = -4, w = 4.6, line = true, children }) {
+  const id = 'c' + useId().replace(/\W/g, ''), ds = list(d)
+  return <>
+    {line && ds.map((p, i) => <path key={i} d={p} fill={INK} stroke={INK} strokeWidth={w} strokeLinejoin="round" />)}
+    <clipPath id={id}>{ds.map((p, i) => <path key={i} d={p} />)}</clipPath>
+    <g clipPath={`url(#${id})`}>
+      {ds.map((p, i) => <path key={i} d={p} fill={dark} />)}
+      <g transform={`translate(${dx} ${dy})`}>{ds.map((p, i) => <path key={i} d={p} fill={c} />)}</g>
+      {children}
+    </g>
+  </>
+}
 
 const ink = (w = 5) => ({ stroke: INK, strokeWidth: w, strokeLinejoin: 'round', strokeLinecap: 'round' })
 const Line = ({ p, w = 4, c = INK }) => <path d={brush(p, w)} fill={c} />
-const Me = ({ x, y, w, h, me, ...o }) => <svg x={x} y={y} width={w} height={h} overflow="visible"><Lifter look={me.look} shape={me.shape} crop="bust" joy {...o} /></svg>
+const Me = ({ x, y, w, h, me, ...o }) => <svg x={x} y={y} width={w} height={h} overflow="visible"><Lifter look={me.look} shape={me.shape} crop="bust" mood="joy" {...o} /></svg>
 const Bg = ({ a, b, y = 160 }) => <><rect width="420" height="236" fill={a} /><path d={`M0 ${y}H420V236H0Z`} fill={b} /></>
 /** `children` and its mirror image about `x`. */
 const Both = ({ x, children }) => <>{children}<g transform={`translate(${2 * x} 0) scale(-1 1)`}>{children}</g></>
@@ -196,7 +214,7 @@ export default function MemeScene({ meme, look, shape, label, unit, bell = false
   return <div className="panels">
     <svg className="panel shot meme-in" viewBox="0 0 420 236" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><Meme me={{ look, shape, label, unit, bell }} /></svg>
     <div className="panel you">
-      <Lifter look={look} shape={shape} pose="hold" crop="bust" joy label={label} bell={bell} className="lifter-in" />
+      <Lifter look={look} shape={shape} pose="hold" crop="bust" mood="joy" label={label} bell={bell} className="lifter-in" />
       <p className="coach-says">{says}</p>
     </div>
   </div>

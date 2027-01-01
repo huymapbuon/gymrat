@@ -1,9 +1,9 @@
 // What to eat or drink out for someone who lifts: which dishes, and how lean each is once ordered the
 // way lib/meals-data.ts says.
-import { DISHES, PARTS, type Dish, type Group, type Macros } from './meals-data.ts'
+import { DISHES, PARTS, type Cuisine, type Dish, type Group, type Macros } from './meals-data.ts'
 
 export type Tier = 'lean' | 'ok' | 'heavy'
-export type Filter = Group | 'food'
+export type Filter = Group | Cuisine | 'food' | 'vn'
 
 /** The dish as ordered: the usual serving plus what each request changes. */
 export function asOrdered(d: Dish): Macros {
@@ -39,8 +39,16 @@ export function kcalText(kcal: number): string {
   return spread(kcal, kcal < 200 ? 10 : 50).join('–') + ' kcal'
 }
 
-/** 'food' is everything but the drinks. */
-export const dishesIn = (f: Filter): Dish[] => DISHES.filter(d => (f === 'food' ? d.group !== 'drink' : d.group === f))
+/** 'food' is everything but the drinks; a cuisine has no drinks either. */
+export const inFilter = (d: { group: Group; from?: Cuisine }, f: Filter): boolean =>
+  d.group === f || (d.group !== 'drink' && (f === 'food' || (d.from ?? 'vn') === f))
+export const dishesIn = (f: Filter): Dish[] => DISHES.filter(d => inFilter(d, f))
+
+/** Google Maps with places that serve the dish. No position in the link: Maps looks around where the
+ *  person is by itself, so the app never asks for the GPS. */
+const PLACES: Record<Cuisine, string> = { th: 'nhà hàng Thái', jp: 'nhà hàng Nhật', in: 'nhà hàng Ấn Độ', west: 'nhà hàng món Âu' }
+export const mapsUrl = (d: Dish): string => 'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent(d.find ?? (d.from ? PLACES[d.from] : d.name.replace(/ \(.*|,.*/, '')))
 
 /** Another dish from the filter, not one of the last ones shown while there are others left. */
 export function pickDish(f: Filter, seen: string[] = [], rand: () => number = Math.random): Dish {

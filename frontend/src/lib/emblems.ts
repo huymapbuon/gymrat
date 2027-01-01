@@ -1,18 +1,15 @@
-// What a rank medal is made of (components/RankMedal.jsx): the kit each lift is done with, the
-// muscles each group lights up, and the anime parts drawn from numbers: a flame aura, jagged bolts,
+// What a rank medal is made of (components/RankMedal.jsx): the plates of each
+// tier, the muscles each group lights up, and the anime parts drawn from numbers: a flame aura, jagged bolts,
 // speed lines.
 
-/** The kit on a lift's medal. */
-export type Kit = 'rack' | 'bench' | 'floor' | 'bar' | 'ez' | 'bell' | 'bells' | 'hand' | 'latbar' | 'rope' | 'grip' | 'sled' | 'stack'
-const KIT: Record<string, Kit> = {
-  squat: 'rack', frontSquat: 'rack', bench: 'bench', incline: 'bench', deadlift: 'floor', rdl: 'floor', row: 'floor',
-  press: 'bar', hipThrust: 'bar', curl: 'ez', dbBench: 'bells', dbIncline: 'bells', dbPress: 'bell', dbCurl: 'bell', lateralRaise: 'hand',
-  latPulldown: 'latbar', cableRow: 'grip', pushdown: 'rope', legPress: 'sled',
-}
-export const kitOf = (lift: string): Kit => KIT[lift] || 'stack'
+/** Plates a side by tier, Wood to Challenger: the higher the rank, the fuller the bar. */
+export const PLATES_BY_TIER = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6]
 
-/** Plates a side by tier, Iron to Challenger: the higher the rank, the fuller the bar. */
-export const PLATES_BY_TIER = [1, 1, 2, 2, 3, 3, 4, 4, 5, 6]
+/** The fire behind a medal by tier: its longest tongue, how far it stands off the plate, and its coats of colour. Slow at first, then a blaze. */
+export function auraOf(rank: number): { reach: number, spread: number, coats: number } {
+  const k = Math.max(0, rank - 1) / 9
+  return { reach: 20 + 95 * k ** 1.4, spread: 4 + 24 * k ** 1.4, coats: rank < 2 ? 1 : rank < 4 ? 2 : 3 }
+}
 
 // The same numbers every time: a drawing that changed between two renders would flicker.
 const seeded = (seed: number) => () => {
