@@ -5143,20 +5143,5 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .moment .btn{margin-top:8px;align-self:stretch}
 .rank-up-rest{display:flex;justify-content:center;gap:8px;margin:4px 0}
 .rank-up-rest>div{display:flex;flex-direction:column;align-items:center;width:80px}
-/* the way into the trophies (components/HallOfFame.jsx): the medal drops, the page shakes, then it flies apart */
-.hof{animation:hof-out .3s 2s ease-in both}
-@keyframes hof-out{to{opacity:0;transform:scale(1.5)}}
-.hof .impact{white-space:nowrap;font-size:clamp(32px,11.500vw,64px)}
-.hof-shake{animation:hof-shake .5s .38s linear both}
-@keyframes hof-shake{0%,100%{transform:none}10%{transform:translate(-14px,10px) rotate(-1.500deg)}25%{transform:translate(12px,-10px) rotate(1.300deg)}40%{transform:translate(-9px,-7px) rotate(-.9deg)}60%{transform:translate(7px,5px)}80%{transform:translate(-3px,2px)}}
-.hof-medal{position:relative;display:grid;place-items:center}
-.hof-slam{animation:hof-slam .38s cubic-bezier(.7,0,1,.6) both}
-@keyframes hof-slam{from{opacity:0;transform:scale(5) rotate(-35deg)}}
-.hof-ring{position:absolute;width:220px;height:220px;border:14px solid;border-radius:50%;animation:hof-ring .7s ease-out both}
-@keyframes hof-ring{from{opacity:0;transform:scale(.3)}1%{opacity:1}to{opacity:0;transform:scale(3.400)}}
-.hof-count{font-family:var(--f-display,inherit);font-size:30px;font-weight:800;color:#fff;animation:impact .4s .75s cubic-bezier(.2,1.7,.4,1) both}
-.hof-count b{font-size:52px}
-.hof-flash{position:fixed;inset:0;background:#fff;pointer-events:none;animation:hof-flash .35s .36s ease-out both}
-@keyframes hof-flash{0%{opacity:0}10%{opacity:.85}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.medal *,.moment,.moment *{animation:none!important}.cel:first-child,.bg-line-0{opacity:1}}
 .reduce-motion .cel:first-child,.reduce-motion .bg-line-0{opacity:1!important}
