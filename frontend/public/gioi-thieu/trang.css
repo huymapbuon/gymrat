@@ -55,8 +55,10 @@ section{padding-block:64px}
 .comic p{padding:16px 20px;font-weight:800;font-size:1.125rem}
 
 .more{background:var(--red);color:var(--paper)}
-.more dl{display:grid;gap:26px 56px}
-.more dt{font-weight:800;font-size:1.25rem}
+.works{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}
+.works li{font-weight:800;line-height:1.35}
+.works img{width:100%;border:4px solid var(--ink);margin-bottom:10px}
+.works small{display:block;font-weight:500;font-size:.875rem;margin-top:4px}
 
 .install{background:var(--paper);scroll-margin-top:0}
 .lead{font-size:1.125rem}
@@ -106,7 +108,8 @@ footer{background:var(--ink);color:var(--paper);padding-block:32px calc(32px + e
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media (min-width:640px){
-  .more dl{grid-template-columns:1fr 1fr}
+  .works{grid-template-columns:repeat(3,1fr);gap:36px 28px}
+  .works li{font-size:1.1875rem}
   .steps{grid-template-columns:1fr 1fr;gap:36px 32px}
 }
 @media (min-width:900px){

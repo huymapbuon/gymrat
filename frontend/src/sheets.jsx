@@ -80,7 +80,8 @@ import ImportChoices, { freshChoices, choicesChanged } from './components/Import
 import { buildPlanBundle, buildProgrammeBundle, parsePlan, mergePlan } from './lib/plan-share.js'
 import PrintPlanSheet from './components/PrintPlanSheet.jsx'
 import { printWorkout } from './lib/report-print.js'
-import { LOCAL } from './lib/local-build.js'
+import { LOCAL, tl } from './lib/local-build.js'
+import { sendToAiSheet } from './components/SendToAi.jsx'
 import { shareFile } from './lib/share-file.js'
 import { estimate1RM, best1RM, is1RMRecord, REP_CAP, formulaOf, FORMULA_NAMES } from './lib/onerm.ts'
 import { setTrendOn, setTrendsFor, lastTimeBefore, trendGlyph, trendLabel } from './lib/set-trend.js'
@@ -4121,6 +4122,7 @@ function WorkoutDetail({ w, close, again }) {
           { icon: 'plus', label: t('Save as routine'), onClick: saveAsRoutine },
         ] },
         { title: t('Share'), items: [
+          LOCAL && { icon: 'sparkles', label: tl('Send to AI'), sub: tl('With your last sessions of the same exercises'), onClick: () => sendToAiSheet(st.workouts.find(x => sameWorkout(x, w)) || w) },
           { icon: 'person', label: t('Share with a friend'), sub: t('As a routine they can do too'), onClick: shareWithFriend },
           // A picture of the workout is a way to share it like the others, not Motivation's
           // (Discord): it stays with the module off, only its streak line goes (ShareWorkout).
@@ -5178,6 +5180,7 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close 
           card History's Share as image makes. */}
       {isOn(st, 'motivation') && <Button variant="tinted" icon="share" data-fin-share onClick={() => shareWorkoutSheet(S().workouts.find(x => x.id === w.id) || w)}>{t('Share')}</Button>}
     </div>
+    {LOCAL && <div style={{ marginTop: 10 }}><Button variant="tinted" icon="sparkles" onClick={() => sendToAiSheet(S().workouts.find(x => x.id === w.id) || w)}>{tl('Send to AI')}</Button></div>}
     <div style={{ height: 14 }} />
     <h4 className="sec" style={{ textAlign: 'start' }}>{t('What you just trained')}</h4>
     <BodyMap load={trained} body={st.body} hits={rankOf(trained).worked} />
