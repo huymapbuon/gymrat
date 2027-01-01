@@ -16,6 +16,8 @@ const SHOES = {
   slides: { bare: 1, band: 1, sole: 7 }, sandal: { bare: 1, sole: 4, straps: [[500, 503], [510, 514]], lace: 462 }, caligae: { bare: 1, sole: 4, straps: [[478, 480], [487, 489], [496, 499], [505, 509], [513, 518]], spine: 1 },
   tyre: { bare: 1, sole: 8, cross: 1, heelstrap: 1, tread: 1 }, combslide: { bare: 1, sole: 8, band: 1, holes: 1 }, clog: { bare: 1, sole: 11, band: 1, slim: 1, grain: 1 }, geta: { bare: 1, geta: 1, thong: 1 },
   gutal: { top: 430, sole: 5, curl: 1, scroll: 1 }, mojari: { sole: 3, curl: 1, scroll: 1, open: 1 }, ghillie: { sole: 3, laces: 2, lace: 448, open: 1 },
+  dojoboots: { top: 444, sole: 4, collar: 1, ropes: 1 }, heroboots: { top: 426, sole: 5, collar: 1, peak: 1 }, zori: { bare: 1, sole: 5, thong: 1, tabi: 1 }, ninjashoes: { top: 468, sole: 4, opentoe: 1, strap: 499 }, decksandal: { bare: 1, sole: 5, cross: 1, heelstrap: 1 },
+  armourboots: { top: 434, sole: 5, toe: 1, collar: 1, ribs: 1 }, pilotboots: { top: 446, sole: 8, toe: 1, strap: 470, strap2: 490, collar: 1 }, ribbonboots: { top: 432, sole: 6, collar: 1, bow: 1 },
 }
 export const tallShoe = w => (SHOES[w.cut]?.top || 500) < 470 || !!SHOES[w.cut]?.lace
 
@@ -34,8 +36,9 @@ export function Shoe({ g, w, k, white }) {
     const y = s.geta ? 517 : floor, d = y - 524, skin = outline(P([[-q, 490], [-q, 506 + d], [-9, 520 + d], [-9, y + 1]]), P([[-9, y + 1], [23, y + 1]]), P([[23, y + 1], [22, 515 + d], [11, 507 + d], [q, 490]]))
     const band = (a, b, c = fill, pr = print) => <><Ink c={RED} d={outline(P([[-14, a - 1.5], [30, a - 1.5]]), P([[30, b + 1.5], [-14, b + 1.5]]))} /><Ink c={c} d={outline(P([[-14, a], [30, a]]), P([[30, b], [-14, b]]))} />{pr && <Ink c={pr} d={outline(P([[-14, a], [30, a]]), P([[30, b], [-14, b]]))} />}</>
     return <>{defs}<Cel w={3.5} dx={-1.4} dy={-1.2} d={skin}>
-      {[12, 16, 20].map(x => <L key={x} p={P([[x, y - 5], [x + 1, y - 2], [x, y + 1]])} w={1.6} />)}
+      {!s.tabi && [12, 16, 20].map(x => <L key={x} p={P([[x, y - 5], [x + 1, y - 2], [x, y + 1]])} w={1.6} />)}
       {s.straps?.map(([a, b]) => <g key={a}>{band(a + d, b + d, fill, null)}</g>)}{s.spine && <Ink c={fill} d={outline(P([[2, 474], [5, 474]]), P([[13, 518], [9, 518]]))} />}
+      {s.tabi && <><Ink c={w.a} d={outline(P([[-14, 488], [14, 488]]), P([[14, 493], [-14, 493]]))} /><L p={P([[13, y - 8], [14, y - 3], [13, y + 1]])} w={2.6} /></>}
       {s.cross && <><L peak={.5} w={6} c={fill} p={P([[-4, 508 + d], [8, 513 + d], [20, y + 2]])} /><L peak={.5} w={6} c={fill} p={P([[18, 508 + d], [10, 513 + d], [0, y + 2]])} /></>}{s.heelstrap && band(499 + d, 502.5 + d, fill, null)}
       {s.thong && <><L peak={.5} w={4.6} c={w.a} p={P([[-6, y], [6, 508 + d], [16, y - 3]])} /><L peak={.5} w={4.6} c={w.a} p={P([[24, y], [20, 514 + d], [15, y - 4]])} /></>}
       {s.band && <g>{outline && <Cel w={2.4} c={fill} p={print} dx={-.6} dy={-.8} d={outline(P([[-2, y + 1], [1, 508 + d], [9, 506 + d]]), P([[9, 506 + d], [18, 511 + d], [20, y + 1]]))}>{s.holes && <Ink c={w.p} d={circles([[4, 512], [9, 511], [14, 514], [6, 517], [12, 518]].map(([x, h]) => [k * (foot + x), h + d, 1.3]))} />}{s.band && !s.holes && !s.grain && <L p={P([[1, 514 + d], [9, 511 + d], [18, 516 + d]])} w={2.4} c={w.a} />}</Cel>}</g>}</Cel>{soles}
@@ -49,6 +52,9 @@ export function Shoe({ g, w, k, white }) {
   return <><Cel w={3.5} c={fill} p={print} dx={-1.6} dy={-1.4} d={upper}>{defs}
     {s.open && <Ink c={CREAM} d={outline(P([[-7, 498], [-5, 506], [9, 507], [10, 498]]), P([[10, 498], [-7, 498]]))} />}
     {s.cap && <Ink c={CREAM} d={outline(P([[14, 530], [15, 515], [30, 508]]), P([[30, 508], [32, 530]]))} />}{s.toe && <Ink c={w.a} d={outline(P([[18, 530], [17, 518], [30, 510]]), P([[30, 510], [32, 530]]))} />}
+    {s.opentoe && <><Ink c={CREAM} d={outline(P([[9, 530], [10, 513], [30, 506]]), P([[30, 506], [32, 530]]))} />{[13, 17, 21].map(x => <L key={x} p={P([[x, 518], [x + 1, 521], [x, 525]])} w={1.6} />)}</>}
+    {s.ropes && [456, 468, 480].map(y => <L key={y} peak={.5} w={3.4} c={w.a} p={P([[lx(y) - foot - 16, y + 3], [lx(y) - foot, y + 6], [lx(y) - foot + 16, y]])} />)}
+    {s.peak && <Ink c={w.a} d={outline(P([[cx - half - 2, T - 2], [cx, T + 20]]), P([[cx, T + 20], [cx + half + 2, T - 2]]))} />}
     {s.toes && [6, 11, 16, 21].map(x => <L key={x} p={P([[x, 514], [x + 1, 520], [x + .5, 527]])} w={2.4} c={fold} />)}
     {s.collar && <Ink c={w.a} d={outline(P([[-30, T - 4], [34, T - 4]]), P([[34, T + 5], [-30, T + 5]]))} />}
     {s.ribs && [-6, -2, 2, 6].map(x => <L key={x} p={P([[x, 482], [x, 490], [x, 499]])} w={1.8} c={fold} />)}
@@ -57,17 +63,17 @@ export function Shoe({ g, w, k, white }) {
     {s.scroll && <><L p={P([[-8, 515], [4, 510], [16, 516]])} w={3} c={w.a} /><Ink c={w.a} d={circles([[k * (foot + 20), 515, 2.4]])} />{tall && <><L p={P([[-8, 452], [0, 466], [8, 452]])} w={4} c={w.a} /><Ink c={w.a} d={outline(P([[-30, T], [34, T]]), P([[34, T + 6], [-30, T + 6]]))} /></>}</>}
     {Array.from({ length: s.laces || 0 }, (_, i) => { const y = 509 - i * ((509 - Math.min(T + 5, 503)) / Math.max(1, s.laces - 1)); return <Line key={i} d={'M' + at(P([[3 - (y < 498 ? 2 : 0), y]])[0]) + 'L' + at(P([[11 - (y < 498 ? 2 : 0), y + 1.5]])[0])} c={fold} strokeWidth="2" /> })}
     {[s.strap, s.strap2].map(y => y && <Ink key={y} c={s.open ? w.c : w.a} d={outline(P([[-30, y], [34, y + 1]]), P([[34, y + 6], [-30, y + 5]]))} />)}
-    {s.line && H(floor - 4, floor - 2, w.a)}</Cel>{soles}{s.lace && <LaceUp g={g} k={k} c={w.p} to={s.lace} from={500} />}</>
+    {s.line && H(floor - 4, floor - 2, w.a)}</Cel>{soles}{s.bow && <g transform={`translate(${k * (foot + cx)} ${T + 6}) scale(.62)`}><Cel w={3.4} c={w.a} dx={-.6} dy={-.8} d="M-3 0L-20 -12L-24 2L-20 12L-3 4ZM3 0L20 -12L24 2L20 12L3 4ZM-6 -6H6V7H-6Z" /></g>}{s.lace && <LaceUp g={g} k={k} c={w.p} to={s.lace} from={500} />}</>
 }
 /** Laces crossed up the shin, from the ankle to `to`. */
 const LaceUp = ({ g: { lx, lw }, k, c, from, to }) => { const n = 3, h = (from - to) / n; return Array.from({ length: n }, (_, i) => { const a = from - i * h, b = a - h; return [1, -1].map(s => { const d = 'M' + at([k * (lx(a) + s * (lw(a) - 1)), a]) + 'L' + at([k * (lx(b) - s * (lw(b) - 1)), b]); return <g key={i + '' + s}><Line d={d} strokeWidth="5" /><Line d={d} c={c} strokeWidth="2.800" /></g> }) }) }
 
 /* ---- accessories ---- */
-const HATS = ['bucket', 'nonla', 'helmet', 'mask', 'bandana']
-const HEAD = [...HATS, 'sweatband', 'visor', 'wreath', 'mongkhon', 'hachimaki']
+const HATS = ['bucket', 'nonla', 'helmet', 'mask', 'bandana', 'strawhat', 'gangcap']
+const HEAD = [...HATS, 'sweatband', 'visor', 'wreath', 'mongkhon', 'hachimaki', 'plated', 'scanner', 'headset', 'tiara']
 export const isHat = w => !!w && HATS.includes(w.cut)
 /** The part of the picture that shows an item best: one of Lifter.jsx's crops. */
-export const cropOf = item => ({ top: 'chest', bottom: 'legs', shoes: 'feet' }[item.slot] || (HEAD.includes(item.cut) ? 'hat' : { gymtowel: 'chest', scarf: 'chest', collar: 'chest', neckerchief: 'chest', wraps: 'hand', gloves: 'hand', straps: 'hand', palms: 'hand', elbows: 'hand', anklecuff: 'shin', hipband: 'legs', armsleeve: 'hand', knees: 'shin', tubesocks: 'shin', crewsocks: 'shin', legwarmers: 'shin' }[item.cut] || 'waist'))
+export const cropOf = item => ({ top: 'chest', bottom: 'legs', shoes: tallShoe(item) ? 'shin' : 'feet' }[item.slot] || (HEAD.includes(item.cut) ? 'hat' : { gymtowel: 'chest', scarf: 'chest', collar: 'chest', neckerchief: 'chest', cape: 'full', bokken: 'bust', weights: 'hand', boxgloves: 'hand', wraps: 'hand', gloves: 'hand', straps: 'hand', palms: 'hand', elbows: 'hand', anklecuff: 'shin', hipband: 'legs', armsleeve: 'hand', knees: 'shin', tubesocks: 'shin', crewsocks: 'shin', legwarmers: 'shin' }[item.cut] || 'waist'))
 /** The look with an item on, for that close picture: nothing long over what sits on the legs or feet. */
 export const tryOn = (look, item) => ({ ...look, ...(['feet', 'shin'].includes(cropOf(item)) ? { bottom: 'shorts', extra: 'none' } : {}), [item.slot]: item.id })
 
@@ -78,6 +84,12 @@ export function Headgear({ w, face }) {
   switch (w.cut) {
     case 'sweatband': return w.item ? <Cel {...it} dx={-.4} dy={-.6} d={band}>{defs}</Cel> : <Ink d={band} c={w.c} />
     case 'hachimaki': return <>{tails(w.c)}<Cel {...it} dx={-.4} dy={-.6} d={band}><Ink c={w.a} d={circles([[38, 38, 6]])} /></Cel></>
+    case 'plated': return <>{tails(w.c)}<Cel {...it} dx={-.4} dy={-.6} d={band} /><Cel c={w.a} w={2.4} dx={-.6} dy={-.8} d={outline([[21, 42], [34, 34], [54, 31]], [[54, 31], [55, 42]], [[55, 42], [36, 44], [22, 52]], [[22, 52], [21, 42]])}><path d="M33 37.500V45.500M44 34.500V42M33 41.500L44 38.500" stroke={INK} strokeWidth="2.600" strokeLinecap="round" /></Cel></>
+    case 'scanner': return <><Cel {...it} dx={-.6} dy={-.8} d={outline([[57, 44], [68, 42], [76, 52], [72, 68], [60, 68], [56, 56], [57, 44]])}><Ink c={w.a} d={circles([[66, 56, 4.5]])} /></Cel><Line d="M58 50L44 47" strokeWidth="6.500" /><Line d="M58 50L44 47" c={w.c} strokeWidth="3.400" /><path d="M24 46L46 43L48 62L27 65Z" fill={w.a} fillOpacity=".78" stroke={INK} strokeWidth="3" strokeLinejoin="round" /><path d="M29 51H37M29 55H34" stroke={INK} strokeWidth="1.800" /></>
+    case 'headset': return <><Line d="M68 44L82 4" strokeWidth="6" /><Line d="M68 44L82 4" c={w.p} strokeWidth="2.800" /><Ink c={w.a} d={circles([[82, 3, 4.5]])} /><Cel {...it} d={outline([[54, 42], [68, 36], [79, 46], [78, 66], [66, 74], [55, 66], [54, 42]])}><Ink c={w.a} d={circles([[67, 55, 6.5]])} /></Cel><Line d="M58 68Q48 84 34 80" strokeWidth="5" /><Line d="M58 68Q48 84 34 80" c={w.c} strokeWidth="2.400" /></>
+    case 'tiara': return <><L p={[[22, 40], [44, 29], [84, 32]]} w={8} peak={.5} /><L p={[[22, 40], [44, 29], [84, 32]]} w={4.6} peak={.5} c={w.c} /><path d={STAR5(36, 26, 15)} fill={INK} stroke={INK} strokeWidth="5" strokeLinejoin="round" /><path d={STAR5(36, 26, 14)} fill={w.c} /><Ink c={w.a} d={circles([[36, 27, 4]])} /></>
+    case 'strawhat': return <><Cel {...it} d={outline([[26, 34], [30, 2], [56, -10], [82, 0], [92, 34]], [[92, 34], [58, 26], [26, 34]])}><L p={[[27, 27], [57, 17], [92, 28]]} w={10} c={w.a} peak={.5} />{[[34, 8, 46, 0], [52, 4, 64, -2], [70, 6, 80, 8]].map(([a, b, c, d]) => <Line key={a} d={`M${a} ${b}L${c} ${d}`} c={w.p} strokeWidth="2" />)}</Cel><Cel {...it} dy={-1.4} d={outline([[-8, 48], [22, 30], [58, 24], [94, 30], [126, 46]], [[126, 46], [92, 46], [56, 41], [24, 45], [-8, 48]])}>{[[6, 44, 26, 35], [34, 38, 52, 33], [68, 33, 88, 37], [98, 40, 114, 44]].map(([a, b, c, d]) => <Line key={a} d={`M${a} ${b}L${c} ${d}`} c={w.p} strokeWidth="2" />)}</Cel></>
+    case 'gangcap': return <><Cel {...it} d={outline([[24, 30], [16, 6], [44, -12], [86, -6], [104, 14], [91, 34]], [[91, 34], [58, 24], [24, 30]])}><path d="M70 -14L66 -2L73 2L67 12" fill="none" stroke={RED} strokeWidth="3" /><path d="M30 4L46 -2M84 4L95 14" stroke={w.p} strokeWidth="2.400" /></Cel><Cel {...it} dx={-.4} dy={-.5} d={outline([[22, 42], [24, 28], [58, 21], [92, 31]], [[92, 31], [91, 45]], [[91, 45], [58, 34], [22, 42]])}><path d={STAR5(38, 32, 8)} fill={w.a} /></Cel><Cel c={INK} w={2.8} dx={0} dy={0} d={outline([[50, 35], [26, 36], [0, 50]], [[0, 50], [10, 54], [30, 48], [52, 43]], [[52, 43], [50, 35]])}><L p={[[6, 49], [26, 41], [46, 39]]} w={2.4} c={CREAM} /></Cel></>
     case 'mongkhon': return <><Line d="M90 36L122 22" strokeWidth="9" /><Line d="M90 36L122 22" c={w.a} strokeWidth="5.500" /><Cel {...it} dx={-.4} dy={-.4} d={outline([[21, 38], [44, 27], [68, 28], [91, 36]], [[91, 36], [90, 47]], [[90, 47], [66, 39], [44, 38], [22, 48]])}>{[28, 38, 48, 58, 68, 78, 88].map((x, i) => <Line key={x} d={`M${x} 24L${x - 7} 52`} c={i % 2 ? w.p : w.a} strokeWidth="4" />)}</Cel></>
     case 'wreath': return <>{[[28, 42, -60], [36, 34, -42], [46, 29, -24], [57, 27, -8], [68, 29, 10], [78, 34, 28], [86, 42, 44]].map(([x, y, r]) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}>{[-1, 1].map(s => <Cel key={s} w={2} c={s < 0 ? w.c : w.a === w.c ? w.c : '#84bd4f'} dx={-.3} dy={-.4} d={outline([[0, 0], [4, s * 9 - 3], [14, s * 12]], [[14, s * 12], [11, s * 3], [0, 0]])} />)}</g>)}<Ink c={w.a} d={circles([[42, 36, 3], [62, 31, 3], [80, 40, 3]])} /></>
     case 'bandana': return <>{tails(w.c)}<Cel {...it} d={outline([[21, 47], [25, 18], [50, -1], [78, 6], [92, 34], [91, 48]], [[91, 48], [58, 33], [21, 47]])}>{defs}<L p={[[24, 42], [56, 27], [90, 42]]} w={3} c={k} /></Cel></>
@@ -92,6 +104,8 @@ export function Headgear({ w, face }) {
   return null
 }
 
+const STAR5 = (x, y, r) => 'M' + Array.from({ length: 10 }, (_, i) => { const a = Math.PI * (i / 5 - .5), q = i % 2 ? r * .45 : r; return (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1) }).join('L') + 'Z'
+
 const sock = (g, k, lo, hi, q, q2 = q) => g.bone(k, [lo, mix(lo, hi, .33), mix(lo, hi, .66), hi].map((y, i) => { const d = g.lw(y) + mix(q, q2, i / 3); return [g.lx(y), y, d, d] }))
 /** On the legs: under the shoes, and under trousers that reach them. */
 export function Legwear({ g, w }) {
@@ -103,6 +117,13 @@ export function Legwear({ g, w }) {
     {w.cut === 'anklecuff' && <>{ring(k, 479, 6, w.a)}<Ink c={w.k} d={circles([[k * (g.lx(482) + 2), 482, 4.5]])} /><Ink c={w.a} d={circles([[k * (g.lx(482) + 2), 482, 2.2]])} /></>}
     {w.cut === 'tubesocks' && [436, 445].map(y => ring(k, y, 4.6, w.a))}{w.cut === 'crewsocks' && [459, 464].map(y => ring(k, y, 1.8, w.k))}
     {w.cut === 'legwarmers' && <>{[440, 454, 468, 482].map(y => <B key={y} p={[[k * (g.lx(y) - 24), y], [k * g.lx(y), y + 5], [k * (g.lx(y) + 24), y - 1]]} w={3} c={w.k} />)}{ring(k, 424, 6, w.a)}</>}</Cel>) : null
+}
+/** Behind the whole body: a cape, a wooden sword on the back. */
+export function Backgear({ g, w }) {
+  const { sh, nk, hi } = g
+  if (w.cut === 'cape') return <Cel w={4} c={w.c} dx={-2.4} dy={0} d={O([[-nk - 6, 92], [-sh - 4, 108], [-hi - 30, 260], [-hi - 46, 430]], [[-hi - 46, 430], [-hi - 20, 446], [-hi + 6, 436], [0, 450], [hi - 4, 438], [hi + 24, 448], [hi + 50, 426]], [[hi + 50, 426], [hi + 32, 260], [sh + 4, 108], [nk + 6, 92]], [[nk + 6, 92], [-nk - 6, 92]])}>{[-.9, -.45, .1, .55, 1].map(x => <B key={x} p={[[x * sh, 130], [x * (hi + 20), 300], [x * (hi + 34), 446]]} w={5} />)}<B p={[[-hi - 50, 420], [-hi, 434], [0, 440], [hi, 432], [hi + 50, 418]]} w={4} c={w.a} /></Cel>
+  if (w.cut === 'bokken') return <><Cel w={3.4} c={w.c} dx={-.8} dy={-1} d={O([[sh + 20, 34], [sh + 29, 40]], [[sh + 29, 40], [sh - 2, 104], [-sh * .9, 262], [-sh - 16, 312]], [[-sh - 16, 312], [-sh - 22, 302]], [[-sh - 22, 302], [-sh - 4, 254], [sh - 12, 98], [sh + 20, 34]])} />{[44, 54, 64, 74].map((y, i) => <B key={y} p={[[sh + 26 - i * 5, y + 3], [sh + 21 - i * 5, y + 1], [sh + 16 - i * 5, y - 3]]} w={3.4} c={w.p} />)}<Cel w={2.6} c={w.a} dx={-.6} dy={-.8} d={O([[sh - 14, 76], [sh + 15, 92]], [[sh + 15, 92], [sh + 11, 99], [sh - 18, 83], [sh - 14, 76]])} /></>
+  return null
 }
 /** Round the waist, over the clothes. */
 export function Waistgear({ g, w, hang }) {
@@ -128,6 +149,8 @@ export function Armgear({ g, w, k }) {
       <Cel {...it} c={tail ? fill : w.a} p={tail ? print : undefined} d={O(g.bone(k, [[...on(.84), wr + 4.5, wr + 4.5], [...on(1.04), wr + 4, wr + 4]]))}>{defs}<B p={[[k * (x - 16), y - 6], [k * x, y - 4], [k * (x + 16), y - 8]]} w={3} c={tail ? w.a : fill} /></Cel></>
   }
   if (w.cut === 'armsleeve') return <Cel {...it} d={O(g.bone(k, [[mix(ax, e, .62), 160, g.aw * .9 + 2.5, g.aw * .94 + 2.5], [e, 196, fw * .95 + 2.5, fw * .95 + 2.5], [...on(.28), fw * 1.16 + 2, fw * 1.04 + 2], [...on(.7), fw * .86 + 2, fw * .84 + 2], [x, y - 3, wr + 2, wr + 2]]))}>{defs}<B p={[[k * (mix(ax, e, .62) - 22), 167], [k * mix(ax, e, .62), 168], [k * (mix(ax, e, .62) + 22), 166]]} w={4} c={w.a} /><B p={[[k * (e - fw), 190], [k * e, 196], [k * (e + fw), 192]]} w={2.4} c={w.k} /></Cel>
+  if (w.cut === 'weights') return <Cel {...it} d={O(g.bone(k, [[...on(.5), fw + 5, fw + 5], [...on(.76), wr + 9, wr + 9], [...on(1.02), wr + 7, wr + 7]]))}>{[.56, .96].map(t => <B key={t} p={[[k * (on(t)[0] - 24), on(t)[1] + 4], [k * on(t)[0], on(t)[1]], [k * (on(t)[0] + 24), on(t)[1] - 4]]} w={5} c={w.a} />)}{[-9, 0, 9].map(d => <Ink key={d} c={w.p} d={circles([[...sway([k * (on(.76)[0] + d), on(.76)[1] - d * .15]), 2.6]])} />)}</Cel>
+  if (w.cut === 'boxgloves') return <><Cel {...it} dx={-1.8} dy={-1.4} d={O([[k * (x - wr - 4), 252], [k * (x - wr - 13), 272], [k * (x - wr - 11), 298], [k * (x - 2), 312], [k * (x + wr + 10), 302], [k * (x + wr + 13), 276], [k * (x + wr + 4), 252]], [[k * (x + wr + 4), 252], [k * (x - wr - 4), 252]])}><B p={[[k * (x - wr - 8), 274], [k * (x - wr + 4), 270], [k * (x - wr + 7), 288], [k * (x - wr - 2), 296]]} w={3.4} /><B p={[[k * (x - 4), 306], [k * (x + wr), 300], [k * (x + wr + 7), 286]]} w={3} c={CREAM} /></Cel><Cel {...it} c={w.a} d={O(g.bone(k, [[...on(.8), wr + 6, wr + 6], [...on(1.03), wr + 6, wr + 6]]))}><B p={[[k * (x - 20), y - 6], [k * x, y - 3], [k * (x + 20), y - 8]]} w={2.6} /></Cel></>
   if (w.cut === 'gloves') return <Cel {...it} d={O([[k * (x - wr - 2.5), 249], [k * (x - wr - 6.5), 268], [k * (x - wr - 5.5), 280]], [[k * (x - wr - 5.5), 280], [k * (x + wr + 3), 284]], [[k * (x + wr + 3), 284], [k * (x + wr + 3.5), 268], [k * (x + wr + 2.5), 249]])}>{defs}<Ink c={w.a} d={O([[k * (x - 20), 250], [k * (x + 20), 250]], [[k * (x + 20), 256], [k * (x - 20), 256]])} /><B p={[[k * (x - wr), 266], [k * x, 270], [k * (x + wr), 266]]} w={2.4} c={w.k} /></Cel>
   return null
 }
@@ -135,6 +158,7 @@ export function Armgear({ g, w, k }) {
 export function Neckwear({ g, w }) {
   const [defs, fill, print] = useCloth(w, .6, 190), { nk, trap, sh, ch } = g
   if (w.cut === 'gymtowel') return both(k => <Cel w={3.5} c={fill} p={print} dx={-1.6} dy={-.6} d={O([[k * (nk - 1), 84], [k * (nk + 12), 92 - trap * .5], [k * (nk + 15), 120], [k * (nk + 13), k > 0 ? 176 : 190]], [[k * (nk + 13), k > 0 ? 176 : 190], [k * (nk - 9), k > 0 ? 178 : 192]], [[k * (nk - 9), k > 0 ? 178 : 192], [k * (nk - 7), 120], [k * (nk - 1), 84]])}>{k < 0 && defs}<Ink c={w.a} d={O([[-90, k > 0 ? 162 : 176], [90, k > 0 ? 162 : 176]], [[90, k > 0 ? 167 : 181], [-90, k > 0 ? 167 : 181]])} /></Cel>)
+  if (w.cut === 'cape') return <Cel w={3} c={w.c} dx={-1.2} dy={-1} d={O([[-nk - 12, 92 - trap * .4], [-sh * .74, 104], [-sh * .4, 124], [0, 130], [sh * .4, 124], [sh * .74, 104], [nk + 12, 92 - trap * .4]], [[nk + 12, 92 - trap * .4], [0, 112], [-nk - 12, 92 - trap * .4]])}><Ink c={w.a} d={circles([[...sway([-sh * .44, 110]), 7], [...sway([sh * .44, 110]), 7]])} /></Cel>
   if (w.cut === 'neckerchief') return <Cel w={3} c={fill} p={print} dx={-1.2} dy={-1} d={[O([[-nk - 6, 86], [0, 98], [nk + 6, 84]], [[nk + 6, 84], [nk + 7, 97], [0, 113], [-nk - 7, 98], [-nk - 6, 86]]), O([[-5, 106], [7, 106]], [[7, 106], [20, 132], [10, 138]], [[10, 138], [1, 120], [-9, 140]], [[-9, 140], [-18, 133], [-5, 106]])]}>{defs}<B p={[[-nk - 5, 92], [0, 105], [nk + 5, 90]]} w={2.2} c={w.a} /></Cel>
   if (w.cut === 'scarf') return <><Cel w={3} c={fill} p={print} dx={-1} dy={-1} d={[O([[-10, 104], [6, 106]], [[6, 106], [2, 150], [-4, 176]], [[-4, 176], [-26, 170]], [[-26, 170], [-18, 134], [-10, 104]]), O([[-2, 106], [14, 104]], [[14, 104], [22, 130], [28, 152]], [[28, 152], [8, 158]], [[8, 158], [6, 130], [-2, 106]])]}>{defs}{[-24, -19, -14, -9].map(x => <Line key={x} d={`M${x + 4} 165L${x + 2} 180`} c={w.k} strokeWidth="1.600" />)}</Cel><Cel w={3} c={fill} p={print} dx={-1.4} dy={-1} d={O([[-nk - 7, 84], [0, 96], [nk + 7, 82]], [[nk + 7, 82], [nk + 10, 100], [0, 118], [-nk - 10, 102], [-nk - 7, 84]])}><B p={[[-nk - 6, 94], [0, 107], [nk + 6, 92]]} w={2.6} c={w.k} /></Cel></>
   if (w.cut === 'collar') { const arc = (q, y) => [[-nk - q, 90 + y * .2], [-nk * .7 - q * .9, 108 + y * .7], [0, 116 + y], [nk * .7 + q * .9, 108 + y * .7], [nk + q, 90 + y * .2]], wide = Math.min(26, sh * .4)

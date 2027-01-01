@@ -1,7 +1,9 @@
 // Gym clothes from blind bags (components/MysteryBag.jsx, Wardrobe.jsx), drawn on the lifter by
 // components/Garments.jsx. An item is a cut, a print and a pair of inks, so an id says all there is to draw:
 // `tee.camo.mint`. That makes more than 5,000 in every slot for either body. The 40-odd pieces of HERITAGE have
-// one look each and a plain id: what people trained in from Egypt to the circus, and in Vietnam.
+// one look each and a plain id: what people trained in from Egypt to the circus, and in Vietnam. So do the
+// pieces of ANIME, ten outfits out of its stock characters. Every outfit is one of SETS; the whole of it on
+// gives the lifter an aura (Lifter.jsx).
 // No brand names and no logos: a registered logo changed a little can still infringe (Law on IP, art. 129).
 //
 // A day earns one bag when every exercise planned for it is done. What was in it is kept in S.bags by
@@ -130,23 +132,80 @@ export const HERITAGE: Record<string, Heritage> = {
   goldbelt: old('extra', 'Champion belt', '1890s', 'Circus', 'champ', 'plain', ink(BROWN, GOLD, GOLD)),
 }
 
+/** Outfits from anime, by set, and each piece by its slot: `ninja-top`. They are the stock characters of the genre in
+ *  colours of our own: no character, no name, no emblem. The haori has waves on it, a pattern as old as Japan, since
+ *  three of the patterns of a famous series are registered trademarks there. */
+const piece = (name: string, cutId: string, print: string, colours: Ink, who?: Who) => ({ name, cutId, print, colours, who })
+const OUTFITS: Record<string, Record<Slot, ReturnType<typeof piece>>> = {
+  dojo: { top: piece('Orange dojo jacket', 'dogi', 'plain', ink('#f47b20', K, K)), bottom: piece('Dojo trousers', 'gipants', 'plain', ink('#f47b20', K, K)), shoes: piece('Dojo boots', 'dojoboots', 'plain', ink(K, '#f47b20', '#f47b20')), extra: piece('Weighted wristbands', 'weights', 'plain', ink('#4d4855', WHITE, '#f47b20')) },
+  hero: { top: piece('Hero suit top', 'hero', 'plain', ink('#12a594', WHITE, GOLD)), bottom: piece('Hero suit tights', 'herotights', 'plain', ink('#12a594', WHITE, GOLD)), shoes: piece('Hero boots', 'heroboots', 'plain', ink(GOLD, K, WHITE)), extra: piece('Hero cape', 'cape', 'plain', ink(WHITE, K, GOLD)) },
+  sword: { top: piece('Wave haori', 'haori', 'waves', ink('#1c4f8f', '#a9dcf5', WHITE)), bottom: piece('Swordsman hakama', 'hakama', 'pleats', ink('#2b2a35', '#6b6880', '#a9dcf5')), shoes: piece('Tabi and zori', 'zori', 'plain', ink('#d9b98a', K, '#1c4f8f')), extra: piece('Wooden sword', 'bokken', 'plain', ink('#b87a3d', '#7a4a26', '#1c4f8f')) },
+  ninja: { top: piece('Ninja jacket', 'shinobi', 'plain', ink('#3b3566', '#8f86d9', '#8f86d9')), bottom: piece('Ninja trousers', 'shinwrap', 'plain', ink('#3b3566', WHITE, '#8f86d9')), shoes: piece('Ninja sandals', 'ninjashoes', 'plain', ink('#3b3566', WHITE, '#8f86d9')), extra: piece('Plated headband', 'plated', 'plain', ink('#3b3566', K, '#cfd8e3')) },
+  pirate: { top: piece('Pirate vest', 'openvest', 'plain', ink('#6d28b8', GOLD, GOLD)), bottom: piece('Rolled pirate shorts', 'rolled', 'plain', ink('#e8d3a4', '#8a5a2b', '#f2642b')), shoes: piece('Deck sandals', 'decksandal', 'plain', ink('#7a4a26', K, GOLD)), extra: piece('Straw hat', 'strawhat', 'plain', ink('#f2cf73', '#a8742a', '#6d28b8')) },
+  gang: { top: piece('Long school coat', 'gakuran', 'plain', ink('#26222f', GOLD, GOLD)), bottom: piece('Bontan trousers', 'bontan', 'plain', ink('#26222f', GOLD, GOLD)), shoes: piece('Iron geta', 'geta', 'plain', ink('#77808f', K, '#e5192f')), extra: piece('Torn school cap', 'gangcap', 'plain', ink('#26222f', WHITE, GOLD)) },
+  space: { top: piece('Battle armour', 'armour', 'plain', ink(WHITE, '#5b2d9e', '#3ddc84')), bottom: piece('Armoured tights', 'tassets', 'plain', ink('#5b2d9e', WHITE, '#3ddc84')), shoes: piece('Armour boots', 'armourboots', 'plain', ink(WHITE, '#5b2d9e', '#3ddc84')), extra: piece('Power scanner', 'scanner', 'plain', ink(WHITE, K, '#3ddc84')) },
+  ring: { top: piece('Ring robe', 'robe', 'plain', ink('#1f3a9a', GOLD, GOLD)), bottom: piece('Boxing trunks', 'trunks', 'plain', ink('#1f3a9a', GOLD, GOLD)), shoes: piece('Ring boots', 'boxer', 'plain', ink(WHITE, '#1f3a9a', '#1f3a9a')), extra: piece('Boxing gloves', 'boxgloves', 'plain', ink('#a80d1e', WHITE, WHITE)) },
+  pilot: { top: piece('Pilot suit', 'pilot', 'plain', ink('#eef2f7', '#ff7a1a', '#ff7a1a')), bottom: piece('Pilot suit legs', 'pilotlegs', 'plain', ink('#eef2f7', '#2b3442', '#ff7a1a')), shoes: piece('Pilot boots', 'pilotboots', 'plain', ink('#2b3442', WHITE, '#ff7a1a')), extra: piece('Pilot headset', 'headset', 'plain', ink('#ff7a1a', WHITE, '#22e6ff')) },
+  magic: { top: piece('Ribbon top', 'ribbon', 'plain', ink(WHITE, '#ff6fb0', '#ff6fb0'), 'female'), bottom: piece('Ribbon skirt', 'ribbonskirt', 'plain', ink('#ff8fc4', WHITE, GOLD), 'female'), shoes: piece('Ribbon boots', 'ribbonboots', 'plain', ink('#ff8fc4', WHITE, GOLD), 'female'), extra: piece('Star tiara', 'tiara', 'plain', ink(GOLD, WHITE, '#ff6fb0'), 'female') },
+}
+export const ANIME: Record<string, Heritage> = Object.fromEntries(Object.entries(OUTFITS).flatMap(([set, o]) => SLOTS.map(slot => {
+  const { name, cutId, print, colours, who } = o[slot]
+  return [`${set}-${slot}`, old(slot, name, '', 'Anime', cutId, print, colours, who)]
+})))
+
+/** `c` the light of the aura; what counts for each slot: one-look ids, or a cut in any print and colour. */
+export interface Outfit { name: string, c: string, slots: Partial<Record<Slot, string[]>> }
+const anime = (set: string, name: string, c: string): [string, Outfit] => [set, { name, c, slots: Object.fromEntries(SLOTS.map(s => [s, [`${set}-${s}`]])) }]
+export const SETS: Record<string, Outfit> = Object.fromEntries([
+  anime('dojo', 'Dojo fighter', GOLD), anime('hero', 'Caped hero', '#8ff5e6'), anime('sword', 'Swordsman', '#7cc7f2'), anime('ninja', 'Ninja', '#b99cf0'), anime('pirate', 'Pirate', '#ffb27a'),
+  anime('gang', 'School gang boss', GOLD), anime('space', 'Space warrior', '#b6ff2e'), anime('ring', 'Boxer', '#7cc7f2'), anime('pilot', 'Robot pilot', '#8ff5ff'), anime('magic', 'Magical girl', '#ffa6c9'),
+  ['aerobics', { name: 'Eighties aerobics', c: '#ffa6c9', slots: { top: ['leotard', 'croptee'], bottom: ['bike', 'tights'], shoes: ['aerobic'], extra: ['legwarmers', 'sweatband'] } }],
+  ['seventies', { name: 'Seventies gym', c: '#ffc09a', slots: { top: ['tank', 'ringer', 'raglan'], bottom: ['shortshorts'], shoes: ['runner', 'lowtop'], extra: ['tubesocks'] } }],
+  ['vietnam', { name: 'Vietnam', c: GOLD, slots: { top: ['baba', 'saovang', 'voxanh'], bottom: ['kho'], shoes: ['deplop', 'tongong', 'guoc', 'giayvai'], extra: ['nonla', 'khanran'] } }],
+  ['japan', { name: 'Japan', c: WHITE, slots: { top: ['gi'], bottom: ['hakama', 'mawashi'], shoes: ['geta'], extra: ['hachimaki'] } }],
+  ['rome', { name: 'Rome', c: GOLD, slots: { top: ['strophium'], bottom: ['subligar'], shoes: ['caligae'], extra: ['galea'] } }],
+  ['greece', { name: 'Greece', c: WHITE, slots: { top: ['exomis'], shoes: ['krepides'], extra: ['olive'] } }],
+  ['circus', { name: 'Circus', c: '#ffc09a', slots: { top: ['strongman'], shoes: ['strongboots'], extra: ['goldbelt'] } }],
+] as [string, Outfit][])
+
 export interface Item extends Cut { id: string, cut: string, print: string, ink: Ink, rarity: Rarity }
 /** What an id draws, or null for one that is not an item (or is for the other body). */
 export function itemOf(id: unknown, body?: Who): Item | null {
   if (typeof id !== 'string') return null
-  const h = Object.hasOwn(HERITAGE, id) ? HERITAGE[id]! : null
+  const anime = Object.hasOwn(ANIME, id), h = anime ? ANIME[id]! : Object.hasOwn(HERITAGE, id) ? HERITAGE[id]! : null
   const [c = '', print = '', i = '', more] = id.split('.')
   const base = h || (more == null && Object.hasOwn(CUTS, c) && Object.hasOwn(PRINTS, print) && Object.hasOwn(INKS, i) ? CUTS[c]! : null)
   if (!base || (body && base.who && base.who !== body)) return null
-  if (h) return { ...h, id, rarity: 'legend' }
+  if (h) return { ...h, id, rarity: anime ? 'epic' : 'legend' }
   return { ...base, id, cut: c, print, ink: INKS[i]!, rarity: INKS[i]!.to ? 'epic' : FANCY.includes(print) ? 'rare' : 'common' }
 }
 
 const fits = (o: Cut, slot: Slot, body: Who) => o.slot === slot && (!o.who || o.who === body)
 const cutsFor = (slot: Slot, body: Who) => Object.keys(CUTS).filter(c => fits(CUTS[c]!, slot, body))
-const heritageFor = (slot: Slot, body: Who) => Object.keys(HERITAGE).filter(h => fits(HERITAGE[h]!, slot, body))
+const oneLook = (all: Record<string, Heritage>, body: Who, slot?: Slot) => Object.keys(all).filter(h => fits(all[h]!, slot || all[h]!.slot, body))
 /** How many different items a body can find in a slot. */
-export const sizeOf = (slot: Slot, body: Who): number => cutsFor(slot, body).length * PRINT_IDS.length * INK_IDS.length + heritageFor(slot, body).length
+export const sizeOf = (slot: Slot, body: Who): number => cutsFor(slot, body).length * PRINT_IDS.length * INK_IDS.length + oneLook(HERITAGE, body, slot).length + oneLook(ANIME, body, slot).length
+
+/* ---- outfits ---- */
+const keyOf = (id: unknown) => String(id).split('.')[0]!
+/** What a body needs for an outfit, by slot. Nothing where it has no piece for that body. */
+const needs = (set: string, body: Who) => SLOTS.flatMap(slot => {
+  const ids = (SETS[set]!.slots[slot] || []).filter(id => { const c = ANIME[id] || HERITAGE[id] || CUTS[id]; return c && fits(c, slot, body) })
+  return ids.length ? [{ slot, ids }] : []
+})
+export interface Collected { id: string, name: string, c: string, pieces: { slot: Slot, ids: string[], have: Item | null }[], n: number, full: boolean }
+/** Every outfit a body can wear, with the newest piece owned for each slot; the fullest first. */
+export function setsOf(owned: Item[], body: Who): Collected[] {
+  return Object.keys(SETS).map(id => {
+    const pieces = needs(id, body).map(p => ({ ...p, have: owned.find(i => p.ids.includes(keyOf(i.id))) || null })), n = pieces.filter(p => p.have).length
+    return { id, name: SETS[id]!.name, c: SETS[id]!.c, pieces, n, full: n === pieces.length }
+  }).filter(s => s.pieces.length > 2).sort((a, b) => Number(b.full) - Number(a.full) || b.n / b.pieces.length - a.n / a.pieces.length)
+}
+/** The outfit an item belongs to. */
+export const setWith = (id: string, sets: Collected[]): Collected | undefined => sets.find(s => s.pieces.some(p => p.ids.includes(keyOf(id))))
+/** The outfit worn from head to toe, or undefined. */
+export const wornSet = (look: Record<Slot, string> & { body: Who }): Outfit | undefined =>
+  Object.entries(SETS).find(([id]) => { const all = needs(id, look.body); return all.length > 2 && all.every(p => p.ids.includes(keyOf(look[p.slot]))) })?.[1]
 
 /* ---- bags ---- */
 type Bags = Record<string, { v?: string, _ts?: number }>
@@ -179,16 +238,19 @@ function random(seed: string): () => number {
   for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
   return () => { h = (h + 0x6d2b79f5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 }
-export const ODDS: Record<Rarity, number> = { common: 0.52, rare: 0.28, epic: 0.12, legend: 0.08 }
+export const ODDS: Record<Rarity, number> = { common: 0.5, rare: 0.29, epic: 0.2, legend: 0.01 }
+/** Of the epic bags, how many hold anime; and how often a one-look piece goes with an outfit already begun, or nobody would ever finish one. */
+const ANIME_SHARE = 0.75, GO_ON = 0.7
 
 /** What is in the bag of `seed`: always the same for the same seed, and never something owned. */
 export function drawItem(seed: string, body: Who, owned: Iterable<string> = []): string {
   const r = random(seed), any = <T>(l: readonly T[]): T => l[Math.floor(r() * l.length)]!, have = new Set(owned)
+  const begun = setsOf([...have].flatMap(id => itemOf(id, body) || []), body).filter(s => s.n && !s.full).flatMap(s => s.pieces.filter(p => !p.have).flatMap(p => p.ids))
+  const oneOf = (all: Record<string, Heritage>) => { const left = oneLook(all, body).filter(h => !have.has(h)), next = left.filter(h => begun.includes(h)); return left.length ? any(next.length && r() < GO_ON ? next : left) : null }
   for (let tries = 0; ; tries++) {
-    const slot = any(SLOTS), roll = r(), [c, , e, l] = [ODDS.common, 0, ODDS.epic, ODDS.legend]
-    const left = heritageFor(slot, body).filter(h => !have.has(h))
-    const id = roll < l && left.length ? any(left)
-      : [any(cutsFor(slot, body)), ...(roll < l + e ? [any(PRINT_IDS), any(SPECIAL)] : roll < 1 - c ? [any(FANCY), any(NORMAL)] : [any(PLAIN), any(NORMAL)])].join('.')
+    const roll = r(), { common: c, epic: e, legend: l } = ODDS
+    const id = (roll < l ? oneOf(HERITAGE) : roll < l + e && r() < ANIME_SHARE ? oneOf(ANIME) : null)
+      || [any(cutsFor(any(SLOTS), body)), ...(roll < l + e ? [any(PRINT_IDS), any(SPECIAL)] : roll < 1 - c ? [any(FANCY), any(NORMAL)] : [any(PLAIN), any(NORMAL)])].join('.')
     if (!have.has(id) || tries > 200) return id
   }
 }

@@ -6,7 +6,7 @@ import { createRoot } from 'react-dom/client'
 import { DEF, useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { todayISO } from '../lib/format.ts'
-import { itemOf } from '../lib/wardrobe.ts'
+import { ANIME, drawItem, itemOf } from '../lib/wardrobe.ts'
 import MysteryBag, { BagCard } from './MysteryBag.jsx'
 import { WardrobeCard } from './Wardrobe.jsx'
 
@@ -40,6 +40,23 @@ it('comes up after the workout that finishes the day, and dresses the lifter', (
   expect(host.textContent).toBe('')
   act(() => useUI.setState({ bag: true }))
   expect(host.textContent).toBe('')   // one bag a day
+})
+
+it('shows an outfit that is complete, and puts all of it on', () => {
+  const day = n => { const d = new Date(); d.setDate(d.getDate() - 20 - n); return d.toISOString().slice(0, 10) }
+  const pool = Object.keys(ANIME).filter(id => !id.startsWith('magic'))
+  // Everything but one piece is owned, so an anime bag holds that one; the workout id is the seed.
+  const own = Object.fromEntries(pool.slice(1).map((v, i) => [day(i), { v, _ts: 1 }]))
+  const id = Array.from({ length: 200 }, (_, i) => 'x' + i).find(x => drawItem(`${todayISO()}:${x}`, 'male', pool.slice(1)) === pool[0])
+  set([{ ...workout(2), id }])
+  act(() => useStore.setState({ S: { ...S(), bags: own } }))
+  act(() => useUI.setState({ bag: true }))
+  act(() => root.render(<MysteryBag />))
+  act(() => button('Tap to open').click())
+  for (let i = 0; i < 6; i++) act(() => vi.advanceTimersByTime(500))
+  expect(host.textContent).toContain('Set complete')
+  act(() => button('Wear the set').click())
+  expect(S().lifter).toMatchObject({ top: 'dojo-top', bottom: 'dojo-bottom', shoes: 'dojo-shoes', extra: 'dojo-extra' })
 })
 
 it('stays closed with an exercise left out, and for a workout that was imported', () => {

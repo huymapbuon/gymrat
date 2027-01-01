@@ -9,14 +9,14 @@ import { throwPlates } from '../lib/confetti.ts'
 import { lookOf, shapeOf } from '../lib/lifter.ts'
 import { vibrate } from '../lib/sound.js'
 import { todayISO } from '../lib/format.ts'
-import { ODDS, closedBags, itemOf, openBag } from '../lib/wardrobe.ts'
+import { ODDS, closedBags, itemOf, openBag, ownedItems, setWith, setsOf } from '../lib/wardrobe.ts'
 import { tl } from '../lib/local-build.js'
 import { cropOf, tryOn } from './Footwear.jsx'
 import BagArt from './BagArt.jsx'
 import { dust, still } from './HallOfFame.jsx'
 import Lifter from './Lifter.jsx'
 import { itemFrom, itemLook, itemName } from './item-name.js'
-import { RARITY } from './Wardrobe.jsx'
+import { RARITY, SetPips } from './Wardrobe.jsx'
 import { Button } from './ui.jsx'
 import './HallOfFame.css'
 import './MysteryBag.css'
@@ -62,6 +62,8 @@ export default function MysteryBag() {
   if (!asked) return null
 
   const days = closedBags(S), look = lookOf(S)
+  // The outfit it goes with; the piece that completes one is shown with the rest of it on.
+  const set = got && setWith(got.item.id, setsOf(ownedItems(S), look.body)), outfit = set?.full && { ...Object.fromEntries(set.pieces.map(p => [p.slot, p.have.id])), [got.item.slot]: got.item.id }
   const open = () => {
     if (got || !days.length) return
     let id
@@ -70,7 +72,7 @@ export default function MysteryBag() {
     setStep(still() ? 5 : 1)
   }
   const leave = wear => {
-    if (wear) update(s => { s.lifter = { ...s.lifter, [got.item.slot]: got.item.id } })
+    if (wear) update(s => { s.lifter = { ...s.lifter, ...(set?.full ? outfit : { [got.item.slot]: got.item.id }) } })
     setGot(null); setStep(0)
     if (!got || !days.length) useUI.setState({ bag: false })
   }
@@ -93,15 +95,16 @@ export default function MysteryBag() {
       <div className="bag-shadow" aria-hidden="true"><Lifter look={tryOn(look, got.item)} shape={got.shape} crop={cropOf(got.item).replace('chest', 'bust')} still /></div>
       <div className="hof-ring" /><div className="hof-ring two" />
       <div className="hof-shake bag-prize">
-        <div className="impact">{tl(shown.name)}</div>
+        <div className="impact">{set?.full ? tl('Set complete') : tl(shown.name)}</div>
         <div className="bag-stage">
-          <Lifter look={{ ...look, [got.item.slot]: got.item.id }} shape={got.shape} mood="joy" />
+          <Lifter look={{ ...look, [got.item.slot]: got.item.id, ...outfit }} shape={got.shape} mood="joy" />
           <span className="bag-close"><Lifter look={tryOn(look, got.item)} shape={got.shape} crop={cropOf(got.item)} still /></span>
         </div>
         <div className="moment-box">
           <div className="moment-name">{itemName(got.item)}</div>
           {[itemLook(got.item), itemFrom(got.item)].filter(Boolean).map(l => <div key={l} className="small">{l}</div>)}
-          <div className="bag-btns"><Button onClick={() => leave(false)}>{tl('Keep it')}</Button><Button variant="primary" onClick={() => leave(true)}>{tl('Put it on')}</Button></div>
+          {set && <div className="bag-set"><b>{tl(set.name)}</b><SetPips set={set} /></div>}
+          <div className="bag-btns"><Button onClick={() => leave(false)}>{tl('Keep it')}</Button><Button variant="primary" onClick={() => leave(true)}>{set?.full ? tl('Wear the set') : tl('Put it on')}</Button></div>
         </div>
       </div>
       <div className="hof-flash" />

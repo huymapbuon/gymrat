@@ -31,6 +31,7 @@ const TILES = {
   pleats: p => [13, 40, [R(0, 0, 2.6, 40, p)]],
   paisley: (p, a) => [40, 46, [S('M12 30C2 26 4 12 16 8C26 5 31 14 25 19C20 23 14 18 17 14M12 30C20 32 27 27 27 20', p, 3), <circle key="c" cx="33" cy="37" r="3.400" fill={a} />, <circle key="d" cx="14" cy="22" r="2" fill={a} />]],
   stitch: p => [26, 26, [<path key="s" d="M0 13Q13 4 26 13M13 0V26" fill="none" stroke={p} strokeWidth="2" strokeDasharray="5 4" />]],
+  waves: (p, a) => [34, 17, [0, 17, 34].flatMap(x => [[x, 17], [x - 17, 8.5], [x - 17, 25.5]]).flatMap(([x, y]) => [<circle key={x + ' ' + y + 'c'} cx={x} cy={y} r="0" />]).concat([[0, 8.5], [34, 8.5], [17, 17], [0, 25.5], [34, 25.5]].flatMap(([x, y]) => [[17, a], [15.4, 'x'], [10.5, p], [8.6, 'x'], [4.6, p]].map(([r, c]) => <circle key={`${x} ${y} ${r}`} cx={x} cy={y} r={r} fill={c === 'x' ? '#1c4f8f' : c} />)))],
   brocade: (p, a) => [28, 28, [S('M14 1L27 14L14 27L1 14Z', p, 2.2), P('M14 8L20 14L14 20L8 14Z', a)]],
   kente: (p, a) => [36, 32, [R(0, 0, 18, 7, p), R(0, 10, 18, 3, a), R(18, 16, 18, 7, p), R(18, 26, 18, 3, a), R(18, 0, 4, 13, '#c8102e'), R(0, 16, 4, 13, '#c8102e')]],
 }

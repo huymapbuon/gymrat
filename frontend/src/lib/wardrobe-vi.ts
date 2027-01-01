@@ -29,6 +29,14 @@ export const WARDROBE_VI: Record<string, string> = {
   'Greek sandals': 'Xăng đan Hy Lạp', 'Caligae': 'Xăng đan lính La Mã', 'Army canvas shoes': 'Giày vải bộ đội', 'Geta': 'Guốc geta', 'Gutal boots': 'Ủng gutal', 'Mojari': 'Hài mojari', 'Ghillie brogues': 'Giày dây ghillie', 'Strongman boots': 'Ủng lực sĩ',
   'Olive wreath': 'Vòng ô liu', 'Mongkhon': 'Vòng đầu mongkhon', 'Hachimaki': 'Khăn hachimaki', 'Lucha libre mask': 'Mặt nạ lucha', 'Usekh collar': 'Vòng cổ usekh', 'Gladiator helmet': 'Mũ giác đấu', 'Ball game yoke': 'Đai bóng Maya', 'Champion belt': 'Đai vô địch',
 
+  'Orange dojo jacket': 'Áo võ cam', 'Dojo trousers': 'Quần võ cam', 'Dojo boots': 'Ủng võ đường', 'Weighted wristbands': 'Băng tay đeo tạ', 'Hero suit top': 'Áo siêu anh hùng', 'Hero suit tights': 'Quần siêu anh hùng', 'Hero boots': 'Ủng siêu anh hùng', 'Hero cape': 'Áo choàng anh hùng',
+  'Wave haori': 'Haori sóng biển', 'Swordsman hakama': 'Hakama kiếm khách', 'Tabi and zori': 'Tất tabi, dép zori', 'Wooden sword': 'Kiếm gỗ', 'Ninja jacket': 'Áo ninja', 'Ninja trousers': 'Quần ninja quấn vải', 'Ninja sandals': 'Dép ninja', 'Plated headband': 'Băng trán bọc thép',
+  'Pirate vest': 'Áo ghi lê hải tặc', 'Rolled pirate shorts': 'Quần xắn hải tặc', 'Deck sandals': 'Dép hải tặc', 'Straw hat': 'Nón rơm', 'Long school coat': 'Áo khoác dài học đường', 'Bontan trousers': 'Quần bontan', 'Iron geta': 'Guốc sắt', 'Torn school cap': 'Mũ học sinh rách',
+  'Battle armour': 'Áo giáp chiến binh', 'Armoured tights': 'Quần giáp', 'Armour boots': 'Ủng giáp', 'Power scanner': 'Kính đo sức mạnh', 'Ring robe': 'Áo choàng lên đài', 'Boxing trunks': 'Quần boxing', 'Ring boots': 'Giày lên đài', 'Boxing gloves': 'Găng boxing',
+  'Pilot suit': 'Áo phi công robot', 'Pilot suit legs': 'Quần phi công robot', 'Pilot boots': 'Ủng phi công', 'Pilot headset': 'Tai nghe phi công', 'Ribbon top': 'Áo nơ', 'Ribbon skirt': 'Váy xếp ly', 'Ribbon boots': 'Ủng nơ', 'Star tiara': 'Vương miện ngôi sao',
+  'Sets': 'Bộ', 'Set complete': 'Đủ bộ', 'Wear the set': 'Mặc cả bộ', 'Dojo fighter': 'Võ đường', 'Caped hero': 'Siêu anh hùng', 'Swordsman': 'Kiếm khách', 'Pirate': 'Hải tặc', 'School gang boss': 'Đại ca học đường', 'Space warrior': 'Chiến binh vũ trụ', 'Boxer': 'Võ sĩ boxing', 'Robot pilot': 'Phi công robot', 'Magical girl': 'Cô gái phép thuật',
+  'Eighties aerobics': 'Aerobic 1980', 'Seventies gym': 'Gym 1970',
+
   'USA': 'Mỹ', 'Vietnam': 'Việt Nam', 'England': 'Anh', 'Europe': 'Châu Âu', 'Greece': 'Hy Lạp', 'Rome': 'La Mã', 'Circus': 'Gánh xiếc', 'Japan': 'Nhật', 'Mongolia': 'Mông Cổ', 'China': 'Trung Quốc', 'Egypt': 'Ai Cập', 'India': 'Ấn Độ', 'Turkey': 'Thổ Nhĩ Kỳ', 'Korea': 'Hàn Quốc', 'Scotland': 'Scotland', 'Thailand': 'Thái Lan',
   '4th century': 'thế kỷ 4', '1st century': 'thế kỷ 1', 'c. 500 BC': 'khoảng 500 TCN', 'c. 2000 BC': 'khoảng 2000 TCN', 'c. 500': 'khoảng năm 500',
 }

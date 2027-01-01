@@ -5,7 +5,7 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { fmtNum, todayISO } from '../lib/format.ts'
 import { BOTTOMS, EXTRAS, SHOES, TOPS, lookOf, shapeOf } from '../lib/lifter.ts'
-import { SLOTS, bagProgress, closedBags, ownedItems, sizeOf } from '../lib/wardrobe.ts'
+import { CUTS, SLOTS, bagProgress, closedBags, ownedItems, setsOf, sizeOf } from '../lib/wardrobe.ts'
 import { tl } from '../lib/local-build.js'
 import { cropOf, tryOn } from './Footwear.jsx'
 import Lifter from './Lifter.jsx'
@@ -39,22 +39,30 @@ export function WardrobeCard({ S }) {
   </div>
 }
 
+/** How much of an outfit is owned: one pip a piece. */
+export const SetPips = ({ set }) => <span className="wd-pips" style={{ '--on': set.c }}>{set.pieces.map(p => <i key={p.slot} className={p.have ? 'on' : ''} />)}</span>
+/** An outfit as a look: its owned pieces, or all of it while none is (drawn as a shadow). */
+const setLook = (look, set) => ({ ...look, top: 'bare', bottom: 'shorts', shoes: 'classic', extra: 'none', ...Object.fromEntries(set.pieces.filter(p => p.have || !set.n).map(p => [p.slot, p.have?.id || (CUTS[p.ids[0]] ? p.ids[0] + '.plain.black' : p.ids[0])])) })
+
 const PAGE = 18
 function WardrobeSheet({ close }) {
   const S = useStore(s => s.S), update = useStore(s => s.update)
   const look = lookOf(S), all = ownedItems(S).filter(i => !i.who || i.who === look.body)
-  const [slot, setSlot] = useState(all[0]?.slot || 'top'), [shown, setShown] = useState(PAGE)
-  const shape = useMemo(() => shapeOf(S), [S]), own = all.filter(i => i.slot === slot), free = FREE[slot]
+  const sets = setsOf(all, look.body), [slot, setSlot] = useState(all[0]?.slot || 'top'), [shown, setShown] = useState(PAGE)
+  const shape = useMemo(() => shapeOf(S), [S]), own = all.filter(i => i.slot === slot), free = FREE[slot] || [], inSets = slot === 'sets'
   const wear = v => update(s => { s.lifter = { ...s.lifter, [slot]: v } })
   const cell = (v, item) => <button key={v} type="button" role="radio" aria-checked={look[slot] === v} className={'wd-item' + (item ? ' ' + item.rarity : '')} style={item && { '--m': RARITY[item.rarity].light[1] }} onClick={() => wear(v)}>
     <Lifter look={tryOn(look, item || { slot, id: v })} shape={shape} crop={item ? cropOf(item) : cropOf({ slot, cut: v === 'towel' ? 'gymtowel' : v === 'belt' ? '' : 'sweatband' })} still />
     <b>{item ? itemName(item) : tl(LOOK_NAME[v] || 'Classic')}</b>{item && <span>{itemLook(item)}</span>}</button>
+  const outfit = s => <button key={s.id} type="button" className={'wd-item wd-set' + (s.n ? '' : ' none')} style={s.full ? { '--m': s.c } : undefined} disabled={!s.n}
+    onClick={() => update(d => { d.lifter = { ...d.lifter, ...Object.fromEntries(s.pieces.filter(p => p.have).map(p => [p.slot, p.have.id])) } })}>
+    <Lifter look={setLook(look, s)} shape={shape} still /><b>{tl(s.name)}</b><SetPips set={s} /></button>
   return <>
     <h3>{tl('Wardrobe')}</h3>
     <div className="lf-stage"><Lifter look={look} shape={shape} /></div>
-    <Segmented value={slot} onChange={v => { setSlot(v); setShown(PAGE) }} options={SLOTS.map(s => ({ value: s, label: tl(SLOT_NAME[s]) }))} />
-    <div className="wd-sum">{own.length}<small>/{fmtNum(sizeOf(slot, look.body))}</small></div>
-    <div className="wd-grid" role="radiogroup" aria-label={tl(SLOT_NAME[slot])}>{own.slice(0, shown).map(i => cell(i.id, i))}{shown >= own.length && free.map(v => cell(v))}</div>
+    <Segmented value={slot} onChange={v => { setSlot(v); setShown(PAGE) }} options={[...SLOTS.map(s => ({ value: s, label: tl(SLOT_NAME[s]) })), { value: 'sets', label: tl('Sets') }]} />
+    <div className="wd-sum">{inSets ? sets.filter(s => s.full).length : own.length}<small>/{fmtNum(inSets ? sets.length : sizeOf(slot, look.body))}</small></div>
+    {inSets ? <div className="wd-grid">{sets.map(outfit)}</div> : <div className="wd-grid" role="radiogroup" aria-label={tl(SLOT_NAME[slot])}>{own.slice(0, shown).map(i => cell(i.id, i))}{shown >= own.length && free.map(v => cell(v))}</div>}
     {shown < own.length && <Button variant="ghost" onClick={() => setShown(shown + PAGE)}>{tl('Show more')}</Button>}
     <Button variant="ghost" className="dim" onClick={close}>{tl('Close')}</Button>
   </>

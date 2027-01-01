@@ -4,8 +4,9 @@
 import { useEffect, useRef } from 'react'
 import { buildOf } from '../lib/lifter.ts'
 import { brush, limb, lock } from '../lib/ink.ts'
-import { Armgear, Headgear, Legwear, Neckwear, Shoe, Waistgear, isHat, tallShoe } from './Footwear.jsx'
-import { Bottom, HoodBack, Sleeve, Top, covers, hangOf, topOf, wearOf } from './Garments.jsx'
+import { wornSet } from '../lib/wardrobe.ts'
+import { Armgear, Backgear, Headgear, Legwear, Neckwear, Shoe, Waistgear, isHat, tallShoe } from './Footwear.jsx'
+import { Bottom, CoatBack, HoodBack, Shoulders, Sleeve, Top, covers, hangOf, topOf, wearOf } from './Garments.jsx'
 import { B, CREAM, Cel, INK, Ink, L, Line, O, RED, both, circles, mix, outline, pair, step } from './lifter-pen.jsx'
 
 /* ---- hair, in the head's own box: it looks to the left, the crown is near 58 6, the ear at 64 56.
@@ -102,6 +103,12 @@ function Head({ look: { hair, face: picked, beard: chin, extra }, worn, woman, f
   </>
 }
 
+/** The light round someone in a whole outfit from the wardrobe (lib/wardrobe.ts SETS): flames that reach up behind them. */
+const TONGUES = [[0, 6, 22, 52, 5], [30, 22, 20, 60, 8], [56, 62, 20, 70, 9], [76, 124, 20, 78, 12], [84, 204, 20, 80, 16], [86, 290, 20, 84, 17], [82, 378, 20, 84, 20], [72, 462, 20, 82, 24]]
+const flame = (x, y, w, h, lean) => `M${x - w} ${y}Q${x - w * 1.1} ${y - h * .5} ${x + lean} ${y - h}Q${x + w * .7 + lean * .3} ${y - h * .55} ${x + w} ${y}Q${x + w * .7} ${y + w * 1.6} ${x} ${y + w * 1.8}Q${x - w} ${y + w} ${x - w} ${y}Z`
+const FLAMES = 'M0 0C60 0 92 90 96 250C100 400 84 528 0 528C-84 528 -100 400 -96 250C-92 90 -60 0 0 0Z' + TONGUES.flatMap(([x, y, w, h, l]) => [flame(x, y, w, h, l), ...(x ? [flame(-x, y + 18, w, h, -l)] : [])]).join('')
+const Aura = ({ c }) => <g className="lf-aura"><path d={FLAMES} fill={INK} stroke={INK} strokeWidth="7" strokeLinejoin="round" /><path d={FLAMES} fill={c} /><path d={FLAMES} fill={CREAM} transform="translate(0 74) scale(.84)" /></g>
+
 /* ---- the body ---- */
 /** The plate or the dumbbell in both hands, held up to be seen. */
 const Held = ({ label, bell }) => bell
@@ -122,7 +129,7 @@ const Emote = ({ mood }) => mood === 'miss' || mood === 'hungry'
       : <><Ink d="M66 0H110Q108 18 94 18H82Q68 18 66 0Z" /><Ink c={RED} d="M68 4H108V8H69Z" />{[78, 88, 98].map(x => <Line key={x} d={`M${x} -5q-4 -4 0 -8t0 -7`} strokeWidth="2.600" />)}</>}</Cel></g>
   : (EMOTE[mood] || []).map(([d, x, y, k], i) => <g key={i} transform={`translate(${x} ${y}) scale(${k})`}><g className="lf-emo" style={{ animationDelay: i * .45 + 's' }}><path d={d} transform="translate(3 3)" fill={INK} /><path d={d} fill={CREAM} />{d === FLAME && <path d={d} transform="translate(1 6) scale(.5)" fill={RED} />}</g></g>)
 
-function Body({ look, s, pose, mood, label, bell }) {
+function Body({ look, s, pose, mood, label, bell, aura }) {
   const w = look.body === 'female', f = s.fat, { sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, cut } = buildOf(s, look.body)
   const tone = m => cut * step(.02, .75, m), arms = (s.biceps + s.triceps) / 2, abs = tone((s.chest + s.back) / 2)
   const hold = pose === 'hold', worn = { top: wearOf(look.top, look.body), bottom: wearOf(look.bottom, look.body), shoes: wearOf(look.shoes, look.body), extra: wearOf(look.extra, look.body) }
@@ -155,12 +162,13 @@ function Body({ look, s, pose, mood, label, bell }) {
   const bones = [[legX, 262, th * .8], [legX, 300, th], [mix(legX, foot, .7), 362, mix(th, kn, .62)], [foot - 1, 398, kn], [foot, 412, kn * .92], [foot + 1, 436, calf], [foot + 1, 458, calf * .84], [foot, 492, calf * .5 + 1], [foot, 530, calf * .5 + 1]]
   const along = n => y => { const i = Math.max(1, bones.findIndex(b => b[1] >= y)), a = bones[i - 1], b = bones[i]; return mix(a[n], b[n], (y - a[1]) / (b[1] - a[1])) }
 
-  const topCut = topOf(worn.top), g = { w, f, s, hold, sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, ax, X, EX, WX, WY, bone, pocket, legX, foot, lx: along(0), lw: along(2) }
+  const set = aura && wornSet(look), topCut = topOf(worn.top), g = { w, f, s, hold, sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, ax, X, EX, WX, WY, bone, pocket, legX, foot, lx: along(0), lw: along(2) }
   const shoes = (k, over) => (tallShoe(worn.shoes) && !covers(worn.bottom)) === over && <Shoe g={g} w={worn.shoes} k={k} white={look.bottom === 'whiteshorts' || look.bottom === 'joggers'} />
   const legwear = over => worn.extra && covers(worn.bottom) !== over && <Legwear g={g} w={worn.extra} />
   const pec = mix(3, 9, tone(s.chest)), H = HAIR[look.hair], HT = 'translate(1 -3) scale(-.88 .88) translate(-54 0)', hat = isHat(worn.extra)
-  return <><g className="lf-body">
+  return <>{set && <Aura c={set.c} />}<g className="lf-body">
     {H.back && !(hat && HIGH.includes(look.hair)) && worn.extra?.cut !== 'mask' && <g className="lf-head"><g transform={HT}>{H.back}</g></g>}
+    {worn.extra && <Backgear g={g} w={worn.extra} />}{topCut?.coat && <CoatBack g={g} w={worn.top} />}
     {topCut?.hood && <HoodBack nk={nk} w={worn.top} />}
     {pocket(1) && arm(1)}
     {both(k => <><Cel w={3.5} dx={-2} dy={0} d={O(leg(k))}>
@@ -183,13 +191,14 @@ function Body({ look, s, pose, mood, label, bell }) {
     {worn.top && <Top g={g} w={worn.top} />}
     {worn.extra && <Waistgear g={g} w={worn.extra} hang={worn.top ? hangOf(g, topCut) : y => X(y) + 2} />}
     {both(k => <g className={hold || k > 0 ? undefined : 'lf-arm'} style={{ transformOrigin: `${k * ax}px 108px` }}>{!pocket(k) && <>{!hold && hand(k)}{arm(k)}{!hold && worn.extra && <Armgear g={g} w={worn.extra} k={k} />}</>}{topCut?.sleeve && <Sleeve g={g} w={worn.top} k={k} />}</g>)}
+    <Shoulders g={g} w={worn.top} />
     {worn.extra && <Neckwear g={g} w={worn.extra} />}
     <g className="lf-head"><g transform={HT}><Head look={look} worn={worn.extra} woman={w} f={f} mood={mood} />{!hat && H.over}</g></g>
     {hold && <>{both(reach)}<Held label={label} bell={bell} />{both(grip)}</>}
   </g><Emote mood={mood} /></>
 }
 
-const BOX = { full: '-125 -44 250 576', knee: '-125 -44 250 430', bust: '-125 -44 250 320', head: '-62 -32 124 128', face: '-64 -34 192 150', legs: '-125 240 250 292', chest: '-90 84 180 200', feet: '-64 428 128 108', shin: '-75 352 150 184', waist: '-96 176 192 130', hand: '-112 150 110 158', hat: '-76 -46 152 150' }
+const BOX = { full: '-125 -44 250 576', knee: '-125 -44 250 430', bust: '-125 -44 250 320', head: '-62 -32 124 128', face: '-64 -34 192 150', legs: '-125 240 250 292', chest: '-90 84 180 200', feet: '-64 428 128 108', shin: '-75 352 150 184', waist: '-96 176 192 130', hand: '-116 156 116 166', hat: '-76 -46 152 150' }
 
 // Twelve drawings a second, like the cartoons, and none off screen: left to run at full rate the loop
 // kept a third of a slow phone's main thread busy for as long as Home was open.
@@ -216,6 +225,6 @@ function useLoop(still) {
 export default function Lifter({ look, shape, pose = 'stand', crop = 'full', mood, still, label, bell, className = '', title }) {
   const ref = useLoop(still)
   return <svg ref={ref} className={['lifter', !still && 'lf-live', mood && 'lf-' + mood, className].filter(Boolean).join(' ')} viewBox={BOX[crop]} {...(title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true })}>
-    <Body look={look} s={shape} pose={pose} mood={mood} label={label} bell={bell} />
+    <Body look={look} s={shape} pose={pose} mood={mood} label={label} bell={bell} aura={crop === 'full'} />
   </svg>
 }

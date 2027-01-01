@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CUTS, HERITAGE, INKS, PRINTS, SLOTS, bagProgress, closedBags, drawItem, itemOf, openBag, ownedItems, sizeOf } from './wardrobe.ts'
+import { ANIME, CUTS, HERITAGE, INKS, PRINTS, SLOTS, bagProgress, closedBags, drawItem, itemOf, openBag, ownedItems, setWith, setsOf, sizeOf, wornSet, SETS } from './wardrobe.ts'
 import { WARDROBE_VI } from './wardrobe-vi.ts'
 import { lookOf } from './lifter.ts'
 import { mergeStates } from './sync-merge.ts'
@@ -39,12 +39,45 @@ describe('drawing', () => {
       expect(item, id).not.toBeNull()
       seen[item!.rarity] = (seen[item!.rarity] || 0) + 1
     }
-    expect(seen.common! / 2000).toBeCloseTo(0.52, 1)
-    expect(seen.legend! / 2000).toBeCloseTo(0.08, 1)
+    expect(seen.common! / 2000).toBeCloseTo(0.5, 1)
+    expect(seen.epic! / 2000).toBeCloseTo(0.2, 1)
+    expect(seen.legend! / 2000).toBeGreaterThan(0.004)
+    expect(seen.legend! / 2000).toBeLessThan(0.018)
   })
   it('never draws something owned, and keeps going once every heritage piece is', () => {
     const own = new Set(Object.keys(HERITAGE))
     for (let i = 0; i < 1500; i++) { const id = drawItem('d' + i, 'male', own); expect(own.has(id)).toBe(false); own.add(id) }
+  })
+})
+
+describe('outfits', () => {
+  const look = (o = {}) => ({ body: 'male' as const, top: 'ninja-top', bottom: 'ninja-bottom', shoes: 'ninja-shoes', extra: 'ninja-extra', ...o })
+  const own = (...ids: string[]) => ids.map(id => itemOf(id)!)
+  it('has four anime pieces a set, a word in Vietnamese for each, and no id of two kinds', () => {
+    expect(Object.keys(ANIME)).toHaveLength(40)
+    expect([...Object.values(ANIME), ...Object.values(SETS)].map(a => a.name).filter(n => !WARDROBE_VI[n] && n !== 'Ninja')).toEqual([])
+    const ids = [...Object.keys(CUTS), ...Object.keys(HERITAGE), ...Object.keys(ANIME)]
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const s of Object.values(SETS)) for (const id of Object.values(s.slots).flat()) expect(ids).toContain(id)
+  })
+  it('counts the pieces owned, whatever print a modern cut came in', () => {
+    const sets = setsOf(own('ninja-top', 'ninja-extra', 'bike.camo.mint', 'aerobic.plain.gold'), 'female')
+    expect(setWith('ninja-top', sets)).toMatchObject({ n: 2, full: false })
+    expect(setWith('bike.dots.pink', sets)).toMatchObject({ id: 'aerobics', n: 2 })
+    expect(setsOf([], 'male').map(s => s.id)).not.toContain('magic')
+  })
+  it('knows a whole outfit from one with a piece missing', () => {
+    expect(wornSet(look())?.name).toBe('Ninja')
+    expect(wornSet(look({ extra: 'none' }))).toBeUndefined()
+    expect(wornSet(look({ top: 'exomis', bottom: 'shorts', shoes: 'krepides', extra: 'olive' }))?.name).toBe('Greece')
+  })
+  it('lets someone who trains on finish an anime outfit within 60 bags, more often than not', () => {
+    const finished = Array.from({ length: 30 }, (_, n) => {
+      const have: string[] = []
+      for (let i = 0; i < 60; i++) have.push(drawItem(`${n}:${i}`, 'male', have))
+      return setsOf(have.map(id => itemOf(id)!), 'male').some(s => s.full && ANIME[s.pieces[0]!.ids[0]!])
+    })
+    expect(finished.filter(Boolean).length).toBeGreaterThan(15)
   })
 })
 
