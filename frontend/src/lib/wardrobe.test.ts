@@ -44,12 +44,12 @@ describe('drawing', () => {
       seen[item!.rarity] = (seen[item!.rarity] || 0) + 1
     }
     expect(skate / 2000).toBeGreaterThan(0.025)
-    expect(seen.common! / 2000).toBeCloseTo(0.47, 1)
+    expect(seen.common! / 2000).toBeCloseTo(0.45, 1)
     expect(seen.epic! / 2000).toBeCloseTo(0.2, 1)
     expect(seen.secret! / 2000).toBeLessThan(0.02)
     expect(seen.secret).toBeGreaterThan(5)
-    expect(seen.pro! / 2000).toBeGreaterThan(0.01)
-    expect(seen.pro! / 2000).toBeLessThan(0.035)
+    expect(seen.pro! / 2000).toBeGreaterThan(0.025)
+    expect(seen.pro! / 2000).toBeLessThan(0.055)
     expect(seen.legend! / 2000).toBeGreaterThan(0.025)
     expect(seen.legend! / 2000).toBeLessThan(0.055)
   })

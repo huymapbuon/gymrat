@@ -302,7 +302,7 @@ function random(seed: string): () => number {
   for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
   return () => { h = (h + 0x6d2b79f5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 }
-export const ODDS: Record<Rarity, number> = { common: 0.47, rare: 0.26, epic: 0.2, legend: 0.04, pro: 0.02, secret: 0.01 }
+export const ODDS: Record<Rarity, number> = { common: 0.45, rare: 0.26, epic: 0.2, legend: 0.04, pro: 0.04, secret: 0.01 }
 /** Of the epic bags, how many hold anime; and how often a one-look piece goes with an outfit already begun, or nobody would ever finish one. */
 const ANIME_SHARE = 0.75, GO_ON = 0.7
 /** Of the rare bags, how many hold a cut that is rare itself. */
