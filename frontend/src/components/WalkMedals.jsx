@@ -7,7 +7,7 @@ import { fmtNum } from '../lib/format.ts'
 import { distUnitOf, toDist } from '../lib/distance.js'
 import { MARK, SIGHTS, marksAt } from '../lib/sights.ts'
 import { LANDMARKS, PLACES, headTo, tripAt, walkTier, walkTotals } from '../lib/walk-club.ts'
-import { beenNames, climbLines, climbPicture, fmtHeight, fmtKm, markLine, tripTitle } from '../lib/walk-words.js'
+import { climbPicture, fmtHeight, fmtKm, markLine, tripTitle } from '../lib/walk-words.js'
 import { TIERS, tierName } from '../lib/gym-rank.ts'
 import { tl } from '../lib/local-build.js'
 import RankMedal from './RankMedal.jsx'
@@ -61,10 +61,8 @@ function Climbs({ up }) {
   const [tab, setTab] = useState('sights'), { mark, next, left, open } = marksAt(up)
   const cell = (name, note, on) => <li key={name} className={on ? 'on' : ''}><ClimbPicture name={name} /><b>{tl(name)}</b><span className="small muted">{note}</span></li>
   return <>
-    <div className="mark-bar" aria-hidden="true"><b>{fmtNum(mark)} m</b><span><i style={{ width: 100 - left / (next - mark) * 100 + '%' }} /></span><b>{fmtNum(next)} m</b></div>
-    <div className="small muted">{markLine(up)}</div>
+    <div className="mark-bar" role="img" aria-label={markLine(up)}><b>{fmtNum(mark)} m</b><span><i style={{ width: 100 - left / (next - mark) * 100 + '%' }} /></span><b>{fmtNum(next)} m</b></div>
     <div className="place-tabs"><Segmented options={[{ value: 'sights', label: tl('63 provinces') }, { value: 'heights', label: tl('How high') }]} value={tab} onChange={setTab} /></div>
-    {tab === 'sights' && <div className="small muted">{tl('Every 50 m climbed opens a sight, from Ca Mau to Ha Giang.')} {tl('{0} of {1} done', open, SIGHTS.length)}</div>}
     {tab === 'sights' ? SIGHTS.map((s, i) => i % 2 === 0 && <section key={s.at} className="sights"><h4>{s.at}</h4>
       <ul className="climbs two">{[i, i + 1].map(k => cell(SIGHTS[k].name, `${fmtNum((k + 1) * MARK)} m`, k < open))}</ul></section>)
       : <ul className="climbs">{LANDMARKS.map(l => cell(l.name, fmtHeight(l.m), up >= l.m))}</ul>}
@@ -72,17 +70,12 @@ function Climbs({ up }) {
 }
 
 function WalkSheet({ what, close }) {
-  const S = useStore(s => s.S), w = walkTotals(S), been = tripAt(S, w.km).been
-  const m = medalsOf(S, w).find(x => x.what === what), say = climbLines(w.up)
+  const S = useStore(s => s.S), w = walkTotals(S), m = medalsOf(S, w).find(x => x.what === what)
+  const title = what === 'min' ? tl('Walked {0}', tl('{0} min', fmtNum(Math.round(w.min)))) : what === 'km' ? tl('Walked {0}', fmtKm(S, w.km)) : tl('Climbed {0}', fmtHeight(w.up))
   return <div className="medal-hero">
     <RankMedal tier={m.tier} kit={m.kit} art={m.art} load={m.load} locked={!m.load} size={280} show />
-    <div className="rank-name">{m.name}</div>
-    <div className="small muted">{[tl('{0} min', fmtNum(Math.round(w.min))), fmtKm(S, w.km), tl('climbed {0}', fmtHeight(w.up))].join(' · ')}</div>
-    {been.length > 0 && <div className="small muted">{tl('Reached on foot: {0}', beenNames(been))}</div>}
-    {w.up > 0
-      ? <div className="small muted">{tl('Highest climb in one workout: {0}', fmtHeight(w.best))}</div>
-      : <div className="small muted">{tl('Set an incline on the treadmill to start climbing.')}</div>}
-    {w.up > 0 && say.next && <div className="small muted">{say.next}</div>}
+    <div className="rank-name">{m.load ? title : m.name}</div>
+    {what === 'up' && !w.up && <div className="small muted">{tl('Set an incline on the treadmill to start climbing.')}</div>}
     {what === 'up' && <Climbs up={w.up} />}
     <div style={{ height: 16 }} />
     <Button variant="ghost" className="dim" onClick={close}>{tl('Close')}</Button>

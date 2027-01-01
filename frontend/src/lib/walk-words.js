@@ -13,12 +13,11 @@ export function fmtHeight(m) {
 /** A distance to a tenth, whole from a hundred on. */
 export const fmtKm = (S, km) => fmtDist(km >= 100 ? Math.round(km) : Math.round(km * 10) / 10, distUnitOf(S))
 
-/** "Higher than X (262 m)" and what is left to the next one. */
+/** "Higher than X (262 m)". */
 export function climbLines(up) {
-  const { passed, next } = landmarksAt(up), left = next ? Math.ceil(next.m - up) : 0
+  const { passed } = landmarksAt(up)
   return {
     passed: passed && tl('Higher than {0} ({1})', tl(passed.name), fmtHeight(passed.m)),
-    next: next && tl('{0} more to {1}', fmtHeight(left), tl(next.name)),
   }
 }
 /** What is left to the next 50 m mark; `rate` metres a minute adds how long that takes. */
