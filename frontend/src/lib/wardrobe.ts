@@ -42,7 +42,7 @@ export const CUTS: Record<string, Cut> = {
   court: cut('shoes', 'Basketball high tops', '1980s', 'USA'), aerobic: cut('shoes', 'Aerobics shoes', '1980s'), wrestler: cut('shoes', 'Wrestling boots'), boxer: cut('shoes', 'Boxing boots'),
   lifting: cut('shoes', 'Lifting shoes'), crossflat: cut('shoes', 'Flat training shoes', '2010s'), toes: cut('shoes', 'Toe shoes', '2000s'), slides: cut('shoes', 'Gym slides'),
   barefoot: cut('shoes', 'Barefoot squat shoes', '2020s'), gum: cut('shoes', 'Badminton shoes'), maryjane: cut('shoes', 'Ballet yoga shoes', '2020s', undefined, 'female'),
-  skate: { ...cut('shoes', 'Skate shoes', '1970s', 'USA'), rare: true }, slipon: { ...cut('shoes', 'Skate slip-ons', '1970s', 'USA'), rare: true },   // no stripe down the side: that one is a registered trademark
+  skate: { ...cut('shoes', 'Skate shoes', '1970s', 'USA'), rare: true }, slipon: { ...cut('shoes', 'Skate slip-ons', '1970s', 'USA'), rare: true },   // a barbell down the side: the wave, either way up, is a registered trademark
   knit: cut('shoes', 'Knit sock shoes', '2010s'), chunky: cut('shoes', 'Chunky sneakers', '1990s'),
 
   sweatband: cut('extra', 'Sweatband', '1980s'), bandana: cut('extra', 'Bandana', '1990s'), bucket: cut('extra', 'Bucket hat', '1990s'), visor: cut('extra', 'Visor', '1980s'),
