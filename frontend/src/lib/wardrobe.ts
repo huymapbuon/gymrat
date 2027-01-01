@@ -18,8 +18,8 @@ export const SLOTS = ['top', 'bottom', 'shoes', 'extra'] as const
 export type Slot = typeof SLOTS[number]
 export type Rarity = 'common' | 'rare' | 'epic' | 'legend'
 export type Who = 'male' | 'female'
-/** `who`: cut for one body only. `era` and `place` are where the cut comes from, left out when unsure. */
-export interface Cut { slot: Slot, name: string, era?: string, place?: string, who?: Who }
+/** `who`: cut for one body only. `rare`: never common, whatever its print. `era` and `place` are where the cut comes from, left out when unsure. */
+export interface Cut { slot: Slot, name: string, era?: string, place?: string, who?: Who, rare?: boolean }
 /** `c` the cloth, `p` the print on it, `a` the trim; `to` makes the cloth a gradient. */
 export interface Ink { name: string, c: string, p: string, a: string, to?: string[] }
 
@@ -42,6 +42,7 @@ export const CUTS: Record<string, Cut> = {
   court: cut('shoes', 'Basketball high tops', '1980s', 'USA'), aerobic: cut('shoes', 'Aerobics shoes', '1980s'), wrestler: cut('shoes', 'Wrestling boots'), boxer: cut('shoes', 'Boxing boots'),
   lifting: cut('shoes', 'Lifting shoes'), crossflat: cut('shoes', 'Flat training shoes', '2010s'), toes: cut('shoes', 'Toe shoes', '2000s'), slides: cut('shoes', 'Gym slides'),
   barefoot: cut('shoes', 'Barefoot squat shoes', '2020s'), gum: cut('shoes', 'Badminton shoes'), maryjane: cut('shoes', 'Ballet yoga shoes', '2020s', undefined, 'female'),
+  skate: { ...cut('shoes', 'Skate shoes', '1970s', 'USA'), rare: true }, slipon: { ...cut('shoes', 'Skate slip-ons', '1970s', 'USA'), rare: true },   // no stripe down the side: that one is a registered trademark
   knit: cut('shoes', 'Knit sock shoes', '2010s'), chunky: cut('shoes', 'Chunky sneakers', '1990s'),
 
   sweatband: cut('extra', 'Sweatband', '1980s'), bandana: cut('extra', 'Bandana', '1990s'), bucket: cut('extra', 'Bucket hat', '1990s'), visor: cut('extra', 'Visor', '1980s'),
@@ -177,7 +178,7 @@ export function itemOf(id: unknown, body?: Who): Item | null {
   const base = h || (more == null && Object.hasOwn(CUTS, c) && Object.hasOwn(PRINTS, print) && Object.hasOwn(INKS, i) ? CUTS[c]! : null)
   if (!base || (body && base.who && base.who !== body)) return null
   if (h) return { ...h, id, rarity: anime ? 'epic' : 'legend' }
-  return { ...base, id, cut: c, print, ink: INKS[i]!, rarity: INKS[i]!.to ? 'epic' : FANCY.includes(print) ? 'rare' : 'common' }
+  return { ...base, id, cut: c, print, ink: INKS[i]!, rarity: INKS[i]!.to ? 'epic' : base.rare || FANCY.includes(print) ? 'rare' : 'common' }
 }
 
 const fits = (o: Cut, slot: Slot, body: Who) => o.slot === slot && (!o.who || o.who === body)
@@ -241,6 +242,8 @@ function random(seed: string): () => number {
 export const ODDS: Record<Rarity, number> = { common: 0.5, rare: 0.26, epic: 0.2, legend: 0.04 }
 /** Of the epic bags, how many hold anime; and how often a one-look piece goes with an outfit already begun, or nobody would ever finish one. */
 const ANIME_SHARE = 0.75, GO_ON = 0.7
+/** Of the rare bags, how many hold a cut that is rare itself. */
+const RARE_CUTS = 0.15
 
 /** What is in the bag of `seed`: always the same for the same seed, and never something owned. */
 export function drawItem(seed: string, body: Who, owned: Iterable<string> = []): string {
@@ -249,8 +252,9 @@ export function drawItem(seed: string, body: Who, owned: Iterable<string> = []):
   const oneOf = (all: Record<string, Heritage>) => { const left = oneLook(all, body).filter(h => !have.has(h)), next = left.filter(h => begun.includes(h)); return left.length ? any(next.length && r() < GO_ON ? next : left) : null }
   for (let tries = 0; ; tries++) {
     const roll = r(), { common: c, epic: e, legend: l } = ODDS
+    const rare = roll >= l + e && roll < 1 - c, cuts = rare && r() < RARE_CUTS ? Object.keys(CUTS).filter(k => CUTS[k]!.rare) : cutsFor(any(SLOTS), body).filter(k => roll < l + e || !CUTS[k]!.rare)
     const id = (roll < l ? oneOf(HERITAGE) : roll < l + e && r() < ANIME_SHARE ? oneOf(ANIME) : null)
-      || [any(cutsFor(any(SLOTS), body)), ...(roll < l + e ? [any(PRINT_IDS), any(SPECIAL)] : roll < 1 - c ? [any(FANCY), any(NORMAL)] : [any(PLAIN), any(NORMAL)])].join('.')
+      || [any(cuts), ...(roll < l + e ? [any(PRINT_IDS), any(SPECIAL)] : rare ? [any(CUTS[cuts[0]!]!.rare ? PRINT_IDS : FANCY), any(NORMAL)] : [any(PLAIN), any(NORMAL)])].join('.')
     if (!have.has(id) || tries > 200) return id
   }
 }

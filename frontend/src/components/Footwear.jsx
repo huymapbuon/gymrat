@@ -13,6 +13,7 @@ const SHOES = {
   court: { top: 470, sole: 8, laces: 3, strap: 484, toe: 1, collar: 1 }, aerobic: { top: 486, sole: 6, strap: 494, strap2: 505 }, wrestler: { top: 446, sole: 3, laces: 7, line: 1 }, boxer: { top: 430, sole: 3, laces: 9, collar: 1, flash: 1 },
   lifting: { sole: 8, wood: 1, strap: 507, laces: 1 }, crossflat: { sole: 4, flash: 1, laces: 3, toe: 1 }, toes: { toes: 1, sole: 2, strap: 508 }, knit: { top: 482, sole: 6, ribs: 1 }, chunky: { sole: 11, wave: 1, laces: 3, heel: 1, collar: 1, toe: 1 },
   barefoot: { sole: 5, strap: 499, strap2: 508, toes: 1 }, gum: { sole: 6, tone: '#c98f4e', toe: 1, flash: 1, laces: 3 }, maryjane: { sole: 3, open: 1, strap: 501 },
+  skate: { sole: 7, tone: CREAM, laces: 3, suede: 1, foxing: 1 }, slipon: { sole: 7, tone: CREAM, gore: 1, foxing: 1 },
   slides: { bare: 1, band: 1, sole: 7 }, sandal: { bare: 1, sole: 4, straps: [[500, 503], [510, 514]], lace: 462 }, caligae: { bare: 1, sole: 4, straps: [[478, 480], [487, 489], [496, 499], [505, 509], [513, 518]], spine: 1 },
   tyre: { bare: 1, sole: 8, cross: 1, heelstrap: 1, tread: 1 }, combslide: { bare: 1, sole: 8, band: 1, holes: 1 }, clog: { bare: 1, sole: 11, band: 1, slim: 1, grain: 1 }, geta: { bare: 1, geta: 1, thong: 1 },
   gutal: { top: 430, sole: 5, curl: 1, scroll: 1 }, mojari: { sole: 3, curl: 1, scroll: 1, open: 1 }, ghillie: { sole: 3, laces: 2, lace: 448, open: 1 },
@@ -30,7 +31,7 @@ export function Shoe({ g, w, k, white }) {
   const sole = s.sole || 0, floor = 528 - sole, fold = w.k, edge = lo => [[-12, lo], [25, lo]]
   const soles = s.geta ? <><Cel w={2.6} c={fill} dx={-.6} dy={-.8} d={[outline(P([[-10, 524], [-1, 524]]), P([[-1, 531], [-10, 531]])), outline(P([[11, 524], [20, 524]]), P([[20, 531], [11, 531]])), outline(P([[-15, 517], [28, 517]]), P([[28, 524], [-15, 524]]))]} /></>
     : sole > 0 && <Cel w={2.6} c={s.grain || s.wood ? '#d9a25f' : s.bare ? fill : s.tone || (w.a === w.c ? CREAM : w.a)} dx={-.5} dy={-.9} d={outline(P([[-13, floor], ...(s.wave ? [[-6, floor + 2], [4, floor - 2], [14, floor + 2]] : []), [26, floor + (s.heel ? 1 : 0)]]), P([[26, floor + 1], [s.slim ? 22 : 27, 527]]), P([[s.slim ? 22 : 27, 528], ...(s.grain ? [[10, 528], [6, 524], [0, 524], [-3, 528]] : []), [-13, 528]]), P([[-13, 528], [-13, floor]]))}>
-      {s.tread && [-9, -3, 3, 9, 15, 21].map(x => <Ink key={x} d={outline(P([[x, 524], [x + 3, 524]]), P([[x + 3, 530], [x, 530]]))} />)}{s.grain && <L p={P([[-12, 521], [6, 520], [26, 522]])} w={2} c={w.p} />}{s.wood && <L p={P([[-12, 524], [0, 525], [10, 524]])} w={2} c="#7a4a26" />}</Cel>
+      {s.tread && [-9, -3, 3, 9, 15, 21].map(x => <Ink key={x} d={outline(P([[x, 524], [x + 3, 524]]), P([[x + 3, 530], [x, 530]]))} />)}{s.grain && <L p={P([[-12, 521], [6, 520], [26, 522]])} w={2} c={w.p} />}{s.foxing && <Ink c={[RED, CREAM].includes(w.a) ? w.c : w.a} d={outline(P([[-16, 524.4], [30, 524.4]]), P([[30, 525.900], [-16, 525.900]]))} />}{s.wood && <L p={P([[-12, 524], [0, 525], [10, 524]])} w={2} c="#7a4a26" />}</Cel>
 
   if (s.bare) {
     const y = s.geta ? 517 : floor, d = y - 524, skin = outline(P([[-q, 490], [-q, 506 + d], [-9, 520 + d], [-9, y + 1]]), P([[-9, y + 1], [23, y + 1]]), P([[23, y + 1], [22, 515 + d], [11, 507 + d], [q, 490]]))
@@ -55,6 +56,8 @@ export function Shoe({ g, w, k, white }) {
     {s.opentoe && <><Ink c={CREAM} d={outline(P([[9, 530], [10, 513], [30, 506]]), P([[30, 506], [32, 530]]))} />{[13, 17, 21].map(x => <L key={x} p={P([[x, 518], [x + 1, 521], [x, 525]])} w={1.6} />)}</>}
     {s.ropes && [456, 468, 480].map(y => <L key={y} peak={.5} w={3.4} c={w.a} p={P([[lx(y) - foot - 16, y + 3], [lx(y) - foot, y + 6], [lx(y) - foot + 16, y]])} />)}
     {s.peak && <Ink c={w.a} d={outline(P([[cx - half - 2, T - 2], [cx, T + 20]]), P([[cx, T + 20], [cx + half + 2, T - 2]]))} />}
+    {s.suede && <><Ink c={w.a === RED ? w.p : w.a} d={outline(P([[13, 530], [14, 514], [30, 507]]), P([[30, 507], [32, 530]]))} /><Ink c={w.a === RED ? w.p : w.a} d={outline(P([[-16, 498], [-6, 498]]), P([[-6, 498], [-4, 522], [-16, 522]]))} /><L p={P([[12, 513], [11, 518], [12, 522]])} w={1.6} c={fold} /></>}
+    {s.gore && <><Ink d={outline(P([[2, 504], [8, 504]]), P([[8, 504], [7, 514], [3, 514]]))} /><L p={P([[-9, 503], [0, 505], [11, 504]])} w={2.4} c={fold} /></>}
     {s.toes && [6, 11, 16, 21].map(x => <L key={x} p={P([[x, 514], [x + 1, 520], [x + .5, 527]])} w={2.4} c={fold} />)}
     {s.collar && <Ink c={w.a} d={outline(P([[-30, T - 4], [34, T - 4]]), P([[34, T + 5], [-30, T + 5]]))} />}
     {s.ribs && [-6, -2, 2, 6].map(x => <L key={x} p={P([[x, 482], [x, 490], [x, 499]])} w={1.8} c={fold} />)}

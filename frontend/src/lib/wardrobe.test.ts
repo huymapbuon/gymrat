@@ -18,6 +18,7 @@ describe('the collection', () => {
   it('reads an id back, and nothing else', () => {
     expect(itemOf('tee.camo.mint')).toMatchObject({ slot: 'top', cut: 'tee', print: 'camo', rarity: 'rare' })
     expect(itemOf('tee.plain.gold')?.rarity).toBe('epic')
+    expect(itemOf('slipon.plain.black')?.rarity).toBe('rare')   // a plain tee is common, a skate shoe never is
     expect(itemOf('nonla')).toMatchObject({ slot: 'extra', rarity: 'legend' })
     for (const bad of ['tee', 'tee.camo', 'tee.camo.mint.x', 'tee.nope.mint', 'constructor', '__proto__.camo.mint', '', null, 7]) expect(itemOf(bad)).toBeNull()
     expect(itemOf('bra.plain.pink', 'male')).toBeNull()
@@ -32,13 +33,16 @@ describe('the collection', () => {
 describe('drawing', () => {
   it('always finds the same in the same bag, for that body, and every rarity comes up', () => {
     const seen: Record<string, number> = {}
+    let skate = 0
     for (let i = 0; i < 2000; i++) {
       const id = drawItem('s' + i, 'female')
       expect(drawItem('s' + i, 'female')).toBe(id)
       const item = itemOf(id, 'female')
       expect(item, id).not.toBeNull()
+      if (item!.rare) skate++
       seen[item!.rarity] = (seen[item!.rarity] || 0) + 1
     }
+    expect(skate / 2000).toBeGreaterThan(0.025)
     expect(seen.common! / 2000).toBeCloseTo(0.5, 1)
     expect(seen.epic! / 2000).toBeCloseTo(0.2, 1)
     expect(seen.legend! / 2000).toBeGreaterThan(0.025)
