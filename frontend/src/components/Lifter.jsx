@@ -1,40 +1,13 @@
 // Your lifter, in the print of the logo (assets/gymrat): three inks, hard black shadows and a red gap
 // between the parts. It stands at ease; lib/lifter.ts turns ranks and body fat into its widths, and
 // muscle lines are only there on someone lean enough to show them.
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { buildOf } from '../lib/lifter.ts'
 import { brush, limb, lock } from '../lib/ink.ts'
-
-const RED = '#e5192f', CREAM = '#fff1dc', INK = '#17131f'
-
-// The pen: flatter curves than lib/ink.ts, so the planes stay cut rather than round.
-const r1 = n => Math.round(n * 10) / 10, at = p => r1(p[0]) + ' ' + r1(p[1])
-const run = p => p.slice(0, -1).map((b, i) => {
-  const a = p[i - 1] || b, c = p[i + 1], e = p[i + 2] || c
-  return `C${at([b[0] + (c[0] - a[0]) / 8, b[1] + (c[1] - a[1]) / 8])} ${at([c[0] - (e[0] - b[0]) / 8, c[1] - (e[1] - b[1]) / 8])} ${at(c)}`
-}).join('')
-const outline = (...runs) => runs.map((r, i) => (i ? 'L' : 'M') + at(r[0]) + run(r)).join('') + 'Z'
-const circles = l => l.map(([x, y, r]) => `M${x - r} ${y}A${r} ${r} 0 1 1 ${x + r} ${y}A${r} ${r} 0 1 1 ${x - r} ${y}Z`).join('')
-
-/** A cut-out shape: a red gap round it, black where the light does not reach. */
-function Cel({ d, c = CREAM, dx = -3, dy = -2, w = 4, children }) {
-  const id = 'l' + useId().replace(/\W/g, ''), ds = Array.isArray(d) ? d : [d]
-  return <>
-    {ds.map((p, i) => <path key={i} d={p} fill={RED} stroke={RED} strokeWidth={w * 0.78} strokeLinejoin="round" />)}
-    <clipPath id={id}>{ds.map((p, i) => <path key={i} d={p} />)}</clipPath>
-    <g clipPath={`url(#${id})`}>
-      {ds.map((p, i) => <path key={i} d={p} fill={INK} />)}
-      {c !== INK && <g transform={`translate(${dx * 3.4} ${dy * 3.4})`}>{ds.map((p, i) => <path key={i} d={p} fill={c} />)}</g>}
-      {children}
-    </g>
-  </>
-}
-const L = ({ p, w = 5, peak = 0.45, c = INK }) => (w > 0.7 ? <path d={brush(p, w, peak)} fill={c} /> : null)
-const Ink = ({ d, c = INK }) => <path d={d} fill={c} />
-const Line = ({ c = INK, ...o }) => <path fill="none" stroke={c} strokeLinecap="round" strokeLinejoin="round" {...o} />
-const mix = (a, b, t) => a + (b - a) * t
-const step = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
-const mir = p => p.map(([x, y]) => [-x, y])
+import { wornSet } from '../lib/wardrobe.ts'
+import { Armgear, Backgear, Headgear, Legwear, Neckwear, Shoe, Waistgear, isHat, tallShoe } from './Footwear.jsx'
+import { Bottom, CoatBack, HoodBack, Shoulders, Sleeve, Top, covers, hangOf, topOf, wearOf } from './Garments.jsx'
+import { B, CREAM, Cel, INK, Ink, L, Line, O, RED, both, circles, mix, outline, pair, step } from './lifter-pen.jsx'
 
 /* ---- hair, in the head's own box: it looks to the left, the crown is near 58 6, the ear at 64 56.
    `back` hangs behind the body, `over` falls in front of it. ---- */
@@ -79,6 +52,9 @@ const HAIR = {
 }
 
 
+// Hair piled up too high for a hat to go over.
+const HIGH = ['manbun', 'bun', 'twobuns', 'afro', 'ponytail']
+
 /* ---- the head ---- */
 // The face a mood pulls; the others keep the picked one.
 const FACE = { train: 'focus', sleep: 'sleep', proud: 'joy', pumped: 'happy', sore: 'grit', miss: 'sad', hungry: 'wow', joy: 'joy', love: 'happy', wow: 'wow' }
@@ -103,9 +79,9 @@ const Mouth = ({ face, woman, beard }) => {
   return woman ? <Ink d={face === 'smile' || face === 'happy' ? 'M20 73.500L25 71.800L36 69Q31 79 24 78Z' : 'M20 73.500L25 71.800L32 73Q29.500 78 24 77.500Z'} c={RED} />
     : <Ink d={brush(face === 'calm' ? [[19, 75], [28, 75], [36, 74]] : face === 'focus' ? [[19, 74], [28, 73.5], [37, 76.5]] : [[18.5, 75], [28, 76.5], [40, 69]], face === 'happy' ? 5.4 : 4.2, .6)} c={c} />
 }
-function Head({ look: { hair, face: picked, beard: chin, extra }, woman, f, mood }) {
+function Head({ look: { hair, face: picked, beard: chin, extra }, worn, woman, f, mood }) {
   const face = FACE[mood] || picked
-  const beard = !woman && chin === 'full', h = HAIR[hair], k = Math.max(0, f - .3) / .7
+  const beard = !woman && chin === 'full', h = HAIR[hair], hat = isHat(worn), masked = worn?.cut === 'mask', k = Math.max(0, f - .3) / .7
   return <>
     <Cel w={3.5} dx={-1.6} dy={-1.6} d={outline(...(woman ? [[[35, 22], [27, 36], [27, 47]], [[27, 47], [17.500, 60]], [[17.500, 60], [18, 63], [25, 66]], [[25, 66], [20.500, 72], [24, 77]], [[24, 77], [22 - k, 87 + k], [31, 95 + 2 * k]]] : [[[34, 22], [25, 36], [25, 46]], [[25, 46], [14.500, 61]], [[14.500, 61], [15.500, 64], [22, 67]], [[22, 67], [18.500, 73], [22, 77]], [[22, 77], [19 - k, 88 + k], [28, 97 + 2 * k]]]),
       [[woman ? 31 : 28, (woman ? 95 : 97) + 2 * k], [50 - 2 * k, 93 + 13 * k], [66 + 6 * k, 78 + 16 * k]], [[66 + 6 * k, 78 + 16 * k], [78, 60], [74, 30], [52, 14], [woman ? 35 : 34, 22]])} />
@@ -120,21 +96,20 @@ function Head({ look: { hair, face: picked, beard: chin, extra }, woman, f, mood
     <Mouth face={face} woman={woman} beard={beard} />
     <Cel d={outline([[58, 50], [66, 46], [71, 54], [66, 66], [60, 64], [58, 50]])} dx={-.8} dy={-.8} w={3} /><Ink d="M62 52L67 53L63 61Z" c={INK} />
     {woman && <Ink c={RED} d={circles([[64, 70, 2.6]])} />}
-    {h.front}
-    {extra === 'headband' && <Ink d={outline([[22, 40], [44, 30], [66, 31], [88, 39]], [[88, 39], [87, 50]], [[87, 50], [66, 42], [44, 41], [23, 51]])} c={RED} />}
+    {masked ? null : hat ? <Ink d={outline([[58, 40], [84, 40], [86, 58], [78, 76]], [[78, 76], [72, 58], [58, 40]])} /> : h.front}
     {extra === 'headphones' && <><Line d="M66 44Q71 14 60 0" strokeWidth="11" c={RED} /><Line d="M66 44Q71 14 60 -1" strokeWidth="6" /><Cel c={INK} w={3} d={outline([[56, 44], [66, 39], [76, 46], [76, 66], [66, 73], [56, 66], [56, 44]])}><Ink c={RED} d={circles([[66, 56, 6]])} /></Cel></>}
     {extra === 'glasses' && <Line d="M24 52L46 49L45 60Q36 66 27 62ZM46 52L62 52" strokeWidth="3.200" />}
+    {worn && <Headgear w={worn} face={<><Eye face={face} /><Mouth face={face} woman={woman} /></>} />}
   </>
 }
 
-/* ---- the body ---- */
-// Weight on one leg: the hips shift and tip one way, the shoulders the other.
-const sway = ([x, y]) => { const b = 1 - step(275, 440, y); return [x + 6 * step(100, 262, y) * b, y + x * (.035 * (1 - step(110, 200, y)) - .035 * step(200, 262, y) * b)] }
-const O = (...r) => outline(...r.map(l => l.map(sway)))
-const B = ({ p, ...o }) => <L p={p.map(sway)} {...o} />
-const pair = r => O(r, mir(r).reverse())
-const both = f => [-1, 1].map(s => <g key={s}>{f(s)}</g>)
+/** The light round someone in a whole outfit from the wardrobe (lib/wardrobe.ts SETS): flames that reach up behind them. */
+const TONGUES = [[0, 6, 22, 52, 5], [30, 22, 20, 60, 8], [56, 62, 20, 70, 9], [76, 124, 20, 78, 12], [84, 204, 20, 80, 16], [86, 290, 20, 84, 17], [82, 378, 20, 84, 20], [72, 462, 20, 82, 24]]
+const flame = (x, y, w, h, lean) => `M${x - w} ${y}Q${x - w * 1.1} ${y - h * .5} ${x + lean} ${y - h}Q${x + w * .7 + lean * .3} ${y - h * .55} ${x + w} ${y}Q${x + w * .7} ${y + w * 1.6} ${x} ${y + w * 1.8}Q${x - w} ${y + w} ${x - w} ${y}Z`
+const FLAMES = 'M0 0C60 0 92 90 96 250C100 400 84 528 0 528C-84 528 -100 400 -96 250C-92 90 -60 0 0 0Z' + TONGUES.flatMap(([x, y, w, h, l]) => [flame(x, y, w, h, l), ...(x ? [flame(-x, y + 18, w, h, -l)] : [])]).join('')
+const Aura = ({ c }) => <g className="lf-aura"><path d={FLAMES} fill={INK} stroke={INK} strokeWidth="7" strokeLinejoin="round" /><path d={FLAMES} fill={c} /><path d={FLAMES} fill={CREAM} transform="translate(0 74) scale(.84)" /></g>
 
+/* ---- the body ---- */
 /** The plate or the dumbbell in both hands, held up to be seen. */
 const Held = ({ label, bell }) => bell
   ? <g transform="translate(0 214) rotate(-6)"><Cel d="M-34 -7H34V7H-34Z" dx={0} dy={-1} />{both(k => <><Cel c={INK} d={`M${k * 26} -28H${k * 62}L${k * 74} -14V14L${k * 62} 28H${k * 26}L${k * 17} 14V-14Z`} /><text x={k * 46} y="8" textAnchor="middle" fontSize="22" className="medal-div" fill={CREAM}>{label}</text></>)}</g>
@@ -154,10 +129,10 @@ const Emote = ({ mood }) => mood === 'miss' || mood === 'hungry'
       : <><Ink d="M66 0H110Q108 18 94 18H82Q68 18 66 0Z" /><Ink c={RED} d="M68 4H108V8H69Z" />{[78, 88, 98].map(x => <Line key={x} d={`M${x} -5q-4 -4 0 -8t0 -7`} strokeWidth="2.600" />)}</>}</Cel></g>
   : (EMOTE[mood] || []).map(([d, x, y, k], i) => <g key={i} transform={`translate(${x} ${y}) scale(${k})`}><g className="lf-emo" style={{ animationDelay: i * .45 + 's' }}><path d={d} transform="translate(3 3)" fill={INK} /><path d={d} fill={CREAM} />{d === FLAME && <path d={d} transform="translate(1 6) scale(.5)" fill={RED} />}</g></g>)
 
-function Body({ look, s, pose, mood, label, bell }) {
+function Body({ look, s, pose, mood, label, bell, aura }) {
   const w = look.body === 'female', f = s.fat, { sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, cut } = buildOf(s, look.body)
   const tone = m => cut * step(.02, .75, m), arms = (s.biceps + s.triceps) / 2, abs = tone((s.chest + s.back) / 2)
-  const top = look.top === 'bare' && w ? 'crop' : look.top, white = look.bottom === 'whiteshorts' || look.bottom === 'joggers', bottom = look.bottom.replace(/white|black/, ''), hold = pose === 'hold'
+  const hold = pose === 'hold', worn = { top: wearOf(look.top, look.body), bottom: wearOf(look.bottom, look.body), shoes: wearOf(look.shoes, look.body), extra: wearOf(look.extra, look.body) }
   const torso = [[nk, 62], [nk + 1, 92 - trap], [mix(nk, sh, .5), 101 - trap * .55], [sh - aw * .7, 106], [ch + 1, 140], [ch, 156], [mix(ch, wa, .7), 188], [wa, 212], [be, 240], [hi, 268], [hi + 1, 292]]
   const X = y => { const i = torso.findIndex(p => p[1] >= y), a = torso[i - 1], b = torso[i]; return mix(a[0], b[0], (y - a[1]) / (b[1] - a[1])) }
 
@@ -184,69 +159,46 @@ function Body({ look, s, pose, mood, label, bell }) {
 
   const legX = Math.max(hi - th * .92, th * .93), foot = kn + 13
   const leg = k => bone(k, [[legX, 262, th * .8, th * .8], [legX, 300, th, th], [mix(legX, foot, .7), 362, mix(th, kn, .62), mix(th, kn, .62)], [foot - 1, 398, kn, kn], [foot, 412, kn * .94, kn * .9], [foot + 1, 436, calf * 1.08, calf * .92], [foot + 1, 458, calf * .84, calf * .84], [foot, 492, calf * .5 + 1, calf * .5 + 1], [foot, 508, calf * .5 + 1, calf * .5 + 1]])
-  const shoe = k => <Cel w={3.5} dx={-1.6} dy={-1.6} c={white ? INK : CREAM} d={outline([[k * (foot - 10), 500], [k * (foot - 12), 516], [k * (foot - 10), 527]], [[k * (foot - 10), 527], [k * (foot + 24), 528]], [[k * (foot + 24), 528], [k * (foot + 24), 519], [k * (foot + 13), 510], [k * (foot + 10), 500]])}>
-    <Ink c={RED} d={`M${k * (foot - 14)} 521H${k * (foot + 28)}V523.500H${k * (foot - 14)}Z`} />{[507, 512].map(y => <L key={y} p={[[k * (foot - 2), y], [k * (foot + 4), y - 1], [k * (foot + 10), y + 1]]} w={2.2} c={white ? CREAM : INK} />)}</Cel>
-  const tight = bottom === 'leggings', q = tight ? 1.2 : 5, short = bottom === 'shorts', pc = white ? CREAM : INK, seam = pc === INK ? CREAM : INK
-  const cloth = k => bone(k, [[legX, 280, th * .9, th * .9], [legX, 302, th + q, th + q], [mix(legX, foot, short ? .3 : .5), 336, mix(th, kn, .26) + q + (short ? 2 : 0), mix(th, kn, .26) + q],
-    ...(short ? [] : [[foot - 1, 396, kn + q + 1, kn + q + 1], [foot + 1, 438, calf + q, calf * .94 + q], [foot, 486, calf * .5 + q + 1, calf * .5 + q + 1], [foot, 496, calf * .5 + q * .4 + 1, calf * .5 + q * .4 + 1]])])
+  const bones = [[legX, 262, th * .8], [legX, 300, th], [mix(legX, foot, .7), 362, mix(th, kn, .62)], [foot - 1, 398, kn], [foot, 412, kn * .92], [foot + 1, 436, calf], [foot + 1, 458, calf * .84], [foot, 492, calf * .5 + 1], [foot, 530, calf * .5 + 1]]
+  const along = n => y => { const i = Math.max(1, bones.findIndex(b => b[1] >= y)), a = bones[i - 1], b = bones[i]; return mix(a[n], b[n], (y - a[1]) / (b[1] - a[1])) }
 
-  // The top follows the trunk, a little looser; a tee falls straight from its widest place.
-  const tint = top === 'vest' || top === 'tee' || top === 'striped' ? CREAM : INK, fold = tint === INK ? CREAM : INK, hood = top === 'hoodie', sleeved = /tee|striped|hoodie/.test(top), cropped = top === 'crop'
-  const hang = y => (sleeved && y > 156 ? Math.max(X(y), mix(ch, Math.max(be, hi), step(150, 262, y))) : X(y)) + 2
-  const low = (cropped ? [156, 176] : [156, 180, 200, 220, 240, 260, 276]).map(y => [hang(y), y])
-  const stringer = top === 'stringer', strap = w ? .5 : stringer ? .46 : .56, slope = 97 - trap * .8
-  const shirt = sleeved ? [[nk + 5, slope], [mix(nk, sh, .5), 99 - trap * .55], [sh - aw * .7, 104], [ch + 2, 142], ...low] : [[sh * strap, 101 - trap * .3], [sh * strap - 3, 126], [ch * (stringer ? .84 : 1) - 1, w ? 143 : stringer ? 166 : 150], ...(stringer && !w ? low.slice(1) : low)]
-  const neck = sleeved ? [[nk + 5, slope], [nk * .7, 107], [0, 111]] : [[sh * strap - (w ? 8 : stringer ? 6 : 11), 100 - trap * .3], [sh * (stringer ? .32 : .34), 124], [0, w ? 131 : stringer ? 150 : 136]]
-  const sleeve = k => { const a = aw * 1.08 + 3, x = mix(ax, EX(k), .42); return <Cel w={3.5} c={tint} dx={-1.9} dy={-.6} d={O(bone(k, [[ax - aw * .85, 97, a * .3, a * .5], [ax - aw * .1, 105, a * .84, a * .9], [ax + aw * .05, 124, a * 1.08, a], [x, 152, a * 1.08, a * 1.04]]))}>
-    <B p={[[k * (x - a * 1.2), 147], [k * x, 147.5], [k * (x + a * 1.2), 146]]} w={2.4} c={fold} />{top === 'striped' && [114, 134].map(y => <Ink key={y} d={O([[k * (ax - 40), y], [k * (ax + 40), y - 6]], [[k * (ax + 40), y + 2], [k * (ax - 40), y + 8]])} />)}<B p={[[k * (ax - aw * .5), 138], [k * ax, 130], [k * (ax + aw * .5), 118]]} w={3} c={fold} /></Cel> }
-  // a hoodie's sleeve is the whole arm
-  const longSleeve = k => { const e = EX(k), x = WX(k), y = WY(k), g = 4; return <Cel w={3.5} c={INK} d={O(bone(k, [[ax - aw * .85, 96, aw * .4, aw * .6], [ax - aw * .1, 104, aw + g, aw + g], [mix(ax, e, .4), 146, aw + g + 1, aw + g], [e, 196, fw + g + 2, fw + g], ...(hold ? [[e, 206, fw + g, fw + g]] : [[mix(e, x, .4), 222, fw + g + 2, fw + g], [mix(e, x, .8), mix(196, y, .8), wr + g + 2, wr + g + 2], [x, y - 2, wr + 1.5, wr + 1.5]])]))}>
-    <B p={[[k * (e - fw), 190], [k * e, 196], [k * (e + fw), 192]]} w={3.4} c={CREAM} /><B p={[[k * (ax + aw * .2), 126], [k * (mix(ax, e, .4) + aw * .3), 150], [k * mix(ax, e, .6), 168]]} w={3} c={CREAM} />{!hold && <Ink d={O([[k * (x - 20), y - 10], [k * (x + 20), y - 10]], [[k * (x + 20), y - 7.5], [k * (x - 20), y - 7.5]])} c={CREAM} />}</Cel> }
-  const pec = mix(3, 9, tone(s.chest)), H = HAIR[look.hair], HT = 'translate(1 -3) scale(-.88 .88) translate(-54 0)'
-  return <><g className="lf-body">
-    {H.back && <g className="lf-head"><g transform={HT}>{H.back}</g></g>}
-    {hood && <Cel c={INK} w={3.5} d={O([[-nk - 20, 98], [-nk - 14, 74], [0, 66], [nk + 14, 74], [nk + 20, 98]], [[nk + 20, 98], [0, 112], [-nk - 20, 98]])} />}
+  const set = aura && wornSet(look), topCut = topOf(worn.top), g = { w, f, s, hold, sh, aw, fw, wr, ch, wa, be, hi, nk, trap, th, kn, calf, ax, X, EX, WX, WY, bone, pocket, legX, foot, lx: along(0), lw: along(2) }
+  const shoes = (k, over) => (tallShoe(worn.shoes) && !covers(worn.bottom)) === over && <Shoe g={g} w={worn.shoes} k={k} white={look.bottom === 'whiteshorts' || look.bottom === 'joggers'} />
+  const legwear = over => worn.extra && covers(worn.bottom) !== over && <Legwear g={g} w={worn.extra} />
+  const pec = mix(3, 9, tone(s.chest)), H = HAIR[look.hair], HT = 'translate(1 -3) scale(-.88 .88) translate(-54 0)', hat = isHat(worn.extra)
+  return <>{set && <Aura c={set.c} />}<g className="lf-body">
+    {H.back && !(hat && HIGH.includes(look.hair)) && worn.extra?.cut !== 'mask' && <g className="lf-head"><g transform={HT}>{H.back}</g></g>}
+    {worn.extra && <Backgear g={g} w={worn.extra} />}{topCut?.coat && <CoatBack g={g} w={worn.top} />}
+    {topCut?.hood && <HoodBack nk={nk} w={worn.top} />}
     {pocket(1) && arm(1)}
     {both(k => <><Cel w={3.5} dx={-2} dy={0} d={O(leg(k))}>
       <B p={[[k * (foot + 1 + th * .3), 338], [k * foot, 362], [k * (foot - 8), 380]]} w={5 * tone(s.quads)} />
       <B p={[[k * (foot - kn * .6), 396], [k * foot, 404], [k * (foot + kn * .6), 397]]} w={3} />
-      <B p={[[k * (foot + calf * .5), 422], [k * (foot + calf * .3), 444], [k * (foot - 1), 464]]} w={4.5 * tone(s.calves)} /></Cel>{shoe(k)}</>)}
+      <B p={[[k * (foot + calf * .5), 422], [k * (foot + calf * .3), 444], [k * (foot - 1), 464]]} w={4.5 * tone(s.calves)} /></Cel></>)}
+    {legwear(false)}{both(k => shoes(k, false))}
     <Cel w={4} dx={-3} dy={0} d={pair(torso)}>
       <Ink d={O([[-nk - 2, 60], [nk + 3, 60]], [[nk + 3, 60], [nk + 2, 96], [nk * .2, 106]], [[nk * .2, 106], [nk * .05, 92], [-nk - 2, 80]])} />
       {f < .6 && both(k => <B p={[[k * 5, 110], [k * sh * .3, 105], [k * sh * .62, 106]]} w={4 * (1 - f)} />)}
-      {!w && top === 'bare' && <>{both(k => <B p={[[k * 3, 155], [k * ch * .62, 160], [k * (ch - 2), 142]]} w={pec} peak={.4} />)}<B p={[[0, 118], [1, 136], [0, 154]]} w={5 * tone(s.chest)} /></>}
+      {!w && (!worn.top || topCut.open || topCut.one) && <>{both(k => <B p={[[k * 3, 155], [k * ch * .62, 160], [k * (ch - 2), 142]]} w={pec} peak={.4} />)}<B p={[[0, 118], [1, 136], [0, 154]]} w={5 * tone(s.chest)} /></>}
       {abs > .12 && <><B p={[[0, 166], [1, 196], [0, 228]]} w={5 * abs} />
         {both(k => <>{[178, 196, 214].map(y => <B key={y} p={[[k * 2, y], [k * wa * .25, y + 2], [k * wa * .5, y - 2]]} w={4.4 * abs} />)}<B p={[[k * hi * .86, 238], [k * hi * .55, 254], [k * hi * .3, 266]]} w={5 * abs} /></>)}
         {[0, 1].map(i => <B key={i} p={[[-ch * .92 + i * 3, 170 + i * 18], [-ch * .72 + i * 2, 178 + i * 18], [-ch * .6, 180 + i * 18]]} w={4 * abs} />)}</>}
       <B p={[[1, 230], [2.5, 235], [0, 239]]} w={4} />
       {f > .5 && <><B p={[[-be * .98, 244], [-be * .5, 257], [0, 260], [be * .5, 257], [be * .98, 244]]} w={7 * f} /><B p={[[-wa * 1.02, 206], [-wa * .84, 211], [-wa * .7, 209]]} w={4.5 * f} /></>}
     </Cel>
-    <Cel w={3.5} c={pc} dx={-2.4} dy={0} d={[O(cloth(-1)), O(cloth(1)), pair([[X(256) + 1.5, 256], [hi + 2, 270], [Math.max(hi + 3, legX + th + q - 2), 296], [legX, 306], [0, 309]])]}>
-      <Ink d={O([[-150, 267], [150, 267]], [[150, 270], [-150, 270]])} c={RED} />
-      <B p={[[0, 272], [2, 296], [0, short ? 322 : tight ? 306 : 330]]} w={3.4} c={seam} />
-      {both(k => <>{short && <B p={[[k * hi * .9, 300], [k * hi * .97, 318], [k * hi * .94, 336]]} w={3.6} c={seam} />}
-        {bottom === 'joggers' && <><B p={[[k * (foot - kn), 394], [k * foot, 402], [k * (foot + kn), 395]]} w={4} c={seam} /><Ink d={O([[k * (foot - 40), 484], [k * (foot + 40), 484]], [[k * (foot + 40), 487], [k * (foot - 40), 487]])} c={seam} /></>}
-        {tight && <B p={[[k * hi * .92, 296], [k * hi * .88, 330], [k * (foot + kn * .5), 392], [k * (foot + calf * .7), 440]]} w={3.4} c={CREAM} />}</>)}
-      {pocket(1) && <B p={[[hi * .55, 276], [hi * .8, 284], [hi + 2, 288]]} w={3.4} c={seam} />}
-    </Cel>
-    {top !== 'bare' && <Cel w={3.5} c={tint} dx={-3} dy={0} d={O(shirt, mir(shirt).reverse(), mir(neck), neck.slice().reverse())}>
-      {(w || (s.chest > .35 && f < .5)) && !sleeved && both(k => <B p={[[k * ch * .95, 146], [k * ch * .62, 161], [k * ch * .2, 159]]} w={w ? 3.6 : 1 + 4 * s.chest} c={fold} />)}
-      {sleeved && <><B p={[...mir(neck), ...neck.slice(0, -1).reverse()].map(([x, y]) => [x * 1.08, y + 5])} w={2.6} c={fold} /><B p={[[-ch * .95, 150], [-ch * .6, 162], [-ch * .3, 160]]} w={3.4} c={fold} /></>}
-      {top === 'striped' && [128, 148, 168, 188, 208, 228, 248, 268].map(y => <Ink key={y} d={O([[-150, y], [150, y]], [[150, y + 8], [-150, y + 8]])} />)}
-      {hood && <><L p={[[-8, 112], [-9, 128], [-7, 142]].map(sway)} w={4} c={CREAM} /><L p={[[8, 112], [9, 126], [8, 137]].map(sway)} w={4} c={CREAM} /><Line d={'M' + [[-be * .62, 262], [-be * .4, 226], [be * .4, 226], [be * .62, 262]].map(sway).map(at).join('L')} c={CREAM} strokeWidth="2.6" /></>}
-      {cropped ? <Ink d={O([[-150, 166], [150, 166]], [[150, 169.5], [-150, 169.5]])} c={RED} />
-        : hood ? null : f > .45 ? <><B p={[[-be * .85, 238], [-be * .4, 251], [be * .4, 251], [be * .85, 238]]} w={4.5} c={fold} /><B p={[[-ch * .98, 182], [-ch * .72, 189], [-ch * .5, 187]]} w={3.5} c={fold} /></>
-          : <><B p={[[-hang(205), 206], [-hang(205) * .5, 216], [-6, 214]]} w={3.6} c={fold} /><B p={[[hang(230), 226], [hang(230) * .5, 240], [hang(230) * .15, 240]]} w={3.6} c={fold} /></>}
-    </Cel>}
-    {look.extra === 'belt' && <Cel w={3.5} dx={-2} dy={0} d={pair([[hang(218) + 1.5, 218], [hang(232) + 2, 232], [hang(244) + 2, 244]])}><Ink d={O([[-11, 214], [11, 214]], [[11, 250], [-11, 250]])} /><Ink c={RED} d={O([[-6, 222], [6, 222]], [[6, 240], [-6, 240]])} /><B p={[[-be, 222], [-be * .5, 224], [-16, 223]]} w={2} /><B p={[[16, 223], [be * .5, 224], [be, 222]]} w={2} /></Cel>}
-    {both(k => <g className={hold || k > 0 ? undefined : 'lf-arm'} style={{ transformOrigin: `${k * ax}px 108px` }}>{!pocket(k) && <>{!hold && hand(k)}{arm(k)}</>}{hood ? longSleeve(k) : sleeved && sleeve(k)}</g>)}
-    {look.extra === 'towel' && both(k => <Cel w={3.5} dx={-1.6} dy={-.6} d={O([[k * (nk - 1), 84], [k * (nk + 12), 92 - trap * .5], [k * (nk + 15), 120], [k * (nk + 13), k > 0 ? 176 : 190]], [[k * (nk + 13), k > 0 ? 176 : 190], [k * (nk - 9), k > 0 ? 178 : 192]], [[k * (nk - 9), k > 0 ? 178 : 192], [k * (nk - 7), 120], [k * (nk - 1), 84]])}><Ink c={RED} d={O([[-90, k > 0 ? 162 : 176], [90, k > 0 ? 162 : 176]], [[90, k > 0 ? 167 : 181], [-90, k > 0 ? 167 : 181]])} /></Cel>)}
-    <g className="lf-head"><g transform={HT}><Head look={look} woman={w} f={f} mood={mood} />{H.over}</g></g>
+    <Bottom g={g} w={worn.bottom} />
+    {legwear(true)}{both(k => shoes(k, true))}
+    {worn.top && <Top g={g} w={worn.top} />}
+    {worn.extra && <Waistgear g={g} w={worn.extra} hang={worn.top ? hangOf(g, topCut) : y => X(y) + 2} />}
+    {both(k => <g className={hold || k > 0 ? undefined : 'lf-arm'} style={{ transformOrigin: `${k * ax}px 108px` }}>{!pocket(k) && <>{!hold && hand(k)}{arm(k)}{!hold && worn.extra && <Armgear g={g} w={worn.extra} k={k} />}</>}{topCut?.sleeve && <Sleeve g={g} w={worn.top} k={k} />}</g>)}
+    <Shoulders g={g} w={worn.top} />
+    {worn.extra && <Neckwear g={g} w={worn.extra} />}
+    <g className="lf-head"><g transform={HT}><Head look={look} worn={worn.extra} woman={w} f={f} mood={mood} />{!hat && H.over}</g></g>
     {hold && <>{both(reach)}<Held label={label} bell={bell} />{both(grip)}</>}
   </g><Emote mood={mood} /></>
 }
 
-const BOX = { full: '-125 -44 250 576', knee: '-125 -44 250 430', bust: '-125 -44 250 320', head: '-62 -32 124 128', face: '-64 -34 192 150', legs: '-125 240 250 292' }
+const BOX = { full: '-125 -44 250 576', knee: '-125 -44 250 430', bust: '-125 -44 250 320', head: '-62 -32 124 128', face: '-64 -34 192 150', legs: '-125 240 250 292', chest: '-90 84 180 200', feet: '-64 428 128 108', shin: '-75 352 150 184', waist: '-96 176 192 130', hand: '-116 156 116 166', hat: '-76 -46 152 150' }
 
 // Twelve drawings a second, like the cartoons, and none off screen: left to run at full rate the loop
 // kept a third of a slow phone's main thread busy for as long as Home was open.
@@ -273,6 +225,6 @@ function useLoop(still) {
 export default function Lifter({ look, shape, pose = 'stand', crop = 'full', mood, still, label, bell, className = '', title }) {
   const ref = useLoop(still)
   return <svg ref={ref} className={['lifter', !still && 'lf-live', mood && 'lf-' + mood, className].filter(Boolean).join(' ')} viewBox={BOX[crop]} {...(title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true })}>
-    <Body look={look} s={shape} pose={pose} mood={mood} label={label} bell={bell} />
+    <Body look={look} s={shape} pose={pose} mood={mood} label={label} bell={bell} aura={crop === 'full'} />
   </svg>
 }

@@ -5008,6 +5008,11 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .medal-hero .rank-lp{width:min(260px,80%)}
 .medal-hero .btn{align-self:stretch}
 .medal-h{margin:24px 0 8px;font-size:var(--fs-body)}
+.medal-h.shelf{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.shelf-more{width:100%}
+.medal-rung{display:block;font-variant-numeric:tabular-nums}
+.trophy-count>div:first-child{font-variant-numeric:tabular-nums}
+.trophy-count b{font-size:var(--fs-title1,28px)}
 /* one set of columns for medals, places and sights: picture, name and note each on a line of their own across a row */
 .medal-grid,.places,.climbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
 .medal-cell,.places button,.climbs li{display:grid;grid-template-rows:subgrid;grid-row:span 3;justify-items:center;row-gap:2px}
@@ -5100,6 +5105,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* alive: breathing with the weight shifting, a nod, a free arm, a blink; the emote floats beside the head */
 .lf-live .lf-body{transform-origin:0 528px;animation:lf-breathe 2.6s ease-in-out infinite alternate}
 .lf-live .lf-head{transform-origin:0 84px;animation:lf-nod 7.800s ease-in-out infinite}
+.lf-live .lf-aura{transform-origin:0 528px;animation:lf-aura .5s ease-in-out infinite alternate}
 .lf-live .lf-arm{animation:lf-arm 2.6s ease-in-out infinite alternate}
 .lf-live .lf-eye{transform-origin:36px 56px;animation:lf-blink 4.700s linear infinite}
 .lf-live .lf-emo{animation:lf-float 1.8s ease-in-out infinite}
@@ -5113,6 +5119,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .lf-proud .lf-emo,.lf-joy .lf-emo{animation:lf-twinkle 1.3s ease-in-out infinite}
 .lf-joy .lf-body,.lf-wow .lf-body,.lf-love .lf-body{animation:lf-hop .8s ease-in-out infinite}
 @keyframes lf-breathe{from{transform:scale(1.004,.997) skewX(-.35deg)}to{transform:scale(1,1.008) skewX(.35deg)}}
+@keyframes lf-aura{from{transform:scale(.97,.96) skewX(-.8deg)}to{transform:scale(1.02,1.01) skewX(.8deg)}}
 @keyframes lf-nod{0%,100%{transform:rotate(-1deg)}30%,42%{transform:rotate(1.600deg)}60%,80%{transform:none}}
 @keyframes lf-arm{from{transform:rotate(-.8deg)}to{transform:rotate(1.800deg)}}
 @keyframes lf-blink{0%,92%,96%,100%{transform:none}94%{transform:scaleY(.08)}}

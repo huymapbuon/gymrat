@@ -68,6 +68,7 @@ import { LOCAL, SYNC_URL } from './lib/local-build.js'
 import { firstOpen, markWelcomed } from './lib/welcome.ts'
 import { bodyNumbers } from './lib/energy.ts'
 import Welcome from './components/Welcome.jsx'
+import MysteryBag from './components/MysteryBag.jsx'
 import RankUp from './components/RankUp.jsx'
 import PlateUp from './components/PlateUp.jsx'
 import NotchUp from './components/NotchUp.jsx'
@@ -484,7 +485,7 @@ function Shell() {
       <Modals />
       <Toast />
       <TimerFlash />
-      {LOCAL && <><NotchUp /><RankUp /><PlateUp /></>}
+      {LOCAL && <><NotchUp /><MysteryBag /><RankUp /><PlateUp /></>}
       {tour && authed && <Suspense fallback={null}><Tour /></Suspense>}
       {/* Seasonal decoration (lib/seasonal.js): nothing, and nothing loaded, out of season. Never
           over a running workout or the first-launch screens. */}

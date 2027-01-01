@@ -2,6 +2,7 @@
 // Nobody signs in, each profile lives in its own browser, and it moves by backup file. Tests and
 // upstream builds run without the flag, so upstream's own behaviour stays as it was.
 import { getLang } from './i18n-core.ts'
+import { WARDROBE_VI } from './wardrobe-vi.ts'
 
 export const LOCAL = import.meta.env?.VITE_LOCAL === '1'
 
@@ -16,6 +17,7 @@ export const syncRoute = path => !!SYNC_URL && /^\/api\/(data|register|login|log
 
 // Strings only this fork has. Kept out of locales/, where a key has to exist in all 29 packs.
 const VI = {
+  ...WARDROBE_VI,
   'Move to another device': 'Chuyển sang thiết bị khác',
   'Sends one file with all your data. AirDrop it or send it to yourself.': 'Gửi một file chứa toàn bộ dữ liệu. AirDrop hoặc tự gửi cho mình.',
   'Bring data from your old device': 'Nhận dữ liệu từ thiết bị cũ',
@@ -107,6 +109,11 @@ const VI = {
   'Plate milestones': 'Mốc bánh tạ',
   '{0}s in hand': 'Cặp tạ {0}',
   'Your lifter': 'Nhân vật của bạn',
+  'Trophies': 'Cúp',
+  'medals': 'huy chương',
+  'Not yet': 'Chưa đạt',
+  '{0} not won yet': 'Xem thêm {0} chưa đạt',
+  'Hide the ones not won yet': 'Ẩn huy chương chưa đạt',
   'Rank a muscle group up and that muscle grows here too.': 'Nhóm cơ nào lên hạng thì cơ đó của nhân vật cũng to lên.',
   'Body fat {0}%, {1}.': 'Mỡ {0}%, {1}.',
   'logged': 'số bạn đã ghi',

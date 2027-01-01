@@ -5,16 +5,19 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { fmtNum } from '../lib/format.ts'
 import { lengthUnitOf } from '../lib/measurements.js'
-import { BEARDS, BOTTOMS, EXTRAS, FACES, HAIRS, TOPS, bodyFatOf, bodyTypeOf, logBody, lookOf, shapeOf } from '../lib/lifter.ts'
+import { BEARDS, BOTTOMS, EXTRAS, FACES, HAIRS, SHOES, TOPS, bodyFatOf, bodyTypeOf, logBody, lookOf, shapeOf } from '../lib/lifter.ts'
 import { MOOD_TEXT, moodOf } from '../lib/mood.ts'
 import { tl } from '../lib/local-build.js'
+import { itemOf, ownedItems } from '../lib/wardrobe.ts'
+import { cropOf, tryOn } from './Footwear.jsx'
 import Lifter from './Lifter.jsx'
 import { Button, Segmented, Stepper } from './ui.jsx'
+import { itemName } from './item-name.js'
 
-const NAME = {
+export const LOOK_NAME = {
   spiky: 'Spiky', quiff: 'Blond quiff', twoblock: 'Two-block', undercut: 'Undercut', buzz: 'Buzz cut', bald: 'Bald', curly: 'Curly', cap: 'Cap', manbun: 'Top knot', ponytail: 'Ponytail',
   sidepart: 'Side part', mullet: 'Mullet', dreads: 'Dreads', beanie: 'Beanie', wavy: 'Wavy', lowbun: 'Low bun', pigtails: 'Pigtails',
-  smile: 'Smiling', calm: 'Calm', happy: 'Beaming', focus: 'Focused',
+  classic: 'Classic', smile: 'Smiling', calm: 'Calm', happy: 'Beaming', focus: 'Focused',
   long: 'Long hair', bob: 'Bob', bun: 'Bun', braid: 'Braid', pixie: 'Pixie', twobuns: 'Two buns', afro: 'Big curls',
   none: 'None', stubble: 'Stubble', goatee: 'Goatee', full: 'Full beard', headband: 'Headband', glasses: 'Glasses', headphones: 'Headphones', towel: 'Towel', belt: 'Lifting belt',
   tank: 'Black tank', vest: 'White tank', stringer: 'Stringer', tee: 'White tee', blacktee: 'Black tee', striped: 'Striped tee', hoodie: 'Hoodie', bare: 'Bare', shorts: 'Black shorts', whiteshorts: 'White shorts', joggers: 'White joggers', blackjoggers: 'Black joggers', leggings: 'Leggings',
@@ -50,7 +53,10 @@ function LifterSheet({ close }) {
   const guess = bodyFatOf(draft), shape = shapeOf(draft, undefined, fat ?? guess?.pct ?? null, fat != null || guess?.source !== 'bmi')
   const set = patch => setLook(l => ({ ...l, ...patch }))
   const anyOf = list => list[Math.floor(Math.random() * list.length)]
-  const shuffle = () => set({ hair: anyOf(HAIRS), face: anyOf(FACES), beard: anyOf(BEARDS), top: anyOf(TOPS), bottom: anyOf(BOTTOMS), extra: anyOf(EXTRAS) })
+  const mine = ownedItems(S)
+  // The free ones, what is worn, and the newest from the bags; the rest is in the wardrobe.
+  const wearable = (slot, free) => [...new Set([...(itemOf(look[slot], look.body) ? [look[slot]] : []), ...mine.filter(i => i.slot === slot && itemOf(i.id, look.body)).slice(0, 10).map(i => i.id), ...free])]
+  const shuffle = () => set({ hair: anyOf(HAIRS), face: anyOf(FACES), beard: anyOf(BEARDS), top: anyOf(wearable('top', TOPS)), bottom: anyOf(wearable('bottom', BOTTOMS)), shoes: anyOf(wearable('shoes', SHOES)), extra: anyOf(wearable('extra', EXTRAS)) })
   const save = () => {
     update(s => {
       s.lifter = { ...s.lifter, ...look }
@@ -61,7 +67,7 @@ function LifterSheet({ close }) {
   }
   const heads = (key, list, label) => <div className="lf-row"><h4>{label}</h4><div className="lf-opts" role="radiogroup" aria-label={label}>
     {list.map(v => <button key={v} type="button" role="radio" aria-checked={look[key] === v} className="lf-pick" onClick={() => set({ [key]: v })}>
-      <Lifter look={{ ...look, [key]: v }} shape={shape} crop={key === 'top' || v === 'towel' || v === 'belt' ? 'bust' : key === 'bottom' ? 'legs' : 'head'} still /><span>{tl(key === 'top' && v === 'bare' && look.body === 'female' ? 'Sports bra' : NAME[v])}</span></button>)}</div></div>
+      <Lifter look={itemOf(v) || key === 'shoes' ? tryOn(look, itemOf(v) || { slot: key, id: v }) : { ...look, [key]: v }} shape={shape} crop={itemOf(v) ? cropOf(itemOf(v)) : key === 'shoes' ? 'feet' : key === 'top' || v === 'towel' || v === 'belt' ? 'bust' : key === 'bottom' ? 'legs' : 'head'} still /><span>{itemOf(v) ? itemName(itemOf(v)) : tl(key === 'top' && v === 'bare' && look.body === 'female' ? 'Sports bra' : LOOK_NAME[v])}</span></button>)}</div></div>
   return <>
     <h3>{tl('Your lifter')}</h3>
     <div className="lf-stage"><Lifter look={look} shape={shape} /></div>
@@ -69,9 +75,10 @@ function LifterSheet({ close }) {
     {heads('hair', HAIRS, tl('Hair'))}
     {heads('face', FACES, tl('Face'))}
     {look.body === 'male' && heads('beard', BEARDS, tl('Beard'))}
-    {heads('extra', EXTRAS, tl('Accessory'))}
-    {heads('top', TOPS, tl('Top'))}
-    {heads('bottom', BOTTOMS, tl('Bottoms'))}
+    {heads('extra', wearable('extra', EXTRAS), tl('Accessory'))}
+    {heads('top', wearable('top', TOPS), tl('Top'))}
+    {heads('bottom', wearable('bottom', BOTTOMS), tl('Bottoms'))}
+    {wearable('shoes', SHOES).length > 1 && heads('shoes', wearable('shoes', SHOES), tl('Shoes'))}
     <h4>{tl('Body')}</h4>
     <div className="row between rank-field"><span>{tl('Height')} ({inches ? 'in' : 'cm'})</span><Stepper ariaLabel={tl('Height')} value={height || null} nullable placeholder="–" step={1} min={0} max={inches ? 100 : 250} decimal={false} onChange={v => setHeight(v || 0)} /></div>
     <div className="row between rank-field"><span>{tl('Body fat')} (%)</span><Stepper ariaLabel={tl('Body fat')} value={fat ?? guess?.pct ?? null} nullable placeholder="–" step={0.5} min={0} max={60} onChange={setFat} /></div>

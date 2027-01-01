@@ -1,0 +1,49 @@
+/* The blind bag (MysteryBag.jsx), on the stage of HallOfFame.css: --m0 to --m2 are the colours of the
+   rarity shown, --hit is when the piece lands. */
+.bag-moment{animation:none}
+.bag-moment>:is(.bag-open,.bag-foot,.bag-prize){pointer-events:auto}
+.bag-moment .hof-stage{transition:background .2s}
+.bag-art{display:block;width:100%;height:auto;overflow:visible}
+.bag-open{position:relative;width:min(56vw,34vh,240px);padding:0;border:0;background:none;animation:bag-in .5s cubic-bezier(.2,1.5,.4,1) both,bag-sway 2.4s .5s ease-in-out infinite alternate}
+@keyframes bag-in{from{opacity:0;transform:translateY(-60vh) rotate(-30deg)}}
+@keyframes bag-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-8px)}}
+.bag-glow{position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(closest-side,var(--m0),transparent);opacity:.3}
+.bag-open .bag-art{position:relative}
+.rip .bag-open{animation:bag-jolt .48s linear both}
+.rip .bag-glow{opacity:.95;animation:bag-glow .48s ease-out both}
+.rip .bag-art{filter:drop-shadow(0 0 18px var(--m0))}
+@keyframes bag-jolt{0%{transform:scale(1)}14%{transform:scale(1.22) rotate(-9deg)}28%{transform:scale(1.16) rotate(9deg)}44%{transform:scale(1.14) rotate(-6deg)}60%{transform:scale(1.1) rotate(5deg)}100%{transform:scale(1.06)}}
+@keyframes bag-glow{from{transform:scale(.4)}40%{transform:scale(1.25)}}
+.bag-foot{position:absolute;left:16px;right:16px;bottom:calc(var(--sab) + 20px);display:flex;flex-direction:column;align-items:center;color:#fff;font-size:20px}
+.bag-foot .btn.ghost{color:#fff}
+
+/* open: the strip flies up, the bag drops, the piece passes as a shadow in the light */
+.bag-torn,.bag-shadow{position:absolute;inset:0;display:grid;place-items:center}
+.bag-torn .bag-art{grid-area:1/1;width:min(56vw,34vh,240px)}
+.bag-torn .strip{animation:bag-strip .6s ease-in both}
+.bag-torn .body{animation:bag-drop .6s .1s ease-in both}
+@keyframes bag-strip{to{transform:translate(70vw,-60vh) rotate(260deg)}}
+@keyframes bag-drop{to{transform:translateY(90vh) rotate(-14deg)}}
+.bag-shadow{animation:hof-clue calc(var(--hit) - .1s) .1s both}
+.bag-shadow .lifter{width:min(70vw,38vh);height:auto;filter:brightness(0) drop-shadow(0 0 2px var(--m0)) drop-shadow(0 0 16px var(--m0))}
+.bag-moment .impact{font-size:clamp(30px,11vw,54px)}
+.bag-prize{width:100%;gap:8px;animation:bag-show .01s var(--hit) both,hof-shake .5s var(--hit) linear}
+@keyframes bag-show{from{visibility:hidden}to{visibility:visible}}
+.bag-stage{position:relative;animation:impact .5s var(--hit) cubic-bezier(.2,1.5,.4,1) both}
+.bag-stage>.lifter{display:block;width:auto;height:min(48vh,400px);border:4px solid #160d2b;border-radius:20px;background:linear-gradient(160deg,var(--m1),var(--m2))}
+.bag-close{position:absolute;right:-44px;bottom:-10px;width:112px;height:112px;border:4px solid #160d2b;border-radius:50%;overflow:hidden;background:var(--m0)}
+.bag-close .lifter{width:100%;height:100%}
+.bag-btns .btn:not(.primary){color:#160d2b}
+.bag-set{display:flex;align-items:center;gap:10px;align-self:stretch}
+.bag-set .wd-pips i{background:#fff8}
+.bag-set .wd-pips i.on{background:var(--on)}
+.bag-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:stretch}
+@media (prefers-reduced-motion:reduce){.bag-torn,.bag-shadow,.bag-moment :is(.hof-ring,.hof-flash){display:none}}
+.reduce-motion .bag-moment *{animation:none!important}
+.reduce-motion :is(.bag-torn,.bag-shadow),.reduce-motion .bag-moment :is(.hof-ring,.hof-flash){display:none}
+
+/* the card on Home */
+.bag-card{display:flex;align-items:center;gap:12px;width:100%;border:0;color:inherit;font:inherit;text-align:start}
+.bag-card .bag-art{width:44px;flex:none}
+.bag-card .grow{flex:1}
+.bag-card b,.bag-card .small{display:block}

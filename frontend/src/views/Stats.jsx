@@ -35,9 +35,8 @@ import { muscleTargetsSheet } from '../components/WeeklySets.jsx'
 import { TARGET_MUSCLES, targetOf, statusOf } from '../lib/muscle-targets.js'
 import { BarRow, StackBar, ChartLegend } from '../components/StatBars.jsx'
 import { StrengthLevelsCard } from '../components/StrengthLevel.jsx'
-import { GymRankCard } from '../components/GymRank.jsx'
-import { LifterCard } from '../components/LifterSheet.jsx'
-import { LOCAL } from '../lib/local-build.js'
+import HallOfFame from '../components/HallOfFame.jsx'
+import { LOCAL, tl } from '../lib/local-build.js'
 import { strengthLevels } from '../lib/strength-level.js'
 import BodyMap, { BodyMapLegend } from '../components/BodyMap.jsx'
 import { loadOfWeeklyPlan, loadOfWorkouts, muscleBalanceWindow, rankOf, MUSCLES, MUSCLE_NAME, musclesOf } from '../lib/muscles.ts'
@@ -534,7 +533,15 @@ export function ExerciseTimeCard({ S }) {
 // is rewritten with replaceState, not a router navigation, so the app's own scroll restore for a
 // route change never fights the scroll the tap just started.
 const sectionOfHash = () => (/[?&]section=([a-z]+)/.exec(typeof window === 'undefined' ? '' : window.location.hash || '') || [])[1] || ''
-export function StatsIndex({ sections }) {
+// `aside` is a tab that is no part of the scroll (the lifter and the medals): a tap on it goes to
+// onAside instead, and the page shows that alone.
+const setSectionHash = v => {
+  try {
+    const base = (window.location.hash || '#/stats').split('?')[0]
+    window.history.replaceState(window.history.state, '', base + (v ? '?section=' + v : ''))
+  } catch { /* a sandboxed frame: the scroll is what matters */ }
+}
+export function StatsIndex({ sections, aside, onAside }) {
   const asked = sectionOfHash()
   // The first part is the top of the page, whichever it is (Customize can move them, #1833).
   const first = sections[0]?.value
@@ -548,10 +555,7 @@ export function StatsIndex({ sections }) {
     // The same way up as the back-to-top button: a glide WebKit drops is finished as a jump.
     if (v === first) { if (smooth) scrollToTop(); else window.scrollTo?.({ top: 0, behavior }) }
     else document.getElementById('stats-' + v)?.scrollIntoView?.({ block: 'start', behavior })
-    try {
-      const base = (window.location.hash || '#/stats').split('?')[0]
-      window.history.replaceState(window.history.state, '', base + (v === first ? '' : '?section=' + v))
-    } catch { /* a sandboxed frame: the scroll is what matters */ }
+    setSectionHash(v === first ? '' : v)
   }
   useEffect(() => {
     if (!asked || asked === first || !sections.some(x => x.value === asked)) return
@@ -582,7 +586,7 @@ export function StatsIndex({ sections }) {
         if (el && el.getBoundingClientRect().top <= line) on = x.value
       }
       // the last part may be too short to reach the line: at the very bottom it is the one read
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) on = sections[sections.length - 1].value
+      if (sections.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) on = sections[sections.length - 1].value
       setCur(c => (c === on ? c : on))
     }
     const onScroll = () => { if (!raf) raf = window.requestAnimationFrame(spy) }
@@ -590,7 +594,7 @@ export function StatsIndex({ sections }) {
     return () => { window.removeEventListener('scroll', onScroll); if (raf) window.cancelAnimationFrame(raf) }
   }, [orderKey]) // eslint-disable-line react-hooks/exhaustive-deps
   return <nav className="stats-index" aria-label={t('Stats')}>
-    <Segmented className="stats-index-seg" value={sections.some(x => x.value === cur) ? cur : first} onChange={v => go(v)} options={sections} />
+    <Segmented className="stats-index-seg" value={sections.some(x => x.value === cur) ? cur : first} onChange={v => (v === aside?.value ? onAside() : go(v))} options={aside ? [...sections, aside] : sections} />
   </nav>
 }
 
@@ -636,6 +640,9 @@ export default function Stats() {
   const hd = scaleName(kind)
   // Settings → Modules (lib/modules.js): a module switched off takes its parts of Stats with it.
   const on = id => isOn(S, id)
+  // The lifter and the medals: a tab of their own, not one more card under Lifts.
+  const trophiesTab = LOCAL && on('strength') ? { value: 'trophies', label: tl('Trophies') } : null
+  const [trophiesOpen, setTrophiesOpen] = useState(() => sectionOfHash() === 'trophies')   // 'tap': opened just now, so with its entrance
   const effortOn = on('effort'), bodyOn = on('body'), motivationOn = on('motivation')
 
   const bwPts = S.bodyweight.filter(b => range === 0 || weighInAt(b) > now - range * 86400000)
@@ -1055,7 +1062,7 @@ export default function Stats() {
     </div> },
       { id: 'muscles', node: (workouts.length > 0 || Object.keys(loadOfWeeklyPlan(S)).length > 0) && <MusclesCard S={S} planFocus={planFocus} /> },
       // Beginner to Elite for the main lifts (lib/strength-level.js); hidden without a weigh-in.
-      { id: 'strength', node: on('strength') && (LOCAL ? <><LifterCard S={S} /><GymRankCard S={S} /><StrengthLevelsCard S={S} /></> : workouts.length > 0 && strengthLevels(S).length > 0 && <StrengthLevelsCard S={S} />) },
+      { id: 'strength', node: on('strength') && workouts.length > 0 && strengthLevels(S).length > 0 && <StrengthLevelsCard S={S} /> },
       { id: 'time', node: !effortOn && timeCard && <ExerciseTimeCard S={S} /> },
       { id: 'links', node: !bodyOn && statsLinks },
     ]
@@ -1138,6 +1145,11 @@ export default function Stats() {
     </section>,
   }
 
+  const showTrophies = trophiesTab && trophiesOpen
+  const openTrophies = () => { setSectionHash('trophies'); setTrophiesOpen('tap'); window.scrollTo?.(0, 0) }
+  // Back to the scroll: the index mounts again and jumps to the part the address names.
+  const leaveTrophies = v => { setSectionHash(v === sections[0].value ? '' : v); setTrophiesOpen(false); window.scrollTo?.(0, 0) }
+
   return <>
     <div className="hdr"><SeasonDeco spot="stats-hdr" /><div><h1>{t('Stats')}</h1><div className="sub">{t('Progress & history')}</div></div>
       <div className="row" style={{ gap: 8 }}>
@@ -1148,7 +1160,13 @@ export default function Stats() {
     {/* The page in four parts (redesign 1.4.5, P5), each with its own heading, and a sticky index
         that jumps to them and follows the scroll. It is still one page: every card is where a
         scroll finds it. /stats?section=lifts (and body, effort) opens on that part. */}
-    {sections.length > 0 && <StatsIndex sections={sections} />}
+    {showTrophies ? <>
+      <nav className="stats-index" aria-label={t('Stats')}>
+        <Segmented className="stats-index-seg" value="trophies" onChange={v => { if (v !== 'trophies') leaveTrophies(v) }} options={[...sections, trophiesTab]} />
+      </nav>
+      <HallOfFame S={S} grand={trophiesOpen === 'tap'} />
+    </> : <>
+    {(sections.length > 0 || trophiesTab) && <StatsIndex sections={sections} aside={trophiesTab} onAside={openTrophies} />}
 
     {sections.map(x => parts[x.value])}
     {/* A part left out still has its cards report that they draw nothing, so Customize can say so.
@@ -1156,5 +1174,6 @@ export default function Stats() {
     {bodyOn && !bodyDraws && <Arranged page="stats" S={S} items={bodyItems} />}
     {!liftsDraws && <Arranged page="stats" S={S} items={liftsItems} />}
     <CustomizeLink page="stats" />
+    </>}
   </>
 }
