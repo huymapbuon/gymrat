@@ -57,7 +57,7 @@ describe('drawing', () => {
     expect(itemOf('shadow')).toMatchObject({ slot: 'top', rarity: 'secret' })
     expect(itemOf('mechanic', 'female')).toMatchObject({ slot: 'top', rarity: 'pro' })
     const all = Object.keys({ ...SECRET, ...PRO })
-    for (const id of all) { const as = suitWith(id)!.as; if (as?.hair) expect(lookOf({ lifter: { body: 'male', hair: as.hair as never } }).hair).toBe(as.hair) }   // hair that can be drawn
+    for (const id of all) { const as = suitWith(id)!.as; if (as?.hair) expect(lookOf({ lifter: { body: 'male', hair: as.hair as never, beard: as.beard as never } })).toMatchObject({ hair: as.hair, beard: as.beard || 'none' }) }   // hair that can be drawn
     expect(all).toHaveLength(Object.keys(SECRET).length + Object.keys(PRO).length)
     for (const id of all) expect([CUTS, HERITAGE, ANIME].some(l => id in l), id).toBe(false)
     expect(all.map(id => suitWith(id)!.name).filter(n => !WARDROBE_VI[n])).toEqual([])
