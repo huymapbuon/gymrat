@@ -19,7 +19,7 @@ import './Wardrobe.css'
 export const RARITY = {
   common: { name: 'Common', light: ['#fff1dc', '#c9b79a', '#5c5146'] }, rare: { name: 'Rare', light: ['#9fe4ff', '#2f9bf0', '#123f8c'] },
   epic: { name: 'Epic', light: ['#f0b8ff', '#a63cf0', '#3f1180'] }, legend: { name: 'Legendary', light: ['#fff0a0', '#ffb61f', '#a33d00'] },
-  secret: { name: 'SS+', light: ['#ffffff', '#d5d0e2', '#08060d'] },
+  pro: { name: 'S+', light: ['#ffe08a', '#ff3b3b', '#7a0016'] }, secret: { name: 'SS+', light: ['#ffffff', '#d5d0e2', '#08060d'] },
 }
 const FREE = { top: TOPS, bottom: BOTTOMS, shoes: SHOES, extra: EXTRAS }
 const SLOT_NAME = { top: 'Top', bottom: 'Bottoms', shoes: 'Shoes', extra: 'Extras' }

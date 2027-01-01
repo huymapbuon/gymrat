@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ANIME, SECRET, dress, CUTS, HERITAGE, INKS, PRINTS, SLOTS, bagProgress, closedBags, drawItem, itemOf, openBag, ownedItems, setWith, setsOf, sizeOf, wornSet, SETS } from './wardrobe.ts'
+import { ANIME, PRO, SECRET, dress, suitWith, CUTS, HERITAGE, INKS, PRINTS, SLOTS, bagProgress, closedBags, drawItem, itemOf, openBag, ownedItems, setWith, setsOf, sizeOf, wornSet, SETS } from './wardrobe.ts'
 import { WARDROBE_VI } from './wardrobe-vi.ts'
 import { lookOf } from './lifter.ts'
 import { mergeStates } from './sync-merge.ts'
@@ -43,22 +43,28 @@ describe('drawing', () => {
       seen[item!.rarity] = (seen[item!.rarity] || 0) + 1
     }
     expect(skate / 2000).toBeGreaterThan(0.025)
-    expect(seen.common! / 2000).toBeCloseTo(0.49, 1)
+    expect(seen.common! / 2000).toBeCloseTo(0.47, 1)
     expect(seen.epic! / 2000).toBeCloseTo(0.2, 1)
     expect(seen.secret! / 2000).toBeLessThan(0.02)
     expect(seen.secret).toBeGreaterThan(5)
+    expect(seen.pro! / 2000).toBeGreaterThan(0.01)
+    expect(seen.pro! / 2000).toBeLessThan(0.035)
     expect(seen.legend! / 2000).toBeGreaterThan(0.025)
     expect(seen.legend! / 2000).toBeLessThan(0.055)
   })
-  it('has one piece above legendary, for either body, and only once', () => {
+  it('has whole outfits above legendary, for either body, each only once', () => {
     expect(itemOf('shadow')).toMatchObject({ slot: 'top', rarity: 'secret' })
-    expect(Object.keys(SECRET)).toEqual(['shadow'])
-    const seed = Array.from({ length: 2000 }, (_, i) => 's' + i).find(s => drawItem(s, 'male') === 'shadow')!
-    expect(drawItem(seed, 'male', ['shadow'])).not.toBe('shadow')
+    expect(itemOf('mechanic', 'female')).toMatchObject({ slot: 'top', rarity: 'pro' })
+    const all = Object.keys({ ...SECRET, ...PRO })
+    expect(all).toHaveLength(Object.keys(SECRET).length + Object.keys(PRO).length)
+    for (const id of all) expect([CUTS, HERITAGE, ANIME].some(l => id in l), id).toBe(false)
+    expect(all.map(id => suitWith(id)!.name).filter(n => !WARDROBE_VI[n])).toEqual([])
+    for (let i = 0; i < 1000; i++) expect(all).not.toContain(drawItem('s' + i, 'male', all))
   })
-  it('takes the shadow off for clothes that it would hide', () => {
+  it('takes a whole outfit off for clothes that it would hide', () => {
     const look = { top: 'shadow', bottom: 'shorts' }
     expect(dress(look, { bottom: 'kho' })).toEqual({ top: 'tank', bottom: 'kho' })
+    expect(dress({ top: 'venice' }, { extra: 'nonla' })).toEqual({ top: 'tank', extra: 'nonla' })
     expect(dress(look, { top: 'gi' }).top).toBe('gi')
     expect(dress(look, { body: 'female' }).top).toBe('shadow')
     expect(dress({ top: 'gi' }, { bottom: 'kho' }).top).toBe('gi')

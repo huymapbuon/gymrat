@@ -2,7 +2,7 @@
 // of the body, in the cloth of Prints.jsx. The looks picked without a bag are cuts too (BASIC). `g` is the
 // body: its half-widths (lib/lifter.ts buildOf) and the helpers made from them in Lifter.jsx.
 import { useId } from 'react'
-import { itemOf, sloganOf } from '../lib/wardrobe.ts'
+import { itemOf, sloganOf, suitWith } from '../lib/wardrobe.ts'
 import { B, CREAM, Cel, INK, Ink, L, Line, O, RED, at, both, circles, mir, mix, pair, step, sway } from './lifter-pen.jsx'
 import { cloth } from './Prints.jsx'
 
@@ -17,6 +17,13 @@ const dark = hex => { const n = parseInt(hex.slice(1), 16); return (n >> 16) * .
 export function wearOf(v, body) {
   const i = itemOf(v, body), w = i ? { cut: i.cut, print: i.print, ...i.ink, item: i } : v === 'bare' && body === 'female' ? plain('bra', INK) : BASIC[v]
   return w ? { ...w, k: dark(w.c) ? CREAM : INK } : null
+}
+/** What a whole outfit from one bag puts in each slot, or null for a look without one. */
+export function suitOf(look) {
+  const suit = suitWith(look.top), woman = look.body === 'female'
+  if (!suit) return null
+  const wears = woman && suit.cut !== 'shadow' && !suit.wears.top ? { ...suit.wears, top: { cut: 'bra', ink: suit.ink } } : suit.wears
+  return { suit, ...Object.fromEntries(Object.entries(wears).map(([slot, { cut, ink, print = 'plain' }]) => [slot, { cut: woman && cut.startsWith('posing') ? 'bike' : cut, print, ...ink, item: suit, k: dark(ink.c) ? CREAM : INK }])) }
 }
 const useCloth = (w, k, base) => cloth('w' + useId().replace(/\W/g, ''), w, k, base)
 const Text = ({ x, y, size, w, c, k, children }) => <text x={sway([x, y])[0]} y={y} textAnchor="middle" fontSize={size} className="medal-div" fill={c} stroke={k} strokeWidth={k ? 5 : 0} paintOrder="stroke" {...(w ? { textLength: w, lengthAdjust: 'spacingAndGlyphs' } : {})}>{children}</text>
@@ -35,6 +42,7 @@ const TOPS = {
   mixcrop: { sleeve: 'short', hem: 208, contrast: 1, edge: 1 }, bra: { hem: 176 }, highneck: { hem: 188, high: 1 }, longline: { hem: 208 }, leotard: { leotard: 1 },
   gi: { sleeve: 'three', loose: 1, cross: 1, hem: 300, wide: 6 }, baba: { sleeve: 'long', loose: 1, buttons: 1, wide: 5, hem: 288 }, kungfu: { sleeve: 'long', loose: 1, stand: 1, frogs: 1, wide: 4, hem: 290 }, middy: { sleeve: 'long', loose: 1, sailor: 1, vee: 1 },
   tunic: { one: 1, hem: 338 }, pelt: { one: 1, hem: 284 }, bandeau: { hem: 176, bandeau: 1 }, zodog: { sleeve: 'long', open: 1 },
+  torn: { deep: 1, rips: 1 }, cutsweat: { sleeve: 'cap', rib: 1, wide: 3 }, ironon: { sleeve: 'short', edge: 1, says: 1 },   // the golden age, out of SS+
   // anime
   dogi: { sleeve: 'cap', loose: 1, cross: 1, hem: 298, wide: 5 }, hero: { sleeve: 'long', tight: 1, stand: 1, crest: 1 }, haori: { sleeve: 'long', loose: 1, coat: 1, hem: 372, wide: 8 }, shinobi: { sleeve: 'cap', cross: 1, mesh: 1, hem: 292, wide: 3 },
   openvest: { sleeve: 'cap', coat: 1, hem: 254, wide: 4 }, gakuran: { sleeve: 'long', loose: 1, coat: 1, stand: 1, studs: 1, hem: 404, wide: 8 }, armour: { sleeve: 'long', tight: 1, contrast: 1, plates: 1, hem: 250 },
@@ -140,6 +148,7 @@ export function Top({ g, w }) {
     {t.crest && <><Ink c={w.a} d={O([[-sh, 112], [0, 168], [sh, 112]], [[sh, 126], [0, 186], [-sh, 126]])} /><Ink c={w.p} d={circles([[...sway([0, 166]), 17]])} /><Ink c={INK} d={[[-9, 7, 5, 18], [4, 7, 5, 18], [-14, -2, 28, 4]].map(([x, h, a, b], i) => { const [q, y] = sway([0, 166]), v = i < 2 ? y - 9 : y - 2; return `M${q + x} ${v}h${a}v${b}h${-a}Z` }).join('')} /></>}
     {t.plates && <>{both(k => <L peak={.5} w={5} c={w.p} p={side(k, [[sh * .34, 104], [ch * .5, 150], [ch * .36, 184]]).map(sway)} />)}<Ink c={w.a} d={O([[-150, 188], [0, 196], [150, 188]], [[150, 260], [-150, 260]])} />{[204, 216, 228, 240].map(y => <B key={y} p={[[-ch, y - 4], [0, y + 2], [ch, y - 4]]} w={3} />)}</>}
     {t.core && <><Ink c={w.a} d={circles([[...sway([0, 158]), 13]])} /><Ink c="#22e6ff" d={circles([[...sway([0, 158]), 7.5]])} />{both(k => <><Ink c={w.a} d={O(side(k, [[sh * .36, 112], [ch * .86, 120]]), side(k, [[ch * .8, 134], [sh * .4, 128]]))} /><L peak={.5} w={3} p={side(k, [[14, 160], [ch * .6, 166], [ch * .7, 200]]).map(sway)} /></>)}</>}
+    {t.rips && [[-.5, 182, 20], [.45, 206, 16], [-.2, 232, 14]].map(([x, y, r]) => <g key={y}><Ink d={O([[x * ch - r - 3, y], [x * ch, y - 7], [x * ch + r + 3, y + 2]], [[x * ch + r + 3, y + 2], [x * ch + 2, y + 8], [x * ch - r - 3, y]])} /><Ink c={CREAM} d={O([[x * ch - r + 2, y], [x * ch, y - 3], [x * ch + r, y + 2]], [[x * ch + r, y + 2], [x * ch + 2, y + 5.5], [x * ch - r + 2, y]])} /></g>)}
     {t.star && <Ink c={w.a} d={star(...sway([0, 176]), 26)} />}
     {t.sailor && <>{both(k => <Ink c={w.p} d={O(side(k, [[nk + 3, slope - 2], [sh * .66, 103], [sh * .6, 124]]), side(k, [[sh * .6, 124], [ch * .34, 146], [0, 156]]), side(k, [[0, 138], [nk + 3, slope - 2]]))} />)}{both(k => <L w={2.4} c={w.c} p={side(k, [[sh * .55, 112], [sh * .5, 124], [ch * .3, 140], [3, 149]]).map(sway)} />)}<Ink c={RED} d={O([[-5, 148], [5, 148]], [[5, 148], [13, 184]], [[13, 184], [1, 176], [-11, 186]], [[-11, 186], [-5, 148]])} /></>}
     {t.buttons && <><Line d={'M' + [[0, 112], [0, hem]].map(sway).map(at).join('L')} c={fold} strokeWidth="2" /><Ink c={w.a} d={circles([126, 156, 186, 216, 246].map(y => [sway([0, y])[0] + 5, y, 3]))} />{both(k => <Line d={'M' + side(k, [[be * .28, 236], [be * .28, 264], [be * .8, 264], [be * .8, 236], [be * .28, 236]]).map(sway).map(at).join('L')} c={fold} strokeWidth="2.200" />)}</>}
@@ -160,7 +169,7 @@ const WRAP = '#fffaf0'
 /** The shoulder plates of the armour, over the arms. */
 export const Shoulders = ({ g, w }) => topOf(w)?.plates ? both(k => <Cel w={3.5} c={w.c} dx={-1.6} dy={-1.6} d={O([[k * (g.sh * .46), 102], [k * (g.sh * .8), 88], [k * (g.sh + 14), 98], [k * (g.sh + 24), 124]], [[k * (g.sh + 24), 124], [k * (g.sh - 2), 126], [k * (g.sh * .56), 118]], [[k * (g.sh * .56), 118], [k * (g.sh * .46), 102]])}><L peak={.5} w={4.5} c={w.p} p={[[k * (g.sh * .6), 112], [k * g.sh, 112], [k * (g.sh + 22), 121]].map(sway)} /></Cel>) : null
 const X0 = (g, y) => g.X(y) + 1.5
-const num = w => { const n = [...(w.item?.id || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 89, 7) + 10; return String(n) }
+const num = w => { const n = [...(w.item?.id || w.item?.name || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 89, 7) + 10; return String(n) }
 
 /* ---- bottoms ---- */
 // `end` is the hem, `ease` how loose each leg hangs at a height, [y, px] pairs.
@@ -171,6 +180,7 @@ const LOOSE = {
   breeches: { end: 406, ease: [[300, 4], [360, 5], [406, 2]], rib: 1, studs: 1 }, kneepants: { end: 416, ease: [[300, 4], [416, 3]], rib: 1 }, flare: { end: 506, ease: [[300, 1.2], [396, 2], [440, 8], [506, 19]] }, bloomers: { end: 412, ease: [[300, 14], [350, 22], [390, 20], [412, 3]], rib: 1, folds: 1 },
   thai: { end: 336, ease: [[300, 9], [336, 16]], band: 1, hem: 10, slit: 1 }, abada: { end: 502, ease: [[300, 5], [400, 7], [502, 9]], cord: 1 }, satba: { end: 322, ease: [[300, 5], [322, 6]], sash: 1 },
   gipants: { end: 494, ease: [[300, 6], [400, 11], [494, 12]] }, herotights: { end: 496, ease: [[300, 1.2], [496, 1.2]], side: 1, brief: 1 }, shinwrap: { end: 502, ease: [[300, 6], [392, 11], [428, 3], [502, 2.5]], wrapped: 1 }, rolled: { end: 372, ease: [[300, 7], [372, 12]], roll: 1, waistsash: 1 },
+  board: { end: 378, ease: [[300, 6], [378, 13]], slit: 1, badge: 1 }, posingshorts: { end: 322, ease: [[300, 1.2], [322, 1.5]], badge: 1 },
   bontan: { end: 502, ease: [[300, 9], [390, 17], [460, 14], [492, 4], [502, 3]], chain: 1 }, tassets: { end: 498, ease: [[300, 1.2], [498, 1.2]], tassets: 1 }, trunks: { end: 356, ease: [[300, 8], [356, 17]], band: 1, sides: 1, hem: 9 }, pilotlegs: { end: 500, ease: [[300, 1.6], [500, 1.6]], side: 1, kneepad: 1, holster: 1 },
 }
 const SKIRTS = { skort: [334, 15, 7], kilt: [376, 20, 9], hakama: [500, 34, 9], sampin: [366, 8, 0], ribbonskirt: [336, 30, 7] }
@@ -195,6 +205,8 @@ export function Bottom({ g, w }) {
       <Band y={cut === 'hakama' ? 256 : 262} h={cut === 'kilt' || cut === 'hakama' ? 11 : 4} c={w.a} />{cut === 'ribbonskirt' && <Ink c={w.p} d={O([[-W - 50, end - 14], [0, end - 6], [W + 50, end - 14]], [[W + 50, end - 8], [0, end], [-W - 50, end - 8]])} />}</Cel>
       {w.print === 'plaid' && cut === 'kilt' && <Cel w={2.8} c="#7a4a26" dx={-.8} dy={-.8} d={O([[-13, 292], [0, 288], [13, 292]], [[13, 292], [15, 312], [0, 322], [-15, 312], [-13, 292]])}><Ink c={w.a} d={O([[-20, 298], [20, 298]], [[20, 302], [-20, 302]])} />{[-6, 0, 6].map(x => <Ink key={x} c={CREAM} d={circles([[x + 5, 311, 2.4]])} />)}</Cel>}</>
   }
+  const badge = <><Ink c={CREAM} d={circles([[...sway([-hi * .62, 287]), 11]])} /><text x={sway([-hi * .62, 287])[0]} y={sway([-hi * .62, 287])[1] + 4.5} textAnchor="middle" fontSize="13" className="medal-div" fill={INK}>{num(w)}</text></>
+  if (cut === 'posing') return <Cel w={3.5} c={fill} p={print} dx={-2.4} dy={0} d={pair([[X(262) + 1.5, 262], [hi + 2, 272], [hi + 1, 285], [legX * .8, 304], [6, 316], [0, 317]])}>{defs}<Band y={266} h={3} c={w.a} /><B p={[[-hi, 280], [-hi * .5, 298], [-6, 311]]} w={2.6} c={seam} /><B p={[[hi, 280], [hi * .5, 298], [6, 311]]} w={2.6} c={seam} /></Cel>
   if (cut === 'loin' || cut === 'mawashi') {
     const big = cut === 'mawashi', brief = pair([[X(big ? 244 : 256) + 1.5, big ? 244 : 256], [hi + 2, 270], [hi + 1, big ? 290 : 282], [legX * .8, 304], [6, 316], [0, 317]])
     return <><Cel w={3.5} c={fill} p={print} dx={-2.4} dy={0} d={brief}>{defs}{big ? [252, 261, 270, 279].map(y => <B key={y} p={[[-hi - 4, y], [0, y + 5], [hi + 4, y]]} w={2.2} c={w.p} />) : <><Band y={264} h={4} c={w.a} /><B p={[[-hi, 276], [-hi * .5, 296], [-6, 310]]} w={3} c={seam} /><B p={[[hi, 276], [hi * .5, 296], [6, 310]]} w={3} c={seam} /></>}</Cel>
@@ -227,7 +239,7 @@ export function Bottom({ g, w }) {
         {L0.pocket && <Cel w={2.6} c={fill} p={print} dx={-.6} dy={-.8} d={O([[outer(k, 340, 20), 340], [outer(k, 340, -1), 338]], [[outer(k, 340, -1), 338], [outer(k, 378, -2), 376], [outer(k, 378, 20), 378]], [[outer(k, 378, 20), 378], [outer(k, 340, 20), 340]])}><Ink c={w.a} d={O([[outer(k, 350, 30), 349], [outer(k, 350, -8), 347]], [[outer(k, 350, -8), 350], [outer(k, 350, 30), 352]])} /></Cel>}
         {end > 420 && !L0.kneeseam && !L0.side && <B p={[[k * (lx(396) - lw(396) - 4), 394], [k * lx(400), 402], [k * (lx(396) + lw(396) * .4), 398]]} w={3.4} c={seam} />}
         {end < 400 && end > 320 && !L0.side && <B p={[[k * (legX - th * .4), 306], [k * (legX - th * .3), 322], [k * lx(end), end - 8]]} w={3} c={seam} />}</>)}
-      {L0.band && <><Ink c={w.a} d={O([[-150, 250], [150, 250]], [[150, 270], [-150, 270]])} /><Band y={258} h={4} c={w.c} /></>}{pocket}</Cel>
+      {L0.band && <><Ink c={w.a} d={O([[-150, 250], [150, 250]], [[150, 270], [-150, 270]])} /><Band y={258} h={4} c={w.c} /></>}{L0.badge && badge}{pocket}</Cel>
     {L0.cord && <><Line d={'M' + [[-hi, 264], [0, 269], [hi, 264]].map(sway).map(at).join('L')} strokeWidth="8" /><Line d={'M' + [[-hi, 264], [0, 269], [hi, 264]].map(sway).map(at).join('L')} c={w.a} strokeWidth="5" />{[[14, 340], [26, 326]].map(([x, y]) => <g key={x}><Line d={'M' + [[10, 268], [x, 300], [x + 2, y]].map(sway).map(at).join('L')} strokeWidth="7" /><Line d={'M' + [[10, 268], [x, 300], [x + 2, y]].map(sway).map(at).join('L')} c={w.a} strokeWidth="4" /></g>)}</>}
     {L0.brief && <Cel w={3} c={w.a} dx={-2} dy={0} d={pair([[X(258) + 2, 258], [hi + 3, 270], [hi + 3, 284], [legX * .9, 302], [7, 316], [0, 317]])}><Band y={262} h={9} c={w.p} /></Cel>}
     {L0.tassets && <>{both(k => <Cel w={3.2} c={w.p} dx={-1.6} dy={-.8} d={O([[k * hi * .42, 262], [k * (hi + 6), 256]], [[k * (hi + 6), 256], [k * (hi + 15), 318]], [[k * (hi + 15), 318], [k * hi * .62, 326]], [[k * hi * .62, 326], [k * hi * .42, 262]])}><L peak={.5} w={4.5} c={w.a} p={[[k * hi * .6, 312], [k * hi, 311], [k * (hi + 16), 304]].map(sway)} /></Cel>)}<Cel w={3} c={w.p} dx={-1} dy={-.6} d={O([[-14, 264], [14, 264]], [[14, 264], [12, 318], [0, 332], [-12, 318], [-14, 264]])}><L peak={.5} w={4.5} c={w.a} p={[[-14, 306], [0, 314], [14, 306]].map(sway)} /></Cel><Cel w={3} c={w.a} dx={-1.6} dy={0} d={pair([[X(252) + 3, 252], [hi + 4, 268]])} /></>}

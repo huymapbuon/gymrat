@@ -98,7 +98,7 @@ export default function MysteryBag() {
         <div className="impact">{set?.full ? tl('Set complete') : tl(shown.name)}</div>
         <div className="bag-stage">
           <Lifter look={dress(look, { [got.item.slot]: got.item.id, ...outfit })} shape={got.shape} mood="joy" />
-          <span className="bag-close"><Lifter look={tryOn(look, got.item)} shape={got.shape} crop={cropOf(got.item)} still /></span>
+          {got.item.cut !== 'suit' && <span className="bag-close"><Lifter look={tryOn(look, got.item)} shape={got.shape} crop={cropOf(got.item)} still /></span>}
         </div>
         <div className="moment-box">
           <div className="moment-name">{itemName(got.item)}</div>

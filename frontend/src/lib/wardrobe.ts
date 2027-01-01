@@ -16,7 +16,7 @@ import type { State } from '../types/model.ts'
 
 export const SLOTS = ['top', 'bottom', 'shoes', 'extra'] as const
 export type Slot = typeof SLOTS[number]
-export type Rarity = 'common' | 'rare' | 'epic' | 'legend' | 'secret'
+export type Rarity = 'common' | 'rare' | 'epic' | 'legend' | 'pro' | 'secret'
 export type Who = 'male' | 'female'
 /** `who`: cut for one body only. `rare`: never common, whatever its print. `era` and `place` are where the cut comes from, left out when unsure. */
 export interface Cut { slot: Slot, name: string, era?: string, place?: string, who?: Who, rare?: boolean }
@@ -154,12 +154,37 @@ export const ANIME: Record<string, Heritage> = Object.fromEntries(Object.entries
   return [`${set}-${slot}`, old(slot, name, '', 'Anime', cutId, print, colours, who)]
 })))
 
-/** The one above legendary: the culprit of a detective story before the reveal, all shadow but for an eye and a grin.
- *  It is worn as a top and covers everything else. */
-export const SECRET: Record<string, Heritage> = { shadow: old('top', 'Shadow culprit', '', 'Anime', 'shadow', 'plain', ink(K, W, W)) }
-/** `look` with `pieces` put on. The shadow comes off for anything but another body, since nothing shows over it. */
+/** A whole outfit in one bag: kept and worn as a top, it takes the place of every slot. A slot it leaves out stays bare;
+ *  on a woman, a bare chest and posing trunks become a sports bra and bike shorts (Garments.jsx suitOf). `glow` is its aura. */
+export interface Suit extends Heritage { glow: string, wears: Partial<Record<Slot, { cut: string, ink: Ink, print?: string }>> }
+const suit = (name: string, era: string, place: string, glow: string, wears: Suit['wears']): Suit => ({ ...old('top', name, era, place, 'suit', 'plain', wears.bottom?.ink || ink(K, W, W)), glow, wears })
+const RED = '#a80d1e', GREY = ink('#b9b4ad', K, '#8f8a84'), FEET = { cut: 'feet', ink: ink(W, K, K) }, BELT = { cut: 'liftbelt', ink: ink(BROWN, WHITE, GOLD) }, TEAM = ink(RED, GOLD, GOLD)
+/** S+: the bodybuilders of Vietnam: the pros, a world champion eight times over, a champion who repairs the machines of his own gym. Board shorts above the knee for physique, black posing shorts for
+ *  classic, both barefoot, are the rules of the pro qualifiers. */
+export const PRO: Record<string, Suit> = {
+  proboard: suit('Pro physique stage', '2020s', 'Vietnam', GOLD, { bottom: { cut: 'board', ink: TEAM, print: 'splash' }, shoes: FEET }),
+  proclassic: suit('Pro classic stage', '2020s', 'Vietnam', '#7cc7f2', { bottom: { cut: 'posingshorts', ink: ink(K, W, GOLD) }, shoes: FEET, extra: { cut: 'medal', ink: TEAM } }),
+  proteam: suit('Vietnam team tracksuit', '2020s', 'Vietnam', '#ffb27a', { top: { cut: 'track', ink: TEAM }, bottom: { cut: 'trackpants', ink: TEAM }, shoes: { cut: 'runner', ink: ink(WHITE, RED, RED) }, extra: { cut: 'medal', ink: TEAM } }),
+  world: suit('Eight-time world champion', '2001–2026', 'Vietnam', GOLD, { bottom: { cut: 'posing', ink: ink('#1f3a9a', GOLD, GOLD) }, shoes: FEET, extra: { cut: 'winner', ink: TEAM } }),
+  mechanic: suit('Gym owner and mechanic', '', 'Vietnam', '#b6ff2e', { top: { cut: 'tank', ink: ink('#4d4855', W, GOLD) }, bottom: { cut: 'cargo', ink: ink('#1f3a7a', W, GOLD) }, shoes: { cut: 'wrestler', ink: ink(BROWN, W, GOLD) }, extra: { cut: 'tools', ink: BELT.ink } }),
+}
+/** SS+: the culprit of a detective story before the reveal, all shadow but for two eyes and a grin; what the lifters of
+ *  the golden age wore in the gym and on stage; and seven Asian titles in a row. People's names and faces are theirs, so
+ *  there is none here: only the clothes and the years. */
+export const SECRET: Record<string, Suit> = {
+  shadow: { ...suit('Shadow culprit', '', 'Anime', '#7a5cc4', {}), cut: 'shadow' },
+  venice: suit('Venice Beach legend', '1970s', 'USA', GOLD, { top: { cut: 'tank', ink: ink('#ffcf33', K, K) }, bottom: { cut: 'shortshorts', ink: ink('#2b6fd6', WHITE, WHITE) }, shoes: { cut: 'lowtop', ink: ink(WHITE, K, '#2b6fd6') }, extra: BELT }),
+  redsweats: suit('Torn tank legend', '1970s', 'USA', '#ffb27a', { top: { cut: 'torn', ink: ink(WHITE, K, K) }, bottom: { cut: 'trackpants', ink: ink(RED, WHITE, WHITE) }, shoes: FEET, extra: BELT }),
+  greysweats: suit('Basement gym legend', '1970s', 'USA', '#b6ff2e', { top: { cut: 'cutsweat', ink: GREY }, bottom: { cut: 'cuffed', ink: GREY }, shoes: { cut: 'hightop', ink: ink(K, W, '#e5192f') } }),
+  ironon: suit('Homemade tee legend', '1970s', 'USA', '#7cc7f2', { top: { cut: 'ironon', ink: ink(WHITE, '#1f3a7a', '#1f3a7a') }, bottom: { cut: 'shortshorts', ink: ink('#1f3a7a', WHITE, WHITE) }, shoes: { cut: 'runner', ink: ink('#2b6fd6', WHITE, GOLD) }, extra: { cut: 'tubesocks', ink: ink(WHITE, K, '#1f3a7a') } }),
+  stage: suit('Golden age stage legend', '1975', '', GOLD, { bottom: { cut: 'posing', ink: ink(K, W, '#4d4855') }, shoes: FEET, extra: { cut: 'medal', ink: ink('#1f3a7a', GOLD, GOLD) } }),
+  asia: suit('Seven-time Asian champion', '1997–2003', 'Vietnam', '#ff6a4d', { bottom: { cut: 'posing', ink: TEAM }, shoes: FEET, extra: { cut: 'medals', ink: TEAM } }),
+}
+/** The suit an id stands for, if it is one. */
+export const suitWith = (id: unknown): Suit | undefined => (typeof id !== 'string' ? undefined : Object.hasOwn(SECRET, id) ? SECRET[id] : Object.hasOwn(PRO, id) ? PRO[id] : undefined)
+/** `look` with `pieces` put on. A suit comes off for anything but another body, since nothing shows over it. */
 export const dress = <T extends { top: string }, P extends object>(look: T, pieces: P): T & P =>
-  ({ ...look, ...(look.top === 'shadow' && !('body' in pieces) ? { top: 'tank' } : {}), ...pieces })
+  ({ ...look, ...(suitWith(look.top) && !('body' in pieces) ? { top: 'tank' } : {}), ...pieces })
 
 /** `c` the light of the aura; what counts for each slot: one-look ids, or a cut in any print and colour. */
 export interface Outfit { name: string, c: string, slots: Partial<Record<Slot, string[]>> }
@@ -180,11 +205,11 @@ export interface Item extends Cut { id: string, cut: string, print: string, ink:
 /** What an id draws, or null for one that is not an item (or is for the other body). */
 export function itemOf(id: unknown, body?: Who): Item | null {
   if (typeof id !== 'string') return null
-  const anime = Object.hasOwn(ANIME, id), secret = Object.hasOwn(SECRET, id), h = secret ? SECRET[id]! : anime ? ANIME[id]! : Object.hasOwn(HERITAGE, id) ? HERITAGE[id]! : null
+  const anime = Object.hasOwn(ANIME, id), suit = suitWith(id), h = suit || (anime ? ANIME[id]! : Object.hasOwn(HERITAGE, id) ? HERITAGE[id]! : null)
   const [c = '', print = '', i = '', more] = id.split('.')
   const base = h || (more == null && Object.hasOwn(CUTS, c) && Object.hasOwn(PRINTS, print) && Object.hasOwn(INKS, i) ? CUTS[c]! : null)
   if (!base || (body && base.who && base.who !== body)) return null
-  if (h) return { ...h, id, rarity: secret ? 'secret' : anime ? 'epic' : 'legend' }
+  if (h) return { ...h, id, rarity: suit ? (Object.hasOwn(PRO, id) ? 'pro' : 'secret') : anime ? 'epic' : 'legend' }
   return { ...base, id, cut: c, print, ink: INKS[i]!, rarity: INKS[i]!.to ? 'epic' : base.rare || FANCY.includes(print) ? 'rare' : 'common' }
 }
 
@@ -192,7 +217,7 @@ const fits = (o: Cut, slot: Slot, body: Who) => o.slot === slot && (!o.who || o.
 const cutsFor = (slot: Slot, body: Who) => Object.keys(CUTS).filter(c => fits(CUTS[c]!, slot, body))
 const oneLook = (all: Record<string, Heritage>, body: Who, slot?: Slot) => Object.keys(all).filter(h => fits(all[h]!, slot || all[h]!.slot, body))
 /** How many different items a body can find in a slot. */
-export const sizeOf = (slot: Slot, body: Who): number => cutsFor(slot, body).length * PRINT_IDS.length * INK_IDS.length + oneLook(HERITAGE, body, slot).length + oneLook(ANIME, body, slot).length + oneLook(SECRET, body, slot).length
+export const sizeOf = (slot: Slot, body: Who): number => cutsFor(slot, body).length * PRINT_IDS.length * INK_IDS.length + oneLook(HERITAGE, body, slot).length + oneLook(ANIME, body, slot).length + oneLook(PRO, body, slot).length + oneLook(SECRET, body, slot).length
 
 /* ---- outfits ---- */
 const keyOf = (id: unknown) => String(id).split('.')[0]!
@@ -246,7 +271,7 @@ function random(seed: string): () => number {
   for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
   return () => { h = (h + 0x6d2b79f5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 }
-export const ODDS: Record<Rarity, number> = { common: 0.49, rare: 0.26, epic: 0.2, legend: 0.04, secret: 0.01 }
+export const ODDS: Record<Rarity, number> = { common: 0.47, rare: 0.26, epic: 0.2, legend: 0.04, pro: 0.02, secret: 0.01 }
 /** Of the epic bags, how many hold anime; and how often a one-look piece goes with an outfit already begun, or nobody would ever finish one. */
 const ANIME_SHARE = 0.75, GO_ON = 0.7
 /** Of the rare bags, how many hold a cut that is rare itself. */
@@ -258,9 +283,9 @@ export function drawItem(seed: string, body: Who, owned: Iterable<string> = []):
   const begun = setsOf([...have].flatMap(id => itemOf(id, body) || []), body).filter(s => s.n && !s.full).flatMap(s => s.pieces.filter(p => !p.have).flatMap(p => p.ids))
   const oneOf = (all: Record<string, Heritage>) => { const left = oneLook(all, body).filter(h => !have.has(h)), next = left.filter(h => begun.includes(h)); return left.length ? any(next.length && r() < GO_ON ? next : left) : null }
   for (let tries = 0; ; tries++) {
-    const roll = r(), { common: c, epic: e, secret: s } = ODDS, l = s + ODDS.legend
+    const roll = r(), { common: c, epic: e, secret: s } = ODDS, p = s + ODDS.pro, l = p + ODDS.legend
     const rare = roll >= l + e && roll < 1 - c, cuts = rare && r() < RARE_CUTS ? Object.keys(CUTS).filter(k => CUTS[k]!.rare) : cutsFor(any(SLOTS), body).filter(k => roll < l + e || !CUTS[k]!.rare)
-    const id = (roll < s ? oneOf(SECRET) : null) || (roll < l ? oneOf(HERITAGE) : roll < l + e && r() < ANIME_SHARE ? oneOf(ANIME) : null)
+    const id = (roll < s ? oneOf(SECRET) : null) || (roll < p ? oneOf(PRO) : null) || (roll < l ? oneOf(HERITAGE) : roll < l + e && r() < ANIME_SHARE ? oneOf(ANIME) : null)
       || [any(cuts), ...(roll < l + e ? [any(PRINT_IDS), any(SPECIAL)] : rare ? [any(CUTS[cuts[0]!]!.rare ? PRINT_IDS : FANCY), any(NORMAL)] : [any(PLAIN), any(NORMAL)])].join('.')
     if (!have.has(id) || tries > 200) return id
   }

@@ -14,13 +14,14 @@ const run = p => p.slice(0, -1).map((b, i) => {
 const outline = (...runs) => runs.map((r, i) => (i ? 'L' : 'M') + at(r[0]) + run(r)).join('') + 'Z'
 const circles = l => l.map(([x, y, r]) => `M${x - r} ${y}A${r} ${r} 0 1 1 ${x + r} ${y}A${r} ${r} 0 1 1 ${x - r} ${y}Z`).join('')
 
-/** What a shape is filled with when it names no colour: the skin. Black for the culprit of a detective story (Lifter.jsx). */
-const Skin = createContext(CREAM)
+/** The body's own inks: its skin, the lines on it, the gap round each part. The culprit in Lifter.jsx has them the other way round. */
+const PRINT = { skin: CREAM, line: INK, gap: RED }
+const Skin = createContext(PRINT)
 /** A cut-out shape: a red gap round it, black where the light does not reach. `p` is a print laid over its colour. */
 function Cel({ d, c: picked, p, dx = -3, dy = -2, w = 4, children }) {
-  const skin = useContext(Skin), c = picked ?? skin, id = 'l' + useId().replace(/\W/g, ''), ds = Array.isArray(d) ? d : [d]
+  const { skin, gap } = useContext(Skin), c = picked ?? skin, id = 'l' + useId().replace(/\W/g, ''), ds = Array.isArray(d) ? d : [d]
   return <>
-    {ds.map((p, i) => <path key={i} d={p} fill={RED} stroke={RED} strokeWidth={w * 0.78} strokeLinejoin="round" />)}
+    {ds.map((p, i) => <path key={i} d={p} fill={gap} stroke={gap} strokeWidth={w * 0.78} strokeLinejoin="round" />)}
     <clipPath id={id}>{ds.map((p, i) => <path key={i} d={p} />)}</clipPath>
     <g clipPath={`url(#${id})`}>
       {ds.map((p, i) => <path key={i} d={p} fill={INK} />)}
@@ -29,7 +30,7 @@ function Cel({ d, c: picked, p, dx = -3, dy = -2, w = 4, children }) {
     </g>
   </>
 }
-const L = ({ p, w = 5, peak = 0.45, c = INK }) => (w > 0.7 ? <path d={brush(p, w, peak)} fill={c} /> : null)
+const L = ({ p, w = 5, peak = 0.45, c }) => { const { line } = useContext(Skin); return w > 0.7 ? <path d={brush(p, w, peak)} fill={c ?? line} /> : null }
 const Ink = ({ d, c = INK }) => <path d={d} fill={c} />
 const Line = ({ c = INK, ...o }) => <path fill="none" stroke={c} strokeLinecap="round" strokeLinejoin="round" {...o} />
 const mix = (a, b, t) => a + (b - a) * t
@@ -43,4 +44,4 @@ const B = ({ p, ...o }) => <L p={p.map(sway)} {...o} />
 const pair = r => O(r, mir(r).reverse())
 const both = f => [-1, 1].map(s => <g key={s}>{f(s)}</g>)
 
-export { RED, CREAM, INK, r1, at, outline, circles, Skin, Cel, L, Ink, Line, mix, step, mir, sway, O, B, pair, both }
+export { RED, CREAM, INK, r1, at, outline, circles, PRINT, Skin, Cel, L, Ink, Line, mix, step, mir, sway, O, B, pair, both }
