@@ -8,7 +8,6 @@ import { folderFor, moveDay } from '../lib/hundred.ts'
 import { exerciseNameFor, t } from '../lib/i18n.js'
 import { DAYN, DAYS, uid, weekOrder, weekStartOf } from '../lib/format.ts'
 import { exOr } from '../lib/exercises.ts'
-import { exLine } from '../lib/history.ts'
 import { DEFAULT_GLYPH, glyphOf } from '../lib/glyphs.js'
 import { tl } from '../lib/local-build.js'
 import { tappable } from '../lib/use-sheet-keyboard.js'
@@ -37,10 +36,17 @@ function MoveTo({ day, by, onMove }) {
   </>
 }
 
+/** A name on a line of its own, the English one in its brackets under it. */
+function Name({ ex }) {
+  const full = exerciseNameFor(ex), tail = ` (${ex.n})`, two = full.endsWith(tail)
+  return <><b>{two ? full.slice(0, -tail.length) : full}</b>{two && <small>{ex.n}</small>}</>
+}
+
 /** Before day 1: what the session holds, and another day for it. */
 export const suggestedDaySheet = (day, by, onMove) => sheet(close => <>
   <h3>{t(DAYN[day])} · {by[day][0].name}</h3>
-  <ul className="hd-ex">{by[day][0].ex.map(c => <li key={c.id}><b>{exerciseNameFor(exOr(c.id))}</b><span>{exLine(c, useStore.getState().S.unit)}</span></li>)}</ul>
+  <table className="hd-ex"><thead><tr><th>{t('Exercise')}</th><th>{t('Sets')}</th><th>{t('Reps')}</th></tr></thead>
+    <tbody>{by[day][0].ex.map(c => <tr key={c.id}><td><Name ex={exOr(c.id)} /></td><td>{c.sets}</td><td>{c.repsMin ? c.repsMin + '–' + c.reps : c.reps}</td></tr>)}</tbody></table>
   <MoveTo day={day} by={by} onMove={d => { onMove(d); close() }} />
 </>)
 
