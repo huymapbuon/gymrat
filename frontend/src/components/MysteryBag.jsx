@@ -13,7 +13,7 @@ import { ODDS, closedBags, dress, itemOf, openBag, ownedItems, setWith, setsOf }
 import { tl } from '../lib/local-build.js'
 import { cropOf, tryOn } from './Footwear.jsx'
 import BagArt from './BagArt.jsx'
-import { dust, still } from './HallOfFame.jsx'
+import { Beams, Rays, Smoke, dust, still } from './HallOfFame.jsx'
 import Lifter from './Lifter.jsx'
 import { itemFrom, itemLook, itemName } from './item-name.js'
 import { RARITY, SetPips } from './Wardrobe.jsx'
@@ -82,9 +82,9 @@ export default function MysteryBag() {
     style={{ '--m0': m0, '--m1': m1, '--m2': m2, '--card': '0ms', '--hit': SHADOW + 'ms' }}>
     <div className="hof-far" key={step === OUT ? 'out' : 'in'}>
       <div className="hof-stage" />
-      {[[-42, -6, 26], [42, 6, -26]].map(([x, a, b], i) => <div key={i} className="hof-beam" style={{ '--x': x + 'vw', '--a': a + 'deg', '--b': b + 'deg' }} />)}
-      {step === OUT && <><div className="hof-rays" /><div className="hof-rays two" /></>}
-      <div className="hof-floor" /><div className="hof-smoke" style={{ left: '-60vmax' }} /><div className="hof-smoke" style={{ left: 0 }} />
+      <Beams of={[[-42, -6, 26], [42, 6, -26]]} c={m0} />
+      {step === OUT && <Rays c={m1} two={m0} />}
+      <div className="hof-floor" /><Smoke c={m1} />
       {dust(12, 3, 3)}
     </div>
     {step < OUT ? <>
